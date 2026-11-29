@@ -4097,7 +4097,7 @@
   },
   {
     "id": "graph-rag-knowledge-bases-thread",
-    "posted": false,
+    "posted": true,
     "scheduledFor": null,
     "tweets": [
       {
@@ -4155,7 +4155,9 @@
       }
     ],
     "scheduleDate": "2026-11-26",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-11-29T12:31:57.024Z",
+    "tweetId": "6b0c1b36d3271b9fa21c8d44"
   },
   {
     "id": "web-scraping-proxy-networks-thread",
