@@ -4033,7 +4033,7 @@
   },
   {
     "id": "speculative-decoding-engines-thread",
-    "posted": false,
+    "posted": true,
     "scheduledFor": null,
     "tweets": [
       {
@@ -4091,7 +4091,9 @@
       }
     ],
     "scheduleDate": "2026-11-25",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-11-29T00:49:52.793Z",
+    "tweetId": "6b0b76aa64285fb3374dcd7f"
   },
   {
     "id": "graph-rag-knowledge-bases-thread",
