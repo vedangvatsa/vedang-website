@@ -4900,12 +4900,18 @@
     "title": "Linear search",
     "scheduleDate": "2026-12-01",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-01T12:21:56.231Z",
     "error": null,
     "tags": [],
     "altText": "Linear search looks for 7 from the left. It is the fourth number. 3 is never read.",
-    "text": "Linear search looks for 7 from the left. It is the fourth number. 3 is never read."
+    "text": "Linear search looks for 7 from the left. It is the fourth number. 3 is never read.",
+    "state": "sent",
+    "attemptedAt": "2026-12-01T12:21:49.443Z",
+    "attemptedSlot": "2026-12-01T17:00",
+    "publishedText": "Linear search looks for 7 from the left. It is the fourth number. 3 is never read.",
+    "postUrl": "https://hachyderm.io/@vedang/117711026000741311",
+    "platformPostId": "117711026000741311"
   },
   {
     "id": "explainer-mas-binary_search",
