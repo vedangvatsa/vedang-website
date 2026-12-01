@@ -218,7 +218,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
         status: 'pass', score: 3, maxScore: 3, impact: 'critical',
         details: 'robots.txt explicitly allows GPTBot, ClaudeBot, and PerplexityBot with dedicated Allow directives.',
         why: 'ChatGPT, Perplexity, and Claude\'s web search bots consult robots.txt before crawling. If your site isn\'t explicitly allowed, you won\'t appear in AI-generated answers, even if your content is publicly accessible via a browser.',
-        referenceUrl: 'https://veda.ng/scan',
+        referenceUrl: 'https://www.rfc-editor.org/rfc/rfc9309',
       });
     } else if (allowsGptBot || allowsClaudeBot) {
       discoveryChecks.push({
@@ -228,7 +228,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
         why: 'Partial AI bot coverage means some answer engines (e.g. Perplexity, DeepSeek) may not crawl your content, reducing your citation surface in AI search results.',
         recommendation: 'Add explicit per-agent directives for all major AI answer engines and distinguish them from scraper bots.',
         fixSnippet: { language: 'robots.txt', filename: 'public/robots.txt', code: `# Allow AI Answer Engines\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: PerplexityBot\nUser-agent: OAI-SearchBot\nUser-agent: Google-Extended\nUser-agent: DeepSeekBot\nUser-agent: Applebot-Extended\nAllow: /\n\n# Block Mass Dataset Harvesters\nUser-agent: CCBot\nUser-agent: ByteSpider\nDisallow: /` },
-        referenceUrl: 'https://veda.ng/scan',
+        referenceUrl: 'https://www.rfc-editor.org/rfc/rfc9309',
       });
     } else {
       discoveryChecks.push({
@@ -238,7 +238,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
         why: 'Without explicit AI bot rules, answer engines like ChatGPT and Perplexity may not index your content. A catch-all `Allow: *` is insufficient: dedicated per-agent rules signal intent and prevent over-broad blocks from applying.',
         recommendation: 'Add explicit Allow rules for AI answer engines. You can separately block training crawlers (CCBot, ByteSpider) while keeping search bots open.',
         fixSnippet: { language: 'robots.txt', filename: 'public/robots.txt', code: `# Allow AI Answer Engines & Search Bots\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: PerplexityBot\nUser-agent: OAI-SearchBot\nUser-agent: Google-Extended\nUser-agent: DeepSeekBot\nAllow: /\n\n# Block Scraping / Mass Dataset Harvesters\nUser-agent: CCBot\nUser-agent: ByteSpider\nDisallow: /` },
-        referenceUrl: 'https://veda.ng/scan',
+        referenceUrl: 'https://www.rfc-editor.org/rfc/rfc9309',
       });
     }
   } else {
@@ -249,7 +249,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       why: 'robots.txt is the first thing AI crawlers check before visiting any page. Without it, bots must assume default behaviour: some may avoid your site entirely, costing you citations in AI search products.',
       recommendation: 'Publish a robots.txt file at the root of your domain with explicit AI bot directives and a Sitemap reference.',
       fixSnippet: { language: 'robots.txt', filename: 'public/robots.txt', code: `User-agent: *\nAllow: /\n\n# Allow AI Answer Engines explicitly\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: ${origin}/sitemap.xml` },
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://www.rfc-editor.org/rfc/rfc9309',
     });
   }
 
@@ -273,7 +273,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No /llms.txt found at domain root (returned 404).',
       why: 'When AI agents research your site, an llms.txt file gives them a structured index of your core pages, improving the accuracy of agent-generated responses.',
       recommendation: 'Create a plain-markdown /llms.txt index with links to your documentation and key resources.',
-      fixSnippet: { language: 'markdown', filename: 'public/llms.txt', code: `# ${domain}\n\n> Concise summary of what ${domain} does and who it is for.\n\n## Core Resources\n- [Documentation](${origin}/docs): Complete guides and API reference.\n- [About](${origin}/about): Overview and architecture.\n- [Pricing](${origin}/pricing): Access tiers and pricing models.` },
+      fixSnippet: { language: 'markdown', filename: 'public/llms.txt', code: `# ${domain}\n\n> One sentence from the real homepage. Do not invent a product.\n\n## Pages\n- [Home](${origin}): Describe the page that already exists.\n# Add further bullets only for URLs this site already serves.` },
       referenceUrl: 'https://llmstxt.org',
     });
   }
@@ -302,7 +302,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No llms-full.txt found at /llms-full.txt.',
       why: 'Large context models (Gemini 1.5, Claude 3.5, GPT-4o) prefer reading one comprehensive file instead of orchestrating multi-hop web requests.',
       recommendation: 'Generate an llms-full.txt aggregating your main Markdown documentation into a single file.',
-      fixSnippet: { language: 'bash', filename: 'scripts/generate-llms-full.sh', code: `# Generate llms-full.txt by concatenating your markdown docs\ncat docs/*.md > public/llms-full.txt` },
+      fixSnippet: { language: 'bash', filename: 'scripts/generate-llms-full.sh', code: `# Concatenate markdown this site already publishes. Do not create a docs folder just for this file.\n# cat path/to/existing-page.md >> public/llms-full.txt` },
       referenceUrl: 'https://llmstxt.org',
     });
   }
@@ -317,7 +317,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       score: isValidJson ? 2 : 1, maxScore: 2, impact: 'recommended',
       details: isValidJson ? 'Valid ARD catalog found at /.well-known/ard.json.' : 'ard.json exists but contains invalid JSON.',
       why: 'The ARD specification provides a machine-readable directory of agent interfaces, MCP endpoints, and OpenAPI schemas at a standardized .well-known location.',
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://doi.org/10.5281/zenodo.24121071',
     });
   } else {
     discoveryChecks.push({
@@ -326,8 +326,8 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No ARD catalog found at /.well-known/ard.json.',
       why: 'Autonomous agents check /.well-known/ard.json to discover MCP endpoints, OpenAPI specs, and authentication requirements in one standardized call.',
       recommendation: 'Publish an ard.json catalog at /.well-known/ard.json describing your machine interfaces.',
-      fixSnippet: { language: 'json', filename: 'public/.well-known/ard.json', code: `{\n  "version": "0.91",\n  "name": "${domain}",\n  "description": "Agent interface directory for ${domain}",\n  "mcp": { "endpoint": "${origin}/.well-known/mcp", "transport": "streamable-http" },\n  "openapi": "${origin}/openapi.json",\n  "llmstxt": "${origin}/llms.txt"\n}` },
-      referenceUrl: 'https://veda.ng/scan',
+      fixSnippet: { language: 'json', filename: 'public/.well-known/ard.json', code: `{\n  "version": "0.91",\n  "name": "${domain}",\n  "description": "REPLACE: one sentence about real machine interfaces on ${domain}",\n  "llmstxt": "${origin}/llms.txt"\n}` },
+      referenceUrl: 'https://doi.org/10.5281/zenodo.24121071',
     });
   }
 
@@ -338,7 +338,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'pass', score: 1, maxScore: 1, impact: 'optional',
       details: 'AI catalog found at /.well-known/ai-catalog.json.',
       why: 'Discloses available AI services, models, and integrations to discovery engines.',
-      referenceUrl: 'https://veda.ng/scan',
     });
   } else {
     discoveryChecks.push({
@@ -347,7 +346,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No AI catalog found at /.well-known/ai-catalog.json.',
       why: 'An AI catalog helps aggregators index the machine interfaces and models your platform supports.',
       recommendation: 'Add /.well-known/ai-catalog.json if your site exposes AI tools or APIs.',
-      referenceUrl: 'https://veda.ng/scan',
     });
   }
 
@@ -406,7 +404,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'pass', score: 1, maxScore: 1, impact: 'recommended',
       details: 'agents.txt found at domain root specifying machine interaction boundaries.',
       why: 'agents.txt lets you declare what autonomous agents are permitted to do on your site (e.g. read-only, transactions permitted, tool usage boundaries).',
-      referenceUrl: 'https://veda.ng/scan',
     });
   } else {
     discoveryChecks.push({
@@ -415,8 +412,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No /agents.txt file found.',
       why: 'Declares operational permissions and boundaries specifically for autonomous agents.',
       recommendation: 'Create an /agents.txt file defining agent permissions.',
-      fixSnippet: { language: 'text', filename: 'public/agents.txt', code: `User-agent: *\nAllow-action: read\nAllow-action: search\nDisallow-action: write\nContact: ${origin}/contact` },
-      referenceUrl: 'https://veda.ng/scan',
+      fixSnippet: { language: 'text', filename: 'public/agents.txt', code: `User-agent: *\nAllow-action: read\nDisallow-action: write\n# Contact: mailto:REPLACE_WITH_A_REAL_ADDRESS` },
     });
   }
 
@@ -427,7 +423,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'pass', score: 1, maxScore: 1, impact: 'optional',
       details: 'agents.json found at /.well-known/agents.json.',
       why: 'Provides a structured machine-readable manifest of available agents and tools.',
-      referenceUrl: 'https://veda.ng/scan',
     });
   } else {
     discoveryChecks.push({
@@ -436,7 +431,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No /.well-known/agents.json found.',
       why: 'Structured agent manifests allow automated agent registries to index your capabilities.',
       recommendation: 'Add /.well-known/agents.json if your site exposes autonomous agents.',
-      referenceUrl: 'https://veda.ng/scan',
     });
   }
 
@@ -447,7 +441,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'pass', score: 1, maxScore: 1, impact: 'optional',
       details: 'A2A Agent Card found at /.well-known/agent-card.json.',
       why: 'The Agent-to-Agent (A2A) protocol uses agent cards for agent identity and capability negotiation.',
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://a2a-protocol.org/latest/specification/',
     });
   } else {
     discoveryChecks.push({
@@ -456,7 +450,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No /.well-known/agent-card.json found.',
       why: 'Enables autonomous agent-to-agent capability discovery.',
       recommendation: 'Add /.well-known/agent-card.json if your platform supports A2A interactions.',
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://a2a-protocol.org/latest/specification/',
     });
   }
 
@@ -471,7 +465,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
         status: 'pass', score: 2, maxScore: 2, impact: 'important',
         details: 'robots.txt clearly distinguishes search bots from mass dataset training scrapers.',
         why: 'Allows your content to be cited in real-time AI search answers (ChatGPT, Perplexity) while protecting against unpaid bulk training scrapers.',
-        referenceUrl: 'https://veda.ng/scan',
+        referenceUrl: 'https://www.rfc-editor.org/rfc/rfc9309',
       });
     } else {
       discoveryChecks.push({
@@ -481,7 +475,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
         why: 'Without granular rules, blanket blocks unintentionally remove you from AI citations.',
         recommendation: 'Allow OAI-SearchBot and PerplexityBot while disallowing CCBot and ByteSpider.',
         fixSnippet: { language: 'robots.txt', filename: 'public/robots.txt', code: `# Allow real-time search & citation bots\nUser-agent: OAI-SearchBot\nUser-agent: PerplexityBot\nAllow: /\n\n# Disallow mass training scrapers\nUser-agent: CCBot\nUser-agent: ByteSpider\nDisallow: /` },
-        referenceUrl: 'https://veda.ng/scan',
+        referenceUrl: 'https://www.rfc-editor.org/rfc/rfc9309',
       });
     }
   } else {
@@ -490,7 +484,9 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'fail', score: 0, maxScore: 2, impact: 'important',
       details: 'No robots.txt available to evaluate selective crawler policies.',
       why: 'Granular crawler rules ensure maximum visibility in AI search.',
-      referenceUrl: 'https://veda.ng/scan',
+      recommendation: 'Publish robots.txt, allow search citation bots, and disallow bulk training crawlers.',
+      fixSnippet: { language: 'robots.txt', filename: 'public/robots.txt', code: `# Allow real-time search and citation bots\nUser-agent: OAI-SearchBot\nUser-agent: PerplexityBot\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nAllow: /\n\n# Disallow mass training scrapers\nUser-agent: CCBot\nUser-agent: ByteSpider\nDisallow: /` },
+      referenceUrl: 'https://www.rfc-editor.org/rfc/rfc9309',
     });
   }
 
@@ -501,7 +497,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'pass', score: 1, maxScore: 1, impact: 'optional',
       details: 'AI plugin manifest detected at standard location.',
       why: 'Standardizes tool schemas for ChatGPT and assistant extensions.',
-      referenceUrl: 'https://veda.ng/scan',
     });
   } else {
     discoveryChecks.push({
@@ -510,7 +505,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No plugin manifest found at /.well-known/ai-plugin.json.',
       why: 'Enables ChatGPT and other assistant platforms to discover APIs as interactive plugins.',
       recommendation: 'Provide an ai-plugin.json manifest if exposing assistant tools.',
-      referenceUrl: 'https://veda.ng/scan',
     });
   }
 
@@ -521,7 +515,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'pass', score: 1, maxScore: 1, impact: 'optional',
       details: 'Machine-optimized JSON sitemap detected.',
       why: 'JSON sitemaps are faster for LLMs to parse than XML representations.',
-      referenceUrl: 'https://veda.ng/scan',
     });
   } else {
     discoveryChecks.push({
@@ -530,7 +523,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No machine-readable JSON sitemap found at /.well-known/sitemap.json.',
       why: 'JSON sitemaps reduce parsing tokens for autonomous agents.',
       recommendation: 'Generate a lightweight JSON sitemap alongside your XML sitemap.',
-      referenceUrl: 'https://veda.ng/scan',
     });
   }
 
@@ -548,7 +540,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'pass', score: 3, maxScore: 3, impact: 'critical',
       details: 'Server respects Accept: text/markdown and returns clean markdown.',
       why: 'Serving Markdown to LLMs cuts HTML boilerplate from token context and reduces parsing errors, which keeps citation extraction clean.',
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/',
     });
   } else {
     accessChecks.push({
@@ -556,9 +548,9 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'fail', score: 0, maxScore: 3, impact: 'critical',
       details: 'Server returned HTML instead of Markdown when requested with Accept: text/markdown.',
       why: 'AI agents (like Cloudflare\'s Markdown for Agents, LangChain, and Claude) request text/markdown to avoid noisy HTML tags, scripts, and layout elements.',
-      recommendation: 'Implement middleware to detect Accept: text/markdown and serve a clean Markdown representation of your content.',
-      fixSnippet: { language: 'typescript', filename: 'middleware.ts', code: `export function middleware(req: Request) {\n  const accept = req.headers.get('accept') || '';\n  if (accept.includes('text/markdown')) {\n    // rewrite or return markdown twin\n    return NextResponse.rewrite(new URL('/md' + new URL(req.url).pathname, req.url));\n  }\n}` },
-      referenceUrl: 'https://veda.ng/scan',
+      recommendation: 'When Accept contains text/markdown, respond with Content-Type: text/markdown and the page body in Markdown. Use the framework this site already has.',
+      fixSnippet: { language: 'http', filename: 'Accept: text/markdown', code: `# Any stack\n# Request:  Accept: text/markdown\n# Response: Content-Type: text/markdown; charset=utf-8\n# Body: the same page, written in Markdown. Do not add a new framework for this.\n\n# Next.js only, if the app is already Next.js:\nimport { NextResponse } from 'next/server';\n\nexport function middleware(req: Request) {\n  const accept = req.headers.get('accept') || '';\n  if (!accept.includes('text/markdown')) return NextResponse.next();\n  const path = new URL(req.url).pathname;\n  const twin = path.endsWith('/') ? \`\${path}index.md\` : \`\${path}.md\`;\n  return NextResponse.rewrite(new URL(twin, req.url));\n}` },
+      referenceUrl: 'https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/',
     });
   }
 
@@ -569,7 +561,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'pass', score: 2, maxScore: 2, impact: 'important',
       details: 'Direct markdown URL twins detected (e.g. /index.md).',
       why: 'Provides static, deterministic URLs that AI agents can directly fetch and cache.',
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/',
     });
   } else {
     accessChecks.push({
@@ -577,8 +569,9 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'warning', score: 0, maxScore: 2, impact: 'important',
       details: 'No direct .md URL twin served at /index.md.',
       why: 'Many LLM developer tools look for direct .md mirrors of documentation pages.',
-      recommendation: 'Serve direct .md file mirrors alongside your HTML pages.',
-      referenceUrl: 'https://veda.ng/scan',
+      recommendation: 'Serve /index.md as Markdown for the homepage you already have. Do not invent extra pages.',
+      fixSnippet: { language: 'markdown', filename: 'public/index.md', code: `# ${domain}\n\nReplace this with the homepage text, in Markdown.\n` },
+      referenceUrl: 'https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/',
     });
   }
 
@@ -591,7 +584,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'pass', score: 3, maxScore: 3, impact: 'critical',
       details: 'Server responded 200 OK to GPTBot and PerplexityBot User-Agents without WAF challenges.',
       why: 'Cloudflare and other WAFs often inadvertently block AI User-Agents with 403 Forbidden or JS CAPTCHAs, preventing real-time citations.',
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://platform.openai.com/docs/bots',
     });
   } else if (botUaOk || perplexityOk) {
     accessChecks.push({
@@ -600,7 +593,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'Partial reachability: one or more AI User-Agents were blocked or challenged.',
       why: 'Inconsistent WAF rules can prevent specific answer engines from indexing your site.',
       recommendation: 'Check your WAF rules and allow verified AI bot User-Agents.',
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://platform.openai.com/docs/bots',
     });
   } else {
     accessChecks.push({
@@ -609,7 +602,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: `Server returned ${botUaRes?.status || 'error'} when accessed with AI bot User-Agents.`,
       why: 'A WAF or security rule is blocking legitimate AI crawlers from accessing your content.',
       recommendation: 'Whitelist GPTBot, ClaudeBot, and PerplexityBot in your CDN/WAF security settings.',
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://platform.openai.com/docs/bots',
     });
   }
 
@@ -705,6 +698,10 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
                                        .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
                                        .replace(/<[^>]+>/g, ' ')
                                        .replace(/\s+/g, ' ').trim().length;
+  const rawHtmlLength = homepageHtml.length || 1;
+  const textToHtmlRatio = Math.round((textContentLength / rawHtmlLength) * 100);
+  const looksLikeStaticShortPage = textContentLength >= 50 && textToHtmlRatio >= 10;
+
   if (textContentLength > 300) {
     accessChecks.push({
       id: 'access-js-hydration', name: 'SSR Content (No-JS Readiness)', layer: 'access',
@@ -713,13 +710,23 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       why: 'Most AI search crawlers do not execute JavaScript. If your content requires client-side React/Vue hydration to render, AI bots will index an empty page.',
       referenceUrl: 'https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics',
     });
+  } else if (looksLikeStaticShortPage) {
+    accessChecks.push({
+      id: 'access-js-hydration', name: 'SSR Content (No-JS Readiness)', layer: 'access',
+      status: 'warning', score: 1, maxScore: 2, impact: 'critical',
+      details: `Short but static HTML (${textContentLength} text characters, ${textToHtmlRatio}% text-to-HTML). No-JS crawlers can read the page, but depth is thin.`,
+      why: 'This is likely a brief static page, not an empty JS shell. Still worth adding more visible copy in the initial HTML if you want richer AI citations.',
+      recommendation: 'Keep server-rendered/static HTML and add more substantive body text if the site warrants it.',
+      referenceUrl: 'https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics',
+    });
   } else {
     accessChecks.push({
       id: 'access-js-hydration', name: 'SSR Content (No-JS Readiness)', layer: 'access',
       status: 'fail', score: 0, maxScore: 2, impact: 'critical',
-      details: 'Initial HTML contains very little static text (<300 characters), likely requiring client-side JS.',
-      why: 'AI crawlers and agents do not execute JavaScript. Client-only Single Page Apps (SPAs) appear completely blank to LLM search engines.',
-      recommendation: 'Enable Server-Side Rendering (SSR) or Static Site Generation (SSG) so your content is present in the initial HTML response.',
+      details: `Initial HTML has little extractable text (${textContentLength} characters, ${textToHtmlRatio}% text-to-HTML), consistent with a client-rendered shell.`,
+      why: 'AI crawlers and agents do not execute JavaScript. Client-only Single Page Apps (SPAs) appear mostly blank to LLM search engines.',
+      recommendation: 'Put the page\'s real visible text in the first HTML response. If the page is already static, expand that copy. If it is a client-rendered app, server-render or prerender the same copy. Do not add a framework only for this check.',
+      fixSnippet: { language: 'html', filename: 'index.html', code: `<main>\n  <h1>${domain}</h1>\n  <p>Replace this paragraph with the page's real summary. Crawlers read this HTML and do not run JavaScript.</p>\n</main>` },
       referenceUrl: 'https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics',
     });
   }
@@ -738,13 +745,11 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
   });
 
   // 2.9 Text-to-HTML Content Density
-  const rawHtmlLength = homepageHtml.length || 1;
-  const ratio = Math.round((textContentLength / rawHtmlLength) * 100);
   accessChecks.push({
     id: 'access-boilerplate-ratio', name: 'Text-to-HTML Ratio', layer: 'access',
-    status: ratio >= 10 ? 'pass' : 'warning',
-    score: ratio >= 10 ? 1 : 0, maxScore: 1, impact: 'recommended',
-    details: `Content density ratio: ${ratio}% text (${textContentLength} chars text / ${rawHtmlLength} chars HTML).`,
+    status: textToHtmlRatio >= 10 ? 'pass' : 'warning',
+    score: textToHtmlRatio >= 10 ? 1 : 0, maxScore: 1, impact: 'recommended',
+    details: `Content density ratio: ${textToHtmlRatio}% text (${textContentLength} chars text / ${rawHtmlLength} chars HTML).`,
     why: 'Higher content density means AI agents spend fewer tokens on boilerplate and more on your actual content.',
   });
 
@@ -871,7 +876,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'pass', score: 2, maxScore: 2, impact: 'recommended',
       details: 'Machine-readable authentication guide found at /auth.md.',
       why: 'AI agents need clear, structured documentation on how to authenticate (API keys, OAuth2, keyless access, rate limits).',
-      referenceUrl: 'https://veda.ng/scan',
     });
   } else {
     usabilityChecks.push({
@@ -880,8 +884,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No authentication guide found at /auth.md.',
       why: 'Clear authentication documentation prevents agent auth failures and keyless access confusion.',
       recommendation: 'Publish a concise /auth.md explaining how machines should authenticate or declaring keyless open access.',
-      fixSnippet: { language: 'markdown', filename: 'public/auth.md', code: `# Authentication Guide\n\nAll public endpoints on ${domain} are keyless and open access.\nNo API key or registration is required.\n\n## Rate Limits\n- Standard: 60 requests per minute per IP\n- Headers: RFC standard RateLimit-* headers are returned with every response.` },
-      referenceUrl: 'https://veda.ng/scan',
+      fixSnippet: { language: 'markdown', filename: 'public/auth.md', code: `# Authentication\n\nState the real access rule for ${domain}.\nIf this site has no API, say that. Do not invent endpoints.\nIf an API exists, document the real scheme (API key, OAuth, or open access) and the real rate limit.` },
     });
   }
 
@@ -958,7 +961,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
         ? 'OpenAPI schema specifies dry-run parameters or idempotency headers.'
         : 'No dry-run parameters or idempotency keys detected in API specifications.',
       why: 'Autonomous agents need dry-run and idempotency validation to safely simulate state changes before executing financial or mutating actions.',
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header',
     });
   } else {
     usabilityChecks.push({
@@ -966,7 +969,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'na', score: 0, maxScore: 0, impact: 'optional',
       details: 'Skipped: Relevant when OpenAPI specifications are present.',
       why: 'Autonomous agents need dry-run and idempotency validation to safely simulate state changes before executing financial or mutating actions.',
-      referenceUrl: 'https://veda.ng/scan',
+      referenceUrl: 'https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header',
     });
   }
 
@@ -1087,7 +1090,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No valid security.txt found at /.well-known/security.txt.',
       why: 'RFC 9116 security.txt allows automated security scanners and AI safety auditors to route vulnerability disclosures securely.',
       recommendation: 'Publish an RFC 9116 security.txt file at /.well-known/security.txt.',
-      fixSnippet: { language: 'text', filename: 'public/.well-known/security.txt', code: `Contact: mailto:security@${domain}\nExpires: ${new Date(Date.now() + 365*24*3600*1000).toISOString()}\nPreferred-Languages: en` },
+      fixSnippet: { language: 'text', filename: 'public/.well-known/security.txt', code: `Contact: mailto:REPLACE_WITH_A_REAL_SECURITY_ADDRESS\nExpires: ${new Date(Date.now() + 365*24*3600*1000).toISOString()}\nPreferred-Languages: en` },
       referenceUrl: 'https://securitytxt.org',
     });
   }
@@ -1136,7 +1139,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       ? 'Security or terms text mentions AI safety, prompt injection, or automated agent handling (keyword match, not a verified policy).'
       : 'Security disclosures do not explicitly address AI or prompt-injection vulnerability reporting.',
     why: 'Helps red-teamers and researchers report prompt injection, SSRF, or tool-calling security flaws responsibly.',
-    referenceUrl: 'https://veda.ng/scan',
+    referenceUrl: 'https://owasp.org/www-project-top-10-for-large-language-model-applications/',
   });
 
   // ──────────────────────────────────────────────────────────────────────────
@@ -1171,7 +1174,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No <title> tag found in HTML document.',
       why: 'Pages without a title tag suffer severe ranking penalties in Google and are difficult for LLMs to categorize.',
       recommendation: 'Add a descriptive <title> tag to your HTML <head>.',
-      fixSnippet: { language: 'html', filename: 'index.html', code: `<title>${domain} - Home</title>` },
+      fixSnippet: { language: 'html', filename: 'index.html', code: `<title>REPLACE: 10-75 characters with ${domain} and the real page topic</title>` },
       referenceUrl: 'https://developers.google.com/search/docs/appearance/title-link',
     });
   }
@@ -1193,6 +1196,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: `Meta description found but length (${metaDesc.length} chars) is outside the 50-170 char pass band.`,
       why: 'Short descriptions lack sufficient context; long descriptions are truncated in search results.',
       recommendation: 'Tune meta descriptions to be between 50 and 170 characters.',
+      fixSnippet: { language: 'html', filename: 'index.html', code: `<meta name="description" content="REPLACE: 50-170 characters. Current draft is ${metaDesc.length} chars: ${metaDesc.slice(0, 120).replace(/"/g, "'")}${metaDesc.length > 120 ? '…' : ''}">` },
       referenceUrl: 'https://developers.google.com/search/docs/appearance/snippet',
     });
   } else {
@@ -1201,8 +1205,8 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       status: 'fail', score: 0, maxScore: 2, impact: 'critical',
       details: 'No <meta name="description"> tag found in HTML.',
       why: 'Without a meta description, search engines must guess snippet text, often selecting irrelevant navigation elements.',
-      recommendation: 'Add a concise meta description summarizing your site.',
-      fixSnippet: { language: 'html', filename: 'index.html', code: `<meta name="description" content="Discover ${domain}'s platform for autonomous AI agents, technical standards, and research.">` },
+      recommendation: 'Add a concise meta description summarizing this site. Write it from the real homepage, in 50 to 170 characters.',
+      fixSnippet: { language: 'html', filename: 'index.html', code: `<meta name="description" content="${titleText ? `REPLACE: 50-170 characters summarizing the page titled ${titleText}.` : `REPLACE: 50-170 characters describing what ${domain} actually does.`}">` },
       referenceUrl: 'https://developers.google.com/search/docs/appearance/snippet',
     });
   }
@@ -1292,7 +1296,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'Missing essential Open Graph tags (og:title, og:description, or og:image).',
       why: 'Without Open Graph tags, social platforms and AI search engines cannot generate rich link previews.',
       recommendation: 'Add og:title, og:description, og:image, and og:url to your HTML <head>.',
-      fixSnippet: { language: 'html', filename: 'index.html', code: `<meta property="og:title" content="${titleText || domain}">\n<meta property="og:description" content="${metaDesc || 'Official website.'}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${origin}/og-image.png">\n<meta property="og:type" content="website">` },
+      fixSnippet: { language: 'html', filename: 'index.html', code: `<meta property="og:title" content="${titleText || domain}">\n<meta property="og:description" content="${metaDesc || 'REPLACE: match the real homepage summary in 50-170 characters'}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="REPLACE_WITH_A_REAL_ABSOLUTE_IMAGE_URL">\n<meta property="og:type" content="website">` },
       referenceUrl: 'https://ogp.me',
     });
   }
@@ -1309,7 +1313,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       ? `Twitter Card metadata configured: twitter:card="${twitterCard || 'summary_large_image'}".`
       : 'No twitter:card tags detected.',
     why: 'Ensures rich media previews when links are shared on X / Twitter and cited in AI chatbots.',
-    fixSnippet: hasTwitter ? undefined : { language: 'html', filename: 'index.html', code: `<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${titleText || domain}">\n<meta name="twitter:description" content="${metaDesc || ''}">` },
+    fixSnippet: hasTwitter ? undefined : { language: 'html', filename: 'index.html', code: `<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${titleText || domain}">\n<meta name="twitter:description" content="${metaDesc || 'REPLACE: same summary as meta description'}">` },
   });
 
   // 5.8 JSON-LD Structured Data
@@ -1334,7 +1338,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No JSON-LD structured data found in HTML document.',
       why: 'Without schema markup, AI systems must infer entities through statistical extraction, which is error-prone.',
       recommendation: 'Add a schema.org JSON-LD script defining your Organization or WebSite entity.',
-      fixSnippet: { language: 'html', filename: 'index.html', code: `<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "WebSite",\n  "name": "${domain}",\n  "url": "${origin}",\n  "description": "${metaDesc || ''}"\n}\n</script>` },
+      fixSnippet: { language: 'html', filename: 'index.html', code: `<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "WebSite",\n  "name": "${domain}",\n  "url": "${origin}",\n  "description": "${metaDesc || 'REPLACE with the real site description'}"\n}\n</script>` },
       referenceUrl: 'https://schema.org',
     });
   }
@@ -1477,7 +1481,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       details: 'No RSS or Atom syndication feed found at /feed.xml or /feed.json.',
       why: 'Without a feed, real-time AI aggregators must poll every page repeatedly rather than receiving instant update diffs.',
       recommendation: 'Publish an RSS or Atom feed at /feed.xml.',
-      fixSnippet: { language: 'xml', filename: 'public/feed.xml', code: `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>${domain}</title>\n    <link>${origin}</link>\n    <description>Latest research from ${domain}</description>\n  </channel>\n</rss>` },
+      fixSnippet: { language: 'xml', filename: 'public/feed.xml', code: `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>${domain}</title>\n    <link>${origin}</link>\n    <description>REPLACE: what this feed actually syndicates</description>\n    <!-- Add <item> entries only for URLs this site already publishes. -->\n  </channel>\n</rss>` },
       referenceUrl: 'https://cyber.harvard.edu/rss/rss.html',
     });
   }
@@ -1629,7 +1633,6 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       : 'No machine-readable terms of use found at /terms-of-use.md.',
     why: 'Defines commercial usage terms, rate limits, and liability boundaries for autonomous agent transactions.',
     recommendation: 'Add /terms-of-use.md to establish clear machine terms for automated agents.',
-    referenceUrl: 'https://veda.ng/scan',
   });
 
   // ──────────────────────────────────────────────────────────────────────────
@@ -1691,7 +1694,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
     structuredData: hasJsonLd,
     authorEeat: hasEeat,
     robotsMetaAi: !isNoIndex && !isNoSnippet && (hasMaxSnippet || hasMaxImage),
-    jsRenderingSelfSufficient: textContentLength > 300,
+    jsRenderingSelfSufficient: textContentLength > 300 || looksLikeStaticShortPage,
     xmlOrJsonSitemap: Boolean(activeSitemapRes?.ok || sitemapJsonRes?.ok),
     schemaEntityGraph: hasGraphLinking,
     openapiExamplesReady: Boolean(activeOpenApiRes && /"example":|"examples":/i.test(activeOpenApiRes.text)),

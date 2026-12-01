@@ -88,6 +88,26 @@ Provide exact code files, server configuration, and curl verification commands.`
 
 // ─── Prompt generators ───────────────────────────────────────────────────────
 
+const FIX_TEMPLATE_RULES = `Rules for every code block:
+- Treat it as a template. Rewrite names, descriptions, emails, and links so they match this site.
+- Do not invent pages, products, mailboxes, or policies that are not already true.
+- Do not add a framework the site does not already use. Prefer static files and response headers.
+- Only publish machine endpoints (MCP, OpenAPI, auth, payment) that this site will actually serve.`;
+
+function formatCheckForPrompt(check: CheckResult, index: number): string {
+  let p = `\n${index}. [${check.layer.toUpperCase()}] ${check.name}\n`;
+  p += `   Issue: ${check.details}\n`;
+  if (check.why) p += `   Why: ${check.why}\n`;
+  if (check.recommendation) p += `   Fix: ${check.recommendation}\n`;
+  if (check.fixSnippet) {
+    const label = check.fixSnippet.filename || check.fixSnippet.language || 'code';
+    p += `   Template (${label}). Rewrite it for this site before publishing:\n`;
+    p += `   \`\`\`${check.fixSnippet.language || ''}\n${check.fixSnippet.code}\n\`\`\`\n`;
+  }
+  if (check.referenceUrl) p += `   Spec: ${check.referenceUrl}\n`;
+  return p;
+}
+
 function generateCheckPrompt(check: CheckResult, domain: string): string {
   let p = `You are an expert full-stack developer fixing an agentic readiness issue on ${domain}.\n\n`;
   p += `### Issue: [${check.layer.toUpperCase()}] ${check.name}\n`;
@@ -96,13 +116,15 @@ function generateCheckPrompt(check: CheckResult, domain: string): string {
   if (check.why) p += `- Why this matters for AI/LLMs: ${check.why}\n`;
   if (check.recommendation) p += `- Recommended Fix: ${check.recommendation}\n`;
   if (check.fixSnippet) {
-    p += `\n### Reference Implementation Snippet (${check.fixSnippet.filename || check.fixSnippet.language || 'code'}):\n\`\`\`${check.fixSnippet.language || ''}\n${check.fixSnippet.code}\n\`\`\`\n`;
+    const label = check.fixSnippet.filename || check.fixSnippet.language || 'code';
+    p += `\n### Template (${label}). Rewrite it for this site before publishing:\n\`\`\`${check.fixSnippet.language || ''}\n${check.fixSnippet.code}\n\`\`\`\n`;
   }
   if (check.referenceUrl) p += `\n- Technical Specification: ${check.referenceUrl}\n`;
   p += `\n### Instructions:\n`;
-  p += `1. Review our codebase and identify where to apply this.\n`;
-  p += `2. Implement the fix cleanly with no syntax, lint, or build errors.\n`;
-  p += `3. Provide verification curl commands to test against the live endpoint.`;
+  p += `1. Review the codebase and apply this with the stack the site already uses.\n`;
+  p += `2. Implement the fix with no syntax, lint, or build errors.\n`;
+  p += `3. Provide verification curl commands against the live origin.\n\n`;
+  p += FIX_TEMPLATE_RULES;
   return p;
 }
 
@@ -116,24 +138,13 @@ function generateLayerPrompt(layer: LayerScore, domain: string): string {
 
   if (failing.length > 0) {
     p += `#### Failures (${failing.length}):\n`;
-    failing.forEach((c, i) => {
-      p += `\n${i + 1}. ${c.name}\n`;
-      p += `   - Issue: ${c.details}\n`;
-      if (c.why) p += `   - Rationale: ${c.why}\n`;
-      if (c.recommendation) p += `   - Fix: ${c.recommendation}\n`;
-      if (c.fixSnippet) p += `   \`\`\`${c.fixSnippet.language || ''}\n${c.fixSnippet.code}\n\`\`\`\n`;
-    });
+    failing.forEach((c, i) => { p += formatCheckForPrompt(c, i + 1); });
   }
   if (warnings.length > 0) {
     p += `\n#### Warnings (${warnings.length}):\n`;
-    warnings.forEach((c, i) => {
-      p += `\n${i + 1}. ${c.name}\n`;
-      p += `   - Issue: ${c.details}\n`;
-      if (c.why) p += `   - Rationale: ${c.why}\n`;
-      if (c.recommendation) p += `   - Fix: ${c.recommendation}\n`;
-    });
+    warnings.forEach((c, i) => { p += formatCheckForPrompt(c, i + 1); });
   }
-  p += `\n### Instructions:\n1. Apply static files and headers to resolve these issues.\n2. Ensure full framework compatibility.\n3. Provide curl commands to verify each fix.`;
+  p += `\n### Instructions:\n1. Apply static files and headers with the stack this site already uses.\n2. Provide curl commands to verify each fix.\n\n${FIX_TEMPLATE_RULES}`;
   return p;
 }
 
@@ -156,23 +167,12 @@ Issues: ${failing.length} failures, ${warnings.length} warnings
 
   if (failing.length > 0) {
     prompt += `\n### FAILURES (${failing.length}):\n`;
-    failing.forEach((c, i) => {
-      prompt += `\n${i + 1}. [${c.layer.toUpperCase()}] ${c.name}\n`;
-      prompt += `   Issue: ${c.details}\n`;
-      if (c.why) prompt += `   Why: ${c.why}\n`;
-      if (c.recommendation) prompt += `   Fix: ${c.recommendation}\n`;
-      if (c.fixSnippet) prompt += `   \`\`\`\n${c.fixSnippet.code}\n\`\`\`\n`;
-    });
+    failing.forEach((c, i) => { prompt += formatCheckForPrompt(c, i + 1); });
   }
 
   if (warnings.length > 0) {
     prompt += `\n### WARNINGS (${warnings.length}):\n`;
-    warnings.forEach((c, i) => {
-      prompt += `\n${i + 1}. [${c.layer.toUpperCase()}] ${c.name}\n`;
-      prompt += `   Issue: ${c.details}\n`;
-      if (c.why) prompt += `   Why: ${c.why}\n`;
-      if (c.recommendation) prompt += `   Fix: ${c.recommendation}\n`;
-    });
+    warnings.forEach((c, i) => { prompt += formatCheckForPrompt(c, i + 1); });
   }
 
   if (failing.length === 0 && warnings.length === 0) {
@@ -182,9 +182,11 @@ Issues: ${failing.length} failures, ${warnings.length} warnings
   prompt += `
 ---
 Instructions:
-1. Detect the tech stack and apply static file, route handler, and header fixes according to the 6-layer agent lifecycle (Discovery, Access, Usability & Interaction, Security & Authorization, Content & Structured Data, Commerce).
-2. Implement missing machine contracts (robots.txt AI directives, llms.txt, /.well-known/api-catalog, /.well-known/ard.json, Model Context Protocol endpoints, OpenAPI 3.1 with examples, RFC 9116 security.txt, OAuth metadata, Offer schemas).
-3. Return verification curl commands and test assertions for each fix.`;
+1. Detect the tech stack and apply static files, route handlers, and headers the site can actually serve.
+2. Skip checks that do not apply. Do not add MCP, OpenAPI, OAuth, or payments unless this site already has or intends that interface.
+3. Return verification curl commands for each change you make.
+
+${FIX_TEMPLATE_RULES}`;
 
   return prompt;
 }
@@ -261,9 +263,12 @@ function CheckRow({ check, domain }: { check: CheckResult; domain: string }) {
 
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
-    copyText(generateCheckPrompt(check, domain)).catch(() => {});
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    copyText(generateCheckPrompt(check, domain))
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -810,7 +815,7 @@ export default function ScanPage() {
                           type="button"
                           onClick={e => handleCopyLayerPrompt(e, layer)}
                           title="Copy fix prompt"
-                          className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors opacity-0 group-hover:opacity-100"
+                          className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                         >
                           {copiedLayerId === layer.id
                             ? <IconCheck className="w-3 h-3 text-emerald-500" />

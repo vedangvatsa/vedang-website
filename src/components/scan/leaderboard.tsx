@@ -76,12 +76,33 @@ export function LeaderboardSection() {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    Promise.all([
-      fetch('/data/leaderboard/summary.json').then((r) => { if (!r.ok) throw new Error(); return r.json(); }),
-      fetch('/data/leaderboard/top500.json').then((r) => { if (!r.ok) throw new Error(); return r.json(); }),
-    ])
-      .then(([s, t]) => { setSummary(s); setTop(t); })
-      .catch(() => setFailed(true));
+    let cancelled = false;
+    (async () => {
+      try {
+        const topRes = await fetch('/data/leaderboard/top500.json');
+        if (!topRes.ok) throw new Error('top500');
+        const t = await topRes.json();
+        if (!cancelled) {
+          setTop(t);
+          setFailed(false);
+        }
+      } catch {
+        if (!cancelled) setFailed(true);
+        return;
+      }
+      try {
+        const summaryRes = await fetch('/data/leaderboard/summary.json');
+        if (summaryRes.ok) {
+          const s = await summaryRes.json();
+          if (!cancelled) setSummary(s);
+        }
+      } catch {
+        /* summary is optional; list still renders from top500 */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   function onSearch(q: string) {

@@ -14,11 +14,21 @@ export const metadata: Metadata = {
       'Test your website for AI search engines (SearchGPT, Perplexity, Claude), technical SEO, structured schemas, and MCP servers with an instant 0-100 score.',
     url: 'https://veda.ng/scan',
     type: 'website',
+    images: [
+      {
+        url: '/scan/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'AI & Web Readiness Scanner on veda.ng',
+        type: 'image/png',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI & Web Readiness Scanner',
     description: 'Deterministic audit for AI search discovery, technical SEO, MCP servers, OpenAPI schemas, and structured data.',
+    images: ['/scan/opengraph-image'],
   },
 };
 
