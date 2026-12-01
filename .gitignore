@@ -42,11 +42,28 @@ next-env.d.ts
 
 # firebase
 firebase-debug.log
-firestore-debug.logvedang-website/
-vedang-website/
+firestore-debug.log
 .open-next/
 .wrangler/
 .dev.vars*
+
+# Email / outreach (local only; may contain PII and API usage)
+/agentic-commerce-outreach/
+/fde-outreach/
+/send_*.js
+/sent_*.json
+/unsub_*.json
+/template.js
+agentic_commerce_*.csv
+/resume/
+
+# Local OG previews and root drafts
+.og-preview-*.png
+/agentic_web_readiness_article.md
+/opinion_piece_agents.md
+
+# Viz scratch (canonical copies live under videos/explainer_videos/)
+/scripts/viz-assets/drafts/
 
 # local scratch / research files
 extract_pdfs.py
