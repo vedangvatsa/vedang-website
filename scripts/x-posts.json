@@ -4289,7 +4289,7 @@
   },
   {
     "id": "on-device-npu-runtimes-thread",
-    "posted": false,
+    "posted": true,
     "scheduledFor": null,
     "tweets": [
       {
@@ -4347,7 +4347,9 @@
       }
     ],
     "scheduleDate": "2026-11-27",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-11-30T14:23:08.994Z",
+    "tweetId": "6b0d86c5859bea055317f54c"
   },
   {
     "id": "ai-synthetic-voice-cloning-thread",
