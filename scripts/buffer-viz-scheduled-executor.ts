@@ -113,9 +113,15 @@ export function buildInput(service: string, entry: VizPost, channelId: string, v
     ? { youtube: { title: entry.title, categoryId: '27', privacy: 'public', notifySubscribers: false } }
     : service === 'instagram' ? { instagram: { type: 'reel', shouldShareToFeed: true } } : undefined;
   if (service === 'youtube' && (!entry.title || Array.from(entry.title).length > 100)) throw new Error('YouTube title must be 1-100 characters');
+  const video: { url: string; metadata?: { thumbnailOffset: number } } = { url: videoUrl };
+  const offset = Number(entry.thumbnailOffsetMs);
+  // Buffer rejects a separate thumbnail image. Instagram and TikTok can lock the cover to a frame.
+  if ((service === 'instagram' || service === 'tiktok') && Number.isInteger(offset) && offset >= 0) {
+    video.metadata = { thumbnailOffset: offset };
+  }
   return {
     channelId, text, schedulingType: 'automatic', mode: 'shareNow',
-    assets: [{ video: { url: videoUrl } }],
+    assets: [{ video }],
     ...(metadata ? { metadata } : {}),
   };
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import dotenv from 'dotenv';
 import path from 'node:path';
-import { ROOT, isMain, readQueue, saveQueue, selectDue, localVideo, publicVideoUrl, checkPublicVideo, type VizPost } from './viz-publishing.js';
+import { ROOT, isMain, readQueue, saveQueue, selectDue, localVideo, localThumbnail, publicVideoUrl, checkPublicVideo, type VizPost } from './viz-publishing.js';
 import { REQUIRED, requireCredentials } from './viz-platform-preflight.js';
 import { validateCaption, validateConciseBufferCaption, validateVideoOnlyCaption } from './viz-captions.mjs';
 import { configuredDirectPlatforms } from './viz-platforms.mjs';
@@ -12,7 +12,7 @@ type FarcasterChecks = { decode?: VideoDecoder; confirm?: typeof verifyFarcaster
 
 dotenv.config({ path: path.join(ROOT, '.env.local'), quiet: true });
 
-export async function publish(platform: string, post: VizPost, video: string, url?: string): Promise<string> {
+export async function publish(platform: string, post: VizPost, video: string, url?: string, thumbnail?: string): Promise<string> {
   const text = post.text!;
   switch (platform) {
     case 'linkedin': {
@@ -34,7 +34,7 @@ export async function publish(platform: string, post: VizPost, video: string, ur
     }
     case 'facebook': {
       const { uploadVideo } = await import('./facebook-scheduled-executor.js');
-      return uploadVideo(video, text);
+      return uploadVideo(video, text, undefined, undefined, thumbnail);
     }
     case 'threads': {
       if (!url) throw new Error('Threads requires a public MP4 URL');
@@ -47,7 +47,7 @@ export async function publish(platform: string, post: VizPost, video: string, ur
     }
     case 'mastodon': {
       const { uploadMedia, postStatus } = await import('./mastodon-scheduled-executor.js');
-      const mediaId = await uploadMedia(video, String(post.altText || text));
+      const mediaId = await uploadMedia(video, String(post.altText || text), thumbnail);
       if (!mediaId) throw new Error('Mastodon video upload failed');
       return postStatus(text, mediaId, post.id, published => {
         if (published.url?.startsWith('https://')) post.postUrl = published.url;
@@ -81,6 +81,7 @@ export async function runPlatform(platform: string, dryRun: boolean, file = path
   if (post.captionStyle === 'concise-v1') validateConciseBufferCaption(post.text);
   if (post.captionStyle === 'concise-v2') validateVideoOnlyCaption(post.text);
   const video = localVideo(post);
+  const thumbnail = localThumbnail(post);
   let url: string | undefined;
   if (['threads', 'farcaster'].includes(platform)) {
     url = publicVideoUrl(post);
@@ -100,7 +101,7 @@ export async function runPlatform(platform: string, dryRun: boolean, file = path
   post.publishedText = post.text;
   saveQueue(file, posts);
   try {
-    const id = await publish(platform, post, video, url);
+    const id = await publish(platform, post, video, url, thumbnail);
     if (!id) throw new Error('Publisher returned no ID');
     post.platformPostId = id;
     if (platform === 'farcaster') {

@@ -31,7 +31,7 @@ interface MastodonPost {
   error?: string;
 }
 
-export async function uploadMedia(imagePath: string, altText: string): Promise<string | null> {
+export async function uploadMedia(imagePath: string, altText: string, thumbnailPath?: string): Promise<string | null> {
   const absPath = path.isAbsolute(imagePath) ? imagePath : path.resolve(REPO_ROOT, imagePath);
   
   if (!fs.existsSync(absPath)) {
@@ -42,6 +42,12 @@ export async function uploadMedia(imagePath: string, altText: string): Promise<s
   const form = new FormData();
   const type = /\.mp4$/i.test(absPath) ? 'video/mp4' : /\.png$/i.test(absPath) ? 'image/png' : 'image/jpeg';
   form.append('file', new Blob([fs.readFileSync(absPath)], { type }), path.basename(absPath));
+  if (thumbnailPath) {
+    const thumb = path.isAbsolute(thumbnailPath) ? thumbnailPath : path.resolve(REPO_ROOT, thumbnailPath);
+    if (!fs.existsSync(thumb)) throw new Error(`Thumbnail not found: ${thumb}`);
+    const thumbType = /\.png$/i.test(thumb) ? 'image/png' : 'image/jpeg';
+    form.append('thumbnail', new Blob([fs.readFileSync(thumb)], { type: thumbType }), path.basename(thumb));
+  }
   form.append('description', altText.substring(0, 100).replace(/\n/g, ' ').trim());
 
   const res = await fetch(`${MASTODON_INSTANCE}/api/v2/media`, {

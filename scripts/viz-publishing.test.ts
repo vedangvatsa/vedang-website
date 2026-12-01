@@ -91,6 +91,14 @@ test('all Buffer payloads publish now without dueAt or a Buffer queue mode', () 
     assert.equal(input.assets[0].video.url, 'https://cdn.example/video.mp4');
     assert.equal('thumbnailUrl' in input.assets[0].video, false);
   }
+  const cover = { ...entry('cover'), thumbnailOffsetMs: 1000 };
+  const instagram = buildInput('instagram', cover, 'channel', 'https://cdn.example/video.mp4');
+  const tiktok = buildInput('tiktok', cover, 'channel', 'https://cdn.example/video.mp4');
+  const youtube = buildInput('youtube', cover, 'channel', 'https://cdn.example/video.mp4');
+  assert.equal(instagram.assets[0].video.metadata?.thumbnailOffset, 1000);
+  assert.equal(tiktok.assets[0].video.metadata?.thumbnailOffset, 1000);
+  assert.equal(youtube.assets[0].video.metadata, undefined);
+  assert.equal('thumbnailUrl' in instagram.assets[0].video, false);
 });
 
 test('IST boundary and repeated runs permit one publication per campaign slot', () => {

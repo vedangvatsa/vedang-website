@@ -258,7 +258,7 @@ export async function createPost(session: Session, post: BlueskyPost): Promise<s
       $type: 'app.bsky.embed.video',
       video: blob,
       alt: post.text,
-      ...(post.id.startsWith('viz-') ? { aspectRatio: { width: 1080, height: 1920 } } : {}),
+      ...(post.id.startsWith('viz-') || /algorithm_explainers|_9x16/.test(videoPath) ? { aspectRatio: { width: 1080, height: 1920 } } : {}),
     };
   } else if (post.image) {
     const blob = await uploadImage(session, post.image);

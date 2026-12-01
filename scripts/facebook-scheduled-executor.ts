@@ -61,7 +61,7 @@ async function uploadPhoto(imagePath: string, message: string): Promise<string> 
   return data.post_id || data.id;
 }
 
-export async function uploadVideo(videoPath: string, message: string, request = fetch, wait = sleep): Promise<string> {
+export async function uploadVideo(videoPath: string, message: string, request = fetch, wait = sleep, thumbnailPath?: string): Promise<string> {
   const absPath = path.isAbsolute(videoPath)
     ? videoPath
     : path.resolve(REPO_ROOT, videoPath);
@@ -72,6 +72,11 @@ export async function uploadVideo(videoPath: string, message: string, request = 
 
   const form = new FormData();
   form.append('source', fs.createReadStream(absPath));
+  if (thumbnailPath) {
+    const thumb = path.isAbsolute(thumbnailPath) ? thumbnailPath : path.resolve(REPO_ROOT, thumbnailPath);
+    if (!fs.existsSync(thumb)) throw new Error(`Thumbnail not found: ${thumb}`);
+    form.append('thumb', fs.createReadStream(thumb), { filename: path.basename(thumb), contentType: 'image/png' });
+  }
   form.append('description', message);
   form.append('published', 'true');
   form.append('access_token', PAGE_TOKEN);
