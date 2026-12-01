@@ -4808,7 +4808,7 @@
     "pauseReason": "Paused globally per user instruction: stop posting the video everywhere"
   },
   {
-    "id": "algo-fb-linear_search",
+    "id": "explainer-fb-linear_search",
     "batchId": "algo-explainers-v1",
     "slug": "linear_search",
     "video": "scripts/viz-assets/videos/algorithm_explainers/linear_search_9x16.mp4",
@@ -4823,7 +4823,7 @@
     "text": "Linear search looks for 7 from the left. It is the fourth number. 3 is never read."
   },
   {
-    "id": "algo-fb-binary_search",
+    "id": "explainer-fb-binary_search",
     "batchId": "algo-explainers-v1",
     "slug": "binary_search",
     "video": "scripts/viz-assets/videos/algorithm_explainers/binary_search_9x16.mp4",
@@ -4838,7 +4838,7 @@
     "text": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read."
   },
   {
-    "id": "algo-fb-jump_search",
+    "id": "explainer-fb-jump_search",
     "batchId": "algo-explainers-v1",
     "slug": "jump_search",
     "video": "scripts/viz-assets/videos/algorithm_explainers/jump_search_9x16.mp4",
@@ -4853,7 +4853,7 @@
     "text": "Jump search finds 14 by checking the end of each block of 3. It skips 2 and 5, and the last block stays closed."
   },
   {
-    "id": "algo-fb-interpolation_search",
+    "id": "explainer-fb-interpolation_search",
     "batchId": "algo-explainers-v1",
     "slug": "interpolation_search",
     "video": "scripts/viz-assets/videos/algorithm_explainers/interpolation_search_9x16.mp4",
@@ -4868,7 +4868,7 @@
     "text": "Interpolation search finds 40 in one look. The numbers are evenly spaced, so the guess lands on the number."
   },
   {
-    "id": "algo-fb-exponential_search",
+    "id": "explainer-fb-exponential_search",
     "batchId": "algo-explainers-v1",
     "slug": "exponential_search",
     "video": "scripts/viz-assets/videos/algorithm_explainers/exponential_search_9x16.mp4",
@@ -4883,7 +4883,7 @@
     "text": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed."
   },
   {
-    "id": "algo-fb-ternary_search",
+    "id": "explainer-fb-ternary_search",
     "batchId": "algo-explainers-v1",
     "slug": "ternary_search",
     "video": "scripts/viz-assets/videos/algorithm_explainers/ternary_search_9x16.mp4",
@@ -4898,7 +4898,7 @@
     "text": "Ternary search finds 14 with two cuts. Those cuts remove four numbers, and only 14 remains."
   },
   {
-    "id": "algo-fb-bubble_sort",
+    "id": "explainer-fb-bubble_sort",
     "batchId": "algo-explainers-v1",
     "slug": "bubble_sort",
     "video": "scripts/viz-assets/videos/algorithm_explainers/bubble_sort_9x16.mp4",
@@ -4913,7 +4913,7 @@
     "text": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8."
   },
   {
-    "id": "algo-fb-selection_sort",
+    "id": "explainer-fb-selection_sort",
     "batchId": "algo-explainers-v1",
     "slug": "selection_sort",
     "video": "scripts/viz-assets/videos/algorithm_explainers/selection_sort_9x16.mp4",
@@ -4928,7 +4928,7 @@
     "text": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6."
   },
   {
-    "id": "algo-fb-insertion_sort",
+    "id": "explainer-fb-insertion_sort",
     "batchId": "algo-explainers-v1",
     "slug": "insertion_sort",
     "video": "scripts/viz-assets/videos/algorithm_explainers/insertion_sort_9x16.mp4",
@@ -4943,7 +4943,7 @@
     "text": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps."
   },
   {
-    "id": "algo-fb-shell_sort",
+    "id": "explainer-fb-shell_sort",
     "batchId": "algo-explainers-v1",
     "slug": "shell_sort",
     "video": "scripts/viz-assets/videos/algorithm_explainers/shell_sort_9x16.mp4",
@@ -4958,7 +4958,7 @@
     "text": "Shell sort compares every second number, then finishes with ordinary insertion. The row ends as 1, 2, 3, 4, 5."
   },
   {
-    "id": "algo-fb-merge_sort",
+    "id": "explainer-fb-merge_sort",
     "batchId": "algo-explainers-v1",
     "slug": "merge_sort",
     "video": "scripts/viz-assets/videos/algorithm_explainers/merge_sort_9x16.mp4",
@@ -4973,7 +4973,7 @@
     "text": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6."
   },
   {
-    "id": "algo-fb-quicksort",
+    "id": "explainer-fb-quicksort",
     "batchId": "algo-explainers-v1",
     "slug": "quicksort",
     "video": "scripts/viz-assets/videos/algorithm_explainers/quicksort_9x16.mp4",
@@ -4988,7 +4988,7 @@
     "text": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6."
   },
   {
-    "id": "algo-fb-heap_sort",
+    "id": "explainer-fb-heap_sort",
     "batchId": "algo-explainers-v1",
     "slug": "heap_sort",
     "video": "scripts/viz-assets/videos/algorithm_explainers/heap_sort_9x16.mp4",
@@ -5003,7 +5003,7 @@
     "text": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8."
   },
   {
-    "id": "algo-fb-counting_sort",
+    "id": "explainer-fb-counting_sort",
     "batchId": "algo-explainers-v1",
     "slug": "counting_sort",
     "video": "scripts/viz-assets/videos/algorithm_explainers/counting_sort_9x16.mp4",
@@ -5018,7 +5018,7 @@
     "text": "Counting sort tallies each number instead of comparing them. It writes two 0s, one 1, and two 2s."
   },
   {
-    "id": "algo-fb-bucket_sort",
+    "id": "explainer-fb-bucket_sort",
     "batchId": "algo-explainers-v1",
     "slug": "bucket_sort",
     "video": "scripts/viz-assets/videos/algorithm_explainers/bucket_sort_9x16.mp4",
@@ -5033,7 +5033,7 @@
     "text": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8."
   },
   {
-    "id": "algo-fb-radix_sort",
+    "id": "explainer-fb-radix_sort",
     "batchId": "algo-explainers-v1",
     "slug": "radix_sort",
     "video": "scripts/viz-assets/videos/algorithm_explainers/radix_sort_9x16.mp4",
@@ -5048,7 +5048,7 @@
     "text": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42."
   },
   {
-    "id": "algo-fb-stack",
+    "id": "explainer-fb-stack",
     "batchId": "algo-explainers-v1",
     "slug": "stack",
     "video": "scripts/viz-assets/videos/algorithm_explainers/stack_9x16.mp4",
@@ -5063,7 +5063,7 @@
     "text": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open."
   },
   {
-    "id": "algo-fb-queue",
+    "id": "explainer-fb-queue",
     "batchId": "algo-explainers-v1",
     "slug": "queue",
     "video": "scripts/viz-assets/videos/algorithm_explainers/queue_9x16.mp4",
