@@ -4472,7 +4472,7 @@
   },
   {
     "id": "blockchain-rpc-indexing-thread",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Querying raw blockchain RPC nodes for historical data is painfully slow. Indexers transform raw event logs into fast relational databases.\n\n8 blockchain indexers & subgraph engines 🧵👇",
@@ -4519,7 +4519,9 @@
       }
     ],
     "scheduleDate": "2026-11-28",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-02T09:25:13.333Z",
+    "tweetId": "6b0fe3f36a53afa0e2e510ea"
   },
   {
     "id": "synthetic-evaluation-rag-thread",
