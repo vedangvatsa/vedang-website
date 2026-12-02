@@ -4417,7 +4417,7 @@
   },
   {
     "id": "browser-automation-libraries-thread",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ AI agents need to interact with dynamic web apps, fill forms, and download files. Headless browser engines provide programmatic control.\n\n8 browser automation libraries for AI agents 🧵👇",
@@ -4466,7 +4466,9 @@
       }
     ],
     "scheduleDate": "2026-11-27",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-02T08:42:50.225Z",
+    "tweetId": "6b0fda04e9d5f2ddc40d1dad"
   },
   {
     "id": "blockchain-rpc-indexing-thread",
