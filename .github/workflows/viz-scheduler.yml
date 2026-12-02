@@ -3,6 +3,7 @@ name: Data-Viz Videos (Buffer + direct platforms)
 on:
   schedule:
     # 01:00, 09:00, 17:00 IST (3 runs/day, 8-hour gap between each, one video per platform per run)
+    # Re-saved on 2026-12-02 so GitHub registers this schedule again after the workflow was re-enabled.
     - cron: "30 3,11,19 * * *"
   workflow_dispatch:
     inputs:
