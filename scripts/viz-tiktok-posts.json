@@ -5093,12 +5093,19 @@
     "title": "Jump search",
     "scheduleDate": "2026-12-02",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-02T15:49:50.515Z",
     "error": null,
     "tags": [],
     "altText": "Jump search finds 14 by checking the end of each block of 3. It skips 2 and 5, and the last block stays closed.",
-    "text": "Jump search finds 14 by checking the end of each block of 3. It skips 2 and 5, and the last block stays closed."
+    "text": "Jump search finds 14 by checking the end of each block of 3. It skips 2 and 5, and the last block stays closed.",
+    "publishedText": "Jump search finds 14 by checking the end of each block of 3. It skips 2 and 5, and the last block stays closed.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-02T17:00",
+    "attemptedAt": "2026-12-02T15:48:06.575Z",
+    "bufferPostId": "6b103db6f5d48b7418a3107e",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7714733563911998726"
   },
   {
     "id": "explainer-tt-interpolation_search",

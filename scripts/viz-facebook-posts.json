@@ -4863,12 +4863,18 @@
     "title": "Jump search",
     "scheduleDate": "2026-12-02",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-02T15:50:24.877Z",
     "error": null,
     "tags": [],
     "altText": "Jump search finds 14 by checking the end of each block of 3. It skips 2 and 5, and the last block stays closed.",
-    "text": "Jump search finds 14 by checking the end of each block of 3. It skips 2 and 5, and the last block stays closed."
+    "text": "Jump search finds 14 by checking the end of each block of 3. It skips 2 and 5, and the last block stays closed.",
+    "state": "sent",
+    "attemptedAt": "2026-12-02T15:50:03.104Z",
+    "attemptedSlot": "2026-12-02T17:00",
+    "publishedText": "Jump search finds 14 by checking the end of each block of 3. It skips 2 and 5, and the last block stays closed.",
+    "platformPostId": "1160159329747366",
+    "postUrl": "https://www.facebook.com/watch/?v=1160159329747366"
   },
   {
     "id": "explainer-fb-interpolation_search",
