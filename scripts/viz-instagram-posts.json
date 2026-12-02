@@ -4989,12 +4989,19 @@
     "title": "Binary search",
     "scheduleDate": "2026-12-02",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-02T11:10:45.510Z",
     "error": null,
     "tags": [],
     "altText": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
-    "text": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read."
+    "text": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
+    "publishedText": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-02T09:00",
+    "attemptedAt": "2026-12-02T11:09:48.410Z",
+    "bufferPostId": "6b0ffc7cf15b5e1147c394bc",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.instagram.com/reel/DgcahyMsAyO/"
   },
   {
     "id": "explainer-ig-jump_search",

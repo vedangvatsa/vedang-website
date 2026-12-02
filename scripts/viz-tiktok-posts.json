@@ -5069,12 +5069,19 @@
     "title": "Binary search",
     "scheduleDate": "2026-12-02",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-02T11:11:31.947Z",
     "error": null,
     "tags": [],
     "altText": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
-    "text": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read."
+    "text": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
+    "publishedText": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-02T09:00",
+    "attemptedAt": "2026-12-02T11:09:48.415Z",
+    "bufferPostId": "6b0ffc7cb7370d9bdffd6d86",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7714662296588455189"
   },
   {
     "id": "explainer-tt-jump_search",

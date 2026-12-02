@@ -4927,10 +4927,14 @@
     "scheduleTime": "01:00",
     "posted": false,
     "postedAt": null,
-    "error": null,
+    "error": "Mastodon video upload failed",
     "tags": [],
     "altText": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
-    "text": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read."
+    "text": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
+    "state": "uncertain",
+    "attemptedAt": "2026-12-02T11:12:11.930Z",
+    "attemptedSlot": "2026-12-02T09:00",
+    "publishedText": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read."
   },
   {
     "id": "explainer-mas-jump_search",

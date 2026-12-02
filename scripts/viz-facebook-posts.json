@@ -4840,12 +4840,18 @@
     "title": "Binary search",
     "scheduleDate": "2026-12-02",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-02T11:12:11.924Z",
     "error": null,
     "tags": [],
     "altText": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
-    "text": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read."
+    "text": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
+    "state": "sent",
+    "attemptedAt": "2026-12-02T11:11:44.529Z",
+    "attemptedSlot": "2026-12-02T09:00",
+    "publishedText": "Binary search finds 52 on the third look. Each look throws away half of what is left. 67 is never read.",
+    "platformPostId": "2783541798782551",
+    "postUrl": "https://www.facebook.com/watch/?v=2783541798782551"
   },
   {
     "id": "explainer-fb-jump_search",
