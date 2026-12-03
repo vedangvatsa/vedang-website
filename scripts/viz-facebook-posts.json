@@ -4886,12 +4886,18 @@
     "title": "Interpolation search",
     "scheduleDate": "2026-12-02",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-03T20:21:22.843Z",
     "error": null,
     "tags": [],
     "altText": "Interpolation search finds 40 in one look. The numbers are evenly spaced, so the guess lands on the number.",
-    "text": "Interpolation search finds 40 in one look. The numbers are evenly spaced, so the guess lands on the number."
+    "text": "Interpolation search finds 40 in one look. The numbers are evenly spaced, so the guess lands on the number.",
+    "state": "sent",
+    "attemptedAt": "2026-12-03T20:21:05.569Z",
+    "attemptedSlot": "2026-12-04T01:00",
+    "publishedText": "Interpolation search finds 40 in one look. The numbers are evenly spaced, so the guess lands on the number.",
+    "platformPostId": "3019403268412832",
+    "postUrl": "https://www.facebook.com/watch/?v=3019403268412832"
   },
   {
     "id": "explainer-fb-exponential_search",

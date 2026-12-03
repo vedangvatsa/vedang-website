@@ -4857,12 +4857,18 @@
     "title": "Interpolation search",
     "scheduleDate": "2026-12-02",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-03T20:21:05.565Z",
     "error": null,
     "tags": [],
     "altText": "Interpolation search finds 40 in one look. The numbers are evenly spaced, so the guess lands on the number.",
-    "text": "Interpolation search finds 40 in one look. The numbers are evenly spaced, so the guess lands on the number."
+    "text": "Interpolation search finds 40 in one look. The numbers are evenly spaced, so the guess lands on the number.",
+    "state": "sent",
+    "attemptedAt": "2026-12-03T20:20:55.262Z",
+    "attemptedSlot": "2026-12-04T01:00",
+    "publishedText": "Interpolation search finds 40 in one look. The numbers are evenly spaced, so the guess lands on the number.",
+    "platformPostId": "at://did:plc:x3llxr24tbj72fy3nish3xrh/app.bsky.feed.post/3n3s3zvhezg2b",
+    "postUrl": "https://bsky.app/profile/did:plc:x3llxr24tbj72fy3nish3xrh/post/3n3s3zvhezg2b"
   },
   {
     "id": "explainer-bsky-exponential_search",
