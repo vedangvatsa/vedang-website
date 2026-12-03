@@ -4525,7 +4525,7 @@
   },
   {
     "id": "synthetic-evaluation-rag-thread",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ You cannot optimize a RAG pipeline based on subjective vibe checks. Synthetic evaluation frameworks provide rigorous numerical benchmarks.\n\n8 synthetic evaluation frameworks for RAG 🧵👇",
@@ -4572,7 +4572,9 @@
       }
     ],
     "scheduleDate": "2026-11-28",
-    "scheduleTime": "09:05"
+    "scheduleTime": "09:05",
+    "postedAt": "2026-12-03T13:50:43.010Z",
+    "tweetId": "6b1173ac50865cf0573f212e"
   },
   {
     "id": "long-context-mechanisms-thread",
