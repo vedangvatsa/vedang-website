@@ -57,7 +57,7 @@ export default function GlossaryPage() {
 
       <PageHero
         title="Glossary"
-        subtitle="Short definitions of AI, Web3, and engineering terms."
+        subtitle="Short definitions for veda.ng essays and courses—not medical, legal, or investment advice."
       />
 
       <div className="py-16">

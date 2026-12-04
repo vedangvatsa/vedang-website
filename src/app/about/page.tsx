@@ -470,7 +470,13 @@ export default function ProfilePage() {
                         </div>
                         <div>
                             <h3 className="font-semibold text-base">Research Extraction</h3>
-                            <p className="text-muted-foreground mt-0.5 text-sm">2,800+ health recommendations from Andrew Huberman, Peter Attia, and Bryan Johnson videos, plus curated AI and Web3 research libraries.</p>
+                            <p className="text-muted-foreground mt-0.5 text-sm">
+                                2,800+ timecoded quotes from Huberman, Attia, and Bryan Johnson YouTube podcasts on{' '}
+                                <Link href="/health" className="text-primary hover:underline">
+                                    veda.ng/health
+                                </Link>
+                                , plus curated AI and Web3 report libraries.
+                            </p>
                         </div>
                         <div>
                             <h3 className="font-semibold text-base">Stylometric AI Detection</h3>

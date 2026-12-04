@@ -6,6 +6,8 @@ export const metadata: Metadata = generateMetadata({
   description:
     'Free English to LinkedIn translator. Type any honest sentence and watch it transform into over-the-top LinkedIn-speak. "I got fired" becomes "Thrilled to announce I\'m exploring new opportunities." AI-powered, instant results.',
   url: '/lit',
+  ogImage: '/lit/opengraph-image.png',
+  ogImageAlt: 'English to LinkedIn Translator - parody tool on veda.ng',
   keywords: [
     'LinkedIn Translator',
     'English to LinkedIn',

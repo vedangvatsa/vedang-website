@@ -615,7 +615,10 @@ export default function ScanPage() {
     <PageLayout>
       <div className="w-full space-y-8 pb-16">
         <div>
-          <PageHero title="AI & Web Readiness Scanner" />
+          <PageHero
+            title="AI & Web Readiness Scanner"
+            subtitle="Scores any public URL against 120+ agent-readiness checks from Vedang's census research (discovery, MCP, OpenAPI, llms.txt, security, and structured data). Automated audit only—not an endorsement of the site you enter."
+          />
           <div className="-mt-3">
             <AuthorByline links={[
               { label: 'Research Paper', href: 'https://doi.org/10.5281/zenodo.24121071' },

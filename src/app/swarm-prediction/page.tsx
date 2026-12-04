@@ -65,7 +65,11 @@ export default function SwarmPredictionPage() {
               Swarm Intelligence Prediction
             </h1>
             <p className="text-muted-foreground text-base sm:text-lg">
-              Multi-agent AI debate to forecast outcomes from any data
+              Multi-agent AI debate to forecast outcomes from your question and optional source text
+            </p>
+            <p className="text-xs leading-relaxed text-muted-foreground max-w-md mx-auto">
+              You supply your own LLM provider API key; veda.ng proxies calls over HTTPS for this session only. Output
+              is experimental forecasting, not financial or factual guarantees.
             </p>
           </div>
 
