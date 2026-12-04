@@ -5164,12 +5164,19 @@
     "title": "Exponential search",
     "scheduleDate": "2026-12-03",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-04T13:50:34.594Z",
     "error": null,
     "tags": [],
     "altText": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed.",
-    "description": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed."
+    "description": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed.",
+    "publishedText": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-04T17:00",
+    "attemptedAt": "2026-12-04T13:50:32.874Z",
+    "bufferPostId": "6b12c529b4aacbb2205f27b8",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=EM6FSBj67OU"
   },
   {
     "id": "explainer-yt-ternary_search",

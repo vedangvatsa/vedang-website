@@ -4880,12 +4880,18 @@
     "title": "Exponential search",
     "scheduleDate": "2026-12-03",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-04T13:52:29.855Z",
     "error": null,
     "tags": [],
     "altText": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed.",
-    "text": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed."
+    "text": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed.",
+    "state": "sent",
+    "attemptedAt": "2026-12-04T13:52:20.393Z",
+    "attemptedSlot": "2026-12-04T17:00",
+    "publishedText": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed.",
+    "platformPostId": "at://did:plc:x3llxr24tbj72fy3nish3xrh/app.bsky.feed.post/3n3twrxqms32u",
+    "postUrl": "https://bsky.app/profile/did:plc:x3llxr24tbj72fy3nish3xrh/post/3n3twrxqms32u"
   },
   {
     "id": "explainer-bsky-ternary_search",

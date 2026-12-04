@@ -5141,12 +5141,19 @@
     "title": "Exponential search",
     "scheduleDate": "2026-12-03",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-04T13:52:15.916Z",
     "error": null,
     "tags": [],
     "altText": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed.",
-    "text": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed."
+    "text": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed.",
+    "publishedText": "Exponential search finds 20 among 16 numbers in 5 looks. Doubling leaves the last 7 seats closed.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-04T17:00",
+    "attemptedAt": "2026-12-04T13:50:32.798Z",
+    "bufferPostId": "6b12c52952f78f3bb225ffb0",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7715445910888615189"
   },
   {
     "id": "explainer-tt-ternary_search",
