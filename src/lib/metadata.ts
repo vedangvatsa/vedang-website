@@ -122,7 +122,7 @@ export const pageMetadata = {
   healthProtocols: {
     title: 'Health Protocols (Andrew Huberman, Peter Attia, Bryan Johnson) | Vedang Vatsa',
     description:
-      '2,800+ timecoded health quotes from Andrew Huberman, Peter Attia, and Bryan Johnson YouTube podcasts, plus a separate Bryan Johnson Blueprint reference section on veda.ng/health.',
+      '2,800+ health recommendations from Andrew Huberman, Peter Attia, and Bryan Johnson YouTube videos, with timecoded links, plus a Blueprint reference on veda.ng.',
     url: '/health',
     ogImage: '/health/opengraph-image',
     keywords: [

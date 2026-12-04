@@ -1037,10 +1037,6 @@ export default function LinkedInTranslatorPage() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-center">
               {direction === 'en-to-li' ? 'English to LinkedIn Translator' : 'LinkedIn to English Translator'}
             </h1>
-            <p className="text-center text-sm text-muted-foreground max-w-xl mx-auto">
-              Parody tool by Vedang Vatsa: rewrites your text in exaggerated LinkedIn voice (or back to plain English).
-              Not affiliated with LinkedIn.
-            </p>
 
             {/* Translator Card - Google Translate style */}
             <div ref={cardRef} className="rounded-lg border border-border bg-card shadow-sm overflow-hidden">

@@ -335,14 +335,6 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
         </button>
       </div>
 
-      <p className="border-b border-[#e3e3e0] px-4 py-3 text-center text-xs leading-relaxed text-muted-foreground dark:border-zinc-800 sm:px-5">
-        <span className="font-medium text-foreground/80">Curated Database</span>: {corpus === 'ai' ? 'AI' : 'Web3'}{' '}
-        reports and papers Vedang indexed on veda.ng (metadata often from OpenAlex).{' '}
-        <span className="font-medium text-foreground/80">Academic Search</span>: live queries to the public OpenAlex
-        API, not a static local list. Each row links to the original publisher or DOI; veda.ng does not host full
-        texts.
-      </p>
-
       <div className="space-y-3 px-4 pb-4 pt-3 sm:px-5">
       <div className="flex flex-col gap-2.5">
         <div className="relative">

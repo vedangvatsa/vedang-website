@@ -23,7 +23,7 @@ const quickStartRules = [
   'Disable non-essential smartphone notifications.',
   'Avoid smoking and inhaled toxins.',
   'Adopt protocol changes incrementally.',
-  'Focus strictly on high-leverage habits Bryan Johnson ties to his own biomarker tracking.',
+  'Focus strictly on high-leverage habits backed by biomarker data.',
 ];
 
 const supplements = [
@@ -149,9 +149,7 @@ function BlueprintStatSummary({
 function SourceLink({ href, label }: { href: string; label?: string }) {
   const ariaLabel =
     label ??
-    (href.includes('youtube.com') || href.includes('youtu.be')
-      ? 'Open Bryan Johnson Blueprint source video'
-      : 'Open Bryan Johnson Blueprint source page');
+    (href.includes('youtube.com') || href.includes('youtu.be') ? 'Open source video' : 'Open source page');
 
   return (
     <Link
@@ -174,7 +172,7 @@ export function BlueprintProtocolReference() {
         <BlueprintSectionHeader
           eyebrow="Bryan Johnson Blueprint"
           title="Core Lifestyle Rules"
-          note="Summarized lifestyle rules from Bryan Johnson's public Blueprint materials—not generic podcast quotes from the transcript index above."
+          note="High-level habits from Bryan Johnson's public Blueprint materials; details live in the sections below."
           extraLinks={
             <>
               <SourceLink
@@ -185,10 +183,6 @@ export function BlueprintProtocolReference() {
             </>
           }
         />
-
-        <p className="text-center text-xs leading-relaxed text-muted-foreground">
-          Each line restates a rule Bryan Johnson publishes for his Blueprint routine.
-        </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 py-1">
           {quickStartRules.map((rule, idx) => (
@@ -212,21 +206,16 @@ export function BlueprintProtocolReference() {
         <BlueprintStatSummary
           caption="Bryan Johnson's daily intake on roughly 10% caloric restriction (published Blueprint macro split)."
           stats={[
-            { label: 'Calories', value: '2,250 kcal/day', detail: 'Johnson: about 10% below his maintenance' },
-            { label: 'Protein', value: '130 g/day', detail: '25% of his Blueprint calories' },
-            { label: 'Carbohydrates', value: '206 g/day', detail: '35% of his Blueprint calories' },
-            { label: 'Fat', value: '101 g/day', detail: '40% of his Blueprint calories' },
+            { label: 'Calories', value: '2,250 kcal/day', detail: 'About 10% below maintenance' },
+            { label: 'Protein', value: '130 g/day', detail: '25% of calories' },
+            { label: 'Carbohydrates', value: '206 g/day', detail: '35% of calories' },
+            { label: 'Fat', value: '101 g/day', detail: '40% of calories' },
           ]}
         />
 
         <p className="text-center text-xs leading-relaxed text-muted-foreground">
           Three feedings in Bryan Johnson&apos;s public routine: morning pre-workout drink, morning protein meal, then
           Super Veggie before noon. Johnson stops eating at least 4 hours before bed (see Sleep).
-        </p>
-
-        <p className="text-center text-xs text-muted-foreground">
-          Meal names and times from Johnson&apos;s public Blueprint day; link icons open the YouTube moment or product
-          page we used as source.
         </p>
 
         <div className="divide-y divide-border/30">
@@ -254,47 +243,22 @@ export function BlueprintProtocolReference() {
           eyebrow="Bryan Johnson Blueprint"
           title="Exercise Programming"
           sourceHref={EXERCISE_SOURCE}
-          note="Published training targets and weekly split from Bryan Johnson's Blueprint—not exercise advice mined from Huberman or Attia podcast transcripts."
-          extraLinks={
-            <SourceLink
-              href="https://blueprint.bryanjohnson.com/pages/blueprint-protocol#exercise"
-              label="Blueprint exercise"
-            />
-          }
+          note="Published training targets and weekly split from Blueprint—not exercise advice mined from other creators' podcast transcripts."
         />
 
         <BlueprintStatSummary
           caption="Bryan Johnson's published weekly volume targets (about six hours of structured work across the categories below)."
           stats={[
-            {
-              label: 'Total structured exercise',
-              value: '6 hours/week',
-              detail: 'Johnson: all programmed sessions combined',
-            },
-            {
-              label: 'Zone 2 cardio',
-              value: '150 minutes/week',
-              detail: 'His steady aerobic target (e.g. cycling, rowing)',
-            },
-            {
-              label: 'High-intensity cardio',
-              value: '75 minutes/week',
-              detail: 'His hard intervals / HIIT target',
-            },
-            {
-              label: 'Resistance training',
-              value: '3 sessions/week',
-              detail: 'His compound strength sessions',
-            },
+            { label: 'Total structured exercise', value: '6 hours/week', detail: 'All programmed sessions combined' },
+            { label: 'Zone 2 cardio', value: '150 minutes/week', detail: 'Steady aerobic work (e.g. cycling, rowing)' },
+            { label: 'High-intensity cardio', value: '75 minutes/week', detail: 'Hard intervals / HIIT' },
+            { label: 'Resistance training', value: '3 sessions/week', detail: 'Compound lifts and strength work' },
           ]}
         />
 
         <h3 className="text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Day-by-day split
         </h3>
-        <p className="text-center text-xs text-muted-foreground">
-          Bryan Johnson&apos;s sample week from Blueprint exercise content (not Attia/Huberman training advice).
-        </p>
 
         <div className="divide-y divide-border/30">
             {weeklySchedule.map((day) => (
@@ -317,11 +281,6 @@ export function BlueprintProtocolReference() {
           sourceHref="https://blueprint.bryanjohnson.com/pages/blueprint-protocol#sleep"
           note="From Bryan Johnson's Blueprint site and his Blueprint-focused public videos—not the podcast transcript index at the top of this page."
         />
-
-        <p className="text-center text-xs text-muted-foreground">
-          Habits Johnson describes for his own sleep setup; video links are Blueprint-related clips, not the podcast
-          index.
-        </p>
 
         <div className="divide-y divide-border/30">
           {sleepHabits.map((item, idx) => (
@@ -346,10 +305,6 @@ export function BlueprintProtocolReference() {
           sourceHref="https://blueprint.bryanjohnson.com/pages/blueprint-protocol#daily-routine"
           note="From Bryan Johnson's Blueprint videos and site; doses reflect what he reports taking, not medical guidance."
         />
-
-        <p className="text-center text-xs text-muted-foreground">
-          Johnson&apos;s reported stack and doses; each row links to a Blueprint video where he discusses that product.
-        </p>
 
         <div className="divide-y divide-border/30">
           {supplements.map((supp) => (
@@ -388,14 +343,10 @@ export function BlueprintProtocolReference() {
             </>
           }
         />
-        <p className="text-center text-xs text-muted-foreground">
-          Documented skin and oral steps from Johnson&apos;s public Blueprint demos (no per-step video links in this
-          table).
-        </p>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
           <div>
             <h3 className="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground md:text-left">
-              Skin (Johnson&apos;s routine)
+              Skin
             </h3>
             <div className="divide-y divide-border/30">
             {skincare.map((item, idx) => (
@@ -408,7 +359,7 @@ export function BlueprintProtocolReference() {
           </div>
           <div id="oral-health">
             <h3 className="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground md:text-left">
-              Oral (Johnson&apos;s routine)
+              Oral
             </h3>
             <div className="divide-y divide-border/30">
             {oralHealth.map((item, idx) => (

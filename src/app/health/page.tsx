@@ -19,7 +19,7 @@ const datasetSchema = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   name: `Health Protocols from ${HEALTH_PROTOCOL_CREATORS_LABEL}`,
-  description: `Timecoded health advice lines from ${HEALTH_PROTOCOL_CREATORS_LABEL} YouTube podcast videos (transcript index JSON). The Bryan Johnson Blueprint tables on the page are separate structured reference, not part of this dataset.`,
+  description: `Health recommendations from ${HEALTH_PROTOCOL_CREATORS_LABEL} YouTube videos, with links to each timecode.`,
   url: 'https://veda.ng/health',
   creator: { '@type': 'Person', name: 'Vedang Vatsa', url: 'https://veda.ng' },
   distribution: {
@@ -41,8 +41,8 @@ export default function HealthProtocolsPage() {
           title="Health Protocols"
           subtitle={
             <>
-              I indexed {HEALTH_PROTOCOL_CREATORS_LABEL}&apos;s podcast transcripts on YouTube for lines where they give
-              health advice on air.
+              I indexed {HEALTH_PROTOCOL_CREATORS_LABEL}&apos;s podcast transcripts for lines where they give health
+              advice on air.
             </>
           }
         />
@@ -57,7 +57,7 @@ export default function HealthProtocolsPage() {
 
       <section id="blueprint" aria-label="Bryan Johnson Blueprint reference" className="border-t border-border/30 pt-6">
         <p className="mx-auto mb-4 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-          The transcript index above is Huberman, Attia, and Johnson on YouTube podcasts. Below is a separate, structured summary
+          The transcript index above is Huberman, Attia, and Johnson on video. Below is a separate, structured summary
           of Johnson&apos;s published Blueprint routine (meals, training, supplements), with links to his docs and
           source clips.
         </p>

@@ -5,7 +5,6 @@ import { Loader2 } from 'lucide-react';
 import { HealthProtocolAuthorSelect } from '@/components/health-protocol-author-select';
 import { HealthProtocolChecklist } from '@/components/health-protocol-checklist';
 import { HealthProtocolLibrary } from '@/components/health-protocol-library';
-import { HEALTH_PROTOCOL_CREATORS_LABEL } from '@/lib/health-protocols-data';
 import { useHealthProtocolsData } from '@/components/use-health-protocols-data';
 
 type View = 'checklist' | 'search';
@@ -17,11 +16,6 @@ export function HealthProtocolViews() {
 
   return (
     <div className="overflow-hidden rounded-[3px] border border-[#e3e3e0] bg-white dark:border-zinc-800 dark:bg-zinc-900/10">
-      <p className="border-b border-[#e3e3e0] px-4 py-3 text-center text-xs leading-relaxed text-muted-foreground dark:border-zinc-800 sm:px-5">
-        Transcript index: timecoded quotes from {HEALTH_PROTOCOL_CREATORS_LABEL} on YouTube. Author, timestamp, and
-        video title appear on each line; &ldquo;Watch&rdquo; opens that clip. This is not Bryan Johnson&apos;s Blueprint
-        table below.
-      </p>
       <div className="flex flex-col gap-2 border-b border-[#e3e3e0] px-4 pt-2 dark:border-zinc-800 sm:flex-row sm:items-end sm:justify-between sm:gap-x-4 sm:px-5">
         <div
           className="flex min-w-0 overflow-x-auto whitespace-nowrap scrollbar-none"

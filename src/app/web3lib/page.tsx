@@ -6,12 +6,12 @@ import { BreadcrumbSchema } from '@/components/breadcrumb-schema';
 import { PageHero } from '@/components/page-hero';
 import { CATEGORIES } from '@/lib/web3-reports-data';
 import { ReportLibrary } from '@/components/report-library';
-import { pageMetadata, generateMetadata } from '@/lib/metadata';
+import { generateMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = generateMetadata({
-  title: pageMetadata.web3Reports.title,
-  description: pageMetadata.web3Reports.description,
-  url: pageMetadata.web3Reports.url,
+  title: 'Web3 Reports Library',
+  description: 'Search 250M+ academic papers via OpenAlex and browse 100,000+ curated blockchain and Web3 reports, including consulting and industry analyses.',
+  url: '/web3lib',
 });
 
 export default function Web3ReportsPage() {
@@ -25,8 +25,7 @@ export default function Web3ReportsPage() {
             title="Web3 Reports Library"
             subtitle={
               <>
-                Curated blockchain and Web3 reports indexed on veda.ng, plus live OpenAlex search (250M+ scholarly
-                works).{' '}
+                Curated blockchain and Web3 industry reports, plus live search of 250M+ papers via OpenAlex.{' '}
                 <Link href="/stateofweb3" className="text-primary hover:underline">
                   State of Web3 essay
                 </Link>

@@ -25,8 +25,7 @@ export default function AIReportsPage() {
             title="AI Reports Library"
             subtitle={
               <>
-                Curated industry and research reports indexed on veda.ng, plus live OpenAlex search (250M+ scholarly
-                works).{' '}
+                Curated industry and research reports, plus live search of 250M+ papers via OpenAlex.{' '}
                 <Link href="/stateofai" className="text-primary hover:underline">
                   State of AI essay
                 </Link>
