@@ -1,0 +1,44 @@
+{
+  "protocolCount": 2833,
+  "videoCount": 1876,
+  "categoryCount": 19,
+  "authors": [
+    {
+      "name": "Andrew Huberman",
+      "videos": 401,
+      "protocols": 1607
+    },
+    {
+      "name": "Peter Attia",
+      "videos": 1345,
+      "protocols": 899
+    },
+    {
+      "name": "Bryan Johnson",
+      "videos": 130,
+      "protocols": 327
+    }
+  ],
+  "categoryCounts": {
+    "General Health": 253,
+    "Exercise": 820,
+    "Biomarkers": 65,
+    "Mental Health": 278,
+    "Nutrition": 495,
+    "Supplements": 361,
+    "Cold/Heat Exposure": 133,
+    "Sleep": 183,
+    "Light/Circadian": 134,
+    "Sexual Health": 2,
+    "Breathing": 23,
+    "Recovery": 2,
+    "Hydration": 64,
+    "Hygiene": 4,
+    "Longevity": 9,
+    "Footwear": 3,
+    "Caffeine": 2,
+    "Hormones": 1,
+    "Eye Care": 1
+  },
+  "syncedAt": "2026-12-04T11:23:02.066Z"
+}

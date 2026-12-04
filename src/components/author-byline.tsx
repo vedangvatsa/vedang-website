@@ -1,20 +1,23 @@
 import Link from 'next/link';
 import { Linkedin, Twitter } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface AuthorBylineProps {
   /** Optional extra links or labels shown after the author name, e.g. { label: 'GitHub', href: '...' } */
   links?: { label: string; href?: string }[];
   /** Show X and LinkedIn icons after the name */
   socials?: boolean;
+  className?: string;
 }
 
-export function AuthorByline({ links, socials = false }: AuthorBylineProps) {
+export function AuthorByline({ links, socials = false, className }: AuthorBylineProps) {
   return (
-    <div className="mt-8 flex items-center justify-center gap-3">
-      <Link href="/about">
+    <div className={cn('mt-8 flex items-center justify-center gap-3', className)}>
+      <Link href="/about" aria-label="About Vedang Vatsa">
         <img
           src="/images/ved.png"
-          alt="Vedang Vatsa"
+          alt=""
+          aria-hidden
           width={40}
           height={40}
           className="h-10 w-10 rounded-full object-cover"

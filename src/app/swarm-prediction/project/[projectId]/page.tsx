@@ -124,9 +124,9 @@ export default function ProjectPage() {
     return (
       <div className="flex min-h-screen flex-col bg-background text-foreground">
         <Header />
-        <main className="flex-grow flex items-center justify-center px-4">
+        <main id="main" className="flex-grow flex items-center justify-center px-4">
           <div className="w-full max-w-lg space-y-6 text-center">
-            <h2 className="text-2xl font-semibold tracking-tight">Running prediction</h2>
+            <h1 className="text-2xl font-semibold tracking-tight">Running prediction</h1>
             <div className="rounded-lg border border-border p-5 space-y-3 text-left">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -184,9 +184,9 @@ export default function ProjectPage() {
     return (
       <div className="flex min-h-screen flex-col bg-background text-foreground">
         <Header />
-        <main className="flex-grow flex items-center justify-center px-4">
+        <main id="main" className="flex-grow flex items-center justify-center px-4">
           <div className="text-center space-y-4 max-w-md">
-            <h2 className="text-2xl font-semibold">{errorTitle}</h2>
+            <h1 className="text-2xl font-semibold">{errorTitle}</h1>
             <p className="text-muted-foreground text-sm leading-relaxed">{errorDesc}</p>
             <button onClick={() => router.push('/swarm-prediction')} className="rounded-md bg-primary text-primary-foreground px-4 py-2 text-sm">
               Start over
@@ -204,7 +204,7 @@ export default function ProjectPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
-      <main className="flex-grow flex flex-col min-h-0">
+      <main id="main" className="flex-grow flex flex-col min-h-0">
         <div className="flex items-center justify-between px-4 py-2 border-b border-border">
           <div className="flex items-center gap-3">
             <button onClick={() => router.push('/swarm-prediction')} className="text-sm text-muted-foreground hover:text-foreground">&larr; New</button>

@@ -57,7 +57,7 @@ export default function SwarmPredictionPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
-      <main className="flex-grow flex items-center justify-center py-8 px-4">
+      <main id="main" className="flex-grow flex items-center justify-center py-8 px-4">
         <div className="w-full max-w-xl space-y-8">
           <div className="text-center space-y-3">
             <Image src="/images/swarm/swarm.webp" alt="Swarm illustration" width={160} height={160} className="mx-auto" priority />
@@ -71,7 +71,7 @@ export default function SwarmPredictionPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4" aria-label="Run a swarm intelligence prediction">
             <div>
-              <label className="block text-sm font-medium mb-1.5">
+              <label htmlFor="prediction-question" className="block text-sm font-medium mb-1.5">
                 Prediction question
               </label>
               <input
@@ -86,7 +86,7 @@ export default function SwarmPredictionPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1.5">
+              <label htmlFor="source-material" className="block text-sm font-medium mb-1.5">
                 Source material (optional)
               </label>
               <textarea
@@ -111,12 +111,11 @@ export default function SwarmPredictionPage() {
             {showAdvanced && (
               <div className="space-y-4 rounded-md border border-border p-4">
                 <div>
-                  <label className="block text-sm font-medium mb-1.5">
+                  <label htmlFor="llm-provider" className="block text-sm font-medium mb-1.5">
                     LLM Provider
                   </label>
                   <select
                     id="llm-provider"
-                    aria-label="Select LLM provider"
                     value={provider}
                     onChange={(e) => setProvider(e.target.value)}
                     className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
@@ -128,16 +127,22 @@ export default function SwarmPredictionPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-1.5">
+                  <p id="simulation-depth-label" className="block text-sm font-medium mb-1.5">
                     Simulation depth
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
+                  </p>
+                  <div
+                    className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+                    role="radiogroup"
+                    aria-labelledby="simulation-depth-label"
+                  >
                     {DEPTHS.map((d) => (
                       <button
                         key={d.value}
                         type="button"
+                        role="radio"
+                        aria-checked={depth === d.value}
                         onClick={() => setDepth(d.value)}
-                        className={`rounded-md border px-3 py-2 text-left text-sm transition-colors ${
+                        className={`rounded-md border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                           depth === d.value
                             ? 'border-primary bg-primary/10 text-primary'
                             : 'border-border hover:border-primary/50'
@@ -153,7 +158,7 @@ export default function SwarmPredictionPage() {
             )}
 
             <div>
-              <label className="block text-sm font-medium mb-1.5">
+              <label htmlFor="api-key" className="block text-sm font-medium mb-1.5">
                 API Key
               </label>
               <input

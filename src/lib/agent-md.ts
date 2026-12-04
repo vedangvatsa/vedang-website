@@ -531,11 +531,13 @@ function getMarkdownBodyForPath(pathname: string): string | null {
       ].join('\n');
     case '/health-protocols':
       return [
-        '# Bryan Johnson Blueprint Protocol - Reference Guide',
+        '# Health Protocols',
         '',
         frontmatterFor('Health Protocols', '/health-protocols').trimEnd(),
         '',
-        'Full reference guide to biomarker tracking, longevity science, and routines with transcript data.',
+        'Timecoded transcript lines from Andrew Huberman, Peter Attia, and Bryan Johnson, plus a Blueprint reference section.',
+        '',
+        '- **JSON export**: https://veda.ng/health-protocols-data.json',
       ].join('\n');
     case '/.well-known/mcp':
       return [

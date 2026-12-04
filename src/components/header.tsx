@@ -50,7 +50,7 @@ export function Header() {
         </Link>
         <div className="pointer-events-auto flex items-center justify-end gap-2 sm:gap-4 ml-auto">
           {/* Desktop navigation */}
-          <nav className="hidden md:flex items-center gap-1 sm:gap-4 text-[13px] sm:text-sm font-medium">
+          <nav aria-label="Main" className="hidden md:flex items-center gap-1 sm:gap-4 text-[13px] sm:text-sm font-medium">
             <Link href="/essays" className="text-foreground transition-colors hover:text-primary px-1.5 py-1 sm:px-2">
               Essays
             </Link>
@@ -134,7 +134,7 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-72 px-6 pt-6 overflow-hidden flex flex-col">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
-              <nav className="flex flex-col overflow-y-auto flex-1 pb-6">
+              <nav aria-label="Main" className="flex flex-col overflow-y-auto flex-1 pb-6">
                 <MobileNavLink href="/essays" onClose={closeMobile}>Essays</MobileNavLink>
                 <MobileNavLink href="/about" onClose={closeMobile}>Profile</MobileNavLink>
                 <MobileNavLink href="/media" onClose={closeMobile}>Media & Speaking</MobileNavLink>

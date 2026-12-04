@@ -470,7 +470,7 @@ export default function ProfilePage() {
                         </div>
                         <div>
                             <h3 className="font-semibold text-base">Research Extraction</h3>
-                            <p className="text-muted-foreground mt-0.5 text-sm">6,300+ health protocols extracted via local AI inference, plus curated AI and Web3 research report libraries.</p>
+                            <p className="text-muted-foreground mt-0.5 text-sm">2,800+ health recommendations from Andrew Huberman, Peter Attia, and Bryan Johnson videos, plus curated AI and Web3 research libraries.</p>
                         </div>
                         <div>
                             <h3 className="font-semibold text-base">Stylometric AI Detection</h3>

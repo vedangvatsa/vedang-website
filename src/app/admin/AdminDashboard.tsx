@@ -125,7 +125,7 @@ export default function AdminDashboard() {
 
   if (!secret || error) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background text-foreground px-4 font-sans">
+      <main id="main" className="min-h-screen flex items-center justify-center bg-background text-foreground px-4 font-sans">
         <div className="w-full max-w-md p-8 bg-card rounded-lg border border-border shadow-lg space-y-6">
           <div className="space-y-2 text-center">
             <h1 className="text-3xl font-semibold tracking-tight">Admin Portal</h1>
@@ -137,7 +137,11 @@ export default function AdminDashboard() {
             fetchPlatforms(passwordInput); 
           }} className="space-y-4">
             <div>
+              <label htmlFor="admin-secret" className="sr-only">
+                Admin secret key
+              </label>
               <input
+                id="admin-secret"
                 type="password"
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
@@ -158,18 +162,18 @@ export default function AdminDashboard() {
             </button>
           </form>
         </div>
-      </div>
+      </main>
     );
   }
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background text-foreground font-sans">
-        <div className="text-center space-y-4">
-          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+      <main id="main" className="min-h-screen flex items-center justify-center bg-background text-foreground font-sans">
+        <div className="text-center space-y-4" role="status" aria-live="polite">
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" aria-hidden />
           <p className="text-muted-foreground text-sm font-medium">Loading command center...</p>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -188,7 +192,7 @@ export default function AdminDashboard() {
   const postsToShow = activeTab === 'overview' ? allPosts : (platforms[activeTab] || []).map(p => ({...p, platform: activeTab}));
 
   return (
-    <div className="min-h-screen bg-background text-foreground py-16 px-4 md:px-6 font-sans">
+    <main id="main" className="min-h-screen bg-background text-foreground py-16 px-4 md:px-6 font-sans">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
           <div>
@@ -519,6 +523,6 @@ export default function AdminDashboard() {
           background: hsl(var(--muted-foreground));
         }
       `}} />
-    </div>
+    </main>
   );
 }

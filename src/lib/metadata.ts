@@ -117,11 +117,21 @@ export const pageMetadata = {
     keywords: ['AI Automation', 'n8n', 'MCP Automation', 'AI Agents', 'API Automation', 'Workflow Automation', 'No-Code AI', 'Telegram Bot', 'Vedang Vatsa'],
   },
   healthProtocols: {
-    title: 'Bryan Johnson Blueprint Protocol - Reference Guide | Vedang Vatsa',
+    title: 'Health Protocols (Andrew Huberman, Peter Attia, Bryan Johnson) | Vedang Vatsa',
     description:
-      "Reference guide to Bryan Johnson's Blueprint protocol: supplements, diet, biomarkers, and routines by Vedang Vatsa on veda.ng.",
+      '2,800+ health recommendations from Andrew Huberman, Peter Attia, and Bryan Johnson YouTube videos, with timecoded links, plus a Blueprint reference on veda.ng.',
     url: '/health-protocols',
-    keywords: ['Bryan Johnson', 'Blueprint Protocol', 'Longevity', 'Anti-Aging', 'Supplements', 'Biohacking', 'Health Optimization', 'Sleep Protocol', 'Vedang Vatsa'],
+    keywords: [
+      'Andrew Huberman',
+      'Peter Attia',
+      'Bryan Johnson',
+      'Blueprint Protocol',
+      'Health Protocols',
+      'Longevity',
+      'Supplements',
+      'Biohacking',
+      'Vedang Vatsa',
+    ],
   },
   aiReports: {
     title: 'AI Reports & Research Library - 2025-2026 | Vedang Vatsa',
