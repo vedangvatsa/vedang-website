@@ -25,13 +25,11 @@ export const metadata: Metadata = {
     url: '/swarm-prediction',
     type: 'website',
     siteName: 'Vedang Vatsa',
-    images: [{ url: '/swarm-prediction/opengraph-image', width: 1200, height: 630, alt: 'Swarm Intelligence Prediction on veda.ng' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Swarm Intelligence Prediction',
     description: 'Multi-agent AI debate engine that forecasts outcomes from any data source.',
-    images: ['/swarm-prediction/opengraph-image'],
   },
 };
 
