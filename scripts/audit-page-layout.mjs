@@ -25,7 +25,7 @@ let routes = [
   '/about',
   '/essays',
   '/contact',
-  '/health-protocols',
+  '/health',
   '/developers',
   '/glossary',
   '/privacy',

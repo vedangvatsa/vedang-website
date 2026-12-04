@@ -96,7 +96,7 @@ export function Header() {
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link href="/health-protocols">Health Protocols</Link>
+                  <Link href="/health">Health Protocols</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href="/ailib">AI Reports Library</Link>
@@ -162,7 +162,7 @@ export function Header() {
                 <MobileNavSection title="Libraries">
                   <MobileNavLink href="/ailib" onClose={closeMobile}>AI Reports</MobileNavLink>
                   <MobileNavLink href="/web3lib" onClose={closeMobile}>Web3 Reports</MobileNavLink>
-                  <MobileNavLink href="/health-protocols" onClose={closeMobile}>Health Protocols</MobileNavLink>
+                  <MobileNavLink href="/health" onClose={closeMobile}>Health Protocols</MobileNavLink>
                 </MobileNavSection>
               </nav>
             </SheetContent>

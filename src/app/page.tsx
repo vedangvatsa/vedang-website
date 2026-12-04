@@ -39,7 +39,7 @@ const tools = [
 const libraries = [
   { title: 'AI Reports Library', url: '/ailib' },
   { title: 'Web3 Reports Library', url: '/web3lib' },
-  { title: 'Health Protocols', url: '/health-protocols' },
+  { title: 'Health Protocols', url: '/health' },
 ];
 
 

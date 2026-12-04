@@ -94,7 +94,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/glossary`, lastModified: buildDate, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE_URL}/ailib`, lastModified: buildDate, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/web3lib`, lastModified: buildDate, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE_URL}/health-protocols`, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/health`, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/swarm-prediction`, lastModified: buildDate, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/swarm-prediction/wiki`, lastModified: buildDate, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${BASE_URL}/about`, lastModified: buildDate, changeFrequency: 'monthly', priority: 0.7 },

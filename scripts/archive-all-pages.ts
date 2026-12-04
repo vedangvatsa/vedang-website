@@ -68,7 +68,7 @@ async function main() {
     'https://veda.ng/seo',
     'https://veda.ng/community',
     'https://veda.ng/job-boards',
-    'https://veda.ng/health-protocols'
+    'https://veda.ng/health'
   ];
   vedaRoutes.forEach(url => urlsToArchive.push({ domain: 'veda.ng', url, label: url }));
 

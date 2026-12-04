@@ -91,16 +91,6 @@ const oralHealth = [
   { step: '5. Botanical Gum Care', detail: 'Topical tea tree oil application for antimicrobial gum tissue support.' },
 ];
 
-const biomarkers = [
-  { marker: 'VO2 Max', value: '58.7 ml/kg/min', context: 'Top percentile of young adult athletic cohort', source: 'https://blueprint.bryanjohnson.com/pages/blueprint-protocol#biomarkers' },
-  { marker: 'DunedinPACE (pace of aging)', value: '0.64-0.67', context: 'Score below 1.0 means slower aging than chronological age; ~0.65 is roughly 65% of normal pace', source: 'https://blueprint.bryanjohnson.com/pages/blueprint-protocol#biomarkers' },
-  { marker: 'Biological age (epigenetic)', value: '5.1 years younger', context: 'Reported shift vs chronological age on methylation clocks', source: 'https://blueprint.bryanjohnson.com/pages/blueprint-protocol#biomarkers' },
-  { marker: 'hs-CRP (Systemic Inflammation)', value: '<0.15 mg/L', context: 'Minimal detectable baseline systemic inflammation', source: 'https://blueprint.bryanjohnson.com/pages/blueprint-protocol#biomarkers' },
-  { marker: 'Blood Chemistry Panels', value: '100+ biomarkers', context: 'Monthly comprehensive testing guiding iterative adjustments', source: 'https://blueprint.bryanjohnson.com/products/blueprint-panel' },
-  { marker: 'Epigenetic Methylation Clocks', value: 'Bi-annual testing', context: 'TruDiagnostic DNA methylation analysis', source: 'https://www.trudiagnostic.com' },
-  { marker: 'Full-Body MRI', value: 'Annual scan', context: 'Comprehensive anatomical and vascular imaging', source: 'https://blueprint.bryanjohnson.com/pages/blueprint-protocol#biomarkers' },
-];
-
 function BlueprintSectionHeader({
   title,
   sourceHref,
@@ -182,7 +172,7 @@ export function BlueprintProtocolReference() {
         <BlueprintSectionHeader
           eyebrow="Bryan Johnson Blueprint"
           title="Core Lifestyle Rules"
-          note="High-level habits from his public Blueprint materials; details live in the sections below."
+          note="High-level habits from Bryan Johnson's public Blueprint materials; details live in the sections below."
           extraLinks={
             <>
               <SourceLink
@@ -207,12 +197,14 @@ export function BlueprintProtocolReference() {
       {/* ── Nutrition ── */}
       <section id="nutrition" className={blueprintPanelClass}>
         <BlueprintSectionHeader
+          eyebrow="Bryan Johnson Blueprint"
           title="Nutrition & Daily Meals"
           sourceHref="https://blueprint.bryanjohnson.com/pages/blueprint-protocol#nutrition"
+          note="Meals and macros from Bryan Johnson's published Blueprint plan—not podcast lines from the transcript index above."
         />
 
         <BlueprintStatSummary
-          caption="Daily intake on roughly 10% caloric restriction (his published macro split)."
+          caption="Bryan Johnson's daily intake on roughly 10% caloric restriction (published Blueprint macro split)."
           stats={[
             { label: 'Calories', value: '2,250 kcal/day', detail: 'About 10% below maintenance' },
             { label: 'Protein', value: '130 g/day', detail: '25% of calories' },
@@ -222,8 +214,8 @@ export function BlueprintProtocolReference() {
         />
 
         <p className="text-center text-xs leading-relaxed text-muted-foreground">
-          Three feedings in his public routine: morning pre-workout drink, morning protein meal, then Super Veggie
-          before noon. He stops eating at least 4 hours before bed (see Sleep).
+          Three feedings in Bryan Johnson&apos;s public routine: morning pre-workout drink, morning protein meal, then
+          Super Veggie before noon. Johnson stops eating at least 4 hours before bed (see Sleep).
         </p>
 
         <div className="divide-y divide-border/30">
@@ -248,13 +240,14 @@ export function BlueprintProtocolReference() {
       {/* ── Exercise ── */}
       <section id="exercise" className={blueprintPanelClass}>
         <BlueprintSectionHeader
+          eyebrow="Bryan Johnson Blueprint"
           title="Exercise Programming"
           sourceHref={EXERCISE_SOURCE}
-          note="Weekly volume targets from Blueprint; the day-by-day split is how he structures them."
+          note="Published training targets and weekly split from Blueprint—not exercise advice mined from other creators' podcast transcripts."
         />
 
         <BlueprintStatSummary
-          caption="Weekly training volume (adds up to about six hours of structured work)."
+          caption="Bryan Johnson's published weekly volume targets (about six hours of structured work across the categories below)."
           stats={[
             { label: 'Total structured exercise', value: '6 hours/week', detail: 'All programmed sessions combined' },
             { label: 'Zone 2 cardio', value: '150 minutes/week', detail: 'Steady aerobic work (e.g. cycling, rowing)' },
@@ -283,9 +276,10 @@ export function BlueprintProtocolReference() {
       {/* ── Sleep ── */}
       <section id="sleep" className={blueprintPanelClass}>
         <BlueprintSectionHeader
+          eyebrow="Bryan Johnson Blueprint"
           title="Sleep Protocol"
           sourceHref="https://blueprint.bryanjohnson.com/pages/blueprint-protocol#sleep"
-          note="Schedule, environment, and wind-down habits he describes on video and on the Blueprint site."
+          note="From Bryan Johnson's Blueprint site and his Blueprint-focused public videos—not the podcast transcript index at the top of this page."
         />
 
         <div className="divide-y divide-border/30">
@@ -306,9 +300,10 @@ export function BlueprintProtocolReference() {
       {/* ── Supplements ── */}
       <section id="supplements" className={blueprintPanelClass}>
         <BlueprintSectionHeader
+          eyebrow="Bryan Johnson Blueprint"
           title="Supplement Regimen"
           sourceHref="https://blueprint.bryanjohnson.com/pages/blueprint-protocol#daily-routine"
-          note="Products and stacks he has shown on video; doses are what he reports taking, not medical guidance."
+          note="From Bryan Johnson's Blueprint videos and site; doses reflect what he reports taking, not medical guidance."
         />
 
         <div className="divide-y divide-border/30">
@@ -330,32 +325,11 @@ export function BlueprintProtocolReference() {
         </div>
       </section>
 
-      {/* ── Biomarkers ── */}
-      <section id="biomarkers" className={blueprintPanelClass}>
-        <BlueprintSectionHeader
-          title="Biomarker snapshot"
-          sourceHref="https://blueprint.bryanjohnson.com/pages/blueprint-protocol#biomarkers"
-          note="His labs under clinical supervision, not targets for readers."
-        />
-
-        <div className="divide-y divide-border/30">
-          {biomarkers.map((item) => (
-            <div key={item.marker} className="py-2 flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4 text-sm">
-              <span className="font-semibold text-foreground sm:w-52 shrink-0 text-xs sm:text-sm">{item.marker}</span>
-              <p className="text-xs text-muted-foreground flex-1 leading-snug">
-                <span className="font-mono text-foreground">{item.value}</span>
-                <span aria-hidden> · </span>
-                {item.context}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section id="skincare" className={blueprintPanelClass}>
         <BlueprintSectionHeader
+          eyebrow="Bryan Johnson Blueprint"
           title="Skincare & oral care"
-          note="Morning and evening skin steps plus the oral hygiene sequence he has demonstrated publicly."
+          note="Morning and evening skin and oral steps from Bryan Johnson's Blueprint demos and site (same source scope as sections above)."
           extraLinks={
             <>
               <SourceLink

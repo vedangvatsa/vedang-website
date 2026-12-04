@@ -12,7 +12,7 @@ export default async function Image() {
   return generateTerminalOgImage(
     'Health',
     'Protocols',
-    'veda.ng/health-protocols',
+    'veda.ng/health',
     [
       { text: 'indexing transcripts...', color: 'command' },
       { text: '', color: 'success' },

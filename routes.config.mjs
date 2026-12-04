@@ -98,6 +98,8 @@ export const EXTRA_REDIRECTS = [
   ['/aireports', '/ailib'],
   ['/aireports/:path*', '/ailib/:path*'],
   ['/web3-reports', '/web3lib'],
+  ['/health-protocols', '/health'],
+  ['/health-protocols/:path*', '/health/:path*'],
   ['/ai-discovery-standards', '/scan'],
   ['/ai-discovery-standards/:path*', '/scan'],
   ['/aistandards', '/scan'],

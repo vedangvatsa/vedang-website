@@ -92,7 +92,7 @@ export function homeResources(): { title: string; url: string }[] {
     { title: 'AI Reports Library', url: '/ailib' },
     { title: 'Web3 Reports Library', url: '/web3lib' },
     { title: 'Web3 & AI Glossary', url: '/glossary' },
-    { title: 'Health Protocols', url: '/health-protocols' },
+    { title: 'Health Protocols', url: '/health' },
   ];
 }
 
@@ -529,11 +529,12 @@ function getMarkdownBodyForPath(pathname: string): string | null {
         '',
         'Playbook and operational frameworks from scaling Hashtag Web3 to 120,000+ members and founding CVinBio.',
       ].join('\n');
+    case '/health':
     case '/health-protocols':
       return [
         '# Health Protocols',
         '',
-        frontmatterFor('Health Protocols', '/health-protocols').trimEnd(),
+        frontmatterFor('Health Protocols', '/health').trimEnd(),
         '',
         'Timecoded transcript lines from Andrew Huberman, Peter Attia, and Bryan Johnson, plus a Blueprint reference section.',
         '',

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:06:59.947Z",
+  "generatedAt": "2026-12-04T12:20:23.211Z",
   "validPaths": [
     "/",
     "/.well-known/mcp",
@@ -453,6 +453,7 @@
     "/godprotocol",
     "/governance",
     "/great-funding-realignment",
+    "/health",
     "/health-protocols",
     "/hustle",
     "/hustle-culture",
@@ -1019,7 +1020,7 @@
     "/glossary/zkevm",
     "/godprotocol",
     "/governance",
-    "/health-protocols",
+    "/health",
     "/hustle",
     "/india",
     "/indiaai",

@@ -11,7 +11,7 @@ export const metadata: Metadata = generateMetadata({
   title: pageMetadata.healthProtocols.title,
   description: pageMetadata.healthProtocols.description,
   url: pageMetadata.healthProtocols.url,
-  ogImage: '/health-protocols/opengraph-image',
+  ogImage: '/health/opengraph-image',
   ogImageAlt: `Health Protocols: ${HEALTH_PROTOCOL_CREATORS_LABEL} transcript index on veda.ng`,
 });
 
@@ -20,7 +20,7 @@ const datasetSchema = {
   '@type': 'Dataset',
   name: `Health Protocols from ${HEALTH_PROTOCOL_CREATORS_LABEL}`,
   description: `Health recommendations from ${HEALTH_PROTOCOL_CREATORS_LABEL} YouTube videos, with links to each timecode.`,
-  url: 'https://veda.ng/health-protocols',
+  url: 'https://veda.ng/health',
   creator: { '@type': 'Person', name: 'Vedang Vatsa', url: 'https://veda.ng' },
   distribution: {
     '@type': 'DataDownload',
@@ -34,7 +34,7 @@ export default function HealthProtocolsPage() {
   return (
     <div className="w-full space-y-6 pb-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetSchema) }} />
-      <BreadcrumbSchema items={[{ name: 'Health Protocols', url: 'https://veda.ng/health-protocols' }]} />
+      <BreadcrumbSchema items={[{ name: 'Health Protocols', url: 'https://veda.ng/health' }]} />
 
       <div>
         <PageHero
