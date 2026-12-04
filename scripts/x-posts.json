@@ -4578,7 +4578,7 @@
   },
   {
     "id": "long-context-mechanisms-thread",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Standard attention scales quadratically $O(N^2)$, making million-token contexts impossible. Modern position encodings and tiling fix this.\n\n8 long-context attention architectures 🧵👇",
@@ -4625,7 +4625,9 @@
       }
     ],
     "scheduleDate": "2026-11-28",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-04T10:01:40.805Z",
+    "tweetId": "6b128f7e66112b086f9ccacf"
   },
   {
     "id": "agentic-sql-data-analysts-thread",
