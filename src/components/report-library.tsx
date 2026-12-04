@@ -315,7 +315,7 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
               : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
-          Curated <span className="text-xs font-normal opacity-70">({curatedCountLabel})</span>
+          Curated Database <span className="text-xs font-normal opacity-70">({curatedCountLabel})</span>
         </button>
         <button
           type="button"
@@ -331,7 +331,7 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
               : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
-          OpenAlex <span className="text-xs font-normal opacity-70">(250M+)</span>
+          Academic Search <span className="text-xs font-normal opacity-70">(250M+)</span>
         </button>
       </div>
 

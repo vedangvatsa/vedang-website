@@ -37,7 +37,7 @@ export default function Web3ReportsPage() {
           </div>
         </div>
 
-        <section aria-label="Web3 reports search" className="mx-auto w-full max-w-4xl">
+        <section aria-label="Web3 reports search" className="w-full">
           <ReportLibrary dataUrl="/web3-reports-data.json" categories={CATEGORIES} corpus="web3" />
         </section>
       </div>

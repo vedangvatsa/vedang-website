@@ -37,7 +37,7 @@ export default function AIReportsPage() {
           </div>
         </div>
 
-        <section aria-label="AI reports search" className="mx-auto w-full max-w-4xl">
+        <section aria-label="AI reports search" className="w-full">
           <ReportLibrary dataUrl="/ai-reports-data.json" categories={CATEGORIES} corpus="ai" />
         </section>
       </div>
