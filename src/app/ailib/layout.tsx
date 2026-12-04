@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import { ReactNode } from 'react';
+import { PageLayout } from '@/components/page-layout';
 import { pageMetadata, generateMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = generateMetadata({
@@ -7,6 +9,6 @@ export const metadata: Metadata = generateMetadata({
   url: pageMetadata.aiReports.url,
 });
 
-export default function AIReportsLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+export default function AIReportsLayout({ children }: { children: ReactNode }) {
+  return <PageLayout>{children}</PageLayout>;
 }

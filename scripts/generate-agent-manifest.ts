@@ -26,7 +26,6 @@ const STATIC_PAGES = [
   '/seo',
   '/lit',
   '/noslop',
-  '/job-boards',
   '/privacy',
   '/developers',
   '/scan',
@@ -67,7 +66,6 @@ const MARKDOWN_STATIC_PAGES = [
   '/swarm-prediction',
   '/ailib',
   '/web3lib',
-  '/job-boards',
   '/.well-known/mcp',
   '/.well-known/mcp/docs',
 ];

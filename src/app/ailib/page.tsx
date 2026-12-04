@@ -1,22 +1,13 @@
-import { Metadata } from 'next';
 import Link from 'next/link';
-import { PageLayout } from '@/components/page-layout';
 import { AuthorByline } from '@/components/author-byline';
 import { BreadcrumbSchema } from '@/components/breadcrumb-schema';
 import { PageHero } from '@/components/page-hero';
 import { CATEGORIES } from '@/lib/ai-reports-data';
 import { ReportLibrary } from '@/components/report-library';
-import { generateMetadata } from '@/lib/metadata';
-
-export const metadata: Metadata = generateMetadata({
-  title: 'AI Reports Library',
-  description: 'Search 250M+ academic papers via OpenAlex and browse 133,000+ curated reports, including consulting, industry, and research reports.',
-  url: '/ailib',
-});
 
 export default function AIReportsPage() {
   return (
-    <PageLayout>
+    <>
       <BreadcrumbSchema items={[{ name: 'AI Reports', url: 'https://veda.ng/ailib' }]} />
 
       <div className="w-full space-y-6 pb-12">
@@ -25,7 +16,7 @@ export default function AIReportsPage() {
             title="AI Reports Library"
             subtitle={
               <>
-                Curated industry and research reports, plus live search of 250M+ papers via OpenAlex.{' '}
+                Curated AI reports and live OpenAlex search.{' '}
                 <Link href="/stateofai" className="text-primary hover:underline">
                   State of AI essay
                 </Link>
@@ -37,10 +28,10 @@ export default function AIReportsPage() {
           </div>
         </div>
 
-        <section aria-label="AI reports search" className="w-full">
+        <section aria-label="AI reports search" className="mx-auto w-full max-w-3xl">
           <ReportLibrary dataUrl="/ai-reports-data.json" categories={CATEGORIES} corpus="ai" />
         </section>
       </div>
-    </PageLayout>
+    </>
   );
 }

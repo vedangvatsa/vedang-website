@@ -133,4 +133,4 @@ export const EXTRA_REDIRECTS = [
 ];
 
 /** Pages that exist but are intentionally excluded from agent manifests and sitemaps. */
-export const UNLISTED_PATHS = ['/admin', '/invoice'];
+export const UNLISTED_PATHS = ['/admin', '/invoice', '/job-boards'];

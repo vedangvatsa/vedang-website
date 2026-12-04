@@ -125,12 +125,12 @@ function BlueprintStatSummary({
   caption,
   stats,
 }: {
-  caption: string;
+  caption?: string;
   stats: { label: string; value: string; detail?: string }[];
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-center text-xs text-muted-foreground">{caption}</p>
+      {caption ? <p className="text-center text-xs text-muted-foreground">{caption}</p> : null}
       <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="rounded-[3px] bg-muted/20 px-3 py-2 text-center sm:text-left">
@@ -200,11 +200,11 @@ export function BlueprintProtocolReference() {
           eyebrow="Bryan Johnson Blueprint"
           title="Nutrition & Daily Meals"
           sourceHref="https://blueprint.bryanjohnson.com/pages/blueprint-protocol#nutrition"
-          note="Meals and macros from Bryan Johnson's published Blueprint plan—not podcast lines from the transcript index above."
+          note="Meals and macros from Bryan Johnson's published Blueprint plan."
         />
 
         <BlueprintStatSummary
-          caption="Bryan Johnson's daily intake on roughly 10% caloric restriction (published Blueprint macro split)."
+          caption="Bryan Johnson's daily intake on roughly 10% caloric restriction (published macro split)."
           stats={[
             { label: 'Calories', value: '2,250 kcal/day', detail: 'About 10% below maintenance' },
             { label: 'Protein', value: '130 g/day', detail: '25% of calories' },
@@ -214,8 +214,8 @@ export function BlueprintProtocolReference() {
         />
 
         <p className="text-center text-xs leading-relaxed text-muted-foreground">
-          Three feedings in Bryan Johnson&apos;s public routine: morning pre-workout drink, morning protein meal, then
-          Super Veggie before noon. Johnson stops eating at least 4 hours before bed (see Sleep).
+          Three feedings in Bryan Johnson&apos;s public routine: pre-workout drink and protein meal in the morning,
+          Super Veggie before noon. Johnson stops eating at least 4 hours before bed.
         </p>
 
         <div className="divide-y divide-border/30">
@@ -243,11 +243,11 @@ export function BlueprintProtocolReference() {
           eyebrow="Bryan Johnson Blueprint"
           title="Exercise Programming"
           sourceHref={EXERCISE_SOURCE}
-          note="Published training targets and weekly split from Blueprint—not exercise advice mined from other creators' podcast transcripts."
+          note="Weekly volume targets and day-by-day split from Bryan Johnson's published Blueprint."
         />
 
         <BlueprintStatSummary
-          caption="Bryan Johnson's published weekly volume targets (about six hours of structured work across the categories below)."
+          caption="Published weekly volume targets (about six hours of structured work across the categories below)."
           stats={[
             { label: 'Total structured exercise', value: '6 hours/week', detail: 'All programmed sessions combined' },
             { label: 'Zone 2 cardio', value: '150 minutes/week', detail: 'Steady aerobic work (e.g. cycling, rowing)' },
@@ -279,7 +279,7 @@ export function BlueprintProtocolReference() {
           eyebrow="Bryan Johnson Blueprint"
           title="Sleep Protocol"
           sourceHref="https://blueprint.bryanjohnson.com/pages/blueprint-protocol#sleep"
-          note="From Bryan Johnson's Blueprint site and his Blueprint-focused public videos—not the podcast transcript index at the top of this page."
+          note="Schedule, environment, and wind-down habits from Blueprint and Bryan Johnson's public videos."
         />
 
         <div className="divide-y divide-border/30">
@@ -303,7 +303,7 @@ export function BlueprintProtocolReference() {
           eyebrow="Bryan Johnson Blueprint"
           title="Supplement Regimen"
           sourceHref="https://blueprint.bryanjohnson.com/pages/blueprint-protocol#daily-routine"
-          note="From Bryan Johnson's Blueprint videos and site; doses reflect what he reports taking, not medical guidance."
+          note="Products and doses Bryan Johnson reports on Blueprint; not medical guidance."
         />
 
         <div className="divide-y divide-border/30">
@@ -329,7 +329,7 @@ export function BlueprintProtocolReference() {
         <BlueprintSectionHeader
           eyebrow="Bryan Johnson Blueprint"
           title="Skincare & oral care"
-          note="Morning and evening skin and oral steps from Bryan Johnson's Blueprint demos and site (same source scope as sections above)."
+          note="Morning and evening skin and oral steps from Bryan Johnson's public Blueprint demos."
           extraLinks={
             <>
               <SourceLink

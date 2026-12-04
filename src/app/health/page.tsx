@@ -12,7 +12,7 @@ export const metadata: Metadata = generateMetadata({
   description: pageMetadata.healthProtocols.description,
   url: pageMetadata.healthProtocols.url,
   ogImage: '/health/opengraph-image',
-  ogImageAlt: `Health Protocols: ${HEALTH_PROTOCOL_CREATORS_LABEL} transcript index on veda.ng`,
+  ogImageAlt: `Health Protocols: ${HEALTH_PROTOCOL_CREATORS_LABEL} podcast transcripts on veda.ng`,
 });
 
 const datasetSchema = {
@@ -42,7 +42,7 @@ export default function HealthProtocolsPage() {
           subtitle={
             <>
               I indexed {HEALTH_PROTOCOL_CREATORS_LABEL}&apos;s podcast transcripts for lines where they give health
-              advice on air.
+              advice.
             </>
           }
         />
@@ -56,11 +56,6 @@ export default function HealthProtocolsPage() {
       </section>
 
       <section id="blueprint" aria-label="Bryan Johnson Blueprint reference" className="border-t border-border/30 pt-6">
-        <p className="mx-auto mb-4 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-          The transcript index above is Huberman, Attia, and Johnson on video. Below is a separate, structured summary
-          of Johnson&apos;s published Blueprint routine (meals, training, supplements), with links to his docs and
-          source clips.
-        </p>
         <BlueprintProtocolReference />
       </section>
 

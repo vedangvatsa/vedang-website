@@ -2,7 +2,7 @@ import { generateTerminalOgImage, ogSize } from '@/lib/og-image';
 import { HEALTH_PROTOCOL_CREATORS_LABEL, HEALTH_PROTOCOLS_STATS } from '@/lib/health-protocols-data';
 
 export const runtime = 'nodejs';
-export const alt = `Health Protocols: timecoded recommendations from ${HEALTH_PROTOCOL_CREATORS_LABEL}`;
+export const alt = `Health Protocols: podcast transcripts from ${HEALTH_PROTOCOL_CREATORS_LABEL} on veda.ng`;
 export const size = ogSize;
 export const contentType = 'image/png';
 
@@ -14,7 +14,7 @@ export default async function Image() {
     'Protocols',
     'veda.ng/health',
     [
-      { text: 'indexing transcripts...', color: 'command' },
+      { text: 'podcast transcripts', color: 'command' },
       { text: '', color: 'success' },
       { text: `${protocolCount.toLocaleString()} lines`, color: 'success' },
       { text: `${videoCount.toLocaleString()} videos`, color: 'success' },

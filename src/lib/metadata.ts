@@ -23,6 +23,7 @@ export const pageMetadata = {
     description:
       '40+ original essays and architectural guides by Vedang Vatsa on autonomous AI agents, Model Context Protocol, and decentralized systems.',
     url: '/essays',
+    ogImage: '/essays/opengraph-image',
     keywords: ['Essays', 'Research Papers', 'AI Agents', 'Stablecoins', 'Blockchain', 'Decentralized Economies', 'Vedang Vatsa', 'veda.ng'],
   },
   web3101: {
@@ -46,6 +47,7 @@ export const pageMetadata = {
     description:
       'Community building playbook: lessons and frameworks from scaling Hashtag Web3 to 120k+ professional members by Vedang Vatsa.',
     url: '/community',
+    ogImage: '/community/opengraph-image',
     keywords: ['Community Building', 'Scaling Communities', 'Hashtag Web3', 'Web3 Community', 'Member Engagement', 'Growth Strategy', 'Vedang Vatsa'],
   },
   about: {
@@ -53,6 +55,7 @@ export const pageMetadata = {
     description:
       'Profile and biography of Vedang Vatsa (FRSA): founder of CVinBio and Hashtag Web3 (120k+ members), IIT Kanpur alumnus, and author of 25+ papers.',
     url: '/about',
+    ogImage: '/about/opengraph-image',
     keywords: ['About Vedang Vatsa', 'Vedang Vatsa Profile', 'Vedang Vatsa Bio', 'AI Thought Leaders', 'Top Web3 Speakers', 'Artificial Intelligence Expert', 'Web3 Keynote Speaker', 'CVinBio', 'veda.ng', 'Vedang Vatsa'],
   },
   media: {
@@ -60,6 +63,7 @@ export const pageMetadata = {
     description:
       'Press coverage and 65+ media quotes of Vedang Vatsa in Decrypt, Yahoo Finance, Business Standard, The Tribune, and Outlook Money.',
     url: '/media',
+    ogImage: '/media/opengraph-image',
     keywords: ['Vedang Vatsa', 'AI Keynote Speaker', 'Web3 Keynote Speaker', 'Innovation Speaker', 'Top AI Speakers', 'Futurist Speaker', 'Industry Expert Keynote', 'Conference Speaker'],
   },
   agenticWeb: {
@@ -91,6 +95,7 @@ export const pageMetadata = {
     description:
       'Data-driven growth strategies for Web3, FinTech, and AI by Vedang Vatsa. Frameworks for programmatic SEO, ASO, and organic acquisition.',
     url: '/seo',
+    ogImage: '/seo/opengraph-image',
     keywords: ['Growth Marketing', 'SEO Expert', 'Web3 Marketing', 'FinTech Marketing', 'ASO Specialist', 'Community-Led Growth', 'Vedang Vatsa'],
   },
   glossary: {
@@ -98,6 +103,7 @@ export const pageMetadata = {
     description:
       'Authoritative plain-language definitions for 100+ AI, LLM, machine learning, and Web3 terms curated by Vedang Vatsa on veda.ng.',
     url: '/glossary',
+    ogImage: '/glossary/opengraph-image',
     keywords: ['AI Glossary', 'Web3 Glossary', 'Artificial Intelligence Definitions', 'Blockchain Terms', 'Generative AI Terms', 'Crypto Glossary', 'Large Language Model (LLM)', 'DeFi Terms', 'Vedang Vatsa'],
   },
   mcpDev: {
@@ -121,6 +127,7 @@ export const pageMetadata = {
     description:
       '2,800+ health recommendations from Andrew Huberman, Peter Attia, and Bryan Johnson YouTube videos, with timecoded links, plus a Blueprint reference on veda.ng.',
     url: '/health',
+    ogImage: '/health/opengraph-image',
     keywords: [
       'Andrew Huberman',
       'Peter Attia',
@@ -138,13 +145,31 @@ export const pageMetadata = {
     description:
       'Searchable repository of 1,000+ AI research papers, industry reports, and governance benchmarks curated by Vedang Vatsa on veda.ng.',
     url: '/ailib',
+    ogImage: '/ailib/opengraph-image',
     keywords: ['AI Reports', 'AI Research Papers', 'State of AI', 'McKinsey AI', 'Stanford AI Index', 'AI Industry Reports', 'AI Governance', 'Generative AI Reports', 'Vedang Vatsa'],
+  },
+  web3Reports: {
+    title: 'Web3 Reports Library | Vedang Vatsa',
+    description:
+      'Search 250M+ academic papers via OpenAlex and browse 100,000+ curated blockchain and Web3 reports on veda.ng.',
+    url: '/web3lib',
+    ogImage: '/web3lib/opengraph-image',
+    keywords: ['Web3 Reports', 'Blockchain Research', 'DeFi Reports', 'Crypto Industry Analysis', 'OpenAlex', 'Vedang Vatsa'],
+  },
+  jobBoards: {
+    title: 'Job Board Comparison Dashboard | Vedang Vatsa',
+    description:
+      'Comparative analytics dashboard comparing active jobs, talent demographics, reach, and automation pipelines of Hashtag Web3 and CV in Bio.',
+    url: '/job-boards',
+    ogImage: '/job-boards/opengraph-image',
+    keywords: ['Job Board', 'Web3 Jobs', 'Hashtag Web3', 'CVinBio', 'Talent Analytics', 'Vedang Vatsa'],
   },
   contact: {
     title: 'Contact Vedang Vatsa - Book a Consultation (veda.ng)',
     description:
       'Book an advisory consultation with Vedang Vatsa (FRSA) for AI strategy, Web3 architecture, or speaking engagements.',
     url: '/contact',
+    ogImage: '/contact/opengraph-image',
     keywords: ['Book Meeting', 'Schedule Call', 'Vedang Vatsa', 'Contact Vedang Vatsa', 'AI Consulting', 'Web3 Advisory', 'Speaking Engagement'],
   },
   stateOfWeb3: {

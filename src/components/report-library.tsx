@@ -283,7 +283,7 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
     return (
       <div className="overflow-hidden rounded-[3px] border border-[#e3e3e0] bg-white dark:border-zinc-800 dark:bg-zinc-900/10">
         <div
-          className="flex min-h-[10rem] flex-col items-center justify-center px-4 py-10"
+          className="flex min-h-[8rem] flex-col items-center justify-center px-4 py-8"
           role="status"
           aria-live="polite"
         >
@@ -335,8 +335,8 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
         </button>
       </div>
 
-      <div className="space-y-3 px-4 pb-4 pt-3 sm:px-5">
-      <div className="flex flex-col gap-2.5">
+      <div className="space-y-2 px-4 pb-4 pt-3 sm:px-5">
+      <div className="flex flex-col gap-2">
         <div className="relative">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" aria-hidden />
           <input
@@ -469,13 +469,13 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
 
       {/* Academic Search Instructions */}
       {searchMode === 'academic' && (!query || query.length < 3) && (
-        <p className="py-8 text-center text-xs leading-relaxed text-muted-foreground">
-          OpenAlex search: enter at least 3 characters in the box above.
+        <p className="py-6 text-center text-xs text-muted-foreground">
+          Enter at least 3 characters to search OpenAlex.
         </p>
       )}
 
       {visibleItems.length === 0 && !apiLoading && (searchMode !== 'academic' || (query && query.length >= 3)) && (
-        <p className="py-8 text-center text-xs text-muted-foreground">
+        <p className="py-6 text-center text-xs text-muted-foreground">
           No matches{query ? ` for “${query}”` : ''}. Try clearing filters.
         </p>
       )}
@@ -488,7 +488,7 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block py-2.5 transition-colors"
+              className="group block py-2 transition-colors"
             >
               <div className="flex items-start justify-between gap-2">
                 <h3 className="text-sm font-semibold leading-snug text-foreground group-hover:text-primary line-clamp-2">

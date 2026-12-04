@@ -95,6 +95,7 @@ Allow: /
 # General Crawlers
 User-agent: *
 Allow: /
+Disallow: /job-boards
 
 # Machine-Readable Indexes & Discovery
 Content-Signal: search=yes, ai-train=yes, ai-input=yes

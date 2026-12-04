@@ -81,7 +81,7 @@ async function getAllUrls(): Promise<string[]> {
   // Fallback to static list if sitemap fetch fails
   const urls = [
     '/', '/essays', '/glossary', '/about', '/media',
-    '/community', '/seo', '/lit', '/noslop', '/job-boards',
+    '/community', '/seo', '/lit', '/noslop',
   ];
 
   for (const config of Object.values(courseConfigs)) {
