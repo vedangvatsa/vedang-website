@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { Search, Filter, MoveUpRight, Database, Loader2, ArrowUpDown, X } from 'lucide-react';
+import { Search, MoveUpRight, Loader2, X, ChevronDown } from 'lucide-react';
 
 interface ReportEntry {
   title: string;
@@ -277,255 +277,251 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
     setSort('citations');
   };
 
+  const curatedCountLabel = corpus === 'ai' ? '133k' : '100k';
+
   if (defaultLoading) {
     return (
-      <div className="flex flex-col items-center justify-center py-24">
-        <Loader2 className="w-6 h-6 animate-spin text-muted-foreground/60 mb-3" />
-        <p className="text-muted-foreground text-xs font-medium">Initializing library metadata...</p>
+      <div className="overflow-hidden rounded-[3px] border border-[#e3e3e0] bg-white dark:border-zinc-800 dark:bg-zinc-900/10">
+        <div
+          className="flex min-h-[10rem] flex-col items-center justify-center px-4 py-10"
+          role="status"
+          aria-live="polite"
+        >
+          <Loader2 className="mb-3 h-6 w-6 animate-spin text-muted-foreground/60" aria-hidden />
+          <p className="text-xs font-medium text-muted-foreground">Loading library…</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="py-6">
-      {/* Search Mode Tabs */}
-      <div className="flex overflow-x-auto whitespace-nowrap scrollbar-none border-b border-[#e3e3e0] dark:border-zinc-800 mb-8 -mx-4 px-4 sm:mx-0 sm:px-0">
+    <div className="overflow-hidden rounded-[3px] border border-[#e3e3e0] bg-white dark:border-zinc-800 dark:bg-zinc-900/10">
+      <div
+        className="flex overflow-x-auto whitespace-nowrap scrollbar-none border-b border-[#e3e3e0] px-4 pt-2 dark:border-zinc-800 sm:px-5"
+        role="tablist"
+        aria-label="Report search mode"
+      >
         <button
+          type="button"
+          role="tab"
+          aria-selected={searchMode === 'curated'}
           onClick={() => {
             setSearchMode('curated');
             resetFilters();
           }}
-          className={`pb-3.5 px-1 text-sm font-bold border-b-2 transition-all -mb-px mr-6 shrink-0 ${
+          className={`mr-5 shrink-0 border-b-2 -mb-px px-1 pb-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
             searchMode === 'curated'
               ? 'border-primary text-primary'
               : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
-          Curated Database <span className="text-xs font-normal opacity-70">({corpus === 'ai' ? '133k' : '100k'})</span>
+          Curated <span className="text-xs font-normal opacity-70">({curatedCountLabel})</span>
         </button>
         <button
+          type="button"
+          role="tab"
+          aria-selected={searchMode === 'academic'}
           onClick={() => {
             setSearchMode('academic');
             resetFilters();
           }}
-          className={`pb-3.5 px-1 text-sm font-bold border-b-2 transition-all -mb-px shrink-0 ${
+          className={`shrink-0 border-b-2 -mb-px px-1 pb-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
             searchMode === 'academic'
               ? 'border-primary text-primary'
               : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
-          Academic Search <span className="text-xs font-normal opacity-70">(250M+)</span>
+          OpenAlex <span className="text-xs font-normal opacity-70">(250M+)</span>
         </button>
       </div>
 
-      {/* Search & Filter Controls */}
-      <div className="flex flex-col gap-4 mb-8">
+      <div className="space-y-3 px-4 pb-4 pt-3 sm:px-5">
+      <div className="flex flex-col gap-2.5">
         <div className="relative">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/60" />
+          <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" aria-hidden />
           <input
-            type="text"
+            type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               searchMode === 'curated'
-                ? `Search within ${category || 'curated library'}...`
-                : "Search 250M+ papers via OpenAlex..."
+                ? `Search ${category || 'curated reports'}…`
+                : 'Search papers (3+ characters)…'
             }
-            className="w-full pl-10 pr-10 py-2.5 rounded-[3px] border border-[#e3e3e0] dark:border-zinc-800 bg-white dark:bg-zinc-900/10 text-sm focus:outline-none focus:border-primary transition-colors"
+            className="w-full rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-10 pr-10 text-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
           />
           {query && (
             <button
+              type="button"
               onClick={() => setQuery('')}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 hover:bg-muted rounded-full text-muted-foreground transition-colors"
+              aria-label="Clear search"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
 
-        {/* Filter Controls Row */}
-        <div className="flex flex-wrap gap-3 items-center">
+        <div className="flex flex-wrap gap-2">
           {searchMode === 'curated' && (
             <>
-              {/* Category Filter */}
-              <div className="relative w-full sm:w-auto flex-1 min-w-[160px]">
+              <div className="relative w-full min-w-[140px] sm:flex-1">
+                <label htmlFor="report-category-filter" className="sr-only">
+                  Category
+                </label>
                 <select
+                  id="report-category-filter"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full pl-3.5 pr-8 py-2 rounded-[3px] border border-[#e3e3e0] dark:border-zinc-800 bg-white dark:bg-zinc-900/10 text-xs font-semibold appearance-none cursor-pointer focus:outline-none focus:border-primary transition-colors"
+                  className="w-full cursor-pointer appearance-none rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-3.5 pr-9 text-xs font-semibold focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
                 >
-                  <option value="">All Categories</option>
+                  <option value="">All categories</option>
                   {categories.map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
-                <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground/60 text-[10px]">▼</div>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" aria-hidden />
               </div>
 
-              {/* Document Type Filter */}
-              <div className="relative w-full sm:w-auto flex-1 min-w-[160px]">
+              <div className="relative w-full min-w-[140px] sm:flex-1">
+                <label htmlFor="report-type-filter" className="sr-only">
+                  Document type
+                </label>
                 <select
+                  id="report-type-filter"
                   value={docType}
                   onChange={(e) => setDocType(e.target.value)}
-                  className="w-full pl-3.5 pr-8 py-2 rounded-[3px] border border-[#e3e3e0] dark:border-zinc-800 bg-white dark:bg-zinc-900/10 text-xs font-semibold appearance-none cursor-pointer focus:outline-none focus:border-primary transition-colors"
+                  className="w-full cursor-pointer appearance-none rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-3.5 pr-9 text-xs font-semibold focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
                 >
-                  <option value="">All Document Types</option>
-                  <option value="report">Industry Reports & Studies</option>
-                  <option value="paper">Academic Papers & Books</option>
-                  <option value="framework">Guidelines & Standards</option>
+                  <option value="">All types</option>
+                  <option value="report">Industry reports</option>
+                  <option value="paper">Papers and books</option>
+                  <option value="framework">Guidelines and standards</option>
                 </select>
-                <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground/60 text-[10px]">▼</div>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" aria-hidden />
               </div>
 
-              {/* Year Range Filter */}
-              <div className="relative w-full sm:w-auto flex-1 min-w-[120px]">
+              <div className="relative w-full min-w-[120px] sm:w-auto sm:max-w-[10rem]">
+                <label htmlFor="report-year-filter" className="sr-only">
+                  Year range
+                </label>
                 <select
+                  id="report-year-filter"
                   value={yearRange}
                   onChange={(e) => setYearRange(e.target.value)}
-                  className="w-full pl-3.5 pr-8 py-2 rounded-[3px] border border-[#e3e3e0] dark:border-zinc-800 bg-white dark:bg-zinc-900/10 text-xs font-semibold appearance-none cursor-pointer focus:outline-none focus:border-primary transition-colors"
+                  className="w-full cursor-pointer appearance-none rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-3.5 pr-9 text-xs font-semibold focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
                 >
-                  <option value="">All Years</option>
-                  <option value="2025-2026">2025 – 2026</option>
-                  <option value="2023-2024">2023 – 2024</option>
-                  <option value="2020-2022">2020 – 2022</option>
+                  <option value="">All years</option>
+                  <option value="2025-2026">2025-2026</option>
+                  <option value="2023-2024">2023-2024</option>
+                  <option value="2020-2022">2020-2022</option>
                   <option value="earlier">Before 2020</option>
                 </select>
-                <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground/60 text-[10px]">▼</div>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" aria-hidden />
               </div>
 
-              {/* Sort Selector */}
-              <div className="relative w-full sm:w-auto flex-1 min-w-[140px]">
+              <div className="relative w-full min-w-[120px] sm:w-auto sm:max-w-[11rem]">
+                <label htmlFor="report-sort" className="sr-only">
+                  Sort order
+                </label>
                 <select
+                  id="report-sort"
                   value={sort}
                   onChange={(e) => setSort(e.target.value as 'citations' | 'date')}
-                  className="w-full pl-3.5 pr-8 py-2 rounded-[3px] border border-[#e3e3e0] dark:border-zinc-800 bg-white dark:bg-zinc-900/10 text-xs font-semibold appearance-none cursor-pointer focus:outline-none focus:border-primary transition-colors"
+                  className="w-full cursor-pointer appearance-none rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-3.5 pr-9 text-xs font-semibold focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
                 >
-                  <option value="citations">Sort by Citations</option>
-                  <option value="date">Sort by Date (Newest)</option>
+                  <option value="citations">Most cited</option>
+                  <option value="date">Newest</option>
                 </select>
-                <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground/60 text-[10px]">▼</div>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" aria-hidden />
               </div>
             </>
           )}
 
-          {/* Reset Filters Button */}
           {(query || category || docType || yearRange || sort !== 'citations') && (
             <button
+              type="button"
               onClick={resetFilters}
-              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-[3px] border border-[#e3e3e0] dark:border-zinc-800 hover:bg-muted/40 text-xs font-bold transition-all shrink-0 w-full sm:w-auto"
+              className="flex w-full shrink-0 items-center justify-center gap-1.5 rounded-[3px] border border-[#e3e3e0] px-3 py-2 text-xs font-semibold transition-colors hover:bg-muted/40 dark:border-zinc-800 sm:w-auto"
             >
-              <X className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>Reset Filters</span>
+              <X className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
+              Clear filters
             </button>
           )}
         </div>
       </div>
 
-      {/* Loading & Results Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 px-1">
-        <span className="text-sm text-muted-foreground font-medium">
-          {(isDefaultActive) ? (
-            `Top ${visibleItems.length} of ${totalCountDisplay.toLocaleString()} curated reports`
-          ) : (
-            visibleItems.length > 0 && (
-              `${visibleItems.length} of ${totalCountDisplay.toLocaleString()} matching results`
-            )
-          )}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span>
+          {isDefaultActive
+            ? `Showing ${visibleItems.length} of ${totalCountDisplay.toLocaleString()} top curated`
+            : visibleItems.length > 0
+              ? `${visibleItems.length} of ${totalCountDisplay.toLocaleString()} matches`
+              : null}
         </span>
-
-        {apiLoading && (
-          <div className="flex items-center gap-1.5 text-xs text-muted-foreground animate-pulse">
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
-            <span>Searching...</span>
-          </div>
-        )}
+        {apiLoading ? (
+          <span className="inline-flex items-center gap-1.5">
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" aria-hidden />
+            Searching…
+          </span>
+        ) : null}
       </div>
 
       {/* Academic Search Instructions */}
       {searchMode === 'academic' && (!query || query.length < 3) && (
-        <div className="py-24 text-center border border-dashed border-[#e3e3e0] dark:border-zinc-800 rounded-[3px] bg-white dark:bg-zinc-900/10">
-          <Database className="mx-auto h-8 w-8 text-muted-foreground/20 mb-3" />
-          <h3 className="text-sm font-bold text-[#37352f] dark:text-zinc-200 mb-1">Global Academic Search</h3>
-          <p className="text-muted-foreground text-xs max-w-sm mx-auto leading-relaxed px-4">
-            Search over 250 million academic papers in real-time via OpenAlex. Enter a search query of 3 or more characters above.
-          </p>
-        </div>
+        <p className="py-8 text-center text-xs leading-relaxed text-muted-foreground">
+          OpenAlex search: enter at least 3 characters in the box above.
+        </p>
       )}
 
-      {/* No Results Fallback */}
       {visibleItems.length === 0 && !apiLoading && (searchMode !== 'academic' || (query && query.length >= 3)) && (
-        <div className="py-24 text-center border border-dashed border-[#e3e3e0] dark:border-zinc-800 rounded-[3px] bg-white dark:bg-zinc-900/10">
-          <Database className="mx-auto h-8 w-8 text-muted-foreground/20 mb-3" />
-          <h3 className="text-sm font-bold text-[#37352f] dark:text-zinc-200 mb-1">No results found</h3>
-          <p className="text-muted-foreground text-xs leading-relaxed max-w-xs mx-auto px-4">
-            We couldn't find any entries matching "{query}". Try checking your spelling or clearing filters.
-          </p>
-        </div>
+        <p className="py-8 text-center text-xs text-muted-foreground">
+          No matches{query ? ` for “${query}”` : ''}. Try clearing filters.
+        </p>
       )}
 
-      {/* Report List Grid */}
       {visibleItems.length > 0 && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="divide-y divide-border/30">
           {visibleItems.map((item, i) => (
             <Link
               key={`${item.url}-${i}`}
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col p-5 rounded-[3px] border border-[#e3e3e0] dark:border-zinc-800 hover:border-primary/40 bg-white dark:bg-zinc-900/10 transition-colors duration-150 group"
+              className="group block py-2.5 transition-colors"
             >
-              {item.category && (
-                <span className="text-xs font-medium text-primary mb-2 block">
-                  {item.category}
-                </span>
-              )}
-
-              <div className="flex items-start justify-between gap-3 mb-2">
-                <h3 className="text-sm md:text-base font-bold text-[#37352f] dark:text-zinc-200 group-hover:text-primary transition-colors duration-150 leading-snug line-clamp-2">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="text-sm font-semibold leading-snug text-foreground group-hover:text-primary line-clamp-2">
                   {item.title}
                 </h3>
-                <MoveUpRight className="w-3.5 h-3.5 text-muted-foreground/40 shrink-0 opacity-0 group-hover:opacity-100 group-hover:text-primary transition-all duration-150 mt-1" />
+                <MoveUpRight
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground/50 group-hover:text-primary"
+                  aria-hidden
+                />
               </div>
-              
-              {item.description && (
-                <p className="text-xs md:text-sm text-muted-foreground line-clamp-2 mb-4 leading-relaxed">
-                  {item.description}
-                </p>
-              )}
-
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mt-auto">
-                {item.date && (
-                  <span className="font-medium bg-zinc-100 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-300 px-1.5 py-0.5 rounded-[3px]">
-                    {item.date}
-                  </span>
-                )}
-                {item.source && (
-                  <span className="font-semibold text-foreground/85">
-                    {item.source}
-                  </span>
-                )}
-                {item.type && (
-                  <span className="opacity-70 text-xs">
-                    {item.type}
-                  </span>
-                )}
-                {item.citations !== undefined && item.citations > 0 && (
-                  <span className="font-bold text-primary bg-primary/5 px-2 py-0.5 rounded-[3px]">
-                    {item.citations.toLocaleString()} citations
-                  </span>
-                )}
-              </div>
+              <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+                {item.category ? <span className="font-medium text-primary">{item.category}</span> : null}
+                {item.source ? <span>{item.source}</span> : null}
+                {item.date ? <span className="font-mono">{item.date}</span> : null}
+                {item.type ? <span>{item.type}</span> : null}
+                {item.citations !== undefined && item.citations > 0 ? (
+                  <span>{item.citations.toLocaleString()} citations</span>
+                ) : null}
+              </p>
+              {item.description ? (
+                <p className="mt-1 text-xs leading-snug text-muted-foreground line-clamp-1">{item.description}</p>
+              ) : null}
             </Link>
           ))}
         </div>
       )}
 
-      {/* Infinite scroll sentinel */}
       {((isDefaultActive && visibleLimit < processedDefaultReports.length) || hasMore) && (
-        <div ref={sentinelRef} className="flex justify-center py-10 mt-4">
-          <Loader2 className="w-5 h-5 animate-spin text-muted-foreground/40" />
+        <div ref={sentinelRef} className="flex justify-center py-6">
+          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground/40" aria-hidden />
         </div>
       )}
+      </div>
     </div>
   );
 }
