@@ -5188,12 +5188,19 @@
     "title": "Ternary search",
     "scheduleDate": "2026-12-03",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-05T02:02:18.146Z",
     "error": null,
     "tags": [],
     "altText": "Ternary search finds 14 with two cuts. Those cuts remove four numbers, and only 14 remains.",
-    "description": "Ternary search finds 14 with two cuts. Those cuts remove four numbers, and only 14 remains."
+    "description": "Ternary search finds 14 with two cuts. Those cuts remove four numbers, and only 14 remains.",
+    "publishedText": "Ternary search finds 14 with two cuts. Those cuts remove four numbers, and only 14 remains.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-05T01:00",
+    "attemptedAt": "2026-12-05T02:02:07.073Z",
+    "bufferPostId": "6b13709fa9e9f3efc0f15cf4",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=Dv7-m8aBNrY"
   },
   {
     "id": "explainer-yt-bubble_sort",

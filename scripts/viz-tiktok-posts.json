@@ -5165,12 +5165,19 @@
     "title": "Ternary search",
     "scheduleDate": "2026-12-03",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-05T02:03:19.340Z",
     "error": null,
     "tags": [],
     "altText": "Ternary search finds 14 with two cuts. Those cuts remove four numbers, and only 14 remains.",
-    "text": "Ternary search finds 14 with two cuts. Those cuts remove four numbers, and only 14 remains."
+    "text": "Ternary search finds 14 with two cuts. Those cuts remove four numbers, and only 14 remains.",
+    "publishedText": "Ternary search finds 14 with two cuts. Those cuts remove four numbers, and only 14 remains.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-05T01:00",
+    "attemptedAt": "2026-12-05T02:02:07.091Z",
+    "bufferPostId": "6b13709fa9e9f3efc0f15d06",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7715634508275518727"
   },
   {
     "id": "explainer-tt-bubble_sort",
