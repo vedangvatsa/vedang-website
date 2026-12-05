@@ -4955,12 +4955,18 @@
     "title": "Bubble sort",
     "scheduleDate": "2026-12-03",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-05T12:34:36.500Z",
     "error": null,
     "tags": [],
     "altText": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
-    "text": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8."
+    "text": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
+    "state": "sent",
+    "attemptedAt": "2026-12-05T12:34:07.908Z",
+    "attemptedSlot": "2026-12-05T17:00",
+    "publishedText": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
+    "platformPostId": "2238310614230198",
+    "postUrl": "https://www.facebook.com/watch/?v=2238310614230198"
   },
   {
     "id": "explainer-fb-selection_sort",

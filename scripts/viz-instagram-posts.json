@@ -5109,12 +5109,19 @@
     "title": "Bubble sort",
     "scheduleDate": "2026-12-03",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-05T12:33:30.522Z",
     "error": null,
     "tags": [],
     "altText": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
-    "text": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8."
+    "text": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
+    "publishedText": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-05T17:00",
+    "attemptedAt": "2026-12-05T12:32:09.949Z",
+    "bufferPostId": "6b14044a24addd1d949ffeb7",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.instagram.com/reel/DgkSan9IvKy/"
   },
   {
     "id": "explainer-ig-selection_sort",

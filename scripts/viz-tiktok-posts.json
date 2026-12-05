@@ -5189,12 +5189,19 @@
     "title": "Bubble sort",
     "scheduleDate": "2026-12-03",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-05T12:33:53.867Z",
     "error": null,
     "tags": [],
     "altText": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
-    "text": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8."
+    "text": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
+    "publishedText": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-05T17:00",
+    "attemptedAt": "2026-12-05T12:32:09.953Z",
+    "bufferPostId": "6b14044a24addd1d949ffecf",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7715796771166850311"
   },
   {
     "id": "explainer-tt-selection_sort",

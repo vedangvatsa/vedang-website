@@ -5212,12 +5212,19 @@
     "title": "Bubble sort",
     "scheduleDate": "2026-12-03",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-05T12:32:11.866Z",
     "error": null,
     "tags": [],
     "altText": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
-    "description": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8."
+    "description": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
+    "publishedText": "Bubble sort compares neighbors and walks the larger number right. The row ends as 2, 3, 4, 7, 8.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-05T17:00",
+    "attemptedAt": "2026-12-05T12:32:10.227Z",
+    "bufferPostId": "6b14044a1761efaf002f0d6a",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=caYWq3gnTDE"
   },
   {
     "id": "explainer-yt-selection_sort",
