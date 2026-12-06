@@ -4978,12 +4978,18 @@
     "title": "Selection sort",
     "scheduleDate": "2026-12-04",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-06T01:11:29.635Z",
     "error": null,
     "tags": [],
     "altText": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6.",
-    "text": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6."
+    "text": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6.",
+    "state": "sent",
+    "attemptedAt": "2026-12-06T01:11:07.125Z",
+    "attemptedSlot": "2026-12-06T01:00",
+    "publishedText": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6.",
+    "platformPostId": "1537608551524543",
+    "postUrl": "https://www.facebook.com/watch/?v=1537608551524543"
   },
   {
     "id": "explainer-fb-insertion_sort",

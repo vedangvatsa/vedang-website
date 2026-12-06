@@ -5236,12 +5236,19 @@
     "title": "Selection sort",
     "scheduleDate": "2026-12-04",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-06T01:10:11.701Z",
     "error": null,
     "tags": [],
     "altText": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6.",
-    "description": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6."
+    "description": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6.",
+    "publishedText": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-06T01:00",
+    "attemptedAt": "2026-12-06T01:10:09.907Z",
+    "bufferPostId": "6b14b5f2917a597feb76013d",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=cwteUg6T4IU"
   },
   {
     "id": "explainer-yt-insertion_sort",

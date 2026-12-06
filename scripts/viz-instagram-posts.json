@@ -5133,12 +5133,19 @@
     "title": "Selection sort",
     "scheduleDate": "2026-12-04",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-06T01:10:37.791Z",
     "error": null,
     "tags": [],
     "altText": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6.",
-    "text": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6."
+    "text": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6.",
+    "publishedText": "Selection sort locks the smallest remaining number into the next seat. The row ends as 1, 2, 4, 5, 6.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-06T01:00",
+    "attemptedAt": "2026-12-06T01:10:09.910Z",
+    "bufferPostId": "6b14b5f28f3fff7d72a7692d",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.instagram.com/reel/DglpFdCP2VE/"
   },
   {
     "id": "explainer-ig-insertion_sort",
