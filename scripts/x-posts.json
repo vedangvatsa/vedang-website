@@ -4792,14 +4792,15 @@
       }
     ],
     "scheduleDate": "2026-11-29",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "error": "Pre-flight failed: Broken URL(s): https://github.com/microsoft/onnxruntime (HTTP 404)"
   },
   {
     "id": "stablecoin-payment-rails-thread",
     "topic": "web3",
     "date": "2026-03-29",
     "category": "Web3",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Autonomous agents cannot open bank accounts, but they can hold stablecoin balances and settle API costs programmatically onchain.\n\n8 programmable stablecoin APIs for agents 🧵👇",
@@ -4846,7 +4847,9 @@
       }
     ],
     "scheduleDate": "2026-11-30",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-06T01:14:15.904Z",
+    "tweetId": "6b14b6e11835e1e9e9032902"
   },
   {
     "id": "chunking-tokenization-engines-thread",
