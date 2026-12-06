@@ -4691,12 +4691,19 @@
     "title": "Insertion sort",
     "scheduleDate": "2026-12-04",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-06T12:30:07.797Z",
     "error": null,
     "tags": [],
     "altText": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
-    "text": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps."
+    "text": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
+    "publishedText": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-06T17:00",
+    "attemptedAt": "2026-12-06T12:30:02.611Z",
+    "bufferPostId": "6b15554c8f3fff7d72efcebd",
+    "bufferStatus": "sent",
+    "postUrl": "https://twitter.com/vedangvatsa/status/2129553975435207101"
   },
   {
     "id": "explainer-x-shell_sort",

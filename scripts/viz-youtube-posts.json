@@ -5260,12 +5260,19 @@
     "title": "Insertion sort",
     "scheduleDate": "2026-12-04",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-06T12:30:06.735Z",
     "error": null,
     "tags": [],
     "altText": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
-    "description": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps."
+    "description": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
+    "publishedText": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-06T17:00",
+    "attemptedAt": "2026-12-06T12:30:02.615Z",
+    "bufferPostId": "6b15554c917a597febbec8b1",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=psk8VhLJIsY"
   },
   {
     "id": "explainer-yt-shell_sort",

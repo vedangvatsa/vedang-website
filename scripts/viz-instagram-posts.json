@@ -5157,12 +5157,19 @@
     "title": "Insertion sort",
     "scheduleDate": "2026-12-04",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-06T12:30:40.965Z",
     "error": null,
     "tags": [],
     "altText": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
-    "text": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps."
+    "text": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
+    "publishedText": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-06T17:00",
+    "attemptedAt": "2026-12-06T12:30:02.607Z",
+    "bufferPostId": "6b15554b8f3fff7d72efc8a7",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.instagram.com/reel/Dgm25PZKHWJ/"
   },
   {
     "id": "explainer-ig-shell_sort",

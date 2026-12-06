@@ -5237,12 +5237,19 @@
     "title": "Insertion sort",
     "scheduleDate": "2026-12-04",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-06T12:31:56.008Z",
     "error": null,
     "tags": [],
     "altText": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
-    "text": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps."
+    "text": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
+    "publishedText": "Insertion sort steps each new number left until it fits. The row ends as 1, 2, 4, 5, 6 in 6 steps.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-06T17:00",
+    "attemptedAt": "2026-12-06T12:30:02.602Z",
+    "bufferPostId": "6b15554b8f3fff7d72efc927",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7716167392585436468"
   },
   {
     "id": "explainer-tt-shell_sort",
