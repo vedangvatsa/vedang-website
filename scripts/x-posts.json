@@ -4856,7 +4856,7 @@
     "topic": "rag",
     "date": "2026-03-30",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Retrieval quality in RAG is determined at the chunking phase. Naive character splitting severs context and corrupts embedding vectors.\n\n8 document chunking & tokenization engines 🧵👇",
@@ -4904,7 +4904,9 @@
       }
     ],
     "scheduleDate": "2026-11-30",
-    "scheduleTime": "09:05"
+    "scheduleTime": "09:05",
+    "postedAt": "2026-12-06T12:35:12.885Z",
+    "tweetId": "6b15567a6f7991d6c546161a"
   },
   {
     "id": "diffusion-video-models-thread",
