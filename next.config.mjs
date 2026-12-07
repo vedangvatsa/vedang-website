@@ -214,6 +214,32 @@ const nextConfig = {
           { key: 'Access-Control-Allow-Origin', value: '*' },
         ],
       },
+      {
+        source: '/blink',
+        headers: [
+          {
+            key: 'Permissions-Policy',
+            value: 'geolocation=(self), microphone=(), camera=(self)',
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: [
+              "default-src 'self'",
+              `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' ${process.env.NODE_ENV === 'development' ? "'unsafe-eval' " : ""}https://cdn.jsdelivr.net https://www.googletagmanager.com https://platform.twitter.com https://cdn.syndication.twimg.com https://app.cal.com https://*.cal.com https://www.clarity.ms https://*.clarity.ms`,
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: blob: https: https://www.clarity.ms https://*.clarity.ms",
+              "media-src 'self' blob:",
+              "font-src 'self' data: https://basemaps.cartocdn.com https://*.cal.com",
+              "frame-src https://www.youtube.com https://platform.twitter.com https://syndication.twitter.com https://app.cal.com https://*.cal.com",
+              "frame-ancestors 'self'",
+              "connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://syndication.twitter.com https://cdn.syndication.twimg.com https://basemaps.cartocdn.com https://*.basemaps.cartocdn.com https://app.cal.com https://*.cal.com https://www.clarity.ms https://*.clarity.ms",
+              "worker-src 'self' blob: https://cdn.jsdelivr.net",
+              "base-uri 'self'",
+              "form-action 'self'",
+            ].join('; '),
+          },
+        ],
+      },
     ];
   },
 };

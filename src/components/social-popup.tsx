@@ -48,7 +48,12 @@ export function SocialPopup() {
   }, []);
 
   useEffect(() => {
-    if (pathname === '/invoice' || pathname?.startsWith('/invoice')) {
+    if (
+      pathname === '/invoice' ||
+      pathname?.startsWith('/invoice') ||
+      pathname === '/blink' ||
+      pathname?.startsWith('/blink')
+    ) {
       return;
     }
 

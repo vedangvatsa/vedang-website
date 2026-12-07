@@ -63,6 +63,7 @@
     "@calcom/embed-react": "^1.5.3",
     "@mdx-js/loader": "^3.0.1",
     "@mdx-js/react": "^3.0.1",
+    "@mediapipe/tasks-vision": "^0.10.14",
     "@microsoft/clarity": "^1.0.2",
     "@next/mdx": "^16.1.6",
     "@opennextjs/cloudflare": "1.19.11",

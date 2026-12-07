@@ -34,6 +34,7 @@ const tools = [
   { title: 'Agentic Readiness Scanner', url: '/scan' },
   { title: 'Web3 & AI Glossary', url: '/glossary' },
   { title: 'NoSlop', url: '/noslop' },
+  { title: 'Blink Reader', url: '/blink' },
 ];
 
 const libraries = [
