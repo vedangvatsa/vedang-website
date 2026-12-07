@@ -81,6 +81,7 @@ export default function SayReader() {
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const micActiveRef = useRef(false);
   const lastTriggerAtRef = useRef(0);
+  const restartTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const SpeechRec =
@@ -100,6 +101,9 @@ export default function SayReader() {
           fetch('/data/blink/tech-pages.json'),
           fetch('/data/blink/glossary-pages.json'),
         ]);
+        if (!techRes.ok || !glossaryRes.ok) {
+          throw new Error('Failed to fetch reading deck');
+        }
         const [techData, glossaryData] = await Promise.all([
           techRes.json(),
           glossaryRes.json(),
@@ -113,13 +117,14 @@ export default function SayReader() {
               id?: string;
               title: string;
               extract: string;
-              image: string;
+              thumbnail?: string;
+              image?: string;
               url: string;
             }) => ({
               id: item.id || item.title,
               title: item.title,
               extract: item.extract,
-              image: item.image,
+              image: item.thumbnail || item.image || '',
               url: item.url,
               sourceLabel: 'Read on Wikipedia',
             })
@@ -129,13 +134,14 @@ export default function SayReader() {
               id?: string;
               title: string;
               extract: string;
-              image: string;
+              thumbnail?: string;
+              image?: string;
               url: string;
             }) => ({
               id: item.id || item.title,
               title: item.title,
               extract: item.extract,
-              image: item.image,
+              image: item.thumbnail || item.image || '',
               url: item.url,
               sourceLabel: 'Open source',
             })
@@ -173,6 +179,10 @@ export default function SayReader() {
     micActiveRef.current = false;
     setMicActive(false);
     setStatusText('');
+    if (restartTimerRef.current) {
+      clearTimeout(restartTimerRef.current);
+      restartTimerRef.current = null;
+    }
     if (recognitionRef.current) {
       try {
         recognitionRef.current.onend = null;
@@ -235,21 +245,32 @@ export default function SayReader() {
     };
 
     recognition.onerror = (event: SpeechRecognitionErrorEventLike) => {
-      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+      if (
+        event.error === 'not-allowed' ||
+        event.error === 'service-not-allowed'
+      ) {
         micActiveRef.current = false;
         setMicActive(false);
         setManualOnly(true);
         setErrorText('Microphone access denied. Use Spacebar or Tap instead.');
+      } else if (event.error === 'audio-capture') {
+        micActiveRef.current = false;
+        setMicActive(false);
+        setManualOnly(true);
+        setErrorText('No microphone found. Use Spacebar or Tap instead.');
       }
     };
 
     recognition.onend = () => {
       if (micActiveRef.current) {
-        try {
-          recognition.start();
-        } catch {
-          // ignore restart race
-        }
+        restartTimerRef.current = setTimeout(() => {
+          if (!micActiveRef.current) return;
+          try {
+            recognition.start();
+          } catch {
+            // ignore restart race
+          }
+        }, 150);
       }
     };
 
@@ -337,8 +358,12 @@ export default function SayReader() {
           >
             <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl">
               <img
+                key={card.id}
                 src={card.image}
                 alt={card.title}
+                referrerPolicy="no-referrer"
+                loading="eager"
+                decoding="async"
                 className="max-h-full max-w-full object-contain"
               />
             </div>
