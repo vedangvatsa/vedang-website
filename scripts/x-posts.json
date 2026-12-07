@@ -4913,7 +4913,7 @@
     "topic": "generative-media",
     "date": "2026-03-31",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Generative video has transitioned to open-weights. Diffusion transformers (DiTs) with 3D spatial-temporal VAEs run on consumer workstations.\n\n8 open video generation models & stacks 🧵👇",
@@ -4960,7 +4960,9 @@
       }
     ],
     "scheduleDate": "2026-11-30",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-07T01:30:59.229Z",
+    "tweetId": "6b160c4c16d4a81b5a0c666c"
   },
   {
     "id": "autonomous-coding-sandboxes-thread",
