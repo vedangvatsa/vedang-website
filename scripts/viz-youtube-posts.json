@@ -5308,12 +5308,19 @@
     "title": "Merge sort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-07T14:04:40.771Z",
     "error": null,
     "tags": [],
     "altText": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
-    "description": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6."
+    "description": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
+    "publishedText": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-07T17:00",
+    "attemptedAt": "2026-12-07T14:04:32.397Z",
+    "bufferPostId": "6b16bcf0838a4f4c916d5973",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=oYG7QhC24mA"
   },
   {
     "id": "explainer-yt-quicksort",

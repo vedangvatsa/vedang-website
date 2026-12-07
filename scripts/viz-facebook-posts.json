@@ -5047,12 +5047,18 @@
     "title": "Merge sort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-07T14:08:52.872Z",
     "error": null,
     "tags": [],
     "altText": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
-    "text": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6."
+    "text": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
+    "state": "sent",
+    "attemptedAt": "2026-12-07T14:08:32.952Z",
+    "attemptedSlot": "2026-12-07T17:00",
+    "publishedText": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
+    "platformPostId": "1594968955686880",
+    "postUrl": "https://www.facebook.com/watch/?v=1594968955686880"
   },
   {
     "id": "explainer-fb-quicksort",

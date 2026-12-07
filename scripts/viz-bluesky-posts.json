@@ -5018,12 +5018,18 @@
     "title": "Merge sort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-07T14:08:32.948Z",
     "error": null,
     "tags": [],
     "altText": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
-    "text": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6."
+    "text": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
+    "state": "sent",
+    "attemptedAt": "2026-12-07T14:08:23.372Z",
+    "attemptedSlot": "2026-12-07T17:00",
+    "publishedText": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
+    "platformPostId": "at://did:plc:x3llxr24tbj72fy3nish3xrh/app.bsky.feed.post/3n43j3gkptj2j",
+    "postUrl": "https://bsky.app/profile/did:plc:x3llxr24tbj72fy3nish3xrh/post/3n43j3gkptj2j"
   },
   {
     "id": "explainer-bsky-quicksort",

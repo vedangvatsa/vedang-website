@@ -4741,10 +4741,16 @@
     "scheduleTime": "01:00",
     "posted": false,
     "postedAt": null,
-    "error": null,
+    "error": "Buffer status error; inspect post 6b16bcf13eda5ce761139467",
     "tags": [],
     "altText": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
-    "text": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6."
+    "text": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
+    "publishedText": "Merge sort sorts the pairs, then writes them into one row. The row ends as 1, 3, 4, 6.",
+    "state": "failed",
+    "attemptedSlot": "2026-12-07T17:00",
+    "attemptedAt": "2026-12-07T14:04:32.402Z",
+    "bufferPostId": "6b16bcf13eda5ce761139467",
+    "bufferStatus": "error"
   },
   {
     "id": "explainer-x-quicksort",
