@@ -5181,12 +5181,19 @@
     "title": "Shell sort",
     "scheduleDate": "2026-12-04",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-07T01:29:47.023Z",
     "error": null,
     "tags": [],
     "altText": "Shell sort compares every second number, then finishes with ordinary insertion. The row ends as 1, 2, 3, 4, 5.",
-    "text": "Shell sort compares every second number, then finishes with ordinary insertion. The row ends as 1, 2, 3, 4, 5."
+    "text": "Shell sort compares every second number, then finishes with ordinary insertion. The row ends as 1, 2, 3, 4, 5.",
+    "publishedText": "Shell sort compares every second number, then finishes with ordinary insertion. The row ends as 1, 2, 3, 4, 5.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-07T01:00",
+    "attemptedAt": "2026-12-07T01:28:47.986Z",
+    "bufferPostId": "6b160bd0ae5ec0475a86598a",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.instagram.com/reel/DgoQAv1hRNN/"
   },
   {
     "id": "explainer-ig-merge_sort",
