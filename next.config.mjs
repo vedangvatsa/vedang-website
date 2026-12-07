@@ -240,6 +240,15 @@ const nextConfig = {
           },
         ],
       },
+      {
+        source: '/say',
+        headers: [
+          {
+            key: 'Permissions-Policy',
+            value: 'geolocation=(self), microphone=(self), camera=()',
+          },
+        ],
+      },
     ];
   },
 };

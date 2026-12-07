@@ -52,7 +52,9 @@ export function SocialPopup() {
       pathname === '/invoice' ||
       pathname?.startsWith('/invoice') ||
       pathname === '/blink' ||
-      pathname?.startsWith('/blink')
+      pathname?.startsWith('/blink') ||
+      pathname === '/say' ||
+      pathname?.startsWith('/say')
     ) {
       return;
     }

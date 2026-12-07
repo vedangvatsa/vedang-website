@@ -511,6 +511,18 @@ export function BlinkReader() {
                   Use Spacebar / Tap
                 </Button>
               </div>
+
+              <p className="text-xs text-muted-foreground">
+                inspired by{' '}
+                <a
+                  href="https://blinkipedia.pankajtanwar.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 hover:text-foreground transition-colors"
+                >
+                  blinkipedia
+                </a>
+              </p>
             </div>
           </div>
         ) : (
