@@ -4969,7 +4969,7 @@
     "topic": "ai-agents",
     "date": "2026-04-01",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Coding agents require arbitrary bash and Python execution. Running untrusted code on production servers demands hardened isolation.\n\n8 secure sandbox environments for agents 🧵👇",
@@ -5016,7 +5016,9 @@
       }
     ],
     "scheduleDate": "2026-12-01",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-07T14:10:41.028Z",
+    "tweetId": "6b16be5fd0861ec56402f06b"
   },
   {
     "id": "smart-contract-formal-verification-thread",
