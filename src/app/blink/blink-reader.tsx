@@ -575,7 +575,7 @@ export function BlinkReader() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
                         >
-                          Read on Wikipedia
+                          Read more
                           <ExternalLink className="h-3 w-3" />
                         </a>
                       ) : (
@@ -583,7 +583,7 @@ export function BlinkReader() {
                           href={currentCard.url}
                           className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-4"
                         >
-                          Read on veda.ng
+                          Read more
                           <ExternalLink className="h-3 w-3" />
                         </Link>
                       )}

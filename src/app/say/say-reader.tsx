@@ -126,7 +126,7 @@ export default function SayReader() {
               extract: item.extract,
               image: item.thumbnail || item.image || '',
               url: item.url,
-              sourceLabel: 'Read on Wikipedia',
+              sourceLabel: 'Read more',
             })
           ),
           ...(Array.isArray(glossaryData) ? glossaryData : []).map(
@@ -143,7 +143,7 @@ export default function SayReader() {
               extract: item.extract,
               image: item.thumbnail || item.image || '',
               url: item.url,
-              sourceLabel: 'Open source',
+              sourceLabel: 'Read more',
             })
           ),
         ].filter((c) => c.title && c.extract && c.image);
@@ -351,10 +351,10 @@ export default function SayReader() {
           {errorText || 'Loading…'}
         </div>
       ) : (
-        <div className="flex flex-1 flex-col items-center justify-center px-4 py-4 sm:px-8">
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-4 py-4 sm:px-8">
           <div
             onClick={goNext}
-            className="flex h-full max-h-[820px] w-full max-w-2xl cursor-pointer flex-col justify-between gap-4 py-2"
+            className="flex min-h-0 h-full max-h-[820px] w-full max-w-2xl cursor-pointer flex-col justify-between gap-4 py-2"
           >
             <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl">
               <img
