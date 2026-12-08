@@ -38,6 +38,7 @@ interface SpeechRecognitionLike extends EventTarget {
   continuous: boolean;
   interimResults: boolean;
   lang: string;
+  onstart: (() => void) | null;
   onresult: ((event: SpeechRecognitionEventLike) => void) | null;
   onerror: ((event: SpeechRecognitionErrorEventLike) => void) | null;
   onend: (() => void) | null;
@@ -55,7 +56,7 @@ declare global {
   }
 }
 
-const NEXT_WORDS = new Set(['ok', 'okay', 'next', 'skip', 'go', 'forward']);
+const NEXT_WORDS = new Set(['ok', 'okay', 'next', 'skip', 'forward']);
 const BACK_WORDS = new Set(['back', 'previous', 'prev']);
 const TRIGGER_COOLDOWN_MS = 700;
 
@@ -77,11 +78,17 @@ export default function SayReader() {
   const [statusText, setStatusText] = useState<string>('');
   const [errorText, setErrorText] = useState<string>('');
   const [speechSupported, setSpeechSupported] = useState(true);
+  const [failedImgs, setFailedImgs] = useState<Record<string, boolean>>({});
 
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const micActiveRef = useRef(false);
+  const startedRef = useRef(false);
   const lastTriggerAtRef = useRef(0);
   const restartTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const restartDelayRef = useRef(150);
+  const triggeredCountRef = useRef<Record<number, number>>({});
+  const finalizedIndicesRef = useRef<Set<number>>(new Set());
+  const cardsLengthRef = useRef(0);
 
   useEffect(() => {
     const SpeechRec =
@@ -165,20 +172,33 @@ export default function SayReader() {
     };
   }, []);
 
-  const goNext = useCallback(() => {
-    setIndex((prev) => (cards.length ? (prev + 1) % cards.length : 0));
+  useEffect(() => {
+    cardsLengthRef.current = cards.length;
   }, [cards.length]);
 
+  useEffect(() => {
+    startedRef.current = micActive || manualOnly;
+  }, [micActive, manualOnly]);
+
+  const goNext = useCallback(() => {
+    const len = cardsLengthRef.current;
+    if (!len) return;
+    setIndex((prev) => (prev + 1) % len);
+  }, []);
+
   const goPrev = useCallback(() => {
-    setIndex((prev) =>
-      cards.length ? (prev - 1 + cards.length) % cards.length : 0
-    );
-  }, [cards.length]);
+    const len = cardsLengthRef.current;
+    if (!len) return;
+    setIndex((prev) => (prev - 1 + len) % len);
+  }, []);
 
   const stopMic = useCallback(() => {
     micActiveRef.current = false;
     setMicActive(false);
     setStatusText('');
+    triggeredCountRef.current = {};
+    finalizedIndicesRef.current.clear();
+    restartDelayRef.current = 150;
     if (restartTimerRef.current) {
       clearTimeout(restartTimerRef.current);
       restartTimerRef.current = null;
@@ -204,6 +224,7 @@ export default function SayReader() {
       return;
     }
 
+    stopMic();
     setErrorText('');
     setManualOnly(false);
     micActiveRef.current = true;
@@ -215,31 +236,54 @@ export default function SayReader() {
     recognition.interimResults = true;
     recognition.lang = 'en-US';
 
+    recognition.onstart = () => {
+      triggeredCountRef.current = {};
+      finalizedIndicesRef.current.clear();
+      restartDelayRef.current = 150;
+    };
+
     recognition.onresult = (event: SpeechRecognitionEventLike) => {
+      restartDelayRef.current = 150;
       const now = Date.now();
-      if (now - lastTriggerAtRef.current < TRIGGER_COOLDOWN_MS) return;
 
       for (let i = event.resultIndex; i < event.results.length; i++) {
-        const transcript = event.results[i][0]?.transcript?.toLowerCase() || '';
+        if (finalizedIndicesRef.current.has(i)) continue;
+
+        const result = event.results[i];
+        const transcript = result[0]?.transcript?.toLowerCase() || '';
         const words = transcript
+          .replace(/[.']/g, '')
           .replace(/[^a-z\s]/g, ' ')
           .split(/\s+/)
           .filter(Boolean);
 
-        const matchedNext = words.find((w) => NEXT_WORDS.has(w));
-        if (matchedNext) {
-          lastTriggerAtRef.current = now;
-          setStatusText(`Heard "${matchedNext}"`);
-          goNext();
-          return;
+        const commands = words.filter(
+          (w) => NEXT_WORDS.has(w) || BACK_WORDS.has(w)
+        );
+        const alreadyTriggered = triggeredCountRef.current[i] ?? 0;
+
+        if (commands.length < alreadyTriggered && now - lastTriggerAtRef.current > 1200) {
+          triggeredCountRef.current[i] = commands.length;
         }
 
-        const matchedBack = words.find((w) => BACK_WORDS.has(w));
-        if (matchedBack) {
+        const currentTriggered = triggeredCountRef.current[i] ?? 0;
+        for (let cIdx = currentTriggered; cIdx < commands.length; cIdx++) {
+          const word = commands[cIdx];
+          triggeredCountRef.current[i] = cIdx + 1;
+
+          if (now - lastTriggerAtRef.current < TRIGGER_COOLDOWN_MS) continue;
+
           lastTriggerAtRef.current = now;
-          setStatusText(`Heard "${matchedBack}"`);
-          goPrev();
-          return;
+          setStatusText(`Heard "${word}"`);
+          if (NEXT_WORDS.has(word)) {
+            goNext();
+          } else {
+            goPrev();
+          }
+        }
+
+        if (result.isFinal) {
+          finalizedIndicesRef.current.add(i);
         }
       }
     };
@@ -258,6 +302,9 @@ export default function SayReader() {
         setMicActive(false);
         setManualOnly(true);
         setErrorText('No microphone found. Use Spacebar or Tap instead.');
+      } else if (event.error === 'network') {
+        restartDelayRef.current = 1200;
+        setStatusText('Voice service unavailable · retrying');
       }
     };
 
@@ -270,7 +317,7 @@ export default function SayReader() {
           } catch {
             // ignore restart race
           }
-        }, 150);
+        }, restartDelayRef.current);
       }
     };
 
@@ -291,9 +338,12 @@ export default function SayReader() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (!startedRef.current) return;
       if (
         e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLButtonElement ||
+        e.target instanceof HTMLAnchorElement
       ) {
         return;
       }
@@ -357,15 +407,20 @@ export default function SayReader() {
             className="flex min-h-0 h-full max-h-[820px] w-full max-w-2xl cursor-pointer flex-col justify-between gap-4 py-2"
           >
             <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl">
-              <img
-                key={card.id}
-                src={card.image}
-                alt={card.title}
-                referrerPolicy="no-referrer"
-                loading="eager"
-                decoding="async"
-                className="max-h-full max-w-full object-contain"
-              />
+              {!failedImgs[card.id] ? (
+                <img
+                  key={card.id}
+                  src={card.image}
+                  alt={card.title}
+                  referrerPolicy="no-referrer"
+                  loading="eager"
+                  decoding="async"
+                  onError={() =>
+                    setFailedImgs((prev) => ({ ...prev, [card.id]: true }))
+                  }
+                  className="max-h-full max-w-full object-contain"
+                />
+              ) : null}
             </div>
 
             <div className="space-y-2.5">
