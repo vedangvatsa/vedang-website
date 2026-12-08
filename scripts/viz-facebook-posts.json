@@ -5093,12 +5093,18 @@
     "title": "Heap sort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-08T22:44:27.650Z",
     "error": null,
     "tags": [],
     "altText": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8.",
-    "text": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8."
+    "text": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8.",
+    "state": "sent",
+    "attemptedAt": "2026-12-08T22:44:06.270Z",
+    "attemptedSlot": "2026-12-09T01:00",
+    "publishedText": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8.",
+    "platformPostId": "2888800364853807",
+    "postUrl": "https://www.facebook.com/watch/?v=2888800364853807"
   },
   {
     "id": "explainer-fb-counting_sort",

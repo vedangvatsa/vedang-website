@@ -5356,12 +5356,19 @@
     "title": "Heap sort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-08T22:38:16.605Z",
     "error": null,
     "tags": [],
     "altText": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8.",
-    "description": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8."
+    "description": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8.",
+    "publishedText": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-09T01:00",
+    "attemptedAt": "2026-12-08T22:38:14.642Z",
+    "bufferPostId": "6b1886d70ab8b19f261d4ca6",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=w3x_QWkRYQo"
   },
   {
     "id": "explainer-yt-counting_sort",

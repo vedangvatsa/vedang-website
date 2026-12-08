@@ -5333,12 +5333,19 @@
     "title": "Heap sort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-08T22:38:57.608Z",
     "error": null,
     "tags": [],
     "altText": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8.",
-    "text": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8."
+    "text": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8.",
+    "publishedText": "Heap sort takes the largest number off the top and locks it from the right. The row ends as 1, 2, 5, 6, 8.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-09T01:00",
+    "attemptedAt": "2026-12-08T22:38:14.646Z",
+    "bufferPostId": "6b1886d76176b6b86417d173",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7717065994094546228"
   },
   {
     "id": "explainer-tt-counting_sort",
