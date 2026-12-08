@@ -4744,7 +4744,7 @@
     "topic": "edge-ai",
     "date": "2026-03-28",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Client-side AI protects user privacy and eliminates cloud GPU costs. Modern WebAssembly runtimes bring models directly into browsers.\n\n8 WebAssembly AI runtimes for edge & browser 🧵👇",
@@ -4793,7 +4793,8 @@
     ],
     "scheduleDate": "2026-11-29",
     "scheduleTime": "17:05",
-    "error": "Pre-flight failed: Broken URL(s): https://github.com/microsoft/onnxruntime (HTTP 404)"
+    "postedAt": "2026-12-08T06:35:31.854Z",
+    "tweetId": "6b17a52da28b87b0a4204d51"
   },
   {
     "id": "stablecoin-payment-rails-thread",
