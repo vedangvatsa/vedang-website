@@ -97,6 +97,9 @@ export function Header() {
                 <DropdownMenuItem asChild>
                   <Link href="/blink">Blink Reader</Link>
                 </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/say">Voice Reader</Link>
+                </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                   <Link href="/health">Health Protocols</Link>
@@ -161,6 +164,7 @@ export function Header() {
                   <MobileNavLink href="/swarm-prediction" onClose={closeMobile}>Swarm Prediction</MobileNavLink>
                   <MobileNavLink href="/noslop" onClose={closeMobile}>NoSlop</MobileNavLink>
                   <MobileNavLink href="/blink" onClose={closeMobile}>Blink Reader</MobileNavLink>
+                  <MobileNavLink href="/say" onClose={closeMobile}>Voice Reader</MobileNavLink>
                 </MobileNavSection>
 
                 <MobileNavSection title="Libraries">

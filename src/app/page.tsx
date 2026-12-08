@@ -35,6 +35,7 @@ const tools = [
   { title: 'Web3 & AI Glossary', url: '/glossary' },
   { title: 'NoSlop', url: '/noslop' },
   { title: 'Blink Reader', url: '/blink' },
+  { title: 'Voice Reader', url: '/say' },
 ];
 
 const libraries = [

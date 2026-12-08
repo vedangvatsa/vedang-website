@@ -119,27 +119,22 @@ export function BlinkReader() {
     if (!landmarkerPromiseRef.current) {
       landmarkerPromiseRef.current = (async () => {
         const { FaceLandmarker, FilesetResolver } = await import('@mediapipe/tasks-vision');
-        const files = await FilesetResolver.forVisionTasks(
-          'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm',
-        );
+        const wasmUrl = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
+        const modelAssetPath =
+          'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+
         try {
+          const files = await FilesetResolver.forVisionTasks(wasmUrl);
           return await FaceLandmarker.createFromOptions(files, {
-            baseOptions: {
-              modelAssetPath:
-                'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
-              delegate: 'GPU',
-            },
+            baseOptions: { modelAssetPath, delegate: 'GPU' },
             runningMode: 'VIDEO',
             outputFaceBlendshapes: true,
             numFaces: 1,
           });
         } catch {
-          return await FaceLandmarker.createFromOptions(files, {
-            baseOptions: {
-              modelAssetPath:
-                'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
-              delegate: 'CPU',
-            },
+          const cpuFiles = await FilesetResolver.forVisionTasks(wasmUrl);
+          return await FaceLandmarker.createFromOptions(cpuFiles, {
+            baseOptions: { modelAssetPath, delegate: 'CPU' },
             runningMode: 'VIDEO',
             outputFaceBlendshapes: true,
             numFaces: 1,
@@ -401,25 +396,67 @@ export function BlinkReader() {
     if (startingCamRef.current || camStatus === 'active') return;
     if (!navigator.mediaDevices?.getUserMedia) {
       setCamStatus('off');
-      setCamNote('Camera unavailable in this browser. Spacebar still flips cards.');
+      setCamNote('Camera unavailable in this browser. Spacebar or tap still flips cards.');
       return;
     }
     startingCamRef.current = true;
     setCamStatus('loading');
     setCamNote(null);
 
+    let stream: MediaStream | null = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
-      });
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'user' }, width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false,
+        });
+      } catch (firstErr) {
+        const errName = firstErr instanceof Error ? firstErr.name : '';
+        if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+          throw firstErr;
+        }
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      }
+    } catch (camErr) {
+      const errName = camErr instanceof Error ? camErr.name : '';
+      setCamStatus('off');
+      setCamNote(
+        errName === 'NotAllowedError' || errName === 'PermissionDeniedError'
+          ? 'Camera permission was blocked. Allow camera in browser settings or tap to read.'
+          : `Could not access camera (${errName || 'error'}). Tap or press Space to read.`,
+      );
+      startingCamRef.current = false;
+      return;
+    }
+
+    try {
       if (!isMountedRef.current) {
         stream.getTracks().forEach((t) => t.stop());
         return;
       }
       streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
+      const video = videoRef.current;
+      if (video) {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('muted', '');
+        video.srcObject = stream;
+        await new Promise<void>((resolve) => {
+          if (video.readyState >= 1) {
+            resolve();
+            return;
+          }
+          const onMeta = () => resolve();
+          video.addEventListener('loadedmetadata', onMeta, { once: true });
+          window.setTimeout(resolve, 1000);
+        });
+        try {
+          await video.play();
+        } catch {
+          // WebKit autoPlay or gesture timing may reject play() even while live stream attaches cleanly
+        }
       }
 
       const landmarker = await getLandmarker();
@@ -433,10 +470,13 @@ export function BlinkReader() {
       setCamStatus('active');
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       rafRef.current = requestAnimationFrame(watchLoop);
-    } catch {
+    } catch (modelErr) {
+      stream.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
       landmarkerPromiseRef.current = null;
       setCamStatus('off');
-      setCamNote('Camera permission was blocked or unavailable. Press Space to change cards.');
+      const msg = modelErr instanceof Error ? modelErr.message : 'failed to start';
+      setCamNote(`Eye tracking failed to start (${msg}). Tap or press Space to read.`);
     } finally {
       startingCamRef.current = false;
     }
@@ -563,7 +603,7 @@ export function BlinkReader() {
                       {currentCard.title}
                     </h1>
 
-                    <p className="text-[clamp(0.9375rem,0.875rem+0.25vw,1.0625rem)] leading-relaxed text-muted-foreground line-clamp-[7] sm:line-clamp-[8]">
+                    <p className="text-[clamp(0.875rem,0.82rem+0.25vw,1.0625rem)] leading-relaxed text-muted-foreground">
                       {currentCard.extract}
                     </p>
 
@@ -750,7 +790,11 @@ export function BlinkReader() {
         muted
         autoPlay
         className={`fixed top-16 right-3 w-20 sm:w-24 lg:top-auto lg:right-auto lg:left-4 lg:bottom-4 lg:w-28 aspect-[4/3] rounded-md border border-border bg-black object-cover -scale-x-100 shadow-sm pointer-events-none z-20 transition-opacity ${
-          camStatus === 'active' && showCam ? 'opacity-90' : 'opacity-0 pointer-events-none'
+          camStatus === 'active'
+            ? showCam
+              ? 'opacity-90'
+              : 'opacity-[0.01]'
+            : 'opacity-0 pointer-events-none'
         }`}
       />
 

@@ -423,11 +423,11 @@ export default function SayReader() {
               ) : null}
             </div>
 
-            <div className="space-y-2.5">
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            <div className="shrink-0 space-y-2">
+              <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-3xl">
                 {card.title}
               </h1>
-              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="text-[15px] leading-relaxed text-muted-foreground sm:text-lg">
                 {card.extract}
               </p>
             </div>

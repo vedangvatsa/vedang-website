@@ -275,8 +275,20 @@ function trimToViewportCopy(raw: string, maxChars = 340): string {
   if (lastSentenceEnd >= 120) return slice.slice(0, lastSentenceEnd + 1).trim();
   const lastPeriod = slice.lastIndexOf('.');
   if (lastPeriod >= 140) return slice.slice(0, lastPeriod + 1).trim();
-  const lastSpace = slice.lastIndexOf(' ');
-  return (lastSpace > 100 ? slice.slice(0, lastSpace) : slice).trim() + '...';
+
+  // First sentence exceeds maxChars: extend forward to finish the sentence cleanly instead of cutting mid-sentence
+  const rest = clean.slice(maxChars, 560);
+  const nextEndMatches = [rest.indexOf('. '), rest.indexOf('! '), rest.indexOf('? ')]
+    .filter((idx) => idx !== -1);
+  if (nextEndMatches.length > 0) {
+    const endIdx = maxChars + Math.min(...nextEndMatches) + 1;
+    return clean.slice(0, endIdx).trim();
+  }
+  const restPeriod = rest.indexOf('.');
+  if (restPeriod !== -1) {
+    return clean.slice(0, maxChars + restPeriod + 1).trim();
+  }
+  return clean.length <= 560 ? clean : clean.slice(0, 560).trim() + '.';
 }
 
 interface MwPage {
