@@ -16,14 +16,16 @@ export interface BlinkCard {
   source: 'wiki' | 'glossary';
 }
 
-const BLINK_CLOSE = 0.35;
-const BLINK_OPEN = 0.25;
-const WINK_STRONG = 0.6;
-const WINK_WEAK = 0.25;
-const WINK_HOLD = 4;
+const BLINK_CLOSE_MIN = 0.28;
+const BLINK_CLOSE_DELTA = 0.16;
+const BLINK_OPEN_DELTA = 0.08;
+const BLINK_SYMMETRY_MAX_DIFF = 0.28;
+const WINK_STRONG = 0.52;
+const WINK_WEAK_DELTA = 0.14;
+const WINK_HOLD = 3;
 const REFRACTORY_MS = 400;
-const FACE_TOO_FAR_MIN_HEIGHT = 0.22; // normalized [0..1] face height threshold (~105px at 480p)
-const FACE_RECOVER_HEIGHT = 0.25; // hysteresis to avoid flickering at boundary
+const FACE_TOO_FAR_MIN_HEIGHT = 0.22; // landscape normalized [0..1] face height threshold
+const FACE_TOO_FAR_PORTRAIT_HEIGHT = 0.16; // portrait phones are taller than wide
 const FAR_FRAMES_THRESHOLD = 12;
 const MISSING_FRAMES_THRESHOLD = 25;
 
@@ -97,8 +99,10 @@ export function BlinkReader() {
   const rafRef = useRef<number | null>(null);
   const startingCamRef = useRef(false);
   const eyesClosedRef = useRef(false);
+  const blinkBaselineRef = useRef(0.12);
   const lastActionRef = useRef(0);
   const lastFrameTimeRef = useRef(-1);
+  const lastDetectTsRef = useRef(0);
   const winkFramesRef = useRef(0);
   const farFramesRef = useRef(0);
   const missingFramesRef = useRef(0);
@@ -283,17 +287,24 @@ export function BlinkReader() {
     const cam = videoRef.current;
     const landmarker = landmarkerRef.current;
 
+    if (cam && cam.paused && streamRef.current) {
+      void cam.play().catch(() => {});
+    }
+
     if (
       cam &&
       landmarker &&
       !document.hidden &&
+      cam.readyState >= 2 &&
       cam.currentTime !== lastFrameTimeRef.current &&
       cam.videoWidth > 0
     ) {
       lastFrameTimeRef.current = cam.currentTime;
       const now = performance.now();
+      const ts = Math.max(lastDetectTsRef.current + 1, Math.floor(now));
+      lastDetectTsRef.current = ts;
       try {
-        const result = landmarker.detectForVideo(cam, now);
+        const result = landmarker.detectForVideo(cam, ts);
         const shapes = result?.faceBlendshapes?.[0]?.categories;
         const landmarks = result?.faceLandmarks?.[0];
 
@@ -301,6 +312,9 @@ export function BlinkReader() {
           missingFramesRef.current = 0;
 
           let faceHeight = 1;
+          const isPortraitCam = cam.videoHeight > cam.videoWidth;
+          const minFaceHeight = isPortraitCam ? FACE_TOO_FAR_PORTRAIT_HEIGHT : FACE_TOO_FAR_MIN_HEIGHT;
+          const recoverFaceHeight = minFaceHeight + 0.03;
           if (landmarks && landmarks.length > 0) {
             let minY = 1;
             let maxY = 0;
@@ -310,13 +324,13 @@ export function BlinkReader() {
             }
             faceHeight = maxY - minY;
 
-            if (faceHeight < FACE_TOO_FAR_MIN_HEIGHT) {
+            if (faceHeight < minFaceHeight) {
               farFramesRef.current += 1;
               if (farFramesRef.current >= FAR_FRAMES_THRESHOLD && distanceIssueRef.current !== 'too-far') {
                 distanceIssueRef.current = 'too-far';
                 setDistanceIssue('too-far');
               }
-            } else if (faceHeight >= FACE_RECOVER_HEIGHT) {
+            } else if (faceHeight >= recoverFaceHeight) {
               farFramesRef.current = 0;
               if (distanceIssueRef.current !== 'none') {
                 distanceIssueRef.current = 'none';
@@ -335,10 +349,21 @@ export function BlinkReader() {
             if (c.categoryName === 'eyeBlinkRight') right = c.score;
           }
 
-          if (!eyesClosedRef.current && Math.min(left, right) > BLINK_CLOSE) {
-            eyesClosedRef.current = true;
-            winkFramesRef.current = 0;
-          } else if (eyesClosedRef.current && Math.max(left, right) < BLINK_OPEN) {
+          const avgBlink = (left + right) / 2;
+          const baseline = blinkBaselineRef.current;
+          const closeThresh = Math.min(0.62, Math.max(BLINK_CLOSE_MIN, baseline + BLINK_CLOSE_DELTA));
+          const openThresh = Math.min(0.48, baseline + BLINK_OPEN_DELTA);
+
+          if (!eyesClosedRef.current) {
+            if (avgBlink > closeThresh && Math.abs(left - right) < BLINK_SYMMETRY_MAX_DIFF) {
+              eyesClosedRef.current = true;
+              winkFramesRef.current = 0;
+            } else if (avgBlink < baseline + BLINK_OPEN_DELTA) {
+              // Adapt open-eye baseline so downward phone gaze doesn't mask blinks
+              const nextBase = baseline * 0.9 + avgBlink * 0.1;
+              blinkBaselineRef.current = Math.min(0.35, Math.max(0.04, nextBase));
+            }
+          } else if (avgBlink < openThresh) {
             eyesClosedRef.current = false;
             if (now - lastActionRef.current > REFRACTORY_MS) {
               lastActionRef.current = now;
@@ -347,7 +372,8 @@ export function BlinkReader() {
           }
 
           if (!eyesClosedRef.current) {
-            if (left > WINK_STRONG && right < WINK_WEAK) {
+            const winkWeakThresh = Math.min(0.32, blinkBaselineRef.current + WINK_WEAK_DELTA);
+            if (left > WINK_STRONG && right < winkWeakThresh) {
               winkFramesRef.current += 1;
               if (winkFramesRef.current === WINK_HOLD && now - lastActionRef.current > REFRACTORY_MS) {
                 lastActionRef.current = now;
@@ -367,7 +393,7 @@ export function BlinkReader() {
                   ? 'TOO FAR'
                   : 'open';
             setDebugText(
-              `L ${left.toFixed(2)}  R ${right.toFixed(2)}  size ${faceHeight.toFixed(2)}  ${state}`,
+              `L ${left.toFixed(2)}  R ${right.toFixed(2)}  base ${blinkBaselineRef.current.toFixed(2)}  ${state}`,
             );
           }
         } else {
@@ -779,7 +805,16 @@ export function BlinkReader() {
           </div>
           <p>Blink both eyes, press Space, or tap the card to advance.</p>
           <p>Wink your left eye briefly or press Prev to go back.</p>
-          <p>Press D for live eye-score debug. Video never leaves your browser.</p>
+          <div className="flex items-center justify-between pt-0.5">
+            <span>Video stays in your browser.</span>
+            <button
+              type="button"
+              onClick={() => setShowDebug((v) => !v)}
+              className="underline underline-offset-2 hover:text-foreground"
+            >
+              {showDebug ? 'hide debug' : 'debug'}
+            </button>
+          </div>
         </div>
       )}
 
