@@ -5229,12 +5229,19 @@
     "title": "Quicksort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-08T06:35:00.368Z",
     "error": null,
     "tags": [],
     "altText": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
-    "text": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6."
+    "text": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
+    "publishedText": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-08T09:00",
+    "attemptedAt": "2026-12-08T06:34:01.045Z",
+    "bufferPostId": "6b17a4d9a28b87b0a4202433",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.instagram.com/reel/DgrXvHhxkoC/"
   },
   {
     "id": "explainer-ig-heap_sort",

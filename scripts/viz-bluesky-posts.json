@@ -5041,12 +5041,18 @@
     "title": "Quicksort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-08T06:35:20.745Z",
     "error": null,
     "tags": [],
     "altText": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
-    "text": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6."
+    "text": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
+    "state": "sent",
+    "attemptedAt": "2026-12-08T06:35:08.962Z",
+    "attemptedSlot": "2026-12-08T09:00",
+    "publishedText": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
+    "platformPostId": "at://did:plc:x3llxr24tbj72fy3nish3xrh/app.bsky.feed.post/3n45a7xiivp2l",
+    "postUrl": "https://bsky.app/profile/did:plc:x3llxr24tbj72fy3nish3xrh/post/3n45a7xiivp2l"
   },
   {
     "id": "explainer-bsky-heap_sort",

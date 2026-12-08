@@ -5332,12 +5332,19 @@
     "title": "Quicksort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-08T06:34:02.684Z",
     "error": null,
     "tags": [],
     "altText": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
-    "description": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6."
+    "description": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
+    "publishedText": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-08T09:00",
+    "attemptedAt": "2026-12-08T06:34:01.040Z",
+    "bufferPostId": "6b17a4d97206e7ff620f1448",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=YF_icdZptqo"
   },
   {
     "id": "explainer-yt-heap_sort",

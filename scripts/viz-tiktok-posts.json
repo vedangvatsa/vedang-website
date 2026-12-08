@@ -5309,12 +5309,19 @@
     "title": "Quicksort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-08T06:34:43.890Z",
     "error": null,
     "tags": [],
     "altText": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
-    "text": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6."
+    "text": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
+    "publishedText": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-08T09:00",
+    "attemptedAt": "2026-12-08T06:34:01.049Z",
+    "bufferPostId": "6b17a4d9ee2d0d48821a2a3d",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7716817715209538824"
   },
   {
     "id": "explainer-tt-heap_sort",

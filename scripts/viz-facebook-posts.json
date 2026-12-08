@@ -5070,12 +5070,18 @@
     "title": "Quicksort",
     "scheduleDate": "2026-12-05",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-08T06:35:44.447Z",
     "error": null,
     "tags": [],
     "altText": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
-    "text": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6."
+    "text": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
+    "state": "sent",
+    "attemptedAt": "2026-12-08T06:35:20.750Z",
+    "attemptedSlot": "2026-12-08T09:00",
+    "publishedText": "Quicksort moves smaller numbers left of the pivot, then sorts each side. The row ends as 1, 2, 4, 5, 6.",
+    "platformPostId": "1690321999480772",
+    "postUrl": "https://www.facebook.com/watch/?v=1690321999480772"
   },
   {
     "id": "explainer-fb-heap_sort",
