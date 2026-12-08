@@ -5026,7 +5026,7 @@
     "topic": "web3",
     "date": "2026-04-02",
     "category": "Web3",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Unit tests check expected paths, but formal verification mathematically proves that bugs cannot exist under any sequence of transactions.\n\n8 smart contract formal verification tools 🧵👇",
@@ -5073,7 +5073,9 @@
       }
     ],
     "scheduleDate": "2026-12-01",
-    "scheduleTime": "09:05"
+    "scheduleTime": "09:05",
+    "postedAt": "2026-12-08T22:39:03.215Z",
+    "tweetId": "6b1886ff0ab8b19f261d6eb1"
   },
   {
     "id": "semantic-cache-engines-thread",
