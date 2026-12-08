@@ -37,6 +37,21 @@ export interface LayerScore {
   checks: CheckResult[];
 }
 
+export interface BotPolicyEntry {
+  bot: string;
+  company: string;
+  purpose: 'search' | 'assistant' | 'training';
+  policy: 'allowed' | 'blocked' | 'unspecified';
+}
+
+export interface ScanTelemetry {
+  ttfbMs: number;
+  htmlSizeKb: number;
+  compression: string | null;
+  cacheControl: string | null;
+  httpStatus: number | null;
+}
+
 export interface ScanResult {
   url: string;
   domain: string;
@@ -45,6 +60,8 @@ export interface ScanResult {
   score: number; // 0 - 100
   grade: 'A+' | 'A' | 'B' | 'C' | 'D' | 'F';
   summary: string;
+  telemetry?: ScanTelemetry;
+  botPolicy?: BotPolicyEntry[];
   categoryScores: {
     seo: number;
     aeo: number;

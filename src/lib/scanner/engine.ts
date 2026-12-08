@@ -1,6 +1,75 @@
-import { CheckResult, ScanResult } from './types';
+import { BotPolicyEntry, CheckResult, ScanResult } from './types';
 
 const PROBE_TIMEOUT_MS = 4500;
+
+const AI_BOT_LIST: Array<{ bot: string; company: string; purpose: BotPolicyEntry['purpose'] }> = [
+  { bot: 'GPTBot', company: 'OpenAI', purpose: 'search' },
+  { bot: 'OAI-SearchBot', company: 'OpenAI', purpose: 'search' },
+  { bot: 'ChatGPT-User', company: 'OpenAI', purpose: 'assistant' },
+  { bot: 'ClaudeBot', company: 'Anthropic', purpose: 'search' },
+  { bot: 'Claude-User', company: 'Anthropic', purpose: 'assistant' },
+  { bot: 'PerplexityBot', company: 'Perplexity', purpose: 'search' },
+  { bot: 'Perplexity-User', company: 'Perplexity', purpose: 'assistant' },
+  { bot: 'Google-Extended', company: 'Google', purpose: 'search' },
+  { bot: 'Applebot-Extended', company: 'Apple', purpose: 'search' },
+  { bot: 'DeepSeekBot', company: 'DeepSeek', purpose: 'search' },
+  { bot: 'Meta-ExternalAgent', company: 'Meta', purpose: 'assistant' },
+  { bot: 'Amazonbot', company: 'Amazon', purpose: 'search' },
+  { bot: 'CCBot', company: 'Common Crawl', purpose: 'training' },
+  { bot: 'ByteSpider', company: 'ByteDance', purpose: 'training' },
+];
+
+function evaluateBotPolicies(robotsTxt: string): BotPolicyEntry[] {
+  const lines = robotsTxt.split(/\r?\n/);
+  const blocks: Array<{ agents: string[]; allowsRoot: boolean; disallowsRoot: boolean }> = [];
+  let current: { agents: string[]; allowsRoot: boolean; disallowsRoot: boolean } | null = null;
+  let seenRuleInBlock = false;
+
+  for (const rawLine of lines) {
+    const line = rawLine.replace(/#.*$/, '').trim();
+    if (!line) {
+      current = null;
+      seenRuleInBlock = false;
+      continue;
+    }
+    const uaMatch = line.match(/^user-agent:\s*(.+)$/i);
+    if (uaMatch) {
+      const agent = uaMatch[1].trim().toLowerCase();
+      if (!current || seenRuleInBlock) {
+        current = { agents: [agent], allowsRoot: false, disallowsRoot: false };
+        blocks.push(current);
+        seenRuleInBlock = false;
+      } else {
+        current.agents.push(agent);
+      }
+      continue;
+    }
+    if (!current) continue;
+    if (/^allow:\s*\/\s*$/i.test(line)) {
+      current.allowsRoot = true;
+      seenRuleInBlock = true;
+    } else if (/^disallow:\s*\/\s*$/i.test(line)) {
+      current.disallowsRoot = true;
+      seenRuleInBlock = true;
+    } else if (/^(allow|disallow):/i.test(line)) {
+      seenRuleInBlock = true;
+    }
+  }
+
+  const wildcardBlock = blocks.find((b) => b.agents.includes('*'));
+  return AI_BOT_LIST.map(({ bot, company, purpose }) => {
+    const specific = blocks.find((b) => b.agents.includes(bot.toLowerCase()));
+    let policy: BotPolicyEntry['policy'] = 'unspecified';
+    if (specific) {
+      if (specific.disallowsRoot && !specific.allowsRoot) policy = 'blocked';
+      else if (specific.allowsRoot || !specific.disallowsRoot) policy = 'allowed';
+    } else if (wildcardBlock) {
+      if (wildcardBlock.disallowsRoot && !wildcardBlock.allowsRoot) policy = 'blocked';
+      else if (wildcardBlock.allowsRoot || !wildcardBlock.disallowsRoot) policy = 'allowed';
+    }
+    return { bot, company, purpose, policy };
+  });
+}
 
 function isPrivateIpOrHost(hostname: string): boolean {
   const host = hostname.toLowerCase().trim();
@@ -25,11 +94,12 @@ export function normalizeTargetUrl(input: string): { url: string; domain: string
   return { url: parsed.toString(), domain: parsed.hostname, origin: parsed.origin };
 }
 
-type FetchResult = { ok: boolean; status: number; text: string; headers: Headers } | null;
+type FetchResult = { ok: boolean; status: number; text: string; headers: Headers; elapsedMs: number } | null;
 
 async function safeFetch(url: string, init?: RequestInit): Promise<FetchResult> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
+  const t0 = Date.now();
   try {
     const res = await fetch(url, {
       ...init,
@@ -39,8 +109,9 @@ async function safeFetch(url: string, init?: RequestInit): Promise<FetchResult> 
         ...init?.headers,
       },
     });
+    const elapsedMs = Date.now() - t0;
     const text = await res.text().catch(() => '');
-    return { ok: res.ok, status: res.status, text, headers: res.headers };
+    return { ok: res.ok, status: res.status, text, headers: res.headers, elapsedMs };
   } catch {
     return null;
   } finally {
@@ -77,6 +148,7 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
     securityTxtRes, tdmrepRes, feedRes, feedJsonRes,
     homepageRes, apiRootRes,
     aiPluginRes, sitemapJsonRes, termsRes, faviconRes,
+    mcpServerCardRes, agentSkillsRes, skillMdRes, oidcRes, ucpRes,
   ] = await Promise.all([
     safeFetch(`${origin}/robots.txt`),
     safeFetch(`${origin}/llms.txt`),
@@ -118,6 +190,11 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
     safeFetch(`${origin}/.well-known/sitemap.json`),
     safeFetch(`${origin}/terms-of-use.md`),
     safeFetch(`${origin}/favicon.ico`),
+    safeFetch(`${origin}/.well-known/mcp/server-card.json`),
+    safeFetch(`${origin}/.well-known/agent-skills/index.json`),
+    safeFetch(`${origin}/SKILL.md`),
+    safeFetch(`${origin}/.well-known/openid-configuration`),
+    safeFetch(`${origin}/.well-known/ucp`),
   ]);
 
   const homepageHtml = homepageRes?.text || mdAcceptRes?.text || '';
@@ -204,19 +281,25 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
   // ──────────────────────────────────────────────────────────────────────────
   const discoveryChecks: CheckResult[] = [];
 
-  // 1.1 AI Crawler Policy
+  // 1.1 AI Crawler Policy (14-bot matrix)
+  const botPolicy: BotPolicyEntry[] = (robotsRes?.ok && robotsRes.text)
+    ? evaluateBotPolicies(robotsRes.text)
+    : AI_BOT_LIST.map((b) => ({ ...b, policy: 'unspecified' as const }));
+  const allowedSearchBots = botPolicy.filter((b) => b.purpose !== 'training' && b.policy === 'allowed').length;
+  const blockedSearchBots = botPolicy.filter((b) => b.purpose !== 'training' && b.policy === 'blocked').length;
+
   if (robotsRes?.ok && robotsRes.text) {
     const txt = robotsRes.text;
     const allowsGptBot    = !/User-agent:\s*GPTBot[\s\S]*?Disallow:\s*\/\s*$/im.test(txt);
     const allowsClaudeBot = !/User-agent:\s*ClaudeBot[\s\S]*?Disallow:\s*\/\s*$/im.test(txt);
     const allowsPerplexity = !/User-agent:\s*PerplexityBot[\s\S]*?Disallow:\s*\/\s*$/im.test(txt);
-    const mentionsAiBots  = /GPTBot|ClaudeBot|PerplexityBot|OAI-SearchBot|Google-Extended|Applebot-Extended/i.test(txt);
+    const mentionsAiBots  = /GPTBot|ClaudeBot|PerplexityBot|OAI-SearchBot|ChatGPT-User|Claude-User|Perplexity-User|Google-Extended|Applebot-Extended|Meta-ExternalAgent/i.test(txt);
 
     if (allowsGptBot && allowsClaudeBot && allowsPerplexity && mentionsAiBots) {
       discoveryChecks.push({
         id: 'robots-ai-policy', name: 'AI Crawler Policy (robots.txt)', layer: 'discovery',
         status: 'pass', score: 3, maxScore: 3, impact: 'critical',
-        details: 'robots.txt explicitly allows GPTBot, ClaudeBot, and PerplexityBot with dedicated Allow directives.',
+        details: `robots.txt explicitly allows GPTBot, ClaudeBot, and PerplexityBot (${allowedSearchBots}/12 search & assistant bots allowed, ${blockedSearchBots} blocked).`,
         why: 'ChatGPT, Perplexity, and Claude\'s web search bots consult robots.txt before crawling. If your site isn\'t explicitly allowed, you won\'t appear in AI-generated answers, even if your content is publicly accessible via a browser.',
         referenceUrl: 'https://www.rfc-editor.org/rfc/rfc9309',
       });
@@ -526,6 +609,46 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
     });
   }
 
+  // 1.14 MCP Server Card (SEP-2127 static discovery)
+  const hasMcpServerCard = Boolean(
+    mcpServerCardRes?.ok &&
+    mcpServerCardRes.text &&
+    mcpServerCardRes.text.includes('{') &&
+    /serverInfo|tools|capabilities|endpoint/i.test(mcpServerCardRes.text)
+  );
+  discoveryChecks.push({
+    id: 'mcp-server-card', name: 'MCP Server Card (.well-known/mcp/server-card.json)', layer: 'discovery',
+    status: hasMcpServerCard ? 'pass' : 'na',
+    score: hasMcpServerCard ? 1 : 0, maxScore: hasMcpServerCard ? 1 : 0, impact: 'optional',
+    details: hasMcpServerCard
+      ? 'Static MCP Server Card (SEP-2127) found at /.well-known/mcp/server-card.json.'
+      : 'No static /.well-known/mcp/server-card.json published (optional SEP-2127 discovery metadata).',
+    why: 'Publishes MCP server capabilities, version, and endpoints statically over HTTP GET without requiring a stateful POST handshake.',
+    recommendation: 'Serve /.well-known/mcp/server-card.json for zero-handshake MCP indexing.',
+    referenceUrl: 'https://modelcontextprotocol.io',
+  });
+
+  // 1.15 Agent Skills Index (SKILL.md / agent-skills)
+  const hasSkillMd = Boolean(skillMdRes?.ok && skillMdRes.text && skillMdRes.text.trim().length > 40 && !skillMdRes.text.trim().startsWith('<!doctype'));
+  const hasAgentSkillsJson = Boolean(agentSkillsRes?.ok && agentSkillsRes.text && agentSkillsRes.text.includes('{'));
+  if (hasAgentSkillsJson || hasSkillMd) {
+    discoveryChecks.push({
+      id: 'agent-skills', name: 'Agent Skills Index (SKILL.md / agent-skills)', layer: 'discovery',
+      status: 'pass', score: 1, maxScore: 1, impact: 'optional',
+      details: hasAgentSkillsJson
+        ? 'Agent skills registry found at /.well-known/agent-skills/index.json.'
+        : 'Downloadable /SKILL.md instructions published for coding & workflow agents.',
+      why: 'Publishes portable skill definitions so AI agents can learn your workflows and CLI/API patterns reliably.',
+    });
+  } else {
+    discoveryChecks.push({
+      id: 'agent-skills', name: 'Agent Skills Index (SKILL.md / agent-skills)', layer: 'discovery',
+      status: 'na', score: 0, maxScore: 0, impact: 'optional',
+      details: 'No /.well-known/agent-skills/index.json or /SKILL.md detected (optional for developer/agent platforms).',
+      why: 'Exposing /SKILL.md or /.well-known/agent-skills/index.json helps coding agents adopt your APIs with exact instructions.',
+    });
+  }
+
   // ──────────────────────────────────────────────────────────────────────────
   // LAYER 2: Access & Bot Ingestion (9 checks)
   // ──────────────────────────────────────────────────────────────────────────
@@ -753,6 +876,22 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
     why: 'Higher content density means AI agents spend fewer tokens on boilerplate and more on your actual content.',
   });
 
+  // 2.10 HTTP Caching Policy (Cache-Control / ETag)
+  const cacheControlHeader = secHeaders?.get('cache-control') || '';
+  const etagHeader = secHeaders?.get('etag') || '';
+  const hasGoodCaching = Boolean(cacheControlHeader && !/no-store/i.test(cacheControlHeader) && (/max-age=[1-9]|s-maxage=[1-9]|stale-while-revalidate/i.test(cacheControlHeader) || etagHeader));
+  accessChecks.push({
+    id: 'access-cache-control', name: 'HTTP Caching Policy (Cache-Control / ETag)', layer: 'access',
+    status: hasGoodCaching ? 'pass' : 'warning',
+    score: hasGoodCaching ? 1 : 0, maxScore: 1, impact: 'recommended',
+    details: cacheControlHeader
+      ? `Cache-Control: ${cacheControlHeader}${etagHeader ? ' · ETag present' : ''}.`
+      : 'No Cache-Control header returned on primary HTML document.',
+    why: 'Proper HTTP caching speeds up repeat crawler and edge fetches under strict agent timeouts (RFC 9111).',
+    recommendation: hasGoodCaching ? undefined : 'Set Cache-Control (e.g. public, max-age=0, stale-while-revalidate=60 or ETag) for fast revalidation.',
+    referenceUrl: 'https://www.rfc-editor.org/rfc/rfc9111',
+  });
+
   // ──────────────────────────────────────────────────────────────────────────
   // LAYER 3: Usability & Agent Interfaces (10 checks)
   // ──────────────────────────────────────────────────────────────────────────
@@ -909,6 +1048,19 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       referenceUrl: 'https://datatracker.ietf.org/doc/html/rfc8414',
     });
   }
+
+  // 3.6.5 OpenID Connect Discovery
+  const hasOidc = Boolean(oidcRes?.ok && oidcRes.text && oidcRes.text.includes('issuer'));
+  usabilityChecks.push({
+    id: 'oidc-discovery', name: 'OpenID Connect Discovery (openid-configuration)', layer: 'usability',
+    status: hasOidc ? 'pass' : 'na',
+    score: hasOidc ? 1 : 0, maxScore: hasOidc ? 1 : 0, impact: 'optional',
+    details: hasOidc
+      ? 'OpenID Connect discovery document published at /.well-known/openid-configuration.'
+      : 'No OpenID Connect metadata at /.well-known/openid-configuration (optional for identity providers).',
+    why: 'Allows agents and SDKs to dynamically resolve JWKS keys, token endpoints, and supported scopes.',
+    referenceUrl: 'https://openid.net/specs/openid-connect-discovery-1_0.html',
+  });
 
   // 3.7 Text and Data Mining Rights (TDMRep)
   if (tdmrepRes?.ok && tdmrepRes.text) {
@@ -1577,6 +1729,94 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
     referenceUrl: 'https://gdpr.eu/privacy-notice/',
   });
 
+  // 5.22 GEO Content Citability (Q&A, Definitions, Quantitative Stats, Citations)
+  const visibleText = homepageHtml
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, ' ')
+    .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ');
+  const hasQaSignals = Boolean(
+    /<details\b/i.test(homepageHtml) ||
+    /FAQPage/i.test(homepageHtml) ||
+    /(?:^|\b)(?:what|why|how|when|which)\b[^.?]{5,80}\?/i.test(visibleText)
+  );
+  const hasDefinitions = Boolean(
+    /<dfn\b/i.test(homepageHtml) ||
+    /\b[A-Z][a-zA-Z0-9\s-]{2,30}\s+(?:is a|is an|refers to|is defined as)\b/.test(visibleText)
+  );
+  const hasQuantitativeStats = Boolean(
+    /<table\b/i.test(homepageHtml) ||
+    /\b\d+(?:\.\d+)?%|\$\d[\d,.]*|\b\d+x\b|\b\d{1,3}(?:,\d{3})+\b/.test(visibleText)
+  );
+  const externalCitationMatches = homepageHtml.match(/<a[^>]+href=["']https?:\/\/(?![^"']*?(?:twitter\.com|x\.com|linkedin\.com|github\.com|instagram\.com|youtube\.com|facebook\.com))[^"']+["']/gi) || [];
+  const hasOutboundCitations = Boolean(
+    /<cite\b|<blockquote\b/i.test(homepageHtml) ||
+    externalCitationMatches.some((tag) => !tag.toLowerCase().includes(domain.toLowerCase()))
+  );
+  const citabilitySignals = [
+    hasQaSignals && 'Q&A/FAQ',
+    hasDefinitions && 'definitions',
+    hasQuantitativeStats && 'quantitative stats',
+    hasOutboundCitations && 'outbound citations',
+  ].filter(Boolean) as string[];
+
+  seoChecks.push({
+    id: 'geo-citability', name: 'GEO Content Citability (FAQ, Stats, Definitions & Citations)', layer: 'seo',
+    status: citabilitySignals.length >= 2 ? 'pass' : 'warning',
+    score: citabilitySignals.length >= 3 ? 2 : citabilitySignals.length >= 1 ? 1 : 0,
+    maxScore: 2, impact: 'important',
+    details: citabilitySignals.length > 0
+      ? `Detected ${citabilitySignals.length}/4 LLM citability signals: ${citabilitySignals.join(', ')}.`
+      : 'No strong Q&A, definitional statements, quantitative data, or outbound citations found in initial HTML.',
+    why: 'Generative engines disproportionately extract & cite pages containing direct definitions, measurable figures, FAQ blocks, and source references.',
+    recommendation: citabilitySignals.length >= 3
+      ? undefined
+      : 'Include concise definitional leads ("X is ..."), quantitative data points, Q&A headings, or outbound reference links.',
+  });
+
+  // 5.23 Responsive Images (srcset / picture)
+  const hasResponsiveImgs = Boolean(/<picture\b|\bsrcset=/i.test(homepageHtml));
+  seoChecks.push({
+    id: 'seo-responsive-images', name: 'Responsive Images (srcset / picture)', layer: 'seo',
+    status: !hasImgTags ? 'na' : hasResponsiveImgs ? 'pass' : 'warning',
+    score: !hasImgTags ? 0 : hasResponsiveImgs ? 1 : 0,
+    maxScore: !hasImgTags ? 0 : 1,
+    impact: 'recommended',
+    details: !hasImgTags
+      ? 'No <img> elements detected on homepage.'
+      : hasResponsiveImgs
+        ? 'Responsive image attributes (srcset or <picture>) detected.'
+        : 'Images found without responsive srcset or <picture> descriptors.',
+    why: 'Responsive image descriptors avoid oversized downloads on mobile and help multimodal crawlers pick appropriately scaled visuals.',
+  });
+
+  // 5.24 International Alternates (hreflang) & Web App Manifest
+  const hasHreflang = Boolean(/<link[^>]+rel=["']alternate["'][^>]+hreflang=["'][^"']+["']/i.test(homepageHtml));
+  seoChecks.push({
+    id: 'seo-hreflang', name: 'International Alternates (hreflang)', layer: 'seo',
+    status: hasHreflang ? 'pass' : 'na',
+    score: hasHreflang ? 1 : 0,
+    maxScore: hasHreflang ? 1 : 0,
+    impact: 'optional',
+    details: hasHreflang
+      ? 'hreflang alternate locale links declared in document <head>.'
+      : 'No hreflang tags detected (applicable to multi-language / multi-region sites).',
+    why: 'Helps search and answer engines serve the correct regional or language variant.',
+  });
+
+  const hasWebManifest = Boolean(/<link[^>]+rel=["']manifest["'][^>]+href=/i.test(homepageHtml));
+  seoChecks.push({
+    id: 'web-manifest', name: 'Web App Manifest (manifest.json)', layer: 'seo',
+    status: hasWebManifest ? 'pass' : 'na',
+    score: hasWebManifest ? 1 : 0,
+    maxScore: hasWebManifest ? 1 : 0,
+    impact: 'optional',
+    details: hasWebManifest
+      ? 'Web App Manifest (<link rel="manifest">) linked in HTML.'
+      : 'No <link rel="manifest"> declared (optional PWA / app identity metadata).',
+    why: 'Provides canonical app name, icons, and display metadata across browsers and OS surfaces.',
+  });
+
   // ──────────────────────────────────────────────────────────────────────────
   // LAYER 6: Micropayments & Machine Commerce (3 checks)
   // ──────────────────────────────────────────────────────────────────────────
@@ -1633,6 +1873,29 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
       : 'No machine-readable terms of use found at /terms-of-use.md.',
     why: 'Defines commercial usage terms, rate limits, and liability boundaries for autonomous agent transactions.',
     recommendation: 'Add /terms-of-use.md to establish clear machine terms for automated agents.',
+  });
+
+  // 6.4 Agentic Commerce Protocols (AP2 / UCP)
+  const hasUcp = Boolean(
+    ucpRes?.ok ||
+    homepageHtml.includes('universal-commerce') ||
+    secHeaders?.get('link')?.includes('ucp')
+  );
+  const hasAp2 = Boolean(
+    homepageHtml.includes('agent-payments-protocol') ||
+    homepageHtml.includes('ap2') ||
+    secHeaders?.get('www-authenticate')?.includes('AP2')
+  );
+  paymentsChecks.push({
+    id: 'commerce-protocols', name: 'Agentic Commerce Protocols (AP2 / UCP)', layer: 'payments',
+    status: (hasUcp || hasAp2) ? 'pass' : 'na',
+    score: (hasUcp || hasAp2) ? 1 : 0,
+    maxScore: (hasUcp || hasAp2) ? 1 : 0,
+    impact: 'optional',
+    details: (hasUcp || hasAp2)
+      ? `Agentic commerce protocol support detected (${[hasUcp && 'UCP', hasAp2 && 'AP2'].filter(Boolean).join(', ')}).`
+      : 'No AP2 or Universal Commerce Protocol (/.well-known/ucp) endpoints detected (optional for commerce platforms).',
+    why: 'AP2 and UCP allow shopping and procurement agents to inspect catalogs and execute checkout flows cleanly.',
   });
 
   // ──────────────────────────────────────────────────────────────────────────
@@ -1719,34 +1982,44 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
     seo: calcScore([
       'title-tag', 'meta-description', 'canonical', 'html-lang', 'sitemap-xml',
       'web-doctype', 'web-viewport', 'web-heading-hierarchy', 'favicon-branding', 'og-tags', 'twitter-cards',
-      'web-a11y-landmarks', 'web-color-scheme'
+      'web-a11y-landmarks', 'web-color-scheme', 'seo-responsive-images', 'seo-hreflang', 'web-manifest'
     ]),
     // AEO: Answer Engine Optimization (Perplexity, SearchGPT, Gemini, ChatGPT web search)
     aeo: calcScore([
       'robots-ai-policy', 'robots-selective-ai-policy', 'robots-meta-ai', 'bot-ua-access',
-      'seo-answer-first', 'seo-freshness', 'seo-multimodal', 'access-js-hydration'
+      'seo-answer-first', 'seo-freshness', 'seo-multimodal', 'access-js-hydration', 'geo-citability'
     ]),
     // GEO: Generative Engine Optimization & Entity Knowledge Graphs (Google AI Overviews, Claude, OpenAI)
     geo: calcScore([
       'json-ld', 'seo-schema-graph', 'seo-rich-schemas', 'seo-author-eeat',
-      'rss-feed', 'security-c2pa', 'tdmrep', 'llms-txt', 'llms-full'
+      'rss-feed', 'security-c2pa', 'tdmrep', 'llms-txt', 'llms-full', 'geo-citability'
     ]),
     // Agentic Readiness & Tool Usability (Autonomous agents, MCP, A2A, Tool calling)
     agentic: calcScore([
-      'mcp-server-live', 'mcp-schema-handshake', 'openapi-spec', 'openapi-examples', 'auth-guide',
+      'mcp-server-live', 'mcp-schema-handshake', 'mcp-server-card', 'agent-skills',
+      'openapi-spec', 'openapi-examples', 'auth-guide',
       'markdown-negotiation', 'markdown-twins', 'agents-txt', 'agents-json', 'agent-card',
-      'ard-catalog', 'api-catalog-rfc9727', 'rate-limit-headers', 'api-dry-run', 'agent-payments', 'payments-terms',
-      'oauth-agent-discovery'
+      'ard-catalog', 'api-catalog-rfc9727', 'rate-limit-headers', 'api-dry-run',
+      'agent-payments', 'commerce-protocols', 'payments-terms',
+      'oauth-agent-discovery', 'oidc-discovery'
     ]),
     // Performance & Machine Ingestion Speed
     performance: calcScore([
-      'access-compression', 'access-boilerplate-ratio', 'access-js-hydration', 'rate-limit-headers'
+      'access-compression', 'access-cache-control', 'access-boilerplate-ratio', 'access-js-hydration', 'rate-limit-headers'
     ]),
     // Security & Transport Integrity
     security: calcScore([
       'https-tls', 'hsts', 'csp', 'xcto', 'frame-protection', 'referrer-policy',
       'permissions-policy', 'security-txt', 'security-signatures', 'security-ai-disclosure', 'web-privacy-policy'
     ]),
+  };
+
+  const telemetry = {
+    ttfbMs: homepageRes?.elapsedMs ?? mdAcceptRes?.elapsedMs ?? 0,
+    htmlSizeKb: Math.round((Buffer.byteLength(homepageHtml, 'utf8') / 1024) * 10) / 10,
+    compression: encoding || null,
+    cacheControl: cacheControlHeader || null,
+    httpStatus: homepageRes?.status ?? mdAcceptRes?.status ?? null,
   };
 
   return {
@@ -1757,6 +2030,8 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
     score,
     grade,
     summary,
+    telemetry,
+    botPolicy,
     categoryScores,
     layers,
     badges,

@@ -193,6 +193,14 @@ ${FIX_TEMPLATE_RULES}`;
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
 
+function IconDownload({ className = 'w-3.5 h-3.5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+    </svg>
+  );
+}
+
 function IconSearch({ className = 'w-4 h-4' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -361,24 +369,26 @@ const CATEGORY_CHECK_IDS: Record<string, string[]> = {
   seo: [
     'title-tag', 'meta-description', 'canonical', 'html-lang', 'sitemap-xml',
     'web-doctype', 'web-viewport', 'web-heading-hierarchy', 'favicon-branding', 'og-tags', 'twitter-cards',
-    'web-a11y-landmarks', 'web-color-scheme'
+    'web-a11y-landmarks', 'web-color-scheme', 'seo-responsive-images', 'seo-hreflang', 'web-manifest'
   ],
   aeo: [
     'robots-ai-policy', 'robots-selective-ai-policy', 'robots-meta-ai', 'bot-ua-access',
-    'seo-answer-first', 'seo-freshness', 'seo-multimodal', 'access-js-hydration'
+    'seo-answer-first', 'seo-freshness', 'seo-multimodal', 'access-js-hydration', 'geo-citability'
   ],
   geo: [
     'json-ld', 'seo-schema-graph', 'seo-rich-schemas', 'seo-author-eeat',
-    'rss-feed', 'security-c2pa', 'tdmrep', 'llms-txt', 'llms-full'
+    'rss-feed', 'security-c2pa', 'tdmrep', 'llms-txt', 'llms-full', 'geo-citability'
   ],
   agentic: [
-    'mcp-server-live', 'mcp-schema-handshake', 'openapi-spec', 'openapi-examples', 'auth-guide',
+    'mcp-server-live', 'mcp-schema-handshake', 'mcp-server-card', 'agent-skills',
+    'openapi-spec', 'openapi-examples', 'auth-guide',
     'markdown-negotiation', 'markdown-twins', 'agents-txt', 'agents-json', 'agent-card',
-    'ard-catalog', 'api-catalog-rfc9727', 'rate-limit-headers', 'api-dry-run', 'agent-payments', 'payments-terms',
-    'oauth-agent-discovery'
+    'ard-catalog', 'api-catalog-rfc9727', 'rate-limit-headers', 'api-dry-run',
+    'agent-payments', 'commerce-protocols', 'payments-terms',
+    'oauth-agent-discovery', 'oidc-discovery'
   ],
   performance: [
-    'access-compression', 'access-boilerplate-ratio', 'access-js-hydration', 'rate-limit-headers'
+    'access-compression', 'access-cache-control', 'access-boilerplate-ratio', 'access-js-hydration', 'rate-limit-headers'
   ],
   security: [
     'https-tls', 'hsts', 'csp', 'xcto', 'frame-protection', 'referrer-policy',
@@ -596,6 +606,17 @@ export default function ScanPage() {
     setTimeout(() => setCopiedLayerId(null), 2000);
   };
 
+  function handleDownloadJson() {
+    if (!result) return;
+    const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${result.domain}-scan-report.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   const allChecks = result?.layers.flatMap(l => l.checks) || [];
   const passingCount = allChecks.filter(c => c.status === 'pass').length;
   const warningCount = allChecks.filter(c => c.status === 'warning').length;
@@ -713,6 +734,23 @@ export default function ScanPage() {
                     <span className="text-border">·</span>
                     <span className="text-rose-600 dark:text-rose-400">{failingCount} failed</span>
                   </div>
+                  {result.telemetry && (
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground pt-1 tabular-nums">
+                      <span>TTFB <strong className="text-foreground font-medium">{result.telemetry.ttfbMs}ms</strong></span>
+                      <span className="text-border">·</span>
+                      <span>HTML <strong className="text-foreground font-medium">{result.telemetry.htmlSizeKb}KB</strong></span>
+                      <span className="text-border">·</span>
+                      <span>Encoding <strong className="text-foreground font-medium">{result.telemetry.compression || 'none'}</strong></span>
+                      {result.telemetry.cacheControl && (
+                        <>
+                          <span className="text-border">·</span>
+                          <span className="truncate max-w-[220px]" title={result.telemetry.cacheControl}>
+                            Cache <strong className="text-foreground font-medium">{result.telemetry.cacheControl}</strong>
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex sm:flex-col items-center sm:items-end gap-3 shrink-0">
@@ -732,6 +770,9 @@ export default function ScanPage() {
                         ? <><IconCheck className="w-3 h-3 text-emerald-500" /><span>Copied</span></>
                         : <><IconCopy className="w-3 h-3 text-muted-foreground" /><span>Share</span></>}
                     </Button>
+                    <Button type="button" variant="outline" size="sm" onClick={handleDownloadJson} className="text-xs gap-1.5 h-8 px-3" title="Download full JSON report">
+                      <IconDownload className="w-3 h-3 text-muted-foreground" /><span>JSON</span>
+                    </Button>
                     <Button type="button" variant="outline" size="sm" onClick={() => executeScan(result.url, true)} className="text-xs gap-1.5 h-8 px-3">
                       <IconRefresh className="w-3 h-3 text-muted-foreground" /><span>Re-scan</span>
                     </Button>
@@ -739,6 +780,40 @@ export default function ScanPage() {
                 </div>
               </div>
             </div>
+
+            {/* AI Crawler Access Matrix */}
+            {result.botPolicy && result.botPolicy.length > 0 && (
+              <details className="rounded-lg border border-border bg-card px-4 py-2.5 group">
+                <summary className="flex items-center justify-between cursor-pointer list-none text-xs font-medium text-foreground select-none">
+                  <span>
+                    AI Crawler Matrix ({result.botPolicy.filter(b => b.policy === 'allowed').length}/{result.botPolicy.length} allowed in robots.txt)
+                  </span>
+                  <IconChevronDown className="w-3.5 h-3.5 text-muted-foreground transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="mt-3 pt-2.5 border-t border-border/60 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                  {result.botPolicy.map(entry => (
+                    <div key={entry.bot} className="flex items-center justify-between gap-2 rounded border border-border/60 px-2.5 py-1.5 text-[11px]">
+                      <div className="min-w-0">
+                        <div className="font-mono font-medium text-foreground truncate">{entry.bot}</div>
+                        <div className="text-[10px] text-muted-foreground">{entry.company} · {entry.purpose}</div>
+                      </div>
+                      <span
+                        className={cn(
+                          'shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium capitalize',
+                          entry.policy === 'allowed'
+                            ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                            : entry.policy === 'blocked'
+                              ? 'bg-rose-500/10 text-rose-700 dark:text-rose-400'
+                              : 'bg-zinc-500/10 text-muted-foreground',
+                        )}
+                      >
+                        {entry.policy}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            )}
 
             {/* Category Scorecards (Circular Dials) */}
             {categoryScores && (
