@@ -5082,7 +5082,7 @@
     "topic": "ai-infra",
     "date": "2026-04-03",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Exact-string caching fails for LLMs because natural language queries vary in phrasing. Semantic caching maps queries by meaning.\n\n8 semantic cache & vector caching engines 🧵👇",
@@ -5129,7 +5129,9 @@
       }
     ],
     "scheduleDate": "2026-12-01",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-09T17:20:28.174Z",
+    "tweetId": "6b198dd51875c1663d7c53bf"
   },
   {
     "id": "event-driven-agent-orchestrators-thread",
