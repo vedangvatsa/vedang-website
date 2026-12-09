@@ -22,7 +22,7 @@
 | X (Twitter) | OAuth 1.0a | Never | Permanent unless revoked |
 | Bluesky | App Password | Never | Permanent unless revoked |
 | Facebook Page | Page Token | **Never** | Derived from long-lived user token; permanent |
-| Google (YouTube) | OAuth 2.0 refresh token | Non-expiring | Re-authorize via `scripts/youtube-oauth.mjs` if revoked |
+| Google (YouTube) | OAuth 2.0 refresh token | Non-expiring | Viz YouTube posts use Buffer (connected Google account). There is no local `youtube-oauth` script in this repo; re-connect YouTube in Buffer or regenerate tokens in Google Cloud if revoked. |
 | TikTok | OAuth access token | ~24h | Auto-refreshed per run from `TIKTOK_REFRESH_TOKEN` (manual rotation if TikTok rotates it) |
 | Buffer | API key | Non-expiring | Regenerate in Buffer dashboard if revoked. Free plan: 10 queued posts/channel (rolling); Essentials ~$5–6/mo per channel lifts caps |
 | Tumblr | OAuth 1.0a | Never | Permanent unless revoked |
@@ -43,8 +43,7 @@ Tokens can expire or be revoked, and account permissions can change. A stored se
 - `scripts/viz-caption-copy.json` holds topic-specific editorial copy. `scripts/viz-captions.mjs` adapts it to each platform and rejects overlong captions and banned wording. Short captions link to full attribution instead of truncating it.
 - Workflow dispatch defaults to `preflight`, which checks Buffer credentials without publishing. `dry-run` checks local media and every caption with no network calls or queue writes. Scheduled runs send due entries to YouTube, Instagram and TikTok through Buffer. Direct integrations run only when a manual dispatch explicitly sets `include_direct`.
 - Failures make the new workflow fail visibly, while queue receipts are retained as artifacts and committed for recovery. Check receipts before rerunning a job interrupted during publishing or before queue persistence; GitHub filesystem state alone cannot guarantee exactly-once delivery after a runner crash.
-- YouTube OAuth (fallback path only): run `npx tsx scripts/youtube-oauth.mjs` once, store the refresh token.
-  TikTok OAuth (fallback path only): existing `scripts/tiktok-oauth.ts`.
+- YouTube: no standalone OAuth script in-repo; production path is Buffer. TikTok OAuth fallback (manual): `npx tsx scripts/tiktok-oauth.ts`.
 - Buffer uses its connected integrations, but account restrictions, disconnections and media-processing errors can still prevent publication. Channel access and schema checks are not a successful publish test.
 - GitHub Secrets cannot be read back into `.env.local`. Run checks inside Actions to use those credentials without exposing them. `BUFFER_API_KEY` was added to GitHub Secrets on 2026-09-24.
 - Current evidence and activation blockers are in [viz-publishing-status.md](viz-publishing-status.md).
