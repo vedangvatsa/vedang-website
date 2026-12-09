@@ -38,6 +38,8 @@ The build runs the content generators and Next.js before packaging the Worker. P
 
 `public/.assetsignore` excludes the two full research-corpus JSON files, which exceed the Workers asset limit. The smaller default report files remain available.
 
+`/blink` and `/say` load curated Wikipedia pools from committed files under `public/data/blink/`. Regenerate those JSON files with `npx tsx scripts/build-blink-pool.ts` when updating the pool, then commit the outputs before deploying.
+
 The OG generator skips existing images. After changing a post's title or preview text, regenerate its image and check it before deploying.
 
 ## Deploy and verify
