@@ -4,7 +4,7 @@
 
 | Platform | Executor Script | Posts JSON | Workflow | Frequency | Secrets Required |
 |----------|----------------|------------|----------|-----------|-----------------|
-| LinkedIn | `scripts/linkedin-scheduled-executor.ts` | `scripts/linkedin-posts.json` | `linkedin-scheduler.yml` | Every 30 min | `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_PERSON_URN` |
+| LinkedIn | `scripts/linkedin-scheduled-executor.ts` | `scripts/linkedin-posts.json` | `social-scheduler.yml` | 3× daily (09:05/17:05/01:05 IST) | `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_PERSON_URN` |
 | X (Twitter) | `scripts/x-scheduled-executor.ts` | `scripts/x-posts.json` | `x-scheduler.yml` | Every 30 min | `X_API_KEY`, `X_API_KEY_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` |
 | Bluesky | `scripts/bluesky-scheduled-executor.ts` | `scripts/bluesky-posts.json` | `bluesky-scheduler.yml` | Every 30 min | `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` |
 | Facebook Page | `scripts/facebook-scheduled-executor.ts` | `scripts/facebook-posts.json` | `facebook-scheduler.yml` | Every 30 min | `FACEBOOK_PAGE_ID`, `FACEBOOK_PAGE_TOKEN` |
@@ -147,13 +147,16 @@ All `*-posts.json` files follow this structure:
 
 ### Runner failures
 - All workflows use `ubuntu-latest` with Node.js 20
-- Dependencies installed via `npm ci`
+- Root site deps: `npm ci`. Automation scripts that import `scripts/package.json` packages also run `npm ci --prefix scripts` (or `cd scripts && npm ci` locally). `scripts/node_modules` is not committed.
 - Scripts run via `npx tsx`
 - Auto-commit via `stefanzweifel/git-auto-commit-action@v5`
 
 ## Local Development
 
 ```bash
+# Once per clone or after scripts/package.json changes
+cd scripts && npm ci && cd ..
+
 # Test any executor locally
 npx tsx scripts/[platform]-scheduled-executor.ts
 

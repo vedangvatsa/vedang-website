@@ -29,6 +29,8 @@ jobs:
           sparse-checkout: |
             /package.json
             /package-lock.json
+            /scripts/package.json
+            /scripts/package-lock.json
             /scripts/farcaster-scheduled-executor.ts
             /scripts/farcaster-video-validation.ts
             /scripts/farcaster-video-preflight.ts
@@ -43,7 +45,9 @@ jobs:
           node-version: '22'
           cache: npm
 
-      - run: npm ci --no-audit --no-fund
+      - run: |
+          npm ci --no-audit --no-fund
+          npm ci --prefix scripts --no-audit --no-fund
 
       - name: Prepare playback validation
         run: |

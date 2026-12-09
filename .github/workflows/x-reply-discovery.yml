@@ -22,7 +22,7 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci
-          npm install --prefix scripts
+          npm ci --prefix scripts
 
       - name: Discover viral posts and generate replies
         run: npx tsx scripts/x-discover-replies.ts
