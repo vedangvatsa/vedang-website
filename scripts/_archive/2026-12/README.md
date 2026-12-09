@@ -20,3 +20,22 @@ One-off research scrapers, SEO ping experiments, infographic generators, syndica
 | `misc-dead-oneoffs/` | Voice demos, gap fillers, local watchdogs, misc experiments |
 
 Deleted from active tree (not worth archiving): `agentic_script.txt` (scratch notes).
+
+## Second pass (`second-pass/`)
+
+Follow-up to commit `e5be9d1` / uncertain-script review. Moved manual-only tools out of the active tree; deleted stale experiment outputs (ping/backlink reports, scrape checkpoints, filter scratch files). **Not touched:** CI executors, viz publishing graph (`generate-viz-queues`, `viz-captions`, `mux-viz-music`, `check-viz-media`), `build-viral-*` (see `docs/viral-local.md`), queue JSON, comment logs, `linkedin-targets.json`, `farcaster-hls-assets.json`.
+
+| Subdirectory | Contents |
+|--------------|----------|
+| `manual-audits/` | `seo-audit.mjs`, `run-audit.ts`, `audit-page-layout.mjs` (local Playwright/HTTP audits; no workflow refs) |
+| `manual-x-posting/` | `x-post-*-now.ts`, `x-quote-viral-now.ts`, `validate-thread-standards.mjs` |
+| `linkedin-playwright/` | `linkedin-bulk-schedule.ts` (superseded by API executor; see `LINKEDIN_SCHEDULER_README.md`) |
+| `viz-batch-oneoffs/` | Batch-2 concise caption apply/export/prepare/extend/import one-shots |
+| `oauth-oneoffs/` | `linkedin-oauth.mjs`, `threads-auth.ts` (use `meta-auth.ts`, `tiktok-oauth.ts`, `x-authorize.ts` for renewal) |
+| `misc/` | `render_binary_search_explainer.py` (draft explainer, not queued) |
+
+**Kept active:** `platform-isolation.test.mjs` (covers `report-platform-outcomes.mjs` used in Actions), `meta-auth.ts`, `tiktok-oauth.ts`, `x-authorize.ts`, `build-viral-x.mjs` / `build-viral-reddit.py`.
+
+**Deleted (ephemeral JSON, ~4.4 MB):** `mass-*-ping-results.json`, `mega-10000-ping-results.json`, `archive-snapshot-results.json`, `x-top-tweets.json`, `.gmaps-checkpoint.json`, `glossary_progress.json`, `bluesky-posts.filtered.json`, `all-backlinks-created.json`, `github-gist-backlinks.json`. `mass-1000-backlink-indexer.ts` will recreate `mass-1000-ping-results.json` on the next `backlink:ping` run.
+
+**`scripts/package.json` deps removed** (only archived consumers): `@resvg/resvg-js`, `playwright`, `satori`, `wav`.

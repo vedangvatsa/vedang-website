@@ -66,7 +66,7 @@ The script will:
 
 **"Start a post button not found"**
 - LinkedIn may have changed their UI
-- Manually inspect the button selector and update `linkedin-bulk-schedule.ts`
+- Manually inspect the button selector and update `_archive/2026-12/second-pass/linkedin-playwright/linkedin-bulk-schedule.ts`
 
 **"Schedule button not found"**
 - Try manually scheduling one post to see current UI
@@ -79,7 +79,7 @@ The script will:
 ## After Running
 
 1. Verify all posts are scheduled on LinkedIn
-2. Delete `scripts/linkedin-bulk-schedule.ts` (optional)
+2. The bulk scheduler script lives under `scripts/_archive/2026-12/second-pass/linkedin-playwright/` (optional cleanup after a one-time run)
 3. Delete `scripts/linkedin-posts.json` (if you want to clean up)
 4. Keep `package.json` updated or remove the `linkedin:schedule` script
 
