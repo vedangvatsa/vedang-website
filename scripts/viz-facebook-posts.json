@@ -5116,12 +5116,18 @@
     "title": "Counting sort",
     "scheduleDate": "2026-12-06",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-09T17:21:11.004Z",
     "error": null,
     "tags": [],
     "altText": "Counting sort tallies each number instead of comparing them. It writes two 0s, one 1, and two 2s.",
-    "text": "Counting sort tallies each number instead of comparing them. It writes two 0s, one 1, and two 2s."
+    "text": "Counting sort tallies each number instead of comparing them. It writes two 0s, one 1, and two 2s.",
+    "state": "sent",
+    "attemptedAt": "2026-12-09T17:20:49.005Z",
+    "attemptedSlot": "2026-12-09T17:00",
+    "publishedText": "Counting sort tallies each number instead of comparing them. It writes two 0s, one 1, and two 2s.",
+    "platformPostId": "2347707595992485",
+    "postUrl": "https://www.facebook.com/watch/?v=2347707595992485"
   },
   {
     "id": "explainer-fb-bucket_sort",

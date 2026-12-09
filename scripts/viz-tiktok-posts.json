@@ -5357,12 +5357,19 @@
     "title": "Counting sort",
     "scheduleDate": "2026-12-06",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-09T17:18:48.127Z",
     "error": null,
     "tags": [],
     "altText": "Counting sort tallies each number instead of comparing them. It writes two 0s, one 1, and two 2s.",
-    "text": "Counting sort tallies each number instead of comparing them. It writes two 0s, one 1, and two 2s."
+    "text": "Counting sort tallies each number instead of comparing them. It writes two 0s, one 1, and two 2s.",
+    "publishedText": "Counting sort tallies each number instead of comparing them. It writes two 0s, one 1, and two 2s.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-09T17:00",
+    "attemptedAt": "2026-12-09T17:17:04.913Z",
+    "bufferPostId": "6b198d119538c72ed5a48c5f",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7717354506752658740"
   },
   {
     "id": "explainer-tt-bucket_sort",
