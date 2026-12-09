@@ -73,7 +73,7 @@
     <g>
       <title>Ahmedabad: Quality of Life 57.46; Gujarat urban MPCE INR 7,175</title>
       <circle cx="650" cy="339" r="8" fill="#4f46e5" stroke="#ffffff" stroke-width="2"/>
-      <text x="670" y="350">Ahmedabad</text>
+      <text x="638" y="350" text-anchor="end">Ahmedabad</text>
     </g>
     <g>
       <title>Surat: Quality of Life 57.96; Gujarat urban MPCE INR 7,175</title>
@@ -90,7 +90,7 @@
     <g>
       <title>Rajkot: Quality of Life 51.86; Gujarat urban MPCE INR 7,175</title>
       <circle cx="650" cy="571" r="8" fill="#64748b" stroke="#ffffff" stroke-width="2"/>
-      <text x="670" y="588">Rajkot</text>
+      <text x="713" y="580">Rajkot</text>
     </g>
     <g>
       <title>Visakhapatnam: Quality of Life 51.93; Andhra Pradesh urban MPCE INR 7,182</title>
@@ -149,7 +149,7 @@
     <g>
       <title>Chennai: Quality of Life 60.84; Tamil Nadu urban MPCE INR 8,165</title>
       <circle cx="875" cy="198" r="8" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
-      <text x="850" y="184" text-anchor="end">Chennai</text>
+      <text x="850" y="200" text-anchor="end">Chennai</text>
     </g>
     <g>
       <title>Coimbatore: Quality of Life 60.33; Tamil Nadu urban MPCE INR 8,165</title>
