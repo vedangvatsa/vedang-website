@@ -140,3 +140,14 @@ scripts/.tiktok-token.json
 .npmrc
 
 ai-discovery-standards/
+
+# Local-only /viral experiment (X + Reddit index). Remove this block when you commit and deploy; see docs/viral-local.md
+/src/app/viral/
+/src/components/viral-hub.tsx
+/src/components/viral-reddit-explorer.tsx
+/src/components/viral-x-explorer.tsx
+/src/components/viral/
+/src/lib/viral.ts
+/public/data/viral/
+/scripts/build-viral-reddit.py
+/scripts/build-viral-x.mjs
