@@ -19,40 +19,37 @@ export function ResearchPaper({
   const url = doi.startsWith('http') ? doi : `https://doi.org/${doi}`;
 
   return (
-    <div className="not-prose my-8 first:mt-0 last:mb-0">
+    <div className="not-prose my-4 first:mt-0 last:mb-0">
       <a
         href={url}
         target="_blank"
         rel="noopener noreferrer"
         style={{ textDecoration: 'none' }}
-        className="group block border border-[#e4e4e7] bg-white p-5 md:p-6 !no-underline hover:!no-underline"
+        className="group block border-l-2 border-[#18181b] pl-3.5 py-0.5 !no-underline hover:!no-underline"
       >
-        <div className="flex items-start gap-3 md:gap-4">
-          <div className="flex-1 min-w-0">
-            <h4 className="text-base md:text-lg font-bold text-[#18181b] leading-tight">
-              {title}
-            </h4>
-            
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#52525b] font-medium">
-              <span>{authors}</span>
-              <span className="text-[#d4d4d8]">·</span>
-              <span>{venue}</span>
-              <span className="text-[#d4d4d8]">·</span>
-              <span>{date}</span>
-            </div>
-
-            {abstract && (
-              <p className="mt-3 text-sm text-[#52525b] leading-relaxed line-clamp-3">
-                {abstract}
-              </p>
-            )}
-
-            <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#18181b] underline underline-offset-2">
-              Read the full paper
-              <ExternalLink className="w-3.5 h-3.5" />
-            </div>
-          </div>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+          <h4 className="text-sm font-semibold text-[#18181b] leading-snug">
+            {title}
+          </h4>
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-[#18181b] underline underline-offset-2 shrink-0">
+            Read the full paper
+            <ExternalLink className="w-3 h-3" />
+          </span>
         </div>
+
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[#52525b]">
+          <span>{authors}</span>
+          <span className="text-[#d4d4d8]">·</span>
+          <span>{venue}</span>
+          <span className="text-[#d4d4d8]">·</span>
+          <span>{date}</span>
+        </div>
+
+        {abstract && (
+          <p className="mt-1 text-xs text-[#52525b] leading-snug line-clamp-2">
+            {abstract}
+          </p>
+        )}
       </a>
     </div>
   );

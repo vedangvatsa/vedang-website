@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import Link from 'next/link';
 import { AuthorByline } from '@/components/author-byline';
 import { BreadcrumbSchema } from '@/components/breadcrumb-schema';
@@ -6,6 +8,11 @@ import { CATEGORIES } from '@/lib/ai-reports-data';
 import { ReportLibrary } from '@/components/report-library';
 
 export default function AIReportsPage() {
+  let initialReports = [];
+  try {
+    const raw = fs.readFileSync(path.join(process.cwd(), 'public/ai-reports-default.json'), 'utf8');
+    initialReports = JSON.parse(raw).slice(0, 100);
+  } catch { /* fallback to client fetch */ }
   return (
     <>
       <BreadcrumbSchema items={[{ name: 'AI Reports', url: 'https://veda.ng/ailib' }]} />
@@ -16,7 +23,8 @@ export default function AIReportsPage() {
             title="AI Reports Library"
             subtitle={
               <>
-                Curated AI reports and live OpenAlex search.{' '}
+                Curated AI reports and live OpenAlex search.
+                <br />
                 <Link href="/stateofai" className="text-primary hover:underline">
                   State of AI essay
                 </Link>
@@ -24,12 +32,12 @@ export default function AIReportsPage() {
             }
           />
           <div className="-mt-3">
-            <AuthorByline />
+            <AuthorByline socials />
           </div>
         </div>
 
-        <section aria-label="AI reports search" className="mx-auto w-full max-w-3xl">
-          <ReportLibrary dataUrl="/ai-reports-data.json" categories={CATEGORIES} corpus="ai" />
+        <section aria-label="AI reports search" className="w-full">
+          <ReportLibrary dataUrl="/ai-reports-data.json" categories={CATEGORIES} initialReports={initialReports} corpus="ai" />
         </section>
       </div>
     </>

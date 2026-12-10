@@ -47,13 +47,12 @@ export function Figure({ src, alt, caption, source, sourceUrl, wide = false, wid
   height?: number;
 }) {
   return (
-      <figure className={`not-prose figure-plate my-8 first:mt-0 last:mb-0 ${wide ? 'w-full max-w-none [&>div]:w-full [&_img]:!w-full' : 'max-w-sm mx-auto'}`}>
+      <figure className={`not-prose figure-plate my-4 first:mt-0 last:mb-0 ${wide ? 'w-full max-w-none [&>div]:w-full [&_img]:!w-full' : 'max-w-sm mx-auto'}`}>
       <ZoomableImage
         src={src}
         alt={alt}
         width={width}
         height={height}
-        className="border border-[#e4e4e7]"
       />
       {(caption || source) && (
         <figcaption className="mt-2 text-xs text-muted-foreground text-center">

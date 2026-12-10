@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Linkedin, Twitter } from 'lucide-react';
+import { Linkedin, Mail } from 'lucide-react';
+import { XBrandIcon } from '@/components/x-brand-icon';
 import { cn } from '@/lib/utils';
 
 interface AuthorBylineProps {
@@ -56,7 +57,7 @@ export function AuthorByline({ links, socials = false, className }: AuthorByline
               aria-label="X"
               className="p-1.5 hover:text-foreground transition-colors"
             >
-              <Twitter className="h-4 w-4" />
+              <XBrandIcon className="h-4 w-4" />
             </Link>
             <Link
               href="https://linkedin.com/in/vedangvatsa"
@@ -66,6 +67,13 @@ export function AuthorByline({ links, socials = false, className }: AuthorByline
               className="p-1.5 hover:text-foreground transition-colors"
             >
               <Linkedin className="h-4 w-4" />
+            </Link>
+            <Link
+              href="mailto:vatsvedang@gmail.com"
+              aria-label="Email"
+              className="p-1.5 hover:text-foreground transition-colors"
+            >
+              <Mail className="h-4 w-4" />
             </Link>
           </span>
         )}

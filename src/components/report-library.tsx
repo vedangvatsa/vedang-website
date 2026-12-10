@@ -19,11 +19,12 @@ interface ReportLibraryProps {
   dataUrl: string;
   categories: string[];
   manualReports?: ReportEntry[];
+  initialReports?: ReportEntry[];
   corpus?: 'ai' | 'web3';
 }
 
 const CHUNK = 50;
-const DEBOUNCE_MS = 400;
+const DEBOUNCE_MS = 200;
 
 const parseClientDate = (dateStr: string): number => {
   if (!dateStr) return 0;
@@ -41,9 +42,9 @@ const parseClientDate = (dateStr: string): number => {
   return 0;
 };
 
-export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibraryProps) {
-  const [defaultReports, setDefaultReports] = useState<ReportEntry[]>([]);
-  const [defaultLoading, setDefaultLoading] = useState(true);
+export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus = 'ai' }: ReportLibraryProps) {
+  const [defaultReports, setDefaultReports] = useState<ReportEntry[]>(initialReports);
+  const [defaultLoading, setDefaultLoading] = useState(initialReports.length === 0);
   const [apiLoading, setApiLoading] = useState(false);
   
   const [searchMode, setSearchMode] = useState<'curated' | 'academic'>('curated');
@@ -67,7 +68,7 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
 
   // Load default lightweight reports on mount
   useEffect(() => {
-    setDefaultLoading(true);
+    if (initialReports.length === 0) setDefaultLoading(true);
     const defaultUrl = dataUrl.replace('-data.json', '-default.json');
     fetch(defaultUrl)
       .then(res => res.json())
@@ -135,29 +136,26 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
       return;
     }
 
-    // For Academic tab, require at least 3 characters to search
-    if (searchMode === 'academic' && (!query || query.length < 3)) {
-      setResults([]);
-      setTotalCount(0);
-      setPage(1);
-      setHasMore(false);
-      setApiLoading(false);
-      return;
-    }
+    // For Academic tab, use a default topic query when < 3 characters so results load immediately
+    const effectiveAcademicQuery =
+      searchMode === 'academic' && (!query || query.trim().length < 3)
+        ? (corpus === 'web3' ? 'blockchain' : 'artificial intelligence')
+        : query;
 
     setApiLoading(true);
     setPage(1); // Reset page to 1 for new queries
 
+    const controller = new AbortController();
     const executeSearch = async () => {
       try {
         let url = '';
         if (searchMode === 'curated') {
           url = `/api/reports/local-search?corpus=${corpus}&q=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}&type=${encodeURIComponent(docType)}&yearRange=${encodeURIComponent(yearRange)}&sort=${sort}&page=1&limit=${CHUNK}`;
         } else {
-          url = `/api/reports/search?q=${encodeURIComponent(query)}&page=1&limit=${CHUNK}`;
+          url = `/api/reports/search?q=${encodeURIComponent(effectiveAcademicQuery)}&page=1&limit=${CHUNK}`;
         }
 
-        const res = await fetch(url);
+        const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) throw new Error('Search failed');
         const data = await res.json();
         
@@ -166,18 +164,20 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
         setTotalCount(data.total || 0);
         setHasMore(newResults.length < (data.total || 0));
       } catch (err) {
+        if ((err as Error)?.name === 'AbortError') return;
         console.error('Search error:', err);
         setResults([]);
         setTotalCount(0);
         setHasMore(false);
       } finally {
-        setApiLoading(false);
+        if (!controller.signal.aborted) setApiLoading(false);
       }
     };
 
     debounceRef.current = setTimeout(executeSearch, DEBOUNCE_MS);
 
     return () => {
+      controller.abort();
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
   }, [query, category, docType, yearRange, sort, searchMode, dataUrl, corpus]);

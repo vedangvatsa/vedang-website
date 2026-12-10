@@ -29,10 +29,10 @@ The resulting corpus is 65.4% journal articles, 13.4% preprints, and 7.7% book c
 />
 
 <Figure
-  src="/images/essays/charts/state-of-ai-timeline.webp"
-  alt="State of ai timeline"
-  width={856}
-  height={719}
+  src="/images/essays/charts/state-of-ai-timeline.svg"
+  alt="AI Research Volume and LLM Inflection (2013-2026)"
+  width={800}
+  height={330}
   wide
 />
 
@@ -41,18 +41,20 @@ The resulting corpus is 65.4% journal articles, 13.4% preprints, and 7.7% book c
 The n-gram frequency analysis across 5,003,783 paper abstracts reveals the actual priorities of the global AI research enterprise. Not what conference keynotes claim matters, but what researchers are building.
 
 <Figure
-  src="/images/essays/charts/state-of-ai-keywords-chart.webp"
-  alt="State of ai keywords chart"
-  width={856}
-  height={536}
+  src="/images/essays/charts/state-of-ai-keywords-chart.svg"
+  alt="Top AI Abstract Terms across 5,003,783 papers"
+  width={800}
+  height={406}
   wide
 />
 
-<StatRow>
-  <Stat label="Total Papers Analyzed" value="5,003,783" trend="up" />
-  <Stat label="Top Bigram" value="Neural Network (1.52M)" />
-  <Stat label="Fastest Rising Term" value="DeepSeek (848.7x)" />
-</StatRow>
+<Figure
+  src="/images/essays/charts/state-of-ai-stats.svg"
+  alt="5,003,783 Total Papers Analyzed, Top Bigram Neural Network (1.52M), Fastest Rising Term DeepSeek (848.7x)"
+  width={800}
+  height={96}
+  wide
+/>
 
 **The bigram distribution splits cleanly into two tiers.** The top six terms are method-level. These are neural network, machine learning, deep learning, artificial intelligence, attention mechanism, and large language, totaling **5.37 million abstract mentions**. The bottom four are application-level. These are image classification, recommendation system, medical imaging, and feature extraction, totaling **1.39 million**. The ratio is 3.9 to 1. Method vocabulary dominates application vocabulary by nearly four to one.
 
@@ -61,14 +63,6 @@ The n-gram frequency analysis across 5,003,783 paper abstracts reveals the actua
 **"Attention mechanism"** (432,079) at rank 5 confirms the transformer's structural dominance across NLP, computer vision, and multimodal tasks since 2017. **"Large language"** (405,166) at rank 6 has already surpassed application-oriented terms like image classification and recommendation systems, a crossover that occurred within the last two years.
 
 ### Trigram Architecture
-
-<Figure
-  src="/images/essays/charts/state-of-ai-bigrams-chart.svg"
-  alt="State of ai bigrams chart"
-  width={800}
-  height={500}
-  wide
-/>
 
 The trigram distribution reveals the architectural building blocks of modern AI. **"Deep neural network"** (518,431) leads, followed by **"convolutional neural network"** (394,934). Together they account for over 913,000 abstract mentions.
 
@@ -85,10 +79,10 @@ For comparison, from 2022 to 2025 "transformer" grew 3.3x, "reinforcement learni
 ### The Fastest-Rising Keywords
 
 <Figure
-  src="/images/essays/charts/state-of-ai-momentum.webp"
-  alt="State of ai momentum"
-  width={856}
-  height={594}
+  src="/images/essays/charts/state-of-ai-momentum.svg"
+  alt="Fastest-Rising AI Keywords (2022-2026 growth multiples)"
+  width={800}
+  height={406}
   wide
 />
 
@@ -116,13 +110,6 @@ The time-series data places each value at a different lifecycle stage. Using the
 - **Slope of enlightenment.** Six values fall in this zone, all above the corpus average: multimodal learning (52.9%), federated learning (52.3%), transformers (48.8%), reinforcement learning (39.2%), contrastive learning (35.8%), and graph neural networks (33.2%). All show steady adoption past their initial growth phase.
 - **Plateau of productivity.** Five values have below-average growth: deep learning (28.3% CAGR, 216,713 papers in 2025), knowledge graphs (25.9%), transfer learning (22.6%), CNNs (16.5%), and neural networks (15.4%). All continue to grow but at or below the corpus rate.
 
-<Figure
-  src="/images/essays/fig_hype_cycle.png"
-  alt="Interpretive hype cycle for AI research terms. Growth rates shown are 2022-2025 CAGR (corpus average 32.0%)."
-  caption="Figure 7: Interpretive hype cycle for AI research terms."
-  wide={true}
-/>
-
 ## IV. The Global Research Race
 
 The geographic distribution of AI research has undergone a structural rebalancing. China now leads with **874,019 publications**, 21.6% more than the United States (718,676). The crossover occurred in 2021, when China produced 71,273 papers to the US's 64,931, and the gap has widened every year since.
@@ -142,10 +129,10 @@ India ranks third globally with **369,931 publications**, and its growth traject
 </StatRow>
 
 <Figure
-  src="/images/essays/charts/state-of-ai-geography.webp"
-  alt="State of ai geography"
-  width={856}
-  height={522}
+  src="/images/essays/charts/state-of-ai-geography.svg"
+  alt="Global AI Research Output by Country"
+  width={800}
+  height={330}
   wide
 />
 
@@ -153,17 +140,17 @@ India ranks third globally with **369,931 publications**, and its growth traject
 
 Paper counts measure volume, not impact. OpenAlex assigns a paper to every co-author country, so China plus the US plus India can exceed 100% of the corpus. Citation-weighted metrics, top-1% shares, and venue prestige can rank the same countries differently. Read these figures as where abstracts are being written, not where the highest-impact work is produced.
 
-## V. The Citation Economy
+## V. Citation Distribution
 
 The citation distribution across five million AI papers follows an extreme power law. **48.9% of all papers have received zero citations.** Only 2,475 papers (0.05%) have exceeded 1,000 citations. The median paper in this AI corpus has zero citations.
 
 This figure is partly inflated by recency. Papers published in 2024-2026 have had little time to accumulate citations. But the structural pattern is clear. A tiny fraction of papers captures the vast majority of research attention.
 
 <Figure
-  src="/images/essays/charts/state-of-ai-citations.webp"
-  alt="State of ai citations"
-  width={856}
-  height={346}
+  src="/images/essays/charts/state-of-ai-citations.svg"
+  alt="Citation Distribution and Open Access across 5,003,783 papers"
+  width={800}
+  height={254}
   wide
 />
 

@@ -1,4 +1,5 @@
-import { BookOpen, Instagram, Linkedin, Mail, Send, Twitter, Youtube } from 'lucide-react';
+import { BookOpen, Instagram, Linkedin, Mail, Send, Youtube } from 'lucide-react';
+import { XBrandIcon } from '@/components/x-brand-icon';
 import Link from 'next/link';
 
 export function Footer() {
@@ -6,8 +7,8 @@ export function Footer() {
     <footer className="border-t border-border/30 py-6">
       <div className="content-width">
         <div className="flex items-center justify-center gap-2 sm:gap-4 text-muted-foreground/50">
-          <Link href="https://x.com/vedangvatsa" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="p-2 hover:text-foreground transition-colors">
-            <Twitter className="h-4 w-4" />
+          <Link href="https://x.com/vedangvatsa" target="_blank" rel="noopener noreferrer" aria-label="X" className="p-2 hover:text-foreground transition-colors">
+            <XBrandIcon className="h-4 w-4" />
           </Link>
           <Link href="https://linkedin.com/in/vedangvatsa" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2 hover:text-foreground transition-colors">
             <Linkedin className="h-4 w-4" />
