@@ -5139,12 +5139,18 @@
     "title": "Bucket sort",
     "scheduleDate": "2026-12-06",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-10T08:36:14.605Z",
     "error": null,
     "tags": [],
     "altText": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8.",
-    "text": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8."
+    "text": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8.",
+    "state": "sent",
+    "attemptedAt": "2026-12-10T08:35:47.579Z",
+    "attemptedSlot": "2026-12-10T09:00",
+    "publishedText": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8.",
+    "platformPostId": "2278849529394291",
+    "postUrl": "https://www.facebook.com/watch/?v=2278849529394291"
   },
   {
     "id": "explainer-fb-radix_sort",

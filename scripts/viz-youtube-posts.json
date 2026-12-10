@@ -5404,12 +5404,19 @@
     "title": "Bucket sort",
     "scheduleDate": "2026-12-06",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-10T08:33:54.967Z",
     "error": null,
     "tags": [],
     "altText": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8.",
-    "description": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8."
+    "description": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8.",
+    "publishedText": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-10T09:00",
+    "attemptedAt": "2026-12-10T08:33:53.642Z",
+    "bufferPostId": "6b1a63f165cd15da0350ecd9",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=fPOuEmqMGOA"
   },
   {
     "id": "explainer-yt-radix_sort",

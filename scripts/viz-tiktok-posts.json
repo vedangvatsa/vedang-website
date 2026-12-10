@@ -5381,12 +5381,19 @@
     "title": "Bucket sort",
     "scheduleDate": "2026-12-06",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-10T08:35:36.678Z",
     "error": null,
     "tags": [],
     "altText": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8.",
-    "text": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8."
+    "text": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8.",
+    "publishedText": "Bucket sort splits numbers under 5 from the rest, then sorts inside each bucket. The row reads 1, 2, 5, 7, 8.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-10T09:00",
+    "attemptedAt": "2026-12-10T08:33:53.637Z",
+    "bufferPostId": "6b1a63f19e60d6d5f6907cdb",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7717590764552768786"
   },
   {
     "id": "explainer-tt-radix_sort",
