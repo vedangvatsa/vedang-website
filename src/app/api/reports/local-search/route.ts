@@ -17,34 +17,31 @@ interface ReportEntry {
 let aiCache: ReportEntry[] | null = null;
 let web3Cache: ReportEntry[] | null = null;
 
-function getDataset(corpus: 'ai' | 'web3'): ReportEntry[] {
-  if (corpus === 'web3') {
-    if (!web3Cache) {
-      console.log('Loading web3-reports-data.json into server cache...');
-      const filePath = path.join(process.cwd(), 'public/web3-reports-data.json');
-      if (!fs.existsSync(filePath)) {
-        throw new Error('Web3 database file not found on disk');
-      }
-      const data = fs.readFileSync(filePath, 'utf8');
-      const parsed = JSON.parse(data) as ReportEntry[];
-      web3Cache = parsed;
-      console.log(`Loaded ${parsed.length} Web3 reports into cache`);
-    }
-    return web3Cache as ReportEntry[];
+async function getDataset(corpus: 'ai' | 'web3', requestUrl: string): Promise<ReportEntry[]> {
+  const filename = corpus === 'web3' ? 'web3-reports-data.json' : 'ai-reports-data.json';
+  const defaultFilename = corpus === 'web3' ? 'web3-reports-default.json' : 'ai-reports-default.json';
+  const cache = corpus === 'web3' ? web3Cache : aiCache;
+  if (cache) return cache;
+
+  const filePath = path.join(process.cwd(), 'public', filename);
+  let parsed: ReportEntry[] | null = null;
+  if (fs.existsSync(filePath)) {
+    const data = fs.readFileSync(filePath, 'utf8');
+    parsed = JSON.parse(data) as ReportEntry[];
   } else {
-    if (!aiCache) {
-      console.log('Loading ai-reports-data.json into server cache...');
-      const filePath = path.join(process.cwd(), 'public/ai-reports-data.json');
-      if (!fs.existsSync(filePath)) {
-        throw new Error('AI database file not found on disk');
-      }
-      const data = fs.readFileSync(filePath, 'utf8');
-      const parsed = JSON.parse(data) as ReportEntry[];
-      aiCache = parsed;
-      console.log(`Loaded ${parsed.length} AI reports into cache`);
+    // Cloudflare Workers / edge fallback: fetch bundled static asset
+    const res = await fetch(new URL(`/${defaultFilename}`, requestUrl));
+    if (res.ok) {
+      parsed = (await res.json()) as ReportEntry[];
     }
-    return aiCache as ReportEntry[];
   }
+
+  if (!parsed) {
+    throw new Error(`${corpus.toUpperCase()} database file not found`);
+  }
+  if (corpus === 'web3') web3Cache = parsed;
+  else aiCache = parsed;
+  return parsed;
 }
 
 // Helper to parse dates like "Apr 2026", "2025", etc., for sorting
@@ -81,7 +78,7 @@ export async function GET(request: NextRequest) {
   const limit = Math.min(parseInt(searchParams.get('limit') || '100', 10), 500);
 
   try {
-    const data = getDataset(corpus);
+    const data = await getDataset(corpus, request.url);
 
     // Apply filters
     let results = [...data]; // Copy the cache array to avoid in-memory mutations

@@ -152,7 +152,7 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
       try {
         let url = '';
         if (searchMode === 'curated') {
-          url = `/api/reports/local-search?q=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}&type=${encodeURIComponent(docType)}&yearRange=${encodeURIComponent(yearRange)}&sort=${sort}&page=1&limit=${CHUNK}`;
+          url = `/api/reports/local-search?corpus=${corpus}&q=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}&type=${encodeURIComponent(docType)}&yearRange=${encodeURIComponent(yearRange)}&sort=${sort}&page=1&limit=${CHUNK}`;
         } else {
           url = `/api/reports/search?q=${encodeURIComponent(query)}&page=1&limit=${CHUNK}`;
         }
@@ -180,7 +180,7 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, [query, category, docType, yearRange, sort, searchMode, dataUrl]);
+  }, [query, category, docType, yearRange, sort, searchMode, dataUrl, corpus]);
 
   // Server-side next page loading
   const fetchNextPage = useCallback(async () => {
@@ -192,7 +192,7 @@ export function ReportLibrary({ dataUrl, categories, corpus = 'ai' }: ReportLibr
     try {
       let url = '';
       if (searchMode === 'curated') {
-        url = `/api/reports/local-search?q=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}&type=${encodeURIComponent(docType)}&yearRange=${encodeURIComponent(yearRange)}&sort=${sort}&page=${nextPage}&limit=${CHUNK}`;
+        url = `/api/reports/local-search?corpus=${corpus}&q=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}&type=${encodeURIComponent(docType)}&yearRange=${encodeURIComponent(yearRange)}&sort=${sort}&page=${nextPage}&limit=${CHUNK}`;
       } else {
         url = `/api/reports/search?q=${encodeURIComponent(query)}&page=${nextPage}&limit=${CHUNK}`;
       }
