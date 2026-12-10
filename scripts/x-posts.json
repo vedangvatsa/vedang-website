@@ -5138,7 +5138,7 @@
     "topic": "agent-infra",
     "date": "2026-04-04",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Autonomous agents execute multi-step plans over hours. When servers restart, naive scripts lose state. Durable execution solves this.\n\n8 event-driven & durable execution frameworks 🧵👇",
@@ -5185,7 +5185,9 @@
       }
     ],
     "scheduleDate": "2026-12-02",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-10T08:36:08.471Z",
+    "tweetId": "6b1a64725249862a5490144e"
   },
   {
     "id": "open-source-robotics-ai-thread",
