@@ -5428,12 +5428,19 @@
     "title": "Radix sort",
     "scheduleDate": "2026-12-06",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-11T04:41:42.752Z",
     "error": null,
     "tags": [],
     "altText": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42.",
-    "description": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42."
+    "description": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42.",
+    "publishedText": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-11T09:00",
+    "attemptedAt": "2026-12-11T04:41:41.172Z",
+    "bufferPostId": "6b1b7f05d26164b7b9e776fe",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=qAAIftJbrCQ"
   },
   {
     "id": "explainer-yt-stack",

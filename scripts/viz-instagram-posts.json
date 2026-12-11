@@ -5325,12 +5325,19 @@
     "title": "Radix sort",
     "scheduleDate": "2026-12-06",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-11T04:42:39.706Z",
     "error": null,
     "tags": [],
     "altText": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42.",
-    "text": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42."
+    "text": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42.",
+    "publishedText": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-11T09:00",
+    "attemptedAt": "2026-12-11T04:41:41.180Z",
+    "bufferPostId": "6b1b7f058bef3245b3577c4f",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.instagram.com/reel/Dgy5Q-uBpXM/"
   },
   {
     "id": "explainer-ig-stack",

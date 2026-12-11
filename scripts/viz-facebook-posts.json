@@ -5162,12 +5162,18 @@
     "title": "Radix sort",
     "scheduleDate": "2026-12-06",
     "scheduleTime": "17:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-11T04:43:26.600Z",
     "error": null,
     "tags": [],
     "altText": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42.",
-    "text": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42."
+    "text": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42.",
+    "state": "sent",
+    "attemptedAt": "2026-12-11T04:42:59.905Z",
+    "attemptedSlot": "2026-12-11T09:00",
+    "publishedText": "Radix sort sorts by the ones digit, then the tens digit. 15 stays behind 11, and the row ends as 11, 15, 23, 30, 42.",
+    "platformPostId": "1706831657564099",
+    "postUrl": "https://www.facebook.com/watch/?v=1706831657564099"
   },
   {
     "id": "explainer-fb-stack",
