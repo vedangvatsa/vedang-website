@@ -5194,7 +5194,7 @@
     "topic": "robotics-ai",
     "date": "2026-04-05",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Artificial intelligence is breaking out of digital screens into physical hardware. Open-weight VLA models and physics engines power this shift.\n\n8 open embodied AI & robotics frameworks 🧵👇",
@@ -5241,7 +5241,9 @@
       }
     ],
     "scheduleDate": "2026-12-02",
-    "scheduleTime": "09:05"
+    "scheduleTime": "09:05",
+    "postedAt": "2026-12-11T04:44:47.633Z",
+    "tweetId": "6b1b7fb9623bb2854048f8ca"
   },
   {
     "id": "agent-tool-calling-protocols-thread",
