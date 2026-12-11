@@ -4,14 +4,14 @@ import Link from 'next/link';
 import { AuthorByline } from '@/components/author-byline';
 import { BreadcrumbSchema } from '@/components/breadcrumb-schema';
 import { PageHero } from '@/components/page-hero';
-import { CATEGORIES } from '@/lib/ai-reports-data';
+import { AI_LIBRARY_CATEGORIES } from '@/lib/report-category-buckets';
 import { ReportLibrary } from '@/components/report-library';
 
 export default function AIReportsPage() {
   let initialReports = [];
   try {
-    const raw = fs.readFileSync(path.join(process.cwd(), 'public/ai-reports-default.json'), 'utf8');
-    initialReports = JSON.parse(raw).slice(0, 100);
+    const parsed = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/ai-reports-default.json'), 'utf8'));
+    initialReports = parsed.slice(0, 100);
   } catch { /* fallback to client fetch */ }
   return (
     <>
@@ -22,13 +22,9 @@ export default function AIReportsPage() {
           <PageHero
             title="AI Reports Library"
             subtitle={
-              <>
-                Curated AI reports and live OpenAlex search.
-                <br />
-                <Link href="/stateofai" className="text-primary hover:underline">
-                  State of AI essay
-                </Link>
-              </>
+              <Link href="/stateofai" className="text-primary hover:underline">
+                State of AI
+              </Link>
             }
           />
           <div className="-mt-3">
@@ -37,7 +33,7 @@ export default function AIReportsPage() {
         </div>
 
         <section aria-label="AI reports search" className="w-full">
-          <ReportLibrary dataUrl="/ai-reports-data.json" categories={CATEGORIES} initialReports={initialReports} corpus="ai" />
+          <ReportLibrary dataUrl="/ai-reports-data.json" categories={[...AI_LIBRARY_CATEGORIES]} initialReports={initialReports} corpus="ai" />
         </section>
       </div>
     </>

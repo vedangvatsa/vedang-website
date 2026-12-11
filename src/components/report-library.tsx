@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { Search, MoveUpRight, Loader2, X, ChevronDown } from 'lucide-react';
+import { canonicalReportCategory } from '@/lib/report-category-buckets';
 
 interface ReportEntry {
   title: string;
@@ -26,6 +27,11 @@ interface ReportLibraryProps {
 const CHUNK = 50;
 const DEBOUNCE_MS = 200;
 
+// Double-encode user text. Cloudflare decodes the request URL once before
+// search params are parsed, which turns a "&" inside a category into a new
+// parameter and makes that filter match nothing.
+const encodeFilter = (value: string) => encodeURIComponent(encodeURIComponent(value));
+
 const parseClientDate = (dateStr: string): number => {
   if (!dateStr) return 0;
   const match = dateStr.match(/\d{4}/);
@@ -46,12 +52,9 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
   const [defaultReports, setDefaultReports] = useState<ReportEntry[]>(initialReports);
   const [defaultLoading, setDefaultLoading] = useState(initialReports.length === 0);
   const [apiLoading, setApiLoading] = useState(false);
-  
-  const [searchMode, setSearchMode] = useState<'curated' | 'academic'>('curated');
+
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
-  const [docType, setDocType] = useState('');
-  const [yearRange, setYearRange] = useState('');
   const [sort, setSort] = useState<'citations' | 'date'>('citations');
   
   // Search pagination states
@@ -81,37 +84,9 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
       });
   }, [dataUrl]);
 
-  // Sort and filter default list client-side
+  // Sort the default list client-side. Category and search go through the API.
   const processedDefaultReports = useMemo(() => {
-    let reports = [...defaultReports];
-    
-    // Filter by type
-    if (docType) {
-      const typeLower = docType.toLowerCase();
-      if (typeLower === 'paper') {
-        reports = reports.filter(item => ['paper', 'preprint', 'thesis', 'book'].includes(item.type?.toLowerCase() || ''));
-      } else if (typeLower === 'report') {
-        reports = reports.filter(item => ['report', 'analysis', 'survey', 'white paper'].includes(item.type?.toLowerCase() || ''));
-      } else if (typeLower === 'framework') {
-        reports = reports.filter(item => ['framework', 'guidance', 'standard'].includes(item.type?.toLowerCase() || ''));
-      }
-    }
-    
-    // Filter by year range
-    if (yearRange) {
-      reports = reports.filter(item => {
-        const itemYearMatch = item.date.match(/\d{4}/);
-        if (!itemYearMatch) return yearRange === 'earlier';
-        const itemYear = parseInt(itemYearMatch[0], 10);
-        if (yearRange === '2025-2026') return itemYear >= 2025;
-        if (yearRange === '2023-2024') return itemYear >= 2023 && itemYear <= 2024;
-        if (yearRange === '2020-2022') return itemYear >= 2020 && itemYear <= 2022;
-        if (yearRange === 'earlier') return itemYear < 2020;
-        return true;
-      });
-    }
-
-    // Sort
+    const reports = [...defaultReports];
     if (sort === 'date') {
       return reports.sort((a, b) => parseClientDate(b.date) - parseClientDate(a.date));
     }
@@ -120,14 +95,14 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
       if (citDiff !== 0) return citDiff;
       return parseClientDate(b.date) - parseClientDate(a.date);
     });
-  }, [defaultReports, sort, docType, yearRange]);
+  }, [defaultReports, sort]);
 
-  // Debounced search trigger (local or OpenAlex)
+  // Debounced search trigger for the curated library
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
 
-    // If no search/filter active on Curated tab, use the default reports
-    if (!query && !category && !docType && !yearRange && searchMode === 'curated') {
+    // If no search or category is active, use the default reports
+    if (!query && !category) {
       setResults([]);
       setTotalCount(0);
       setPage(1);
@@ -136,24 +111,13 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
       return;
     }
 
-    // For Academic tab, use a default topic query when < 3 characters so results load immediately
-    const effectiveAcademicQuery =
-      searchMode === 'academic' && (!query || query.trim().length < 3)
-        ? (corpus === 'web3' ? 'blockchain' : 'artificial intelligence')
-        : query;
-
     setApiLoading(true);
     setPage(1); // Reset page to 1 for new queries
 
     const controller = new AbortController();
     const executeSearch = async () => {
       try {
-        let url = '';
-        if (searchMode === 'curated') {
-          url = `/api/reports/local-search?corpus=${corpus}&q=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}&type=${encodeURIComponent(docType)}&yearRange=${encodeURIComponent(yearRange)}&sort=${sort}&page=1&limit=${CHUNK}`;
-        } else {
-          url = `/api/reports/search?q=${encodeURIComponent(effectiveAcademicQuery)}&page=1&limit=${CHUNK}`;
-        }
+        const url = `/api/reports/local-search?corpus=${corpus}&q=${encodeFilter(query)}&category=${encodeFilter(category)}&sort=${sort}&page=1&limit=${CHUNK}`;
 
         const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) throw new Error('Search failed');
@@ -180,7 +144,7 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
       controller.abort();
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, [query, category, docType, yearRange, sort, searchMode, dataUrl, corpus]);
+  }, [query, category, sort, corpus]);
 
   // Server-side next page loading
   const fetchNextPage = useCallback(async () => {
@@ -190,12 +154,7 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
     const nextPage = page + 1;
     
     try {
-      let url = '';
-      if (searchMode === 'curated') {
-        url = `/api/reports/local-search?corpus=${corpus}&q=${encodeURIComponent(query)}&category=${encodeURIComponent(category)}&type=${encodeURIComponent(docType)}&yearRange=${encodeURIComponent(yearRange)}&sort=${sort}&page=${nextPage}&limit=${CHUNK}`;
-      } else {
-        url = `/api/reports/search?q=${encodeURIComponent(query)}&page=${nextPage}&limit=${CHUNK}`;
-      }
+      const url = `/api/reports/local-search?corpus=${corpus}&q=${encodeFilter(query)}&category=${encodeFilter(category)}&sort=${sort}&page=${nextPage}&limit=${CHUNK}`;
 
       const res = await fetch(url);
       if (!res.ok) throw new Error('Failed to load next page');
@@ -213,10 +172,10 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
     } finally {
       setApiLoading(false);
     }
-  }, [page, apiLoading, hasMore, query, category, searchMode, corpus, sort, docType, yearRange, results.length, totalCount]);
+  }, [page, apiLoading, hasMore, query, category, corpus, sort, results.length, totalCount]);
 
   // Check if default view is active
-  const isDefaultActive = !query && !category && !docType && !yearRange && searchMode === 'curated';
+  const isDefaultActive = !query && !category;
 
   // Infinite scroll intersection callback
   const loadMore = useCallback(() => {
@@ -255,29 +214,17 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
     return results;
   }, [isDefaultActive, processedDefaultReports, visibleLimit, results]);
 
-  // Compute total counts
-  const totalCountDisplay = useMemo(() => {
-    if (isDefaultActive) {
-      return processedDefaultReports.length;
-    }
-    return totalCount;
-  }, [isDefaultActive, processedDefaultReports.length, totalCount]);
-
   // Reset local list pagination on search reset
   useEffect(() => {
     setVisibleLimit(CHUNK);
-  }, [query, category, searchMode, docType, yearRange]);
+  }, [query, category]);
 
   // Reset all filters helper
   const resetFilters = () => {
     setQuery('');
     setCategory('');
-    setDocType('');
-    setYearRange('');
     setSort('citations');
   };
-
-  const curatedCountLabel = corpus === 'ai' ? '133k' : '100k';
 
   if (defaultLoading) {
     return (
@@ -296,46 +243,7 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
 
   return (
     <div className="overflow-hidden rounded-[3px] border border-[#e3e3e0] bg-white dark:border-zinc-800 dark:bg-zinc-900/10">
-      <div
-        className="flex overflow-x-auto whitespace-nowrap scrollbar-none border-b border-[#e3e3e0] px-4 pt-2 dark:border-zinc-800 sm:px-5"
-        role="tablist"
-        aria-label="Report search mode"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={searchMode === 'curated'}
-          onClick={() => {
-            setSearchMode('curated');
-            resetFilters();
-          }}
-          className={`mr-5 shrink-0 border-b-2 -mb-px px-1 pb-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-            searchMode === 'curated'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-muted-foreground hover:text-foreground'
-          }`}
-        >
-          Curated Database <span className="text-xs font-normal opacity-70">({curatedCountLabel})</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={searchMode === 'academic'}
-          onClick={() => {
-            setSearchMode('academic');
-            resetFilters();
-          }}
-          className={`shrink-0 border-b-2 -mb-px px-1 pb-2 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-            searchMode === 'academic'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-muted-foreground hover:text-foreground'
-          }`}
-        >
-          Academic Search <span className="text-xs font-normal opacity-70">(250M+)</span>
-        </button>
-      </div>
-
-      <div className="space-y-2 px-4 pb-4 pt-3 sm:px-5">
+      <div className="space-y-2 px-4 pb-4 pt-4 sm:px-5">
       <div className="flex flex-col gap-2">
         <div className="relative">
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" aria-hidden />
@@ -343,11 +251,7 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              searchMode === 'curated'
-                ? `Search ${category || 'curated reports'}…`
-                : 'Search papers (3+ characters)…'
-            }
+            placeholder={`Search ${category || 'curated reports'}…`}
             className="w-full rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-10 pr-10 text-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
           />
           {query && (
@@ -363,82 +267,41 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {searchMode === 'curated' && (
-            <>
-              <div className="relative w-full min-w-[140px] sm:flex-1">
-                <label htmlFor="report-category-filter" className="sr-only">
-                  Category
-                </label>
-                <select
-                  id="report-category-filter"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="w-full cursor-pointer appearance-none rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-3.5 pr-9 text-xs font-semibold focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
-                >
-                  <option value="">All categories</option>
-                  {categories.map((c) => (
-                    <option key={c} value={c}>{c}</option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" aria-hidden />
-              </div>
+          <div className="relative w-full min-w-[140px] sm:flex-1">
+            <label htmlFor="report-category-filter" className="sr-only">
+              Category
+            </label>
+            <select
+              id="report-category-filter"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full cursor-pointer appearance-none rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-3.5 pr-9 text-xs font-semibold focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
+            >
+              <option value="">All categories</option>
+              {categories.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" aria-hidden />
+          </div>
 
-              <div className="relative w-full min-w-[140px] sm:flex-1">
-                <label htmlFor="report-type-filter" className="sr-only">
-                  Document type
-                </label>
-                <select
-                  id="report-type-filter"
-                  value={docType}
-                  onChange={(e) => setDocType(e.target.value)}
-                  className="w-full cursor-pointer appearance-none rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-3.5 pr-9 text-xs font-semibold focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
-                >
-                  <option value="">All types</option>
-                  <option value="report">Industry reports</option>
-                  <option value="paper">Papers and books</option>
-                  <option value="framework">Guidelines and standards</option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" aria-hidden />
-              </div>
+          <div className="relative w-full min-w-[120px] sm:w-auto sm:max-w-[11rem]">
+            <label htmlFor="report-sort" className="sr-only">
+              Sort order
+            </label>
+            <select
+              id="report-sort"
+              value={sort}
+              onChange={(e) => setSort(e.target.value as 'citations' | 'date')}
+              className="w-full cursor-pointer appearance-none rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-3.5 pr-9 text-xs font-semibold focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
+            >
+              <option value="citations">Most cited</option>
+              <option value="date">Newest</option>
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" aria-hidden />
+          </div>
 
-              <div className="relative w-full min-w-[120px] sm:w-auto sm:max-w-[10rem]">
-                <label htmlFor="report-year-filter" className="sr-only">
-                  Year range
-                </label>
-                <select
-                  id="report-year-filter"
-                  value={yearRange}
-                  onChange={(e) => setYearRange(e.target.value)}
-                  className="w-full cursor-pointer appearance-none rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-3.5 pr-9 text-xs font-semibold focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
-                >
-                  <option value="">All years</option>
-                  <option value="2025-2026">2025-2026</option>
-                  <option value="2023-2024">2023-2024</option>
-                  <option value="2020-2022">2020-2022</option>
-                  <option value="earlier">Before 2020</option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" aria-hidden />
-              </div>
-
-              <div className="relative w-full min-w-[120px] sm:w-auto sm:max-w-[11rem]">
-                <label htmlFor="report-sort" className="sr-only">
-                  Sort order
-                </label>
-                <select
-                  id="report-sort"
-                  value={sort}
-                  onChange={(e) => setSort(e.target.value as 'citations' | 'date')}
-                  className="w-full cursor-pointer appearance-none rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-3.5 pr-9 text-xs font-semibold focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900/10"
-                >
-                  <option value="citations">Most cited</option>
-                  <option value="date">Newest</option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" aria-hidden />
-              </div>
-            </>
-          )}
-
-          {(query || category || docType || yearRange || sort !== 'citations') && (
+          {(query || category || sort !== 'citations') && (
             <button
               type="button"
               onClick={resetFilters}
@@ -451,30 +314,16 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span>
-          {isDefaultActive
-            ? `Showing ${visibleItems.length} of ${totalCountDisplay.toLocaleString()} top curated`
-            : visibleItems.length > 0
-              ? `${visibleItems.length} of ${totalCountDisplay.toLocaleString()} matches`
-              : null}
-        </span>
-        {apiLoading ? (
+      {apiLoading ? (
+        <div className="flex flex-wrap items-center justify-end gap-2 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" aria-hidden />
             Searching…
           </span>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
-      {/* Academic Search Instructions */}
-      {searchMode === 'academic' && (!query || query.length < 3) && (
-        <p className="py-6 text-center text-xs text-muted-foreground">
-          Enter at least 3 characters to search OpenAlex.
-        </p>
-      )}
-
-      {visibleItems.length === 0 && !apiLoading && (searchMode !== 'academic' || (query && query.length >= 3)) && (
+      {visibleItems.length === 0 && !apiLoading && (
         <p className="py-6 text-center text-xs text-muted-foreground">
           No matches{query ? ` for “${query}”` : ''}. Try clearing filters.
         </p>
@@ -500,7 +349,11 @@ export function ReportLibrary({ dataUrl, categories, initialReports = [], corpus
                 />
               </div>
               <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
-                {item.category ? <span className="font-medium text-primary">{item.category}</span> : null}
+                {item.category ? (
+                  <span className="font-medium text-primary">
+                    {canonicalReportCategory(corpus, item.category)}
+                  </span>
+                ) : null}
                 {item.source ? <span>{item.source}</span> : null}
                 {item.date ? <span className="font-mono">{item.date}</span> : null}
                 {item.type ? <span>{item.type}</span> : null}

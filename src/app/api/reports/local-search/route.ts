@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { reportMatchesCategoryFilter } from '@/lib/report-category-buckets';
 
 interface ReportEntry {
   title: string;
@@ -46,7 +47,7 @@ async function getDataset(corpus: 'ai' | 'web3', requestUrl: string): Promise<Re
 
 // Helper to parse dates like "Apr 2026", "2025", etc., for sorting
 function parseDate(dateStr: string): Date {
-  if (!dateStr) return new Date(0);
+  if (!dateStr || typeof dateStr !== 'string') return new Date(0);
   
   const parsed = Date.parse(dateStr);
   if (!isNaN(parsed)) return new Date(parsed);
@@ -66,14 +67,28 @@ function parseDate(dateStr: string): Date {
   return new Date(0);
 }
 
+// Undo one extra encoding pass when the value is still percent-encoded.
+// Local requests are decoded once by searchParams. On Cloudflare the URL is
+// decoded once before that, so the client double-encodes and this finishes it.
+function readFilterParam(value: string | null): string {
+  if (!value) return '';
+  let current = value.trim();
+  if (/%[0-9A-Fa-f]{2}/.test(current)) {
+    try {
+      current = decodeURIComponent(current).trim();
+    } catch {
+      // Keep the original value when it is not valid percent-encoding.
+    }
+  }
+  return current;
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const query = searchParams.get('q')?.trim().toLowerCase() || '';
-  const category = searchParams.get('category')?.trim() || '';
+  const query = readFilterParam(searchParams.get('q')).toLowerCase();
+  const category = readFilterParam(searchParams.get('category'));
   const corpus = (searchParams.get('corpus') || 'ai') as 'ai' | 'web3';
-  const sort = searchParams.get('sort') || 'citations'; // 'citations' | 'date'
-  const type = searchParams.get('type') || ''; // 'paper' | 'report' | 'framework'
-  const yearRange = searchParams.get('yearRange') || ''; // '2025-2026' | '2023-2024' | '2020-2022' | 'earlier'
+  const sort = searchParams.get('sort') === 'date' ? 'date' : 'citations';
   const page = parseInt(searchParams.get('page') || '1', 10);
   const limit = Math.min(parseInt(searchParams.get('limit') || '100', 10), 500);
 
@@ -83,56 +98,18 @@ export async function GET(request: NextRequest) {
     // Apply filters
     let results = [...data]; // Copy the cache array to avoid in-memory mutations
 
-    // Filter by category (exact match)
     if (category) {
-      results = results.filter(item => item.category === category);
+      results = results.filter(item => reportMatchesCategoryFilter(corpus, item.category, category));
     }
 
-    // Filter by document type grouping
-    if (type) {
-      const typeLower = type.toLowerCase();
-      if (typeLower === 'paper') {
-        results = results.filter(item => {
-          const itemType = item.type?.toLowerCase() || '';
-          return ['paper', 'preprint', 'thesis', 'book'].includes(itemType);
-        });
-      } else if (typeLower === 'report') {
-        results = results.filter(item => {
-          const itemType = item.type?.toLowerCase() || '';
-          return ['report', 'analysis', 'survey', 'white paper'].includes(itemType);
-        });
-      } else if (typeLower === 'framework') {
-        results = results.filter(item => {
-          const itemType = item.type?.toLowerCase() || '';
-          return ['framework', 'guidance', 'standard'].includes(itemType);
-        });
-      }
-    }
-
-    // Filter by year range
-    if (yearRange) {
-      results = results.filter(item => {
-        const itemYearMatch = item.date.match(/\d{4}/);
-        if (!itemYearMatch) return yearRange === 'earlier';
-        const itemYear = parseInt(itemYearMatch[0], 10);
-        if (yearRange === '2025-2026') return itemYear >= 2025;
-        if (yearRange === '2023-2024') return itemYear >= 2023 && itemYear <= 2024;
-        if (yearRange === '2020-2022') return itemYear >= 2020 && itemYear <= 2022;
-        if (yearRange === 'earlier') return itemYear < 2020;
-        return true;
-      });
-    }
-
-    // Filter by query (multi-word match)
+    // Every search term must appear in the title, source, or description.
     if (query) {
       const queryTerms = query.split(/\s+/).filter(Boolean);
       results = results.filter(item => {
-        const title = item.title.toLowerCase();
-        const source = item.source.toLowerCase();
-        const desc = item.description?.toLowerCase() || '';
-        
-        // Every term must be present in at least one of the fields
-        return queryTerms.every(term => 
+        const title = (item.title || '').toLowerCase();
+        const source = (item.source || '').toLowerCase();
+        const desc = (item.description || '').toLowerCase();
+        return queryTerms.every(term =>
           title.includes(term) || source.includes(term) || desc.includes(term)
         );
       });
