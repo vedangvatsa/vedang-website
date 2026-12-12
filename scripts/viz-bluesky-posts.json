@@ -5156,12 +5156,18 @@
     "title": "A stack",
     "scheduleDate": "2026-12-07",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-12T04:30:58.089Z",
     "error": null,
     "tags": [],
     "altText": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
-    "text": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open."
+    "text": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
+    "state": "sent",
+    "attemptedAt": "2026-12-12T04:30:48.999Z",
+    "attemptedSlot": "2026-12-12T09:00",
+    "publishedText": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
+    "platformPostId": "at://did:plc:x3llxr24tbj72fy3nish3xrh/app.bsky.feed.post/3n4h35amp7f2d",
+    "postUrl": "https://bsky.app/profile/did:plc:x3llxr24tbj72fy3nish3xrh/post/3n4h35amp7f2d"
   },
   {
     "id": "explainer-bsky-queue",

@@ -5349,12 +5349,19 @@
     "title": "A stack",
     "scheduleDate": "2026-12-07",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-12T04:30:34.525Z",
     "error": null,
     "tags": [],
     "altText": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
-    "text": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open."
+    "text": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
+    "publishedText": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-12T09:00",
+    "attemptedAt": "2026-12-12T04:30:01.283Z",
+    "bufferPostId": "6b1ccdca669944ad5fb35d73",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.instagram.com/reel/Dg1cvUoB3X2/"
   },
   {
     "id": "explainer-ig-queue",

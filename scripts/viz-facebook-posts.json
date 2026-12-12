@@ -5185,12 +5185,18 @@
     "title": "A stack",
     "scheduleDate": "2026-12-07",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-12T04:31:20.539Z",
     "error": null,
     "tags": [],
     "altText": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
-    "text": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open."
+    "text": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
+    "state": "sent",
+    "attemptedAt": "2026-12-12T04:30:58.095Z",
+    "attemptedSlot": "2026-12-12T09:00",
+    "publishedText": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
+    "platformPostId": "2458795784929219",
+    "postUrl": "https://www.facebook.com/watch/?v=2458795784929219"
   },
   {
     "id": "explainer-fb-queue",

@@ -5429,12 +5429,19 @@
     "title": "A stack",
     "scheduleDate": "2026-12-07",
     "scheduleTime": "01:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-12T04:30:47.000Z",
     "error": null,
     "tags": [],
     "altText": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
-    "text": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open."
+    "text": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
+    "publishedText": "A stack gives back the last page you opened. Page 3 closes first. Page 1 is still open.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-12T09:00",
+    "attemptedAt": "2026-12-12T04:30:01.287Z",
+    "bufferPostId": "6b1ccdcabc9ba00e32479447",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7718270115162131713"
   },
   {
     "id": "explainer-tt-queue",
