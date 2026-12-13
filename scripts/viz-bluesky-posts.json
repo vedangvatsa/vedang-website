@@ -5179,11 +5179,17 @@
     "title": "A queue",
     "scheduleDate": "2026-12-07",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-13T18:24:15.040Z",
     "error": null,
     "tags": [],
     "altText": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
-    "text": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last."
+    "text": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
+    "state": "sent",
+    "attemptedAt": "2026-12-13T18:24:05.430Z",
+    "attemptedSlot": "2026-12-13T09:00",
+    "publishedText": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
+    "platformPostId": "at://did:plc:x3llxr24tbj72fy3nish3xrh/app.bsky.feed.post/3n4l266tfnx2l",
+    "postUrl": "https://bsky.app/profile/did:plc:x3llxr24tbj72fy3nish3xrh/post/3n4l266tfnx2l"
   }
 ]

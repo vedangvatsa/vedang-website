@@ -5453,11 +5453,18 @@
     "title": "A queue",
     "scheduleDate": "2026-12-07",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-13T18:21:43.589Z",
     "error": null,
     "tags": [],
     "altText": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
-    "text": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last."
+    "text": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
+    "publishedText": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-13T09:00",
+    "attemptedAt": "2026-12-13T18:21:00.938Z",
+    "bufferPostId": "6b1ee20dbee0e9daaef85d32",
+    "bufferStatus": "sent",
+    "postUrl": "https://tiktok.com/@vedangvatsa/video/7718855334026120455"
   }
 ]

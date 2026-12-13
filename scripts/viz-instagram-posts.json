@@ -5373,11 +5373,18 @@
     "title": "A queue",
     "scheduleDate": "2026-12-07",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-13T18:24:01.274Z",
     "error": null,
     "tags": [],
     "altText": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
-    "text": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last."
+    "text": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
+    "publishedText": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-13T09:00",
+    "attemptedAt": "2026-12-13T18:21:00.935Z",
+    "bufferPostId": "6b1ee20d4e5641fbccdafcac",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.instagram.com/reel/Dg5gtKHzm2s/"
   }
 ]

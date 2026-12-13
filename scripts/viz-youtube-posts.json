@@ -5476,11 +5476,18 @@
     "title": "A queue",
     "scheduleDate": "2026-12-07",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-13T18:21:03.458Z",
     "error": null,
     "tags": [],
     "altText": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
-    "description": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last."
+    "description": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
+    "publishedText": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
+    "state": "sent",
+    "attemptedSlot": "2026-12-13T09:00",
+    "attemptedAt": "2026-12-13T18:21:00.930Z",
+    "bufferPostId": "6b1ee20d4e5641fbccdafcab",
+    "bufferStatus": "sent",
+    "postUrl": "https://www.youtube.com/watch?v=Pq4ZhxNmNro"
   }
 ]

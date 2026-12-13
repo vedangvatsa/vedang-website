@@ -5208,11 +5208,17 @@
     "title": "A queue",
     "scheduleDate": "2026-12-07",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
+    "posted": true,
+    "postedAt": "2026-12-13T18:24:36.181Z",
     "error": null,
     "tags": [],
     "altText": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
-    "text": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last."
+    "text": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
+    "state": "sent",
+    "attemptedAt": "2026-12-13T18:24:15.044Z",
+    "attemptedSlot": "2026-12-13T09:00",
+    "publishedText": "A queue gives back the first job in line. Job 1 prints first. Job 3 prints last.",
+    "platformPostId": "3743007005856808",
+    "postUrl": "https://www.facebook.com/watch/?v=3743007005856808"
   }
 ]
