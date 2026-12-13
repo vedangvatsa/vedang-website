@@ -5362,7 +5362,7 @@
     "topic": "rag",
     "date": "2026-04-08",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Standard text extractors destroy multi-column tables, headers, and formulas in PDFs. Vision document layout parsers reconstruct structure.\n\n8 vision document layout parsers for PDFs 🧵👇",
@@ -5409,7 +5409,9 @@
       }
     ],
     "scheduleDate": "2026-12-03",
-    "scheduleTime": "09:05"
+    "scheduleTime": "09:05",
+    "postedAt": "2026-12-13T18:24:33.513Z",
+    "tweetId": "6b1ee2dccc218f1d97bfea3b"
   },
   {
     "id": "web-performance-cwv-thread",
