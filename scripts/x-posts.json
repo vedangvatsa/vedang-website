@@ -5306,7 +5306,7 @@
     "topic": "web3",
     "date": "2026-04-07",
     "category": "Web3",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Solo Ethereum staking carries slashing risks if a node runs twice or goes offline. Distributed Validator Technology (DVT) splits keys.\n\n8 Distributed Validator Technology protocols 🧵👇",
@@ -5353,7 +5353,9 @@
       }
     ],
     "scheduleDate": "2026-12-03",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-13T03:17:56.892Z",
+    "tweetId": "6b1e0e5f576400542852b00e"
   },
   {
     "id": "document-layout-parsing-thread",
