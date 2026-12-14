@@ -5418,7 +5418,7 @@
     "topic": "seo",
     "date": "2026-04-09",
     "category": "SEO",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Search engines and AI answer engines rank fast, responsive pages higher. INP replaced FID, raising the bar for main-thread efficiency.\n\n8 Core Web Vitals profiling & audit tools 🧵👇",
@@ -5465,7 +5465,9 @@
       }
     ],
     "scheduleDate": "2026-12-03",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-14T08:46:22.945Z",
+    "tweetId": "6b1facd95f81751efe5c2034"
   },
   {
     "id": "synthetic-dataset-generation-thread",
