@@ -5474,7 +5474,7 @@
     "topic": "ai-data",
     "date": "2026-04-10",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Frontier AI labs are exhausting the public internet's clean human text. Synthetic data distillation and filtering are powering new model tiers.\n\n8 synthetic dataset generation toolkits 🧵👇",
@@ -5521,7 +5521,9 @@
       }
     ],
     "scheduleDate": "2026-12-04",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-15T08:56:50.177Z",
+    "tweetId": "6b2100cce8a49a7f8b84ab28"
   },
   {
     "id": "hierarchical-agent-architectures-thread",
