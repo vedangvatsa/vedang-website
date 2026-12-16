@@ -5530,7 +5530,7 @@
     "topic": "ai-agents",
     "date": "2026-04-11",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Flat agent loops stall when tasks exceed 10 steps. Hierarchical multi-agent networks split planning, execution, and verification.\n\n8 hierarchical multi-agent & planning frameworks 🧵👇",
@@ -5577,7 +5577,9 @@
       }
     ],
     "scheduleDate": "2026-12-04",
-    "scheduleTime": "09:05"
+    "scheduleTime": "09:05",
+    "postedAt": "2026-12-16T05:14:51.267Z",
+    "tweetId": "6b221e4615fab30c3c595499"
   },
   {
     "id": "decentralized-inference-networks-thread",
