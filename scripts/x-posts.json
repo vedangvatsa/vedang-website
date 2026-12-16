@@ -5586,7 +5586,7 @@
     "topic": "web3",
     "date": "2026-04-12",
     "category": "Web3",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Centralized cloud GPU clusters are expensive and supply-constrained. Decentralized compute networks aggregate idle chips worldwide.\n\n8 decentralized GPU compute & inference networks 🧵👇",
@@ -5633,7 +5633,9 @@
       }
     ],
     "scheduleDate": "2026-12-04",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-16T20:27:16.118Z",
+    "tweetId": "6b22f41e34bd0f5efd5c64d4"
   },
   {
     "id": "entity-resolution-knowledge-thread",
