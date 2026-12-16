@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="272" viewBox="0 0 800 272" role="img">
+  <title>e-residency-impact</title>
+  <rect width="800" height="272" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Estonia e-Residency</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Companies formed, program revenue, and new e-residents</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Year</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Companies</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Revenue</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Residents</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">2020</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">2,100</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">$20M</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">7,500</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">2021</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">2,800</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">$31M</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">8,200</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">2022</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">3,600</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">$42M</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">9,100</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">2023</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">4,200</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">$55M</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">10,500</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">2024</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">4,830</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">$67M</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">11,500</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">2025</text>
+    <text x="216" y="197" font-size="12" font-weight="400" fill="#1f2937">5,556</text>
+    <text x="366" y="197" font-size="12" font-weight="400" fill="#1f2937">$124.9M</text>
+    <text x="536" y="197" font-size="12" font-weight="400" fill="#1f2937">13,828</text>
+    <text x="16" y="240" font-size="11" font-weight="400" fill="#6b7280">Sources: e-Residency annual reports (2020-2025), Estonian Ministry of Economic Affairs. 2025 revenue is an 87%</text>
+    <text x="16" y="254" font-size="11" font-weight="400" fill="#6b7280">year-over-year increase.</text>
+  </g>
+</svg>

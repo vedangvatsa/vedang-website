@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="272" viewBox="0 0 800 272" role="img">
+  <title>vc-sector-semantic-analysis</title>
+  <rect width="800" height="272" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Sector Semantic Analysis</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Median valuation and check sizes in USD millions</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Theme</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Rounds</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Valuation</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Seed / A / B</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">GenAI and LLMs</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">7,878</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">6.55</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">2.0 / 10.0 / 30.0</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Enterprise SaaS</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">90,715</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">5.00</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">1.0 / 6.0 / 13.9</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Climate and green tech</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">35,772</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">10.00</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">1.1 / 7.85 / 17.65</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Web3 and ledger</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">27,479</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">10.00</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">2.0 / 8.3 / 20.0</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Deep tech and hardware</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">24,911</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">25.00</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">1.6 / 9.2 / 15.45</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">Consumer and marketplace</text>
+    <text x="216" y="197" font-size="12" font-weight="400" fill="#1f2937">75,200</text>
+    <text x="366" y="197" font-size="12" font-weight="400" fill="#1f2937">5.00</text>
+    <text x="536" y="197" font-size="12" font-weight="400" fill="#1f2937">0.66 / 5.0 / 13.5</text>
+    <text x="16" y="240" font-size="11" font-weight="400" fill="#6b7280">Also on the chart, investors per round: 3.0, 2.5, 2.1, 3.8, 2.6, 2.4. Median round size: 1.40, 1.60, 2.60, 1.90, 3.20,</text>
+    <text x="16" y="254" font-size="11" font-weight="400" fill="#6b7280">1.20. Hubs: SF/NY/London; London/SF/NY; Singapore/SF/NY; SF/Shenzhen/Shanghai; NY/London/SF.</text>
+  </g>
+</svg>

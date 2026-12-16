@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="234" viewBox="0 0 800 234" role="img">
+  <title>vc-barbell-system-visual</title>
+  <rect width="800" height="234" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Venture Capital Barbell</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Where 2026 private-market capital sits</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Pole</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">What it funds</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Low: capital-lean</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">Pre-seed and seed medians $0.50M-$2.80M; small checks; open-source and</text>
+    <text x="316" y="97" font-size="12" font-weight="400" fill="#1f2937">SaaS tooling; cash survival over vanity metrics</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">Middle: hollowed out</text>
+    <text x="316" y="120" font-size="12" font-weight="400" fill="#1f2937">Traditional B2B SaaS; growth-equity freeze; multiples back toward 10-15x</text>
+    <text x="316" y="135" font-size="12" font-weight="400" fill="#1f2937">ARR; down-rounds and recaps</text>
+    <text x="16" y="158" font-size="12" font-weight="600" fill="#1f2937">High: capital-heavy</text>
+    <text x="316" y="158" font-size="12" font-weight="400" fill="#1f2937">Mega-rounds of $100M+; foundation models and compute; chips, quantum,</text>
+    <text x="316" y="173" font-size="12" font-weight="400" fill="#1f2937">physical deep tech; institutional capital moats</text>
+    <text x="16" y="216" font-size="11" font-weight="400" fill="#6b7280">Median range is the 2026 pre-seed ($0.50M) and seed ($2.80M) medians from the check-size series.</text>
+  </g>
+</svg>

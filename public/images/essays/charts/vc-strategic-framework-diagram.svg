@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="230" viewBox="0 0 800 230" role="img">
+  <title>vc-strategic-framework-diagram</title>
+  <rect width="800" height="230" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Venture Capital Strategic Realignment</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Situation, complication, resolution</text>
+    <rect x="16" y="60" width="768" height="36" rx="3" fill="#f4f4f5" stroke="#e4e4e7"/>
+    <text x="28" y="83" font-size="13" font-weight="600" fill="#18181b">1. Situation: ZIRP flooded private markets. Multiples passed 100x ARR.</text>
+    <rect x="16" y="104" width="768" height="36" rx="3" fill="#ffffff" stroke="#e4e4e7"/>
+    <text x="28" y="127" font-size="13" font-weight="600" fill="#18181b">2. Complication: the mid-market hollowed out. Gini 0.916 on mega-rounds versus lean seeds.</text>
+    <rect x="16" y="148" width="768" height="36" rx="3" fill="#ffffff" stroke="#e4e4e7"/>
+    <text x="28" y="171" font-size="13" font-weight="600" fill="#18181b">3. Resolution: underwrite on a capital-efficiency index above 1.5x, 36-month runways, lower valuation anchors.</text>
+    <text x="16" y="212" font-size="11" font-weight="400" fill="#6b7280">Framework labels from the chart. The 0.916 Gini is the 2026 figure in the concentration series.</text>
+  </g>
+</svg>

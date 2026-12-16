@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="168" viewBox="0 0 800 168" role="img">
+  <title>text-ui-adoption</title>
+  <rect width="800" height="168" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Text-First Interface Adoption</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Enterprise platforms shipping natural language as a primary control, 2024-2026</text>
+    <text x="112" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">90%</text>
+    <text x="112" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Fortune 100 on Copilot</text>
+    <text x="304" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">12,000+</text>
+    <text x="304" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Agentforce orgs</text>
+    <text x="496" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">93%</text>
+    <text x="496" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Want NL data queries</text>
+    <text x="688" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">46%</text>
+    <text x="688" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Code written by Copilot</text>
+    <text x="16" y="136" font-size="11" font-weight="400" fill="#6b7280">Sources: GitHub Copilot (Jul 2025; average across users), Salesforce Agentforce (Q1 2026), Salesforce executive</text>
+    <text x="16" y="150" font-size="11" font-weight="400" fill="#6b7280">survey.</text>
+  </g>
+</svg>

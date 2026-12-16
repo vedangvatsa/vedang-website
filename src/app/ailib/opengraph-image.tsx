@@ -1,7 +1,7 @@
 import { generateTerminalOgImage, ogSize } from '@/lib/og-image';
 
 export const runtime = 'nodejs';
-export const alt = 'AI Reports & Research Library - 250M+ Papers';
+export const alt = 'AI Reports & Research Library';
 export const size = ogSize;
 export const contentType = 'image/png';
 
@@ -11,11 +11,8 @@ export default async function Image() {
     'Library',
     'veda.ng/ailib',
     [
-      { text: 'searching...', color: 'command' },
-      { text: '', color: 'success' },
-      { text: '250M+ papers', color: 'success' },
-      { text: '133K+ reports', color: 'success' },
-      { text: 'OpenAlex indexed', color: 'success' },
+      { text: 'curated reports', color: 'command' },
+      { text: 'search the library', color: 'success' },
     ],
   );
 }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="290" viewBox="0 0 800 290" role="img">
+  <title>coo-effect-size</title>
+  <rect width="800" height="290" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Country-of-Origin Effect Size</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">What the studies measured</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Study</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Finding</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Effect</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Sample</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Schooler (1965)</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">Same product, different</text>
+    <text x="216" y="97" font-size="12" font-weight="400" fill="#1f2937">rating by label</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">Significant</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Central American consumers</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">Bilkey and Nes (1982)</text>
+    <text x="216" y="120" font-size="12" font-weight="400" fill="#1f2937">Effect held across 48</text>
+    <text x="216" y="135" font-size="12" font-weight="400" fill="#1f2937">studies</text>
+    <text x="366" y="120" font-size="12" font-weight="400" fill="#1f2937">d = 0.39-0.80</text>
+    <text x="536" y="120" font-size="12" font-weight="400" fill="#1f2937">48 studies</text>
+    <text x="16" y="158" font-size="12" font-weight="600" fill="#1f2937">Han (1989)</text>
+    <text x="216" y="158" font-size="12" font-weight="400" fill="#1f2937">Halo model for</text>
+    <text x="216" y="173" font-size="12" font-weight="400" fill="#1f2937">unfamiliar origins</text>
+    <text x="366" y="158" font-size="12" font-weight="400" fill="#1f2937">Significant</text>
+    <text x="536" y="158" font-size="12" font-weight="400" fill="#1f2937">US consumers, Japan/Korea</text>
+    <text x="16" y="196" font-size="12" font-weight="600" fill="#1f2937">Verlegh and Steenkamp (1999)</text>
+    <text x="216" y="196" font-size="12" font-weight="400" fill="#1f2937">Medium-to-large meta</text>
+    <text x="216" y="211" font-size="12" font-weight="400" fill="#1f2937">effect</text>
+    <text x="366" y="196" font-size="12" font-weight="400" fill="#1f2937">d = 0.60</text>
+    <text x="536" y="196" font-size="12" font-weight="400" fill="#1f2937">41 studies, 19,626 obs.</text>
+    <text x="16" y="234" font-size="12" font-weight="600" fill="#1f2937">Pappu et al. (2007)</text>
+    <text x="216" y="234" font-size="12" font-weight="400" fill="#1f2937">Origin effect hits</text>
+    <text x="216" y="249" font-size="12" font-weight="400" fill="#1f2937">whole brand portfolios</text>
+    <text x="366" y="234" font-size="12" font-weight="400" fill="#1f2937">Significant</text>
+    <text x="536" y="234" font-size="12" font-weight="400" fill="#1f2937">Multi-brand analysis</text>
+  </g>
+</svg>

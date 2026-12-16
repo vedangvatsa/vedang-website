@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#0C1226"/>
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
   <g transform="translate(10,12) scale(0.0275)">
     <path d="M1039.73 1521.44L0 375.354L1600 78.5579L1039.73 1521.44ZM473.888 526.691L954.55 1054.73L1214.18 389.402L473.888 526.691Z" transform="translate(0,-78)" fill="url(#favmark)"/>
   </g>

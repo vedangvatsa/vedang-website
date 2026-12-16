@@ -13,9 +13,9 @@ export function PageLayout({ children, className = '', wide = false, center = fa
   return (
     <div className={`flex min-h-screen flex-col bg-background text-foreground ${className}`}>
       <Header />
-      <main id="main" className={`flex-grow ${center ? 'flex' : ''}`}>
+      <main id="main" className={`min-w-0 w-full max-w-full flex-grow ${center ? 'flex' : ''}`}>
         <div
-          className={`${wide ? 'w-full mx-auto px-4 md:px-6' : 'content-width'}${
+          className={`min-w-0 max-w-full ${wide ? 'w-full mx-auto px-4 md:px-6' : 'content-width'}${
             center ? ' flex flex-1 flex-col items-center justify-center' : ''
           }`}
         >

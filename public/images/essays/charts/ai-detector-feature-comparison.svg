@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="204" viewBox="0 0 800 204" role="img" aria-labelledby="title desc">
+  <title id="title">11-feature model vs 35-feature model</title>
+  <desc id="desc">Same stylometric detector. Extra features add a little accuracy.</desc>
+  <rect width="800" height="204" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#111827">
+<text x="16" y="24" font-size="16" font-weight="700">11-feature model vs 35-feature model</text>
+<text x="16" y="42" font-size="12" fill="#6b7280">Same stylometric detector. Extra features add a little accuracy.</text>
+<text x="248" y="71" text-anchor="end" font-size="13" fill="#1f2937">11-feature AUC</text>
+<rect x="262" y="58" width="363" height="16" rx="3" fill="#a1a1aa"/>
+<text x="633" y="71" font-size="13" font-weight="600">0.9645</text>
+<text x="248" y="101" text-anchor="end" font-size="13" fill="#1f2937">35-feature AUC</text>
+<rect x="262" y="88" width="370" height="16" rx="3" fill="#18181b"/>
+<text x="640" y="101" font-size="13" font-weight="600">0.9826</text>
+<text x="248" y="131" text-anchor="end" font-size="13" fill="#1f2937">11-feature accuracy</text>
+<rect x="262" y="118" width="339" height="16" rx="3" fill="#71717a"/>
+<text x="609" y="131" font-size="13" font-weight="600">0.9011</text>
+<text x="248" y="161" text-anchor="end" font-size="13" fill="#1f2937">35-feature accuracy</text>
+<rect x="262" y="148" width="352" height="16" rx="3" fill="#2563eb"/>
+<text x="622" y="161" font-size="13" font-weight="600">0.9361</text>
+<text x="16" y="192" font-size="11" fill="#6b7280">Production kept the 11-feature set. AUC and accuracy from the essay comparison.</text>
+  </g>
+</svg>

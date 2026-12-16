@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="189" viewBox="0 0 800 189" role="img">
+  <title>identity-spectrum-chart</title>
+  <rect width="800" height="189" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Identity Spectrum</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">What persists when the legal name does not</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Type</text>
+    <text x="176" y="60" font-size="11" font-weight="700" fill="#111827">Persistence</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Reputation</text>
+    <text x="456" y="60" font-size="11" font-weight="700" fill="#111827">Accountability</text>
+    <text x="606" y="60" font-size="11" font-weight="700" fill="#111827">Privacy</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Anonymity</text>
+    <text x="176" y="82" font-size="12" font-weight="400" fill="#1f2937">None</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">Cannot accumulate</text>
+    <text x="456" y="82" font-size="12" font-weight="400" fill="#1f2937">None</text>
+    <text x="606" y="82" font-size="12" font-weight="400" fill="#1f2937">Maximum</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Pseudonymity</text>
+    <text x="176" y="105" font-size="12" font-weight="400" fill="#1f2937">Persistent</text>
+    <text x="316" y="105" font-size="12" font-weight="400" fill="#1f2937">Accumulates</text>
+    <text x="456" y="105" font-size="12" font-weight="400" fill="#1f2937">Track record</text>
+    <text x="606" y="105" font-size="12" font-weight="400" fill="#1f2937">Selective</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Legal identity</text>
+    <text x="176" y="128" font-size="12" font-weight="400" fill="#1f2937">Permanent</text>
+    <text x="316" y="128" font-size="12" font-weight="400" fill="#1f2937">Full history</text>
+    <text x="456" y="128" font-size="12" font-weight="400" fill="#1f2937">Enforceable</text>
+    <text x="606" y="128" font-size="12" font-weight="400" fill="#1f2937">Minimal</text>
+    <text x="16" y="171" font-size="11" font-weight="400" fill="#6b7280">Barrier on the chart: low, medium, high. Position markers: 15, 65, and 90.</text>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="272" viewBox="0 0 800 272" role="img">
+  <title>dao-treasury-chart</title>
+  <rect width="800" height="272" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">DAO Treasury Concentration</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Liquid treasury snapshot, USD billions</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">DAO</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Treasury</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Uniswap DAO</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">$3.2B</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Optimism</text>
+    <text x="316" y="105" font-size="12" font-weight="400" fill="#1f2937">$2.8B</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Arbitrum</text>
+    <text x="316" y="128" font-size="12" font-weight="400" fill="#1f2937">$2.1B</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Mantle</text>
+    <text x="316" y="151" font-size="12" font-weight="400" fill="#1f2937">$1.5B</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">ENS</text>
+    <text x="316" y="174" font-size="12" font-weight="400" fill="#1f2937">$1.0B</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">All others (~1,000+ DAOs)</text>
+    <text x="316" y="197" font-size="12" font-weight="400" fill="#1f2937">$3.0B</text>
+    <text x="16" y="240" font-size="11" font-weight="400" fill="#6b7280">Source: DeepDAO, late 2025 snapshot. Liquid assets; native-token holdings move with the market. Listed top five sum to</text>
+    <text x="16" y="254" font-size="11" font-weight="400" fill="#6b7280">$10.6B of $13.6B shown.</text>
+  </g>
+</svg>

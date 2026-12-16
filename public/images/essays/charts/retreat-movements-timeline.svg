@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="258" viewBox="0 0 800 258" role="img">
+  <title>retreat-movements-timeline</title>
+  <rect width="800" height="258" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Pattern Repeats</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Withdrawal movements and what triggered them</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Era</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Movement</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Trigger</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Practice</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">270 AD</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">Desert monasticism</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">Roman urban complexity</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Silence and solitude</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">529 AD</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">Benedictine Rule</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">Post-Roman chaos</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">Ora et labora, time blocks</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">1845</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">Transcendentalism</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">Industrial mechanization</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">Withdrawal, simplicity</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">1960s</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">Counterculture</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">Mass media</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">Meditation, conscious living</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">2010s</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">Digital minimalism</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">Smartphones</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">Intentional tech, deep work</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">2020s</text>
+    <text x="216" y="197" font-size="12" font-weight="400" fill="#1f2937">Digital monasticism</text>
+    <text x="366" y="197" font-size="12" font-weight="400" fill="#1f2937">AI and infinite content</text>
+    <text x="536" y="197" font-size="12" font-weight="400" fill="#1f2937">Sabbaths, notification zero</text>
+    <text x="16" y="240" font-size="11" font-weight="400" fill="#6b7280">Figures named on the chart: Anthony, Benedict, Thoreau and Emerson, Ram Dass and Alan Watts, Cal Newport.</text>
+  </g>
+</svg>

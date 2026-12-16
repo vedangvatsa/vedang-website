@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="238" viewBox="0 0 800 238" role="img">
+  <title>mesh-org-comparison</title>
+  <rect width="800" height="238" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Three Models of Economic Organization</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Firm, platform, and mesh</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Dimension</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Firm</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Platform</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Mesh</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Coordination</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">Hierarchy</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">Algorithm + platform</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Smart-contract protocol</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Take rate</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">Salary overhead 30-50%</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">Platform fee 20-30%</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">Protocol fee 0-3%</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Governance</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">Board</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">Platform policy team</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">Token-weighted voting</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Data</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">Firm owns it</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">Platform owns it</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">User owns it</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Exit cost</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">High</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">Medium (reputation lock)</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">Low (portable)</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">Capital efficiency</text>
+    <text x="216" y="197" font-size="12" font-weight="400" fill="#1f2937">Low</text>
+    <text x="366" y="197" font-size="12" font-weight="400" fill="#1f2937">Medium</text>
+    <text x="536" y="197" font-size="12" font-weight="400" fill="#1f2937">High (automated)</text>
+  </g>
+</svg>

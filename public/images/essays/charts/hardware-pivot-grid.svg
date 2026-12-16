@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="258" viewBox="0 0 800 258" role="img">
+  <title>hardware-pivot-grid</title>
+  <rect width="800" height="258" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Hardware Pivot</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">A phone versus a device with no primary screen</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827"></text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Legacy</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Zero-UI</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Primary input</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">6 inch OLED touchscreen</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Voice and ambient sensors</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Primary output</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">Pixels at 60-120Hz</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">Bone-conduction audio and haptics</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Processing</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">Cloud-rendered HTML/CSS</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">Edge model plus cloud API routing</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Identity</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">Passwords and CAPTCHA</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">ZKP and cryptographic attestation</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Form factor</text>
+    <text x="226" y="174" font-size="12" font-weight="400" fill="#1f2937">Glass slab, about $1,200</text>
+    <text x="426" y="174" font-size="12" font-weight="400" fill="#1f2937">Ring, earbuds, or glasses, $200-400</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">Always-on context</text>
+    <text x="226" y="197" font-size="12" font-weight="400" fill="#1f2937">No, the screen must be on</text>
+    <text x="426" y="197" font-size="12" font-weight="400" fill="#1f2937">Yes, persistent audio and biometrics</text>
+    <text x="16" y="240" font-size="11" font-weight="400" fill="#6b7280">Sources: Apple roadmap analysis (Bloomberg), Oura Gen 4 specs, Humane Ai Pin teardown (iFixit).</text>
+  </g>
+</svg>

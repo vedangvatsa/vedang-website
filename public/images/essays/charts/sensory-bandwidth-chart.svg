@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="235" viewBox="0 0 800 235" role="img">
+  <title>sensory-bandwidth-chart</title>
+  <rect width="800" height="235" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Human Sensory Bandwidth</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Bits per second. Vision is about 91% of the total.</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Sense</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Bits/sec</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Share</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Covered by computers</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Vision</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">10,000,000</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">90.9%</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Yes</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Touch</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">1,000,000</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">9.1%</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">No</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Hearing</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">100,000</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">0.9%</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">Yes</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Smell</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">10,000</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">0.09%</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">No</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Taste</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">1,000</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">0.01%</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">No</text>
+    <text x="16" y="217" font-size="11" font-weight="400" fill="#6b7280">Bandwidth estimates from neuroscience literature. The source chart uses a log scale because vision dominates.</text>
+  </g>
+</svg>

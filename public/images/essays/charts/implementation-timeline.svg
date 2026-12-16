@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="238" viewBox="0 0 800 238" role="img">
+  <title>implementation-timeline</title>
+  <rect width="800" height="238" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Implementation Timeline</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">From zero to autonomous operations in 90 days</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">When</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Phase</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Work</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Week 1</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Foundation</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Brand guidelines, agent setup, AI discovery files</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Week 2</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">Infrastructure</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">Resend or SES, capture, nurture sequences</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Week 3</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">Outreach</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">B2B pipeline, lead import, campaign launch</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Week 4</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">Content</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">Content pipeline, social automation, dashboard</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Month 2</text>
+    <text x="226" y="174" font-size="12" font-weight="400" fill="#1f2937">Authority</text>
+    <text x="426" y="174" font-size="12" font-weight="400" fill="#1f2937">First consulting report, AEO/GEO, scale outreach</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">Month 3</text>
+    <text x="226" y="197" font-size="12" font-weight="400" fill="#1f2937">Autonomous</text>
+    <text x="426" y="197" font-size="12" font-weight="400" fill="#1f2937">Full agent ops, review, strategic focus</text>
+  </g>
+</svg>

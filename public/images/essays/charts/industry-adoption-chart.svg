@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="256" viewBox="0 0 800 256" role="img">
+  <title>industry-adoption-chart</title>
+  <rect width="800" height="256" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">AI Agent Adoption by Industry</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Organizations with at least one production agent, Q1 2026</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Financial services</text>
+    <rect x="268" y="62" width="379.4" height="14" rx="3" fill="#18181b"/>
+    <text x="655.392" y="72" font-size="12" font-weight="700" fill="#111827">78%</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Technology</text>
+    <rect x="268" y="86" width="364.8" height="14" rx="3" fill="#3f3f46"/>
+    <text x="640.8" y="96" font-size="12" font-weight="700" fill="#111827">75%</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Retail / e-commerce</text>
+    <rect x="268" y="110" width="257.8" height="14" rx="3" fill="#52525b"/>
+    <text x="533.7919999999999" y="120" font-size="12" font-weight="700" fill="#111827">53%</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Healthcare</text>
+    <rect x="268" y="134" width="204.3" height="14" rx="3" fill="#71717a"/>
+    <text x="480.288" y="144" font-size="12" font-weight="700" fill="#111827">42%</text>
+    <text x="254" y="168" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Manufacturing</text>
+    <rect x="268" y="158" width="184.8" height="14" rx="3" fill="#71717a"/>
+    <text x="460.832" y="168" font-size="12" font-weight="700" fill="#111827">38%</text>
+    <text x="254" y="192" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Government</text>
+    <rect x="268" y="182" width="107.0" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="383.008" y="192" font-size="12" font-weight="700" fill="#111827">22%</text>
+    <text x="16" y="224" font-size="11" font-weight="400" fill="#6b7280">Sources: Gartner, Salesmate, PixelBrainy industry surveys, Q1 2026. Pilots are excluded. Details: fraud and trading;</text>
+    <text x="16" y="238" font-size="11" font-weight="400" fill="#6b7280">code and DevOps; forecasting and inventory; admin and insurance; maintenance; citizen services.</text>
+  </g>
+</svg>

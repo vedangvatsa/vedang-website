@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="295" viewBox="0 0 800 295" role="img">
+  <title>vc-gini-concentration-chart</title>
+  <rect width="800" height="295" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Gini Concentration and Capital Inflows</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Global inflows in USD billions, median check in millions, Gini index</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Year</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Inflows</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Median</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Gini</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">2015</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">$311B</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">0.97</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">0.882</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">2018</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">$784B</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">1.50</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">0.911</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">2021</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">$1,417B</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">2.00</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">0.886</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">2023</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">$1,751B</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">1.30</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">0.931</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">2024</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">$2,840B</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">2.00</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">0.924</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">2025</text>
+    <text x="216" y="197" font-size="12" font-weight="400" fill="#1f2937">$4,231B</text>
+    <text x="366" y="197" font-size="12" font-weight="400" fill="#1f2937">3.00</text>
+    <text x="536" y="197" font-size="12" font-weight="400" fill="#1f2937">0.913</text>
+    <text x="16" y="220" font-size="12" font-weight="600" fill="#1f2937">2026</text>
+    <text x="216" y="220" font-size="12" font-weight="400" fill="#1f2937">$1,840B</text>
+    <text x="366" y="220" font-size="12" font-weight="400" fill="#1f2937">5.00</text>
+    <text x="536" y="220" font-size="12" font-weight="400" fill="#1f2937">0.916</text>
+    <text x="16" y="263" font-size="11" font-weight="400" fill="#6b7280">2026 inflows are year-to-date in the source series, not a full year. Totals in the data file: 311.48, 783.66, 1416.81,</text>
+    <text x="16" y="277" font-size="11" font-weight="400" fill="#6b7280">1751.45, 2840.38, 4231.41, 1839.85.</text>
+  </g>
+</svg>

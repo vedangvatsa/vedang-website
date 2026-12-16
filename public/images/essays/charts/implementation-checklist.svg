@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1272" viewBox="0 0 800 1272" role="img">
+  <title>implementation-checklist</title>
+  <rect width="800" height="1272" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">90-Day Implementation Checklist</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">39 tasks from the playbook checklist</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">When</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Task</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Time</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Week 1, Day 1</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Write brand-guidelines.md</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">2-3 hrs</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Week 1, Day 1</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">Place guidelines in agent</text>
+    <text x="226" y="120" font-size="12" font-weight="400" fill="#1f2937">config</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">15 min</text>
+    <text x="16" y="143" font-size="12" font-weight="600" fill="#1f2937">Week 1, Day 2</text>
+    <text x="226" y="143" font-size="12" font-weight="400" fill="#1f2937">Install and configure your</text>
+    <text x="226" y="158" font-size="12" font-weight="400" fill="#1f2937">coding agent</text>
+    <text x="426" y="143" font-size="12" font-weight="400" fill="#1f2937">30 min</text>
+    <text x="16" y="181" font-size="12" font-weight="600" fill="#1f2937">Week 1, Day 2</text>
+    <text x="226" y="181" font-size="12" font-weight="400" fill="#1f2937">Set up MCP servers</text>
+    <text x="426" y="181" font-size="12" font-weight="400" fill="#1f2937">1 hr</text>
+    <text x="16" y="204" font-size="12" font-weight="600" fill="#1f2937">Week 1, Day 3-4</text>
+    <text x="226" y="204" font-size="12" font-weight="400" fill="#1f2937">Deploy AI discovery files</text>
+    <text x="426" y="204" font-size="12" font-weight="400" fill="#1f2937">30 min</text>
+    <text x="16" y="227" font-size="12" font-weight="600" fill="#1f2937">Week 1, Day 3-4</text>
+    <text x="226" y="227" font-size="12" font-weight="400" fill="#1f2937">Add JSON-LD structured data to</text>
+    <text x="226" y="242" font-size="12" font-weight="400" fill="#1f2937">key pages</text>
+    <text x="426" y="227" font-size="12" font-weight="400" fill="#1f2937">2 hrs</text>
+    <text x="16" y="265" font-size="12" font-weight="600" fill="#1f2937">Week 1, Day 3-4</text>
+    <text x="226" y="265" font-size="12" font-weight="400" fill="#1f2937">Write llms.txt</text>
+    <text x="426" y="265" font-size="12" font-weight="400" fill="#1f2937">1 hr</text>
+    <text x="16" y="288" font-size="12" font-weight="600" fill="#1f2937">Week 1, Day 5</text>
+    <text x="226" y="288" font-size="12" font-weight="400" fill="#1f2937">Audit robots.txt for AI</text>
+    <text x="226" y="303" font-size="12" font-weight="400" fill="#1f2937">crawlers</text>
+    <text x="426" y="288" font-size="12" font-weight="400" fill="#1f2937">30 min</text>
+    <text x="16" y="326" font-size="12" font-weight="600" fill="#1f2937">Week 1, Day 5</text>
+    <text x="226" y="326" font-size="12" font-weight="400" fill="#1f2937">Submit sitemap to Google Search</text>
+    <text x="226" y="341" font-size="12" font-weight="400" fill="#1f2937">Console</text>
+    <text x="426" y="326" font-size="12" font-weight="400" fill="#1f2937">30 min</text>
+    <text x="16" y="364" font-size="12" font-weight="600" fill="#1f2937">Week 2, Day 8</text>
+    <text x="226" y="364" font-size="12" font-weight="400" fill="#1f2937">Set up Resend or AWS SES</text>
+    <text x="426" y="364" font-size="12" font-weight="400" fill="#1f2937">1 hr</text>
+    <text x="16" y="387" font-size="12" font-weight="600" fill="#1f2937">Week 2, Day 8</text>
+    <text x="226" y="387" font-size="12" font-weight="400" fill="#1f2937">Test email delivery</text>
+    <text x="426" y="387" font-size="12" font-weight="400" fill="#1f2937">30 min</text>
+    <text x="16" y="410" font-size="12" font-weight="600" fill="#1f2937">Week 2, Day 9-10</text>
+    <text x="226" y="410" font-size="12" font-weight="400" fill="#1f2937">Build email capture forms</text>
+    <text x="426" y="410" font-size="12" font-weight="400" fill="#1f2937">2 hrs</text>
+    <text x="16" y="433" font-size="12" font-weight="600" fill="#1f2937">Week 2, Day 9-10</text>
+    <text x="226" y="433" font-size="12" font-weight="400" fill="#1f2937">Set up subscriber storage</text>
+    <text x="426" y="433" font-size="12" font-weight="400" fill="#1f2937">1 hr</text>
+    <text x="16" y="456" font-size="12" font-weight="600" fill="#1f2937">Week 2, Day 11-12</text>
+    <text x="226" y="456" font-size="12" font-weight="400" fill="#1f2937">Write 5-email nurture sequence</text>
+    <text x="426" y="456" font-size="12" font-weight="400" fill="#1f2937">3 hrs</text>
+    <text x="16" y="479" font-size="12" font-weight="600" fill="#1f2937">Week 2, Day 11-12</text>
+    <text x="226" y="479" font-size="12" font-weight="400" fill="#1f2937">Build send automation</text>
+    <text x="426" y="479" font-size="12" font-weight="400" fill="#1f2937">2 hrs</text>
+    <text x="16" y="502" font-size="12" font-weight="600" fill="#1f2937">Week 3, Day 15-16</text>
+    <text x="226" y="502" font-size="12" font-weight="400" fill="#1f2937">Clone and configure</text>
+    <text x="226" y="517" font-size="12" font-weight="400" fill="#1f2937">b2b-outreach</text>
+    <text x="426" y="502" font-size="12" font-weight="400" fill="#1f2937">1 hr</text>
+    <text x="16" y="540" font-size="12" font-weight="600" fill="#1f2937">Week 3, Day 15-16</text>
+    <text x="226" y="540" font-size="12" font-weight="400" fill="#1f2937">Define your ICP in</text>
+    <text x="226" y="555" font-size="12" font-weight="400" fill="#1f2937">config/icp.yaml</text>
+    <text x="426" y="540" font-size="12" font-weight="400" fill="#1f2937">1 hr</text>
+    <text x="16" y="578" font-size="12" font-weight="600" fill="#1f2937">Week 3, Day 15-16</text>
+    <text x="226" y="578" font-size="12" font-weight="400" fill="#1f2937">Write email sequence templates</text>
+    <text x="426" y="578" font-size="12" font-weight="400" fill="#1f2937">2 hrs</text>
+    <text x="16" y="601" font-size="12" font-weight="600" fill="#1f2937">Week 3, Day 17-18</text>
+    <text x="226" y="601" font-size="12" font-weight="400" fill="#1f2937">Import first lead list (50-100</text>
+    <text x="226" y="616" font-size="12" font-weight="400" fill="#1f2937">leads)</text>
+    <text x="426" y="601" font-size="12" font-weight="400" fill="#1f2937">1 hr</text>
+    <text x="16" y="639" font-size="12" font-weight="600" fill="#1f2937">Week 3, Day 17-18</text>
+    <text x="226" y="639" font-size="12" font-weight="400" fill="#1f2937">Run enrichment and</text>
+    <text x="226" y="654" font-size="12" font-weight="400" fill="#1f2937">personalization</text>
+    <text x="426" y="639" font-size="12" font-weight="400" fill="#1f2937">2 hrs</text>
+    <text x="16" y="677" font-size="12" font-weight="600" fill="#1f2937">Week 3, Day 19</text>
+    <text x="226" y="677" font-size="12" font-weight="400" fill="#1f2937">Dry-run first campaign</text>
+    <text x="426" y="677" font-size="12" font-weight="400" fill="#1f2937">1 hr</text>
+    <text x="16" y="700" font-size="12" font-weight="600" fill="#1f2937">Week 3, Day 19</text>
+    <text x="226" y="700" font-size="12" font-weight="400" fill="#1f2937">Launch campaign</text>
+    <text x="426" y="700" font-size="12" font-weight="400" fill="#1f2937">30 min</text>
+    <text x="16" y="723" font-size="12" font-weight="600" fill="#1f2937">Week 3, Day 19</text>
+    <text x="226" y="723" font-size="12" font-weight="400" fill="#1f2937">Set up Google Sheets CRM sync</text>
+    <text x="426" y="723" font-size="12" font-weight="400" fill="#1f2937">30 min</text>
+    <text x="16" y="746" font-size="12" font-weight="600" fill="#1f2937">Week 4, Day 22-23</text>
+    <text x="226" y="746" font-size="12" font-weight="400" fill="#1f2937">Create content calendar in</text>
+    <text x="226" y="761" font-size="12" font-weight="400" fill="#1f2937">Google Sheets</text>
+    <text x="426" y="746" font-size="12" font-weight="400" fill="#1f2937">1 hr</text>
+    <text x="16" y="784" font-size="12" font-weight="600" fill="#1f2937">Week 4, Day 22-23</text>
+    <text x="226" y="784" font-size="12" font-weight="400" fill="#1f2937">Write first 2 blog posts using</text>
+    <text x="226" y="799" font-size="12" font-weight="400" fill="#1f2937">agent</text>
+    <text x="426" y="784" font-size="12" font-weight="400" fill="#1f2937">3 hrs</text>
+    <text x="16" y="822" font-size="12" font-weight="600" fill="#1f2937">Week 4, Day 24-25</text>
+    <text x="226" y="822" font-size="12" font-weight="400" fill="#1f2937">Set up social media automation</text>
+    <text x="426" y="822" font-size="12" font-weight="400" fill="#1f2937">3 hrs</text>
+    <text x="16" y="845" font-size="12" font-weight="600" fill="#1f2937">Week 4, Day 24-25</text>
+    <text x="226" y="845" font-size="12" font-weight="400" fill="#1f2937">Build social listening alerts</text>
+    <text x="426" y="845" font-size="12" font-weight="400" fill="#1f2937">2 hrs</text>
+    <text x="16" y="868" font-size="12" font-weight="600" fill="#1f2937">Week 4, Day 26</text>
+    <text x="226" y="868" font-size="12" font-weight="400" fill="#1f2937">Build management dashboard</text>
+    <text x="426" y="868" font-size="12" font-weight="400" fill="#1f2937">2 hrs</text>
+    <text x="16" y="891" font-size="12" font-weight="600" fill="#1f2937">Week 4, Day 26</text>
+    <text x="226" y="891" font-size="12" font-weight="400" fill="#1f2937">Connect all pipelines to</text>
+    <text x="226" y="906" font-size="12" font-weight="400" fill="#1f2937">dashboard</text>
+    <text x="426" y="891" font-size="12" font-weight="400" fill="#1f2937">1 hr</text>
+    <text x="16" y="929" font-size="12" font-weight="600" fill="#1f2937">Month 2, Week 5-6</text>
+    <text x="226" y="929" font-size="12" font-weight="400" fill="#1f2937">Publish first consulting-grade</text>
+    <text x="226" y="944" font-size="12" font-weight="400" fill="#1f2937">report</text>
+    <text x="426" y="929" font-size="12" font-weight="400" fill="#1f2937">8-10 hrs</text>
+    <text x="16" y="967" font-size="12" font-weight="600" fill="#1f2937">Month 2, Week 5-6</text>
+    <text x="226" y="967" font-size="12" font-weight="400" fill="#1f2937">Deploy competitive intelligence</text>
+    <text x="226" y="982" font-size="12" font-weight="400" fill="#1f2937">scripts</text>
+    <text x="426" y="967" font-size="12" font-weight="400" fill="#1f2937">4 hrs</text>
+    <text x="16" y="1005" font-size="12" font-weight="600" fill="#1f2937">Month 2, Week 7-8</text>
+    <text x="226" y="1005" font-size="12" font-weight="400" fill="#1f2937">Deploy customer support</text>
+    <text x="226" y="1020" font-size="12" font-weight="400" fill="#1f2937">automation</text>
+    <text x="426" y="1005" font-size="12" font-weight="400" fill="#1f2937">6 hrs</text>
+    <text x="16" y="1043" font-size="12" font-weight="600" fill="#1f2937">Month 2, Week 7-8</text>
+    <text x="226" y="1043" font-size="12" font-weight="400" fill="#1f2937">Scale outreach to 50+ sends/day</text>
+    <text x="426" y="1043" font-size="12" font-weight="400" fill="#1f2937">2 hrs</text>
+    <text x="16" y="1066" font-size="12" font-weight="600" fill="#1f2937">Month 2, Week 7-8</text>
+    <text x="226" y="1066" font-size="12" font-weight="400" fill="#1f2937">Optimize for AEO/GEO</text>
+    <text x="426" y="1066" font-size="12" font-weight="400" fill="#1f2937">4 hrs</text>
+    <text x="16" y="1089" font-size="12" font-weight="600" fill="#1f2937">Month 3, Week 9-10</text>
+    <text x="226" y="1089" font-size="12" font-weight="400" fill="#1f2937">Build internal knowledge base</text>
+    <text x="426" y="1089" font-size="12" font-weight="400" fill="#1f2937">6 hrs</text>
+    <text x="16" y="1112" font-size="12" font-weight="600" fill="#1f2937">Month 3, Week 9-10</text>
+    <text x="226" y="1112" font-size="12" font-weight="400" fill="#1f2937">Set up meeting transcription</text>
+    <text x="226" y="1127" font-size="12" font-weight="400" fill="#1f2937">pipeline</text>
+    <text x="426" y="1112" font-size="12" font-weight="400" fill="#1f2937">3 hrs</text>
+    <text x="16" y="1150" font-size="12" font-weight="600" fill="#1f2937">Month 3, Week 11-12</text>
+    <text x="226" y="1150" font-size="12" font-weight="400" fill="#1f2937">Build proposal generation</text>
+    <text x="226" y="1165" font-size="12" font-weight="400" fill="#1f2937">pipeline</text>
+    <text x="426" y="1150" font-size="12" font-weight="400" fill="#1f2937">4 hrs</text>
+    <text x="16" y="1188" font-size="12" font-weight="600" fill="#1f2937">Month 3, Week 11-12</text>
+    <text x="226" y="1188" font-size="12" font-weight="400" fill="#1f2937">Audit and iterate all pipelines</text>
+    <text x="426" y="1188" font-size="12" font-weight="400" fill="#1f2937">4 hrs</text>
+    <text x="16" y="1211" font-size="12" font-weight="600" fill="#1f2937">Month 3, Week 11-12</text>
+    <text x="226" y="1211" font-size="12" font-weight="400" fill="#1f2937">Document all systems</text>
+    <text x="426" y="1211" font-size="12" font-weight="400" fill="#1f2937">3 hrs</text>
+    <text x="16" y="1254" font-size="11" font-weight="400" fill="#6b7280">Task names and times from the playbook checklist. The live page version also stores which boxes you have ticked.</text>
+  </g>
+</svg>

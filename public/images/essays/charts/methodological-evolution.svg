@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="258" viewBox="0 0 800 258" role="img">
+  <title>methodological-evolution</title>
+  <rect width="800" height="258" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Methodological Evolution</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">How social-science data collection changed after API shutdowns</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Method</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Era</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Scale</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Limit</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">API scraping</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">2006-2023</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">Millions of posts</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Platform-dependent; declining</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Browser extensions</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">2020-present</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">Thousands of people</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">Small sample, self-selection</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Data donation (GDPR)</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">2021-present</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">Hundreds to thousands</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">Labor-intensive</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">LLM digital twins</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">2023-present</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">Synthetic agents</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">Validity of synthetic behavior</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Algorithmic auditing</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">2019-present</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">Controlled experiments</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">Platform detection, ToS</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">Platform partnerships</text>
+    <text x="216" y="197" font-size="12" font-weight="400" fill="#1f2937">2018-present</text>
+    <text x="366" y="197" font-size="12" font-weight="400" fill="#1f2937">Millions, platform-held</text>
+    <text x="536" y="197" font-size="12" font-weight="400" fill="#1f2937">Corporate veto on findings</text>
+    <text x="16" y="240" font-size="11" font-weight="400" fill="#6b7280">Maturity on the source chart (out of 100): 90, 65, 45, 30, 55, 40. API scraping is marked declining.</text>
+  </g>
+</svg>

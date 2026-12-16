@@ -51,13 +51,14 @@ The Robots Exclusion Protocol ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309
 Empirical behavioral research by [Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/) (analyzing 68,879 search interactions) demonstrated that users encountering an AI overview clicked on organic web results in 8% of queries, compared to 15% when no AI overview was present. Direct click-through rates on links cited within the AI summaries stood at 1%.
 
 <Figure
-  src="/images/essays/traffic-pew-ai-summary.png"
-  alt="Pew Research Center chart showing that users clicked a traditional search result in 8% of visits with an AI summary and 15% of visits without one."
+  src="/images/essays/charts/traffic-pew-ai-summary.svg"
+  alt="Pew Research Center chart: traditional results were clicked in 15% of visits without an AI summary, 8% with one, and a link inside the summary was clicked in 1%."
   caption="Search click-through rates across queries with and without generative AI summaries."
   source="Pew Research Center, July 2025"
   sourceUrl="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"
-  width={840}
-  height={728}
+  width={800}
+  height={174}
+  wide
 />
 
 This shift compounds existing zero-click trends, where search result pages satisfy user intent natively without directing outbound traffic to content creators ([SparkToro Zero-Click Study](https://sparktoro.com/blog/2024-zero-click-search-study/)).
@@ -70,7 +71,7 @@ Emerging browser automation frameworks (including Anthropic Computer Use, Google
 
 ## Emerging web standards and access monetization
 
-In response to asymmetric crawling economics, publishers and infrastructure providers are implementing new technological frameworks:
+Publishers are answering crawl cost without a referral in three ways:
 - **Micropayment and Licensing Protocols**: Pay-per-crawl marketplaces allow publishers to establish programmatic fee structures for automated content extraction.
 - **IETF Content Preference Vocabularies**: Working groups are formulating standardized HTTP header directives ([draft-ietf-aipref-vocab](https://datatracker.ietf.org/doc/draft-ietf-aipref-vocab/)) enabling publishers to express granular permissions for text-and-data mining, search indexing, and real-time synthesis.
 - **Walled Gardens and Defensive Access**: In the absence of enforceable monetization standards, publishers increasingly restrict automated access through aggressive bot challenges, authentication walls, and mobile application silos.

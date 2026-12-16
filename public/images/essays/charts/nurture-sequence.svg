@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="215" viewBox="0 0 800 215" role="img">
+  <title>nurture-sequence</title>
+  <rect width="800" height="215" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Email Nurture Sequence</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Five touches from signup</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Timing</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Type</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Content</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Day 0</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Welcome</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">What they signed up for, plus one strong link</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Day 3</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">Value</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">A useful guide or framework</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Day 7</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">Authority</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">A case study or a data-backed result</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Day 14</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">Soft CTA</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">Book a call or reply with a challenge</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Day 21+</text>
+    <text x="226" y="174" font-size="12" font-weight="400" fill="#1f2937">Newsletter</text>
+    <text x="426" y="174" font-size="12" font-weight="400" fill="#1f2937">Weekly or biweekly value</text>
+  </g>
+</svg>

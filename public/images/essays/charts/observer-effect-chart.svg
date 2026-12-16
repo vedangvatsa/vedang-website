@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="256" viewBox="0 0 800 256" role="img">
+  <title>observer-effect-chart</title>
+  <rect width="800" height="256" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Observer Effect at Platform Scale</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">What each platform measures is shaped by how it is built</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Platform</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Design bias</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Who is on it</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Twitter/X</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">280 characters, public</text>
+    <text x="226" y="97" font-size="12" font-weight="400" fill="#1f2937">performance</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Younger, male, urban, politically engaged</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">Facebook</text>
+    <text x="226" y="120" font-size="12" font-weight="400" fill="#1f2937">Social graph and reshares</text>
+    <text x="426" y="120" font-size="12" font-weight="400" fill="#1f2937">Older, broader, declining youth</text>
+    <text x="16" y="143" font-size="12" font-weight="600" fill="#1f2937">TikTok</text>
+    <text x="226" y="143" font-size="12" font-weight="400" fill="#1f2937">Short video, low-friction</text>
+    <text x="226" y="158" font-size="12" font-weight="400" fill="#1f2937">posting</text>
+    <text x="426" y="143" font-size="12" font-weight="400" fill="#1f2937">Gen Z and Gen Alpha, global</text>
+    <text x="16" y="181" font-size="12" font-weight="600" fill="#1f2937">Reddit</text>
+    <text x="226" y="181" font-size="12" font-weight="400" fill="#1f2937">Pseudonymous, community-gated</text>
+    <text x="426" y="181" font-size="12" font-weight="400" fill="#1f2937">Male-skewed, tech-literate, Western</text>
+    <text x="16" y="224" font-size="11" font-weight="400" fill="#6b7280">Algorithmic bias on the same chart: outrage amplification, ideological sorting, watch-time sensationalism, upvote</text>
+    <text x="16" y="238" font-size="11" font-weight="400" fill="#6b7280">popularity.</text>
+  </g>
+</svg>

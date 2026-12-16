@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="242" viewBox="0 0 800 242" role="img">
+  <title>yc-geo-concentration</title>
+  <rect width="800" height="242" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Geographic Distribution</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Where YC companies list headquarters</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">SF Bay Area</text>
+    <rect x="268" y="62" width="459.9" height="14" rx="3" fill="#18181b"/>
+    <text x="735.8690909090908" y="72" font-size="12" font-weight="700" fill="#111827">52%</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Rest of world</text>
+    <rect x="268" y="86" width="150.3" height="14" rx="3" fill="#71717a"/>
+    <text x="426.3418181818182" y="96" font-size="12" font-weight="700" fill="#111827">17%</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Rest of US</text>
+    <rect x="268" y="110" width="106.1" height="14" rx="3" fill="#71717a"/>
+    <text x="382.12363636363636" y="120" font-size="12" font-weight="700" fill="#111827">12%</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">New York</text>
+    <rect x="268" y="134" width="71.8" height="14" rx="3" fill="#71717a"/>
+    <text x="347.79636363636365" y="144" font-size="12" font-weight="700" fill="#111827">8%</text>
+    <text x="254" y="168" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Remote</text>
+    <rect x="268" y="158" width="62.8" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="338.8218181818182" y="168" font-size="12" font-weight="700" fill="#111827">7%</text>
+    <text x="254" y="192" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">India</text>
+    <rect x="268" y="182" width="35.9" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="311.8981818181818" y="192" font-size="12" font-weight="700" fill="#111827">4%</text>
+    <text x="16" y="224" font-size="11" font-weight="400" fill="#6b7280">Source: YC Startup Directory. America/Canada = 69%. Remote tags overlap with SF headquarters.</text>
+  </g>
+</svg>

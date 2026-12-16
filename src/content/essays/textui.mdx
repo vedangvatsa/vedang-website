@@ -54,10 +54,10 @@ Take a product manager trying to answer: "Which geographic region saw the steepe
 [Forrester's 2025 enterprise survey](https://www.forrester.com/) quantified the frustration. 93% of business leaders said they would perform better if they could ask data questions using natural language. The people trapped inside it are reporting a structural bottleneck.
 
 <Figure
-  src="/images/essays/charts/ui-complexity-comparison.webp"
+  src="/images/essays/charts/ui-complexity-comparison.svg"
   alt="Ui complexity comparison"
-  width={856}
-  height={448}
+  width={800}
+  height={324}
   wide
 />
 
@@ -78,20 +78,20 @@ The enabling infrastructure arrived in discrete layers.
 The distinction between MCP and function calling matters. Function calling is a model-level capability. MCP is an infrastructure-level protocol. Function calling tells the model which tools exist. MCP makes those tools discoverable, portable, and governable at organizational scale. This is the difference between a phone that can make calls and a telephone network.
 
 <Figure
-  src="/images/essays/charts/api-abstraction-layer.webp"
+  src="/images/essays/charts/api-abstraction-layer.svg"
   alt="Api abstraction layer"
-  width={848}
-  height={401}
+  width={800}
+  height={230}
   wide
 />
 
 **The [Agent-to-Agent (A2A) protocol](https://a2a-protocol.org/latest/)**, released by Google in April 2025 with over 50 launch partners, added the final layer: agents from different vendors can discover each other, negotiate tasks, and delegate work. By February 2026, over 100 enterprises including Salesforce, Atlassian, PayPal, and consulting firms like Accenture, Deloitte, and McKinsey had adopted it. MCP connects agents to tools. A2A connects agents to each other. Together they form the HTTP layer for the agent era.
 
 <Figure
-  src="/images/essays/charts/platform-shift-timeline.webp"
+  src="/images/essays/charts/platform-shift-timeline.svg"
   alt="Platform shift timeline"
-  width={848}
-  height={508}
+  width={800}
+  height={250}
   wide
 />
 
@@ -192,10 +192,10 @@ The same pattern is transforming enterprise knowledge management. Employees have
 The industry has shifted from "enterprise search" to "enterprise memory." The text field queries the organizational brain directly.
 
 <Figure
-  src="/images/essays/charts/text-ui-adoption.webp"
+  src="/images/essays/charts/text-ui-adoption.svg"
   alt="Text ui adoption"
-  width={856}
-  height={289}
+  width={800}
+  height={168}
   wide
 />
 
@@ -272,8 +272,6 @@ The structural implications run through the entire software development process.
 
 **Enterprise buyers** will evaluate software not by visible feature count but by the depth and quality of the API surface available to their internal agents. The competitive advantage shifts from "better UI" to "better tool definitions." The product with the cleanest MCP integration wins.
 
-Enterprise software architectures increasingly prioritize structured APIs and standardized tool schemas over complex visual dashboards. 
-
 <KeyTakeaway>
-Natural language interfaces operate as semantic query layers over underlying data stores. Maintaining deterministic tool schemas, well-documented entity definitions, and standardized protocols (such as MCP) is essential for accurate programmatic execution.
+Shopify, Figma, and Asana already expose MCP servers. Buyers will grade the tool schema, not the button layout. Document the entities and keep the schema deterministic, or the agent calls the wrong thing.
 </KeyTakeaway>

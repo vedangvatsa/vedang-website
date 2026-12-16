@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="273" viewBox="0 0 800 273" role="img">
+  <title>trust-comparison-chart</title>
+  <rect width="800" height="273" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Institutional vs Programmable Trust</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Same job, different verifier</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Dimension</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Institutional</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Programmable</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Gap cited</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Verification speed</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">Days to weeks</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">Milliseconds to seconds</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">10,000x+</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Data disclosed</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">Full history</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">Zero (ZKP) to minimal</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">100% reduction</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Corruption risk</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">Bribery, error, bias</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">Bugs and exploits</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">Different risk</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Availability</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">Business hours</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">24/7</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">5-7x more hours</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Cost per check</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">$50-5,000</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">$0.004-0.10 (L2 tx)</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">1,000-50,000x</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">Cross-border</text>
+    <text x="216" y="197" font-size="12" font-weight="400" fill="#1f2937">Treaties and conflict</text>
+    <text x="216" y="212" font-size="12" font-weight="400" fill="#1f2937">of laws</text>
+    <text x="366" y="197" font-size="12" font-weight="400" fill="#1f2937">Borderless by default</text>
+    <text x="536" y="197" font-size="12" font-weight="400" fill="#1f2937">No jurisdiction friction</text>
+    <text x="16" y="255" font-size="11" font-weight="400" fill="#6b7280">Cost and speed gaps are the ranges printed on the source chart.</text>
+  </g>
+</svg>

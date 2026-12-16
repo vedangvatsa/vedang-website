@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="250" viewBox="0 0 800 250" role="img">
+  <title>god-protocol-comparison</title>
+  <rect width="800" height="250" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Approximating the God Protocol</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Scores are the chart percents for god / crypto / traditional</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Property</text>
+    <text x="176" y="60" font-size="11" font-weight="700" fill="#111827">Ideal</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Crypto today</text>
+    <text x="456" y="60" font-size="11" font-weight="700" fill="#111827">Traditional</text>
+    <text x="606" y="60" font-size="11" font-weight="700" fill="#111827">Scores</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Faithful execution</text>
+    <text x="176" y="82" font-size="12" font-weight="400" fill="#1f2937">Perfect</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">Deterministic code</text>
+    <text x="456" y="82" font-size="12" font-weight="400" fill="#1f2937">Error and corruption</text>
+    <text x="606" y="82" font-size="12" font-weight="400" fill="#1f2937">100 / 90 / 40</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Confidentiality</text>
+    <text x="176" y="105" font-size="12" font-weight="400" fill="#1f2937">Perfect</text>
+    <text x="316" y="105" font-size="12" font-weight="400" fill="#1f2937">Public by default</text>
+    <text x="456" y="105" font-size="12" font-weight="400" fill="#1f2937">Discretionary</text>
+    <text x="606" y="105" font-size="12" font-weight="400" fill="#1f2937">100 / 30 / 60</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Availability</text>
+    <text x="176" y="128" font-size="12" font-weight="400" fill="#1f2937">Always</text>
+    <text x="316" y="128" font-size="12" font-weight="400" fill="#1f2937">Ethereum uptime, 10</text>
+    <text x="316" y="143" font-size="12" font-weight="400" fill="#1f2937">years</text>
+    <text x="456" y="128" font-size="12" font-weight="400" fill="#1f2937">Business hours</text>
+    <text x="606" y="128" font-size="12" font-weight="400" fill="#1f2937">100 / 95 / 50</text>
+    <text x="16" y="166" font-size="12" font-weight="600" fill="#1f2937">Self-interest</text>
+    <text x="176" y="166" font-size="12" font-weight="400" fill="#1f2937">None</text>
+    <text x="316" y="166" font-size="12" font-weight="400" fill="#1f2937">Validator incentives</text>
+    <text x="456" y="166" font-size="12" font-weight="400" fill="#1f2937">Profit</text>
+    <text x="606" y="166" font-size="12" font-weight="400" fill="#1f2937">100 / 70 / 20</text>
+    <text x="16" y="189" font-size="12" font-weight="600" fill="#1f2937">Universality</text>
+    <text x="176" y="189" font-size="12" font-weight="400" fill="#1f2937">All computation</text>
+    <text x="316" y="189" font-size="12" font-weight="400" fill="#1f2937">Turing-complete EVM</text>
+    <text x="456" y="189" font-size="12" font-weight="400" fill="#1f2937">Domain-specific</text>
+    <text x="606" y="189" font-size="12" font-weight="400" fill="#1f2937">100 / 85 / 30</text>
+    <text x="16" y="232" font-size="11" font-weight="400" fill="#6b7280">Availability note on the chart: Ethereum cited at 100% uptime over 10 years.</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="168" viewBox="0 0 800 168" role="img">
+  <title>reality-check-grid</title>
+  <rect width="800" height="168" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Empirical Reality Check</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Global scarcity, 2024</text>
+    <text x="144" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">673M</text>
+    <text x="144" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Undernourished, 2024</text>
+    <text x="400" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">2.2B</text>
+    <text x="400" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">No safe drinking water</text>
+    <text x="656" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">2.6B</text>
+    <text x="656" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Cannot afford a healthy diet</text>
+    <text x="16" y="136" font-size="11" font-weight="400" fill="#6b7280">Also on the chart: 8.2% global undernourishment (FAO SOFI 2025); 512M projected hungry by 2030 (WHO/FAO); renewable</text>
+    <text x="16" y="150" font-size="11" font-weight="400" fill="#6b7280">water per capita down 7% in a decade (UN AQUASTAT). Water: UN Water 2025. Diet: FAO/UNICEF 2025.</text>
+  </g>
+</svg>

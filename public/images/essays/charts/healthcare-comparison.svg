@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="249" viewBox="0 0 800 249" role="img">
+  <title>healthcare-comparison</title>
+  <rect width="800" height="249" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Healthcare Spending and Life Expectancy</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Spending is share of GDP</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Country</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Spending</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Life expectancy</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Efficiency note</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Singapore</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">4.9%</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">83.5</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Highest</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Japan</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">10.9%</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">84.3</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">High</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Switzerland</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">11.3%</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">83.4</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">Moderate</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">United Kingdom</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">11.3%</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">80.7</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">Moderate</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">United States</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">17.3%</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">77.5</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">Low</text>
+    <text x="16" y="217" font-size="11" font-weight="400" fill="#6b7280">Sources: World Bank, WHO, SingStat. Singapore spending about 4.9% of GDP (2024). US figure from CMS. Efficiency is</text>
+    <text x="16" y="231" font-size="11" font-weight="400" fill="#6b7280">life expectancy relative to spending.</text>
+  </g>
+</svg>

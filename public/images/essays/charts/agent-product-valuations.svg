@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="256" viewBox="0 0 800 256" role="img">
+  <title>agent-product-valuations</title>
+  <rect width="800" height="256" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Agent-as-Product Valuations</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Latest disclosed valuation, USD millions</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Cognition (Devin)</text>
+    <rect x="268" y="62" width="371.4" height="14" rx="3" fill="#18181b"/>
+    <text x="647.4285714285714" y="72" font-size="12" font-weight="700" fill="#111827">$26B, $492M ARR</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Sierra AI</text>
+    <rect x="268" y="86" width="210.4" height="14" rx="3" fill="#3f3f46"/>
+    <text x="486.42857142857144" y="96" font-size="12" font-weight="700" fill="#111827">$15B, &gt;$150M ARR</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Harvey AI</text>
+    <rect x="268" y="110" width="188.3" height="14" rx="3" fill="#52525b"/>
+    <text x="464.25714285714287" y="120" font-size="12" font-weight="700" fill="#111827">$11B</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Decagon</text>
+    <rect x="268" y="134" width="75.9" height="14" rx="3" fill="#71717a"/>
+    <text x="351.8571428571429" y="144" font-size="12" font-weight="700" fill="#111827">$4.5B</text>
+    <text x="254" y="168" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Factory AI</text>
+    <rect x="268" y="158" width="25.3" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="301.2857142857143" y="168" font-size="12" font-weight="700" fill="#111827">$1.5B</text>
+    <text x="254" y="192" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">CodeRabbit</text>
+    <rect x="268" y="182" width="9.3" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="285.27142857142854" y="192" font-size="12" font-weight="700" fill="#111827">$550M</text>
+    <text x="16" y="224" font-size="11" font-weight="400" fill="#6b7280">Funding on the chart: Cognition &gt;$2.5B (May 2026), Sierra ~$1.475B (Sep 2025), Harvey &gt;$1.22B (Mar 2026), Decagon</text>
+    <text x="16" y="238" font-size="11" font-weight="400" fill="#6b7280">~$481M, Factory ~$200M, CodeRabbit $88M. Harvey: 25K+ agents. CodeRabbit: #1 AI app on the GitHub Marketplace.</text>
+  </g>
+</svg>

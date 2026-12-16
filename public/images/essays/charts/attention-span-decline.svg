@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="242" viewBox="0 0 800 242" role="img">
+  <title>attention-span-decline</title>
+  <rect width="800" height="242" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Attention Collapse</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Seconds on a screen before a switch</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2004</text>
+    <rect x="268" y="62" width="457.6" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="733.6" y="72" font-size="12" font-weight="700" fill="#111827">2.5 min</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2008</text>
+    <rect x="268" y="86" width="377.6" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="653.6" y="96" font-size="12" font-weight="700" fill="#111827">2 min</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2012</text>
+    <rect x="268" y="110" width="232.4" height="14" rx="3" fill="#71717a"/>
+    <text x="508.4" y="120" font-size="12" font-weight="700" fill="#111827">75 sec</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2016</text>
+    <rect x="268" y="134" width="185.9" height="14" rx="3" fill="#71717a"/>
+    <text x="461.92" y="144" font-size="12" font-weight="700" fill="#111827">60 sec</text>
+    <text x="254" y="168" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2020</text>
+    <rect x="268" y="158" width="145.6" height="14" rx="3" fill="#52525b"/>
+    <text x="421.63733333333334" y="168" font-size="12" font-weight="700" fill="#111827">47 sec</text>
+    <text x="254" y="192" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2024</text>
+    <rect x="268" y="182" width="123.9" height="14" rx="3" fill="#18181b"/>
+    <text x="399.94666666666666" y="192" font-size="12" font-weight="700" fill="#111827">40 sec</text>
+    <text x="16" y="224" font-size="11" font-weight="400" fill="#6b7280">Source: Gloria Mark, Attention Span (2023), APA Monitor.</text>
+  </g>
+</svg>

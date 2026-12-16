@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[9630,[],""]
+3:I[1380,[],""]
+:HL["/_next/static/css/a76eaa45473200a5.css","style"]
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a76eaa45473200a5.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"__variable_7c7bf3","children":["$","body",null,{"className":"min-h-screen font-sans","children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow","children":"Skip to content"}],["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}],["$","footer",null,{"className":"content-width py-10 text-center text-xs text-muted-foreground","children":["$","p",null,{"children":["Questions?"," ",["$","a",null,{"href":"mailto:hi@viralonsocial.xyz","className":"font-medium text-primary hover:underline","children":"hi@viralonsocial.xyz"}]]}]}]]}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"SNfSm4-iA3tcaISJwoa9Q"}

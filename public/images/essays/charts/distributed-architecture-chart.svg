@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="298" viewBox="0 0 800 298" role="img">
+  <title>distributed-architecture-chart</title>
+  <rect width="800" height="298" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Distributed God Protocol Architecture</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Status of each layer on the chart</text>
+    <rect x="16" y="60" width="768" height="36" rx="3" fill="#f4f4f5" stroke="#e4e4e7"/>
+    <text x="28" y="83" font-size="13" font-weight="600" fill="#18181b">Verification (production): ZKPs, attestation, DECO</text>
+    <rect x="16" y="104" width="768" height="36" rx="3" fill="#ffffff" stroke="#e4e4e7"/>
+    <text x="28" y="127" font-size="13" font-weight="600" fill="#18181b">Data access (production): Chainlink, The Graph, IPFS</text>
+    <rect x="16" y="148" width="768" height="36" rx="3" fill="#ffffff" stroke="#e4e4e7"/>
+    <text x="28" y="171" font-size="13" font-weight="600" fill="#18181b">Consensus (production): proof-of-stake, bridges, data availability</text>
+    <rect x="16" y="192" width="768" height="36" rx="3" fill="#ffffff" stroke="#e4e4e7"/>
+    <text x="28" y="215" font-size="13" font-weight="600" fill="#18181b">Computation (partial): smart contracts, MPC, FHE</text>
+    <rect x="16" y="236" width="768" height="36" rx="3" fill="#ffffff" stroke="#e4e4e7"/>
+    <text x="28" y="259" font-size="13" font-weight="600" fill="#18181b">Governance (experimental): DAOs, token voting, futarchy</text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="249" viewBox="0 0 800 249" role="img">
+  <title>participation-expansion-chart</title>
+  <rect width="800" height="249" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Who Pseudonymity Unlocks</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">The barrier a legal name adds</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Group</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Barrier</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">What a pseudonym changes</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Dissidents</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Physical safety</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Publish without lethal exposure</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Women in tech</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">Gender bias in review</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">Work judged on the artifact</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Whistleblowers</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">Retaliation</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">Evidence judged, not the person</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Career switchers</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">Risk to the current job</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">A parallel reputation</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Marginalized communities</text>
+    <text x="226" y="174" font-size="12" font-weight="400" fill="#1f2937">Name and origin bias</text>
+    <text x="426" y="174" font-size="12" font-weight="400" fill="#1f2937">Join without demographic filtering</text>
+    <text x="16" y="217" font-size="11" font-weight="400" fill="#6b7280">Impact labels on the chart: high, high, critical, medium, high. Examples: Arab Spring accounts, GitHub blind review,</text>
+    <text x="16" y="231" font-size="11" font-weight="400" fill="#6b7280">SecureDrop, tech blogs, DAO governance.</text>
+  </g>
+</svg>

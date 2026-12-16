@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="266" viewBox="0 0 800 266" role="img">
+  <title>scarcity-spectrum</title>
+  <rect width="800" height="266" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Scarcity Spectrum</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Position on the chart: 100 is abundance, 0 is hard scarcity</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Digital information</text>
+    <rect x="268" y="62" width="325.3" height="14" rx="3" fill="#18181b"/>
+    <text x="601.28" y="72" font-size="12" font-weight="700" fill="#111827">Near-zero marginal cost</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Cognitive labor (AI)</text>
+    <rect x="268" y="86" width="312.0" height="14" rx="3" fill="#3f3f46"/>
+    <text x="588" y="96" font-size="12" font-weight="700" fill="#111827">Falling rapidly</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Solar, levelized</text>
+    <rect x="268" y="110" width="208.5" height="14" rx="3" fill="#52525b"/>
+    <text x="484.52" y="120" font-size="12" font-weight="700" fill="#111827">$0.03/kWh, -90% since 2010</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Food production</text>
+    <rect x="268" y="134" width="133.2" height="14" rx="3" fill="#71717a"/>
+    <text x="409.20000000000005" y="144" font-size="12" font-weight="700" fill="#111827">Gains vs climate and population</text>
+    <text x="254" y="168" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Fresh water</text>
+    <rect x="268" y="158" width="89.2" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="365.2" y="168" font-size="12" font-weight="700" fill="#111827">2.2B lack safe access</text>
+    <text x="254" y="192" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Rare earths</text>
+    <rect x="268" y="182" width="52.4" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="328.44" y="192" font-size="12" font-weight="700" fill="#111827">Neodymium +70% by 2030</text>
+    <text x="254" y="216" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Arable land</text>
+    <rect x="268" y="206" width="38.6" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="314.56" y="216" font-size="12" font-weight="700" fill="#111827">Net loss annually</text>
+    <text x="16" y="248" font-size="11" font-weight="400" fill="#6b7280">Water figure: UN 2024. Positions are the chart coordinates, not a second dataset.</text>
+  </g>
+</svg>

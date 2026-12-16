@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="189" viewBox="0 0 800 189" role="img">
+  <title>funding-velocity-chart</title>
+  <rect width="800" height="189" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Agentic AI Funding Velocity</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Pure-play agentic AI. Excludes frontier labs and broad infrastructure.</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Period</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Deals</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Capital</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Note</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">2024</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">31</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">$1.5B</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Full year</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">2025</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">50</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">$2.9B</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">Full year</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Jan-May 2026</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">29</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">$1.1B</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">About a $2.6B annual pace</text>
+    <text x="16" y="171" font-size="11" font-weight="400" fill="#6b7280">Source: company disclosures, PitchBook. Frontier labs (OpenAI, Anthropic, xAI) are excluded.</text>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="318" viewBox="0 0 800 318" role="img">
+  <title>vc-death-valley-timeline</title>
+  <rect width="800" height="318" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Seed-to-Series A Conversion</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Share of a seed cohort that later raised a documented Series A</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Cohort</text>
+    <text x="176" y="60" font-size="11" font-weight="700" fill="#111827">Seeds</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Converted</text>
+    <text x="456" y="60" font-size="11" font-weight="700" fill="#111827">Rate</text>
+    <text x="606" y="60" font-size="11" font-weight="700" fill="#111827">Median months</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">2015</text>
+    <text x="176" y="82" font-size="12" font-weight="400" fill="#1f2937">12,757</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">2,266</text>
+    <text x="456" y="82" font-size="12" font-weight="400" fill="#1f2937">17.76%</text>
+    <text x="606" y="82" font-size="12" font-weight="400" fill="#1f2937">21.9</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">2018</text>
+    <text x="176" y="105" font-size="12" font-weight="400" fill="#1f2937">14,449</text>
+    <text x="316" y="105" font-size="12" font-weight="400" fill="#1f2937">2,227</text>
+    <text x="456" y="105" font-size="12" font-weight="400" fill="#1f2937">15.41%</text>
+    <text x="606" y="105" font-size="12" font-weight="400" fill="#1f2937">23.5</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">2020</text>
+    <text x="176" y="128" font-size="12" font-weight="400" fill="#1f2937">14,487</text>
+    <text x="316" y="128" font-size="12" font-weight="400" fill="#1f2937">2,302</text>
+    <text x="456" y="128" font-size="12" font-weight="400" fill="#1f2937">15.89%</text>
+    <text x="606" y="128" font-size="12" font-weight="400" fill="#1f2937">19.0</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">2021</text>
+    <text x="176" y="151" font-size="12" font-weight="400" fill="#1f2937">18,565</text>
+    <text x="316" y="151" font-size="12" font-weight="400" fill="#1f2937">2,367</text>
+    <text x="456" y="151" font-size="12" font-weight="400" fill="#1f2937">12.75%</text>
+    <text x="606" y="151" font-size="12" font-weight="400" fill="#1f2937">17.2</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">2022</text>
+    <text x="176" y="174" font-size="12" font-weight="400" fill="#1f2937">18,167</text>
+    <text x="316" y="174" font-size="12" font-weight="400" fill="#1f2937">1,643</text>
+    <text x="456" y="174" font-size="12" font-weight="400" fill="#1f2937">9.04%</text>
+    <text x="606" y="174" font-size="12" font-weight="400" fill="#1f2937">21.4</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">2023</text>
+    <text x="176" y="197" font-size="12" font-weight="400" fill="#1f2937">14,942</text>
+    <text x="316" y="197" font-size="12" font-weight="400" fill="#1f2937">1,170</text>
+    <text x="456" y="197" font-size="12" font-weight="400" fill="#1f2937">7.83%</text>
+    <text x="606" y="197" font-size="12" font-weight="400" fill="#1f2937">17.1</text>
+    <text x="16" y="220" font-size="12" font-weight="600" fill="#1f2937">2024</text>
+    <text x="176" y="220" font-size="12" font-weight="400" fill="#1f2937">13,099</text>
+    <text x="316" y="220" font-size="12" font-weight="400" fill="#1f2937">837</text>
+    <text x="456" y="220" font-size="12" font-weight="400" fill="#1f2937">6.39%</text>
+    <text x="606" y="220" font-size="12" font-weight="400" fill="#1f2937">13.0</text>
+    <text x="16" y="243" font-size="12" font-weight="600" fill="#1f2937">2025</text>
+    <text x="176" y="243" font-size="12" font-weight="400" fill="#1f2937">11,217</text>
+    <text x="316" y="243" font-size="12" font-weight="400" fill="#1f2937">282</text>
+    <text x="456" y="243" font-size="12" font-weight="400" fill="#1f2937">2.51%</text>
+    <text x="606" y="243" font-size="12" font-weight="400" fill="#1f2937">7.1</text>
+    <text x="16" y="286" font-size="11" font-weight="400" fill="#6b7280">Conversion means a documented Series A strictly after the first seed round. 2023-2025 cohorts are still open, so final</text>
+    <text x="16" y="300" font-size="11" font-weight="400" fill="#6b7280">rates will rise, but they are tracking below older cohorts at similar ages.</text>
+  </g>
+</svg>

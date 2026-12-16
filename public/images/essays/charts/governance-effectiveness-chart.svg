@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="238" viewBox="0 0 800 238" role="img">
+  <title>governance-effectiveness-chart</title>
+  <rect width="800" height="238" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Where Computational Constitutions Work</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Chart scores, computational versus human, out of 100</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Decision</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Computational</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Human</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Scores</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Parameter tweaks</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">Effective</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">Unnecessary</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">95 / 20</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Treasury allocation</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">Works with checks</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">Better for complex cases</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">60 / 80</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Protocol upgrades</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">Good with timelocks</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">Adds oversight</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">75 / 70</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Emergency response</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">Multi-sig works</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">Faster judgment</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">55 / 85</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Strategic direction</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">Insufficient</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">Required</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">20 / 90</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">Disputes</text>
+    <text x="216" y="197" font-size="12" font-weight="400" fill="#1f2937">Cannot read context</text>
+    <text x="366" y="197" font-size="12" font-weight="400" fill="#1f2937">Required</text>
+    <text x="536" y="197" font-size="12" font-weight="400" fill="#1f2937">10 / 95</text>
+  </g>
+</svg>

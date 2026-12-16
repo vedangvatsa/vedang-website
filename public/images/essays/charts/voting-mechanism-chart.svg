@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="268" viewBox="0 0 800 268" role="img">
+  <title>voting-mechanism-chart</title>
+  <rect width="800" height="268" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Voting Mechanism Innovation</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Maturity is directional, out of 100</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Mechanism</text>
+    <text x="176" y="60" font-size="11" font-weight="700" fill="#111827">Advantage</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Risk</text>
+    <text x="456" y="60" font-size="11" font-weight="700" fill="#111827">Adoption</text>
+    <text x="606" y="60" font-size="11" font-weight="700" fill="#111827">Maturity</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">1 token, 1 vote</text>
+    <text x="176" y="82" font-size="12" font-weight="400" fill="#1f2937">Simple,</text>
+    <text x="176" y="97" font-size="12" font-weight="400" fill="#1f2937">Sybil-resistant</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">Whales dominate</text>
+    <text x="456" y="82" font-size="12" font-weight="400" fill="#1f2937">Default, 90%+ of DAOs</text>
+    <text x="606" y="82" font-size="12" font-weight="400" fill="#1f2937">95</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">Delegation</text>
+    <text x="176" y="120" font-size="12" font-weight="400" fill="#1f2937">Experts vote</text>
+    <text x="316" y="120" font-size="12" font-weight="400" fill="#1f2937">Mega-delegates</text>
+    <text x="456" y="120" font-size="12" font-weight="400" fill="#1f2937">Uniswap, Aave, ENS</text>
+    <text x="606" y="120" font-size="12" font-weight="400" fill="#1f2937">75</text>
+    <text x="16" y="143" font-size="12" font-weight="600" fill="#1f2937">Quadratic voting</text>
+    <text x="176" y="143" font-size="12" font-weight="400" fill="#1f2937">Damps whales</text>
+    <text x="316" y="143" font-size="12" font-weight="400" fill="#1f2937">Sybil wallets</text>
+    <text x="456" y="143" font-size="12" font-weight="400" fill="#1f2937">Gitcoin, CLR.fund</text>
+    <text x="606" y="143" font-size="12" font-weight="400" fill="#1f2937">55</text>
+    <text x="16" y="166" font-size="12" font-weight="600" fill="#1f2937">Conviction voting</text>
+    <text x="176" y="166" font-size="12" font-weight="400" fill="#1f2937">Rewards staying</text>
+    <text x="316" y="166" font-size="12" font-weight="400" fill="#1f2937">Slow</text>
+    <text x="456" y="166" font-size="12" font-weight="400" fill="#1f2937">Gardens, 1Hive</text>
+    <text x="606" y="166" font-size="12" font-weight="400" fill="#1f2937">40</text>
+    <text x="16" y="189" font-size="12" font-weight="600" fill="#1f2937">ZK private ballots</text>
+    <text x="176" y="189" font-size="12" font-weight="400" fill="#1f2937">Blocks vote buying</text>
+    <text x="316" y="189" font-size="12" font-weight="400" fill="#1f2937">Hard to ship</text>
+    <text x="456" y="189" font-size="12" font-weight="400" fill="#1f2937">Research, MACI</text>
+    <text x="606" y="189" font-size="12" font-weight="400" fill="#1f2937">30</text>
+    <text x="16" y="212" font-size="12" font-weight="600" fill="#1f2937">Futarchy</text>
+    <text x="176" y="212" font-size="12" font-weight="400" fill="#1f2937">Bets on outcomes</text>
+    <text x="316" y="212" font-size="12" font-weight="400" fill="#1f2937">Metric gaming</text>
+    <text x="456" y="212" font-size="12" font-weight="400" fill="#1f2937">Optimism experiment,</text>
+    <text x="456" y="227" font-size="12" font-weight="400" fill="#1f2937">2025</text>
+    <text x="606" y="212" font-size="12" font-weight="400" fill="#1f2937">20</text>
+  </g>
+</svg>

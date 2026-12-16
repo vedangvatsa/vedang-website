@@ -1,0 +1,33 @@
+{
+  "keepSegmentId": "d707e197-265c-4029-9f94-304b6534857b",
+  "keepSetSize": 1001,
+  "keepSetBuilt": true,
+  "keepSetFile": ".resend-keep-ids.txt",
+  "deletedCount": 304,
+  "mcpDeletedThisRun": 950,
+  "deletedThisSubagentRun": 430,
+  "priorGithubProofDeleted": 100,
+  "lastCursor": "ead74810-f731-4ccb-9ced-6779095b229a",
+  "listAfter": "f0f2e4a3-4ea2-44f3-9879-72886f736db2",
+  "boundaryAfterDaily1000": "017452ba-9d58-4bcc-91f1-ed6fc16315b5",
+  "listBoundaryAfter": "bd79827f-a030-4601-b15a-d0fb766efb03",
+  "listHeadAfter": "2ae967c7-6b79-445e-bafd-8cb89e14d699",
+  "lastMcpTrimAt": "2026-12-10T22:04:08.767Z",
+  "apiDeleteFilePid": 20873,
+  "apiDeleteFileLastSeen": "9000/147709",
+  "csvAheadPid": 46040,
+  "csvAheadStartRow": 9200,
+  "keepApiStatus": "segment Daily1000 list OK; 2 keep IDs briefly deleted and recreated with same IDs",
+  "errors": [
+    {
+      "type": "not_found",
+      "note": "404 on delete usually means already removed (stale list or parallel trim); treat as non-fatal"
+    },
+    {
+      "type": "rate_limit",
+      "note": "Resend ~10 req/s; use <=8 parallel MCP removes per second"
+    }
+  ],
+  "note": "Before remove-contact by ID: comm -23 against .resend-keep-ids.txt. Prefer CSV emails ahead of apiDeleteFileLastSeen row when list-pagination is keep-heavy or 404-heavy.",
+  "sessionNote": "MCP session ~22 successful removes; REST list loop 400 attempts (2 ok+398 gone); csv-ahead worker pid 46040"
+}

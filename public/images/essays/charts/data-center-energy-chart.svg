@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="242" viewBox="0 0 800 242" role="img">
+  <title>data-center-energy-chart</title>
+  <rect width="800" height="242" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Data Center Electricity</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Terawatt-hours. Starred years are projections.</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2020</text>
+    <rect x="268" y="62" width="109.8" height="14" rx="3" fill="#d4d4d8"/>
+    <text x="385.824" y="72" font-size="12" font-weight="700" fill="#111827">240 TWh</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2022</text>
+    <rect x="268" y="86" width="165.4" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="441.376" y="96" font-size="12" font-weight="700" fill="#111827">340</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2024</text>
+    <rect x="268" y="110" width="201.9" height="14" rx="3" fill="#71717a"/>
+    <text x="477.856" y="120" font-size="12" font-weight="700" fill="#111827">415</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2026*</text>
+    <rect x="268" y="134" width="287.0" height="14" rx="3" fill="#52525b"/>
+    <text x="562.976" y="144" font-size="12" font-weight="700" fill="#111827">590</text>
+    <text x="254" y="168" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2028*</text>
+    <rect x="268" y="158" width="369.7" height="14" rx="3" fill="#3f3f46"/>
+    <text x="645.664" y="168" font-size="12" font-weight="700" fill="#111827">760</text>
+    <text x="254" y="192" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">2030*</text>
+    <rect x="268" y="182" width="459.6" height="14" rx="3" fill="#18181b"/>
+    <text x="735.6479999999999" y="192" font-size="12" font-weight="700" fill="#111827">945</text>
+    <text x="16" y="224" font-size="11" font-weight="400" fill="#6b7280">Source: IEA Electricity 2025. US and China are nearly 80% of the growth. 945 TWh is about 3% of global electricity.</text>
+  </g>
+</svg>

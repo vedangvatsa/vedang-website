@@ -430,6 +430,7 @@ These are model habits, not design tokens.
 - **No hardcoded secrets, tokens, or environment-specific URLs** in source.
 - **No duplicate helpers** that already exist one folder away.
 - **Diff discipline:** smallest change that fixes the task; no drive-by refactors.
+- **Verify before claiming done:** run the actual build, typecheck, or test command after your final edit and report only what you observed pass. Never assume a change works without running it.
 - **Commit subject is imperative.** "Add retry" not "Added retry" or "This commit adds retry". No trailing "ensuring consistency", no "comprehensive tests" or "robust error handling", no gitmoji prefix, no changelog headings in the body, no "47 tests passing" scoreboard, no "Generated with" or `Co-Authored-By` agent trailer. If attribution is required, `Assisted-by: AGENT` is enough. Do not claim a speedup without a number.
 
 ---

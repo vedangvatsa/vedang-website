@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="215" viewBox="0 0 800 215" role="img">
+  <title>dual-economy-framework</title>
+  <rect width="800" height="215" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Dual Economy</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Two logics running in the same economy</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Abundance dynamics</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Scarcity dynamics</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Digital information, zero marginal cost</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">Rare earth elements</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Cognitive labor from models</text>
+    <text x="316" y="105" font-size="12" font-weight="400" fill="#1f2937">Fresh water and arable land</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Software development</text>
+    <text x="316" y="128" font-size="12" font-weight="400" fill="#1f2937">Energy generation and transmission</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Media, music, text, images</text>
+    <text x="316" y="151" font-size="12" font-weight="400" fill="#1f2937">Semiconductor fabrication</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Financial modeling and analysis</text>
+    <text x="316" y="174" font-size="12" font-weight="400" fill="#1f2937">Physical logistics and housing</text>
+  </g>
+</svg>

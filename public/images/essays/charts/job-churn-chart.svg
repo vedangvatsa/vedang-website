@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="154" viewBox="0 0 800 154" role="img">
+  <title>job-churn-chart</title>
+  <rect width="800" height="154" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Labor Market Churn by 2030</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Millions of jobs, employer survey</text>
+    <text x="144" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">170M</text>
+    <text x="144" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Jobs created</text>
+    <text x="400" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">92M</text>
+    <text x="400" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Jobs displaced</text>
+    <text x="656" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">78M</text>
+    <text x="656" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Net new jobs</text>
+    <text x="16" y="136" font-size="11" font-weight="400" fill="#6b7280">Source: WEF Future of Jobs Report 2025. 1,000+ employers across 55 economies.</text>
+  </g>
+</svg>

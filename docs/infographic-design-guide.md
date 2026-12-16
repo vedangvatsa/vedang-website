@@ -203,8 +203,7 @@ OG images for tool and project pages should follow a split-layout pattern with a
 ### Layout
 - **Size**: 1200x630px (Next.js `opengraph-image` convention)
 - **Background**: Light off-white (#f8fafc), never dark
-- **Left accent bar**: 8px wide, indigo (#4f46e5), full height
-- **Left side**: Large title (82px bold), subtitle (30px gray), URL (26px indigo bold)
+- **Left side**: Large title (up to 112px bold, smaller when a line is long), subtitle (36px), URL (40px bold, smaller on long paths). All left-side type is near-black (#0f172a). No edge bar.
 - **Right side**: Terminal or product card (440px wide, 400px tall, rounded 16px, light gray fill #f1f5f9, 2px border #cbd5e1)
 
 ### Terminal Card
@@ -216,18 +215,16 @@ OG images for tool and project pages should follow a split-layout pattern with a
 ### Typography
 - Use Inter Bold for titles, Inter Regular for subtitles
 - Title in two lines if long (e.g., "AI Discovery" / "Standards")
-- Second line of title in accent color (#6366f1)
-- Subtitle in muted gray (#64748b)
+- Both title lines, the subtitle, and the URL are near-black (#0f172a)
+- Indigo stays on terminal commands only, not on the left-side type
 
 ### Color Palette
 - Background: #f8fafc
-- Title: #0f172a (near-black)
-- Accent: #6366f1 (indigo)
-- Subtitle: #64748b (gray)
-- Success: #16a34a (green)
+- Left-side type (title, subtitle, URL): #0f172a (near-black)
+- Terminal command: #6366f1 (indigo)
+- Terminal success: #16a34a (green)
 - Card fill: #f1f5f9
 - Card border: #cbd5e1
-- Accent bar: #4f46e5
 
 ### Implementation
 - Each page has its own `opengraph-image.tsx` in its route directory

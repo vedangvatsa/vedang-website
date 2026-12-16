@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="264" viewBox="0 0 800 264" role="img">
+  <title>compute-valuation-table</title>
+  <rect width="800" height="264" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Compute Layer</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Valuations and the figure the company disclosed</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Company</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Mark</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Raised / scale</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Note</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Cerebras</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">~$95B market cap</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">IPO May 2026 (CBRS)</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">OpenAI compute contract above $20B</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Together AI</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">$8.5B</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">~$1.5B raised, ~$1B ARR</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">Open-source training and inference</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Groq</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">$6.9B</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">~$1.75B raised</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">Nvidia licensed LPU architecture for</text>
+    <text x="536" y="143" font-size="12" font-weight="400" fill="#1f2937">~$20B</text>
+    <text x="16" y="166" font-size="12" font-weight="600" fill="#1f2937">Modal</text>
+    <text x="216" y="166" font-size="12" font-weight="400" fill="#1f2937">$4.65B</text>
+    <text x="366" y="166" font-size="12" font-weight="400" fill="#1f2937">$442M raised, ~$300M ARR</text>
+    <text x="536" y="166" font-size="12" font-weight="400" fill="#1f2937">5x revenue in 8 months</text>
+    <text x="16" y="189" font-size="12" font-weight="600" fill="#1f2937">Fireworks AI</text>
+    <text x="216" y="189" font-size="12" font-weight="400" fill="#1f2937">$4B</text>
+    <text x="366" y="189" font-size="12" font-weight="400" fill="#1f2937">$327M+ raised</text>
+    <text x="536" y="189" font-size="12" font-weight="400" fill="#1f2937">15T+ tokens/day</text>
+    <text x="16" y="232" font-size="11" font-weight="400" fill="#6b7280">Sources: NASDAQ Cerebras filing, Tracxn, PitchBook, company announcements. Modal ARR from the Series C disclosure (May</text>
+    <text x="16" y="246" font-size="11" font-weight="400" fill="#6b7280">2026).</text>
+  </g>
+</svg>

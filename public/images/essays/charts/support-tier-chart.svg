@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="189" viewBox="0 0 800 189" role="img">
+  <title>support-tier-chart</title>
+  <rect width="800" height="189" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Customer Support Automation Tiers</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Target: 40-60% of tickets with no human, within 3 months</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Tier</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Name</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Volume</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Human role</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Tier 0</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">Fully automated</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">40-50%</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">None. Documented FAQ answers.</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Tier 1</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">Draft + review</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">30-40%</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">Review only. Known patterns.</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Tier 2</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">Human + context</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">10-20%</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">Full response. Judgment calls.</text>
+    <text x="16" y="171" font-size="11" font-weight="400" fill="#6b7280">Position marks on the source chart: 90, 60, and 30. Those are bar lengths, separate from the volume ranges.</text>
+  </g>
+</svg>

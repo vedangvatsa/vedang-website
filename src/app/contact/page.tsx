@@ -100,8 +100,21 @@ export default function MeetingPage() {
         </ul>
       </section>
 
-      {/* Calendar embed */}
-      <section className="pb-16">
+      {/* Telegram chat option + Calendar embed */}
+      <section className="pb-16 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-border px-4 py-3">
+          <span className="text-sm text-foreground">
+            Prefer a quick chat instead of booking a call?
+          </span>
+          <a
+            href="https://t.me/vedangvatsa"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-foreground text-background text-xs font-medium hover:opacity-90 transition-opacity shrink-0"
+          >
+            Chat with Vedang <span aria-hidden="true">-&gt;</span>
+          </a>
+        </div>
         <CalEmbed />
       </section>
     </PageLayout>

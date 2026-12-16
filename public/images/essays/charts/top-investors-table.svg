@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="273" viewBox="0 0 800 273" role="img">
+  <title>top-investors-table</title>
+  <rect width="800" height="273" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Most Active Investors in Agent Infrastructure</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Agent-specific deals only. Frontier-model rounds excluded.</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Investor</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Focus</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Named deals</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Sequoia</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Company-building</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Parallel $100M B, fal.ai $140M D, Sierra, Profound $96M</text>
+    <text x="426" y="97" font-size="12" font-weight="400" fill="#1f2937">C</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">a16z</text>
+    <text x="226" y="120" font-size="12" font-weight="400" fill="#1f2937">Platform and dev tools</text>
+    <text x="426" y="120" font-size="12" font-weight="400" fill="#1f2937">Inngest, Upstash, Anysphere (Cursor), Modal</text>
+    <text x="16" y="143" font-size="12" font-weight="600" fill="#1f2937">Kleiner Perkins</text>
+    <text x="226" y="143" font-size="12" font-weight="400" fill="#1f2937">Vertical AI, healthcare</text>
+    <text x="426" y="143" font-size="12" font-weight="400" fill="#1f2937">Browserbase $67.5M, Harvey, Parallel $100M A, Glean</text>
+    <text x="16" y="166" font-size="12" font-weight="600" fill="#1f2937">ICONIQ Growth</text>
+    <text x="226" y="166" font-size="12" font-weight="400" fill="#1f2937">Growth-stage evaluation</text>
+    <text x="426" y="166" font-size="12" font-weight="400" fill="#1f2937">Braintrust $120M+</text>
+    <text x="16" y="189" font-size="12" font-weight="600" fill="#1f2937">Y Combinator</text>
+    <text x="226" y="189" font-size="12" font-weight="400" fill="#1f2937">Seed pipeline</text>
+    <text x="426" y="189" font-size="12" font-weight="400" fill="#1f2937">Firecrawl, Kernel, Cubic, Meticulous, E2B</text>
+    <text x="16" y="212" font-size="12" font-weight="600" fill="#1f2937">Accel</text>
+    <text x="226" y="212" font-size="12" font-weight="400" fill="#1f2937">Developer infrastructure</text>
+    <text x="426" y="212" font-size="12" font-weight="400" fill="#1f2937">Kernel $22M, Vercel ecosystem</text>
+    <text x="16" y="255" font-size="11" font-weight="400" fill="#6b7280">Sources: PitchBook, company announcements.</text>
+  </g>
+</svg>

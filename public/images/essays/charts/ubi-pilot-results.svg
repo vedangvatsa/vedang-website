@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="226" viewBox="0 0 800 226" role="img">
+  <title>ubi-pilot-results</title>
+  <rect width="800" height="226" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">UBI Pilot Results</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">What the named pilots reported</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Pilot</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Transfer</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Finding</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">OpenResearch (Altman)</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">$1,000/mo, 3 years</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Work down about 2% (about 15 min/day)</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Stockton SEED</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">$500/mo, 2 years</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">Full-time employment rose versus control</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Finland</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">560 euro/mo, 2 years</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">Higher trust and well-being</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Canada Mincome, 1970s</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">Guaranteed income</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">Hospitalizations down 8.5%</text>
+    <text x="16" y="194" font-size="11" font-weight="400" fill="#6b7280">Sources: Stanford Basic Income Lab, OpenResearch, City of Stockton SEED, Finnish Social Insurance Institution. Outcome</text>
+    <text x="16" y="208" font-size="11" font-weight="400" fill="#6b7280">tags on the chart: minimal, positive, positive, positive.</text>
+  </g>
+</svg>

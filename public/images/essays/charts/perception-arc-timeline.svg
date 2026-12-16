@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="226" viewBox="0 0 800 226" role="img">
+  <title>perception-arc-timeline</title>
+  <rect width="800" height="226" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Perception Arc</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">When a country's goods start to read as quality, then as premium</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Country</text>
+    <text x="146" y="60" font-size="11" font-weight="700" fill="#111827">Start</text>
+    <text x="256" y="60" font-size="11" font-weight="700" fill="#111827">Quality onset</text>
+    <text x="376" y="60" font-size="11" font-weight="700" fill="#111827">Premium</text>
+    <text x="496" y="60" font-size="11" font-weight="700" fill="#111827">GDP at onset</text>
+    <text x="636" y="60" font-size="11" font-weight="700" fill="#111827">Anchor</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Japan</text>
+    <text x="146" y="82" font-size="12" font-weight="400" fill="#1f2937">1960</text>
+    <text x="256" y="82" font-size="12" font-weight="400" fill="#1f2937">1975</text>
+    <text x="376" y="82" font-size="12" font-weight="400" fill="#1f2937">1995</text>
+    <text x="496" y="82" font-size="12" font-weight="400" fill="#1f2937">$9.3K</text>
+    <text x="636" y="82" font-size="12" font-weight="400" fill="#1f2937">Automobiles</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">South Korea</text>
+    <text x="146" y="105" font-size="12" font-weight="400" fill="#1f2937">1970</text>
+    <text x="256" y="105" font-size="12" font-weight="400" fill="#1f2937">1990</text>
+    <text x="376" y="105" font-size="12" font-weight="400" fill="#1f2937">2010</text>
+    <text x="496" y="105" font-size="12" font-weight="400" fill="#1f2937">$6.5K</text>
+    <text x="636" y="105" font-size="12" font-weight="400" fill="#1f2937">Smartphones</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">China</text>
+    <text x="146" y="128" font-size="12" font-weight="400" fill="#1f2937">2000</text>
+    <text x="256" y="128" font-size="12" font-weight="400" fill="#1f2937">2018</text>
+    <text x="376" y="128" font-size="12" font-weight="400" fill="#1f2937">2030s*</text>
+    <text x="496" y="128" font-size="12" font-weight="400" fill="#1f2937">$10K</text>
+    <text x="636" y="128" font-size="12" font-weight="400" fill="#1f2937">EVs, drones</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">India</text>
+    <text x="146" y="151" font-size="12" font-weight="400" fill="#1f2937">2020</text>
+    <text x="256" y="151" font-size="12" font-weight="400" fill="#1f2937">2030-35*</text>
+    <text x="376" y="151" font-size="12" font-weight="400" fill="#1f2937">2040s*</text>
+    <text x="496" y="151" font-size="12" font-weight="400" fill="#1f2937">$5K*</text>
+    <text x="636" y="151" font-size="12" font-weight="400" fill="#1f2937">Consumer tech</text>
+    <text x="16" y="194" font-size="11" font-weight="400" fill="#6b7280">Sources: World Bank, IMF WEO, Interbrand. Stars are projections. Quality onset on the chart is about $5K-10K GDP per</text>
+    <text x="16" y="208" font-size="11" font-weight="400" fill="#6b7280">capita. Premium is about $15K-25K. Japan premium GDP $38.5K; Korea $22K.</text>
+  </g>
+</svg>

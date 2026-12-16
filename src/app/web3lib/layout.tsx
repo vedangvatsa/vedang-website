@@ -7,6 +7,8 @@ export const metadata: Metadata = generateMetadata({
   title: pageMetadata.web3Reports.title,
   description: pageMetadata.web3Reports.description,
   url: pageMetadata.web3Reports.url,
+  ogImage: pageMetadata.web3Reports.ogImage,
+  ogImageAlt: 'Web3 Reports Library',
 });
 
 export default function Web3ReportsLayout({ children }: { children: ReactNode }) {

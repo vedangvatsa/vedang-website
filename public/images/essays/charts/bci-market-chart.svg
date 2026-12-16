@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="250" viewBox="0 0 800 250" role="img">
+  <title>bci-market-chart</title>
+  <rect width="800" height="250" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Brain-Computer Interface Market</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Status as of mid-2025</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Company</text>
+    <text x="176" y="60" font-size="11" font-weight="700" fill="#111827">Approach</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Electrodes</text>
+    <text x="456" y="60" font-size="11" font-weight="700" fill="#111827">Status</text>
+    <text x="606" y="60" font-size="11" font-weight="700" fill="#111827">Valuation</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Neuralink</text>
+    <text x="176" y="82" font-size="12" font-weight="400" fill="#1f2937">Invasive, motor</text>
+    <text x="176" y="97" font-size="12" font-weight="400" fill="#1f2937">cortex</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">~1,024</text>
+    <text x="456" y="82" font-size="12" font-weight="400" fill="#1f2937">Human trials (PRIME)</text>
+    <text x="606" y="82" font-size="12" font-weight="400" fill="#1f2937">$9-10B</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">Synchron</text>
+    <text x="176" y="120" font-size="12" font-weight="400" fill="#1f2937">Endovascular</text>
+    <text x="316" y="120" font-size="12" font-weight="400" fill="#1f2937">~16</text>
+    <text x="456" y="120" font-size="12" font-weight="400" fill="#1f2937">Human trials</text>
+    <text x="606" y="120" font-size="12" font-weight="400" fill="#1f2937">Private</text>
+    <text x="16" y="143" font-size="12" font-weight="600" fill="#1f2937">Precision Neuro</text>
+    <text x="176" y="143" font-size="12" font-weight="400" fill="#1f2937">Cortical surface</text>
+    <text x="316" y="143" font-size="12" font-weight="400" fill="#1f2937">~1,024+</text>
+    <text x="456" y="143" font-size="12" font-weight="400" fill="#1f2937">Human trials</text>
+    <text x="606" y="143" font-size="12" font-weight="400" fill="#1f2937">Private</text>
+    <text x="16" y="166" font-size="12" font-weight="600" fill="#1f2937">Paradromics</text>
+    <text x="176" y="166" font-size="12" font-weight="400" fill="#1f2937">Invasive, cortical</text>
+    <text x="316" y="166" font-size="12" font-weight="400" fill="#1f2937">~1,600+</text>
+    <text x="456" y="166" font-size="12" font-weight="400" fill="#1f2937">Pre-clinical</text>
+    <text x="606" y="166" font-size="12" font-weight="400" fill="#1f2937">Private</text>
+    <text x="16" y="189" font-size="12" font-weight="600" fill="#1f2937">Emotiv / Muse</text>
+    <text x="176" y="189" font-size="12" font-weight="400" fill="#1f2937">Non-invasive EEG</text>
+    <text x="316" y="189" font-size="12" font-weight="400" fill="#1f2937">5-32</text>
+    <text x="456" y="189" font-size="12" font-weight="400" fill="#1f2937">Consumer</text>
+    <text x="606" y="189" font-size="12" font-weight="400" fill="#1f2937">Various</text>
+    <text x="16" y="232" font-size="11" font-weight="400" fill="#6b7280">Sources: company disclosures, TSG Invest (Neuralink valuation), Spherical Insights.</text>
+  </g>
+</svg>

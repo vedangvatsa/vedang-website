@@ -13,15 +13,26 @@ The narrower `/api/social-video/*` routes belong to `veda-social-video`. Its con
 
 Fetch the current `main` and include any newer site changes before publishing. Commit and push approved edits so a later deployment does not restore an old page or old wording.
 
-Run `npx wrangler whoami` and confirm access to the account above. Environment variables such as `CLOUDFLARE_API_KEY`, `CLOUDFLARE_EMAIL`, and `CLOUDFLARE_ACCOUNT_ID` may select a different account. Clear conflicting values for the deployment command. Keep credentials out of tracked files.
-
-For multiple accounts, use a directory-scoped Wrangler profile:
+For multiple Cloudflare accounts, bind an OAuth profile to this repository (one-time per machine):
 
 ```sh
 npx wrangler auth create veda-website
-npx wrangler auth activate veda-website
-npx wrangler whoami
+npx wrangler auth activate veda-website "$(pwd)"
+npm run cf:whoami
 ```
+
+`npm run cf:whoami` must list account `98dc3d9d6a9efe3231032ff064ac0a01`. Keep credentials out of tracked files.
+
+### Wrong-account guard
+
+Shell variables `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_API_KEY`, `CLOUDFLARE_EMAIL`, and `CLOUDFLARE_ACCOUNT_ID` override the directory-bound profile and have caused deploys to the wrong account.
+
+`npm run deploy:worker` runs `scripts/deploy-worker.sh`, which:
+
+1. Refuses to proceed if an API token or legacy API key is set without `CLOUDFLARE_ACCOUNT_ID` matching `wrangler.jsonc`.
+2. Otherwise clears those variables and checks `wrangler whoami` includes the veda.ng account before deploying.
+
+For CI with an API token, set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID=98dc3d9d6a9efe3231032ff064ac0a01` together.
 
 ## Build and check
 
@@ -34,7 +45,7 @@ npm run typecheck:worker
 npm run preview:worker
 ```
 
-The build runs the content generators and Next.js before packaging the Worker. Prerendered pages use the read-only Static Assets cache. Check the edited pages in the Workers preview before deploying.
+The build runs the content generators and Next.js before packaging the Worker, then patches `.open-next/worker.js` to serve prerendered HTML from static incremental-cache assets before loading the Next handler (see `cloudflare/prerender-html.js` and `scripts/patch-opennext-worker.mjs`). Prerendered pages use the read-only Static Assets cache. Check the edited pages in the Workers preview before deploying.
 
 `public/.assetsignore` excludes the two full research-corpus JSON files, which exceed the Workers asset limit. The smaller default report files remain available.
 
@@ -44,7 +55,7 @@ The OG generator skips existing images. After changing a post's title or preview
 
 ## Deploy and verify
 
-Record the current version with `npx wrangler deployments list --name veda-ng`, then run:
+Record the current version with `npm run cf:deployments`, then run:
 
 ```sh
 npm run deploy:worker

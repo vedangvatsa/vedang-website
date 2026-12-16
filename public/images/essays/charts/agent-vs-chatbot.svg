@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="261" viewBox="0 0 800 261" role="img">
+  <title>agent-vs-chatbot</title>
+  <rect width="800" height="261" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Chatbot vs Agent</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">What changes when the system can act</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Dimension</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Chatbot</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Agent</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Interaction</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Prompt, then a response</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Goal, then multi-step execution</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Memory</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">Session only</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">Persistent across tasks</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Tools</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">None, or a few plugins</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">APIs, databases, browsers, wallets</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Autonomy</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">Waits for each input</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">Acts on its own</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Reasoning</text>
+    <text x="226" y="174" font-size="12" font-weight="400" fill="#1f2937">One turn</text>
+    <text x="426" y="174" font-size="12" font-weight="400" fill="#1f2937">Planning and self-correction</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">Outcome</text>
+    <text x="226" y="197" font-size="12" font-weight="400" fill="#1f2937">A text answer</text>
+    <text x="426" y="197" font-size="12" font-weight="400" fill="#1f2937">A finished task</text>
+    <text x="16" y="220" font-size="12" font-weight="600" fill="#1f2937">Errors</text>
+    <text x="226" y="220" font-size="12" font-weight="400" fill="#1f2937">The user retries</text>
+    <text x="426" y="220" font-size="12" font-weight="400" fill="#1f2937">It corrects or asks</text>
+  </g>
+</svg>

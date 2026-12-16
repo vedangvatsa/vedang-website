@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="250" viewBox="0 0 800 250" role="img">
+  <title>tagline-archaeology</title>
+  <rect width="800" height="250" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Language of Ambition</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">How YC taglines shifted</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Era</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Pattern</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Signal</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">2005-12</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Platform / marketplace for X</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Build the platform</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">2013-17</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">Uber for X / SaaS for X</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">Unbundle the incumbent</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">2018-22</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">Infrastructure for X / API for</text>
+    <text x="226" y="143" font-size="12" font-weight="400" fill="#1f2937">X</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">Sell the picks and shovels</text>
+    <text x="16" y="166" font-size="12" font-weight="600" fill="#1f2937">2023-24</text>
+    <text x="226" y="166" font-size="12" font-weight="400" fill="#1f2937">AI-powered X</text>
+    <text x="426" y="166" font-size="12" font-weight="400" fill="#1f2937">Add intelligence</text>
+    <text x="16" y="189" font-size="12" font-weight="600" fill="#1f2937">2025-26</text>
+    <text x="226" y="189" font-size="12" font-weight="400" fill="#1f2937">AI agent / AI employee for X</text>
+    <text x="426" y="189" font-size="12" font-weight="400" fill="#1f2937">Replace the worker</text>
+    <text x="16" y="232" font-size="11" font-weight="400" fill="#6b7280">Pattern labels from YC company taglines across those eras.</text>
+  </g>
+</svg>

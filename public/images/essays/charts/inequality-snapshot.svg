@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="168" viewBox="0 0 800 168" role="img">
+  <title>inequality-snapshot</title>
+  <rect width="800" height="168" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Inequality in Singapore</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Income versus wealth, 2024</text>
+    <text x="112" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">0.435</text>
+    <text x="112" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Gini before transfers</text>
+    <text x="304" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">0.364</text>
+    <text x="304" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Gini after transfers</text>
+    <text x="496" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">14%</text>
+    <text x="496" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Top 1% of wealth</text>
+    <text x="688" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">90.8%</text>
+    <text x="688" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">Home ownership</text>
+    <text x="16" y="136" font-size="11" font-weight="400" fill="#6b7280">Also on the chart: top 5% hold 33% of household wealth; wealth Gini 0.55. Sources: SingStat Key Household Income</text>
+    <text x="16" y="150" font-size="11" font-weight="400" fill="#6b7280">Trends 2024, Ministry of Finance (2026), CNA. After-transfer Gini is the lowest since 2000.</text>
+  </g>
+</svg>

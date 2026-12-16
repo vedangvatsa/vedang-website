@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="184" viewBox="0 0 800 184" role="img">
+  <title>agent-market-chart</title>
+  <rect width="800" height="184" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Market Size Projections</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">2030 market estimates, USD billions. Scopes differ.</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Grand View, autonomous agents</text>
+    <rect x="268" y="62" width="355.7" height="14" rx="3" fill="#18181b"/>
+    <text x="631.6959999999999" y="72" font-size="12" font-weight="700" fill="#111827">$70.5B, CAGR 42.8%</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Grand View, AI agents</text>
+    <rect x="268" y="86" width="253.8" height="14" rx="3" fill="#3f3f46"/>
+    <text x="529.7802666666666" y="96" font-size="12" font-weight="700" fill="#111827">$50.3B, CAGR 45.8%</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Dimension, enterprise agentic</text>
+    <rect x="268" y="110" width="123.6" height="14" rx="3" fill="#71717a"/>
+    <text x="399.61066666666665" y="120" font-size="12" font-weight="700" fill="#111827">$24.5B, CAGR 46.2%</text>
+    <text x="16" y="152" font-size="11" font-weight="400" fill="#6b7280">Sources: Grand View Research (May 2025), Dimension Market Research (2025). Gartner, on the same chart but not a dollar</text>
+    <text x="16" y="166" font-size="11" font-weight="400" fill="#6b7280">figure: 30% of enterprise software revenue by 2035 in the best case.</text>
+  </g>
+</svg>

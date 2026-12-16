@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="272" viewBox="0 0 800 272" role="img">
+  <title>api-traffic-chart</title>
+  <rect width="800" height="272" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Global Internet Traffic Composition</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Share of traffic, human versus machine</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Year</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Human %</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Machine %</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">2019</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">63</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">37</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">2021</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">58</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">42</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">2023</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">52</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">48</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">2024</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">49</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">51</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">2025</text>
+    <text x="226" y="174" font-size="12" font-weight="400" fill="#1f2937">45</text>
+    <text x="426" y="174" font-size="12" font-weight="400" fill="#1f2937">55</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">2028E</text>
+    <text x="226" y="197" font-size="12" font-weight="400" fill="#1f2937">35</text>
+    <text x="426" y="197" font-size="12" font-weight="400" fill="#1f2937">65</text>
+    <text x="16" y="240" font-size="11" font-weight="400" fill="#6b7280">Sources: Imperva Bad Bot Report (2025): 51% automated in 2024. Thales/Imperva for 2019-2023. 2028 is an author</text>
+    <text x="16" y="254" font-size="11" font-weight="400" fill="#6b7280">projection.</text>
+  </g>
+</svg>

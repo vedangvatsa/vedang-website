@@ -151,3 +151,6 @@ ai-discovery-standards/
 /public/data/viral/
 /scripts/build-viral-reddit.py
 /scripts/build-viral-x.mjs
+
+# viralonsocial.xyz product data (regenerate with npm run build:viral)
+/apps/viralonsocial/public/data/viral/

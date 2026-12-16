@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="333" viewBox="0 0 800 333" role="img">
+  <title>sensory-stack-table</title>
+  <rect width="800" height="333" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Sensory Internet Stack</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">What exists now, next, and later</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Layer</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Now</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Near term</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Long term</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Visual</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">Screens; Vision Pro</text>
+    <text x="216" y="97" font-size="12" font-weight="400" fill="#1f2937">cited at 23 ppd</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">AR glasses under 100g</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Retinal or neural visual</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">Audio</text>
+    <text x="216" y="120" font-size="12" font-weight="400" fill="#1f2937">Speakers, spatial audio</text>
+    <text x="366" y="120" font-size="12" font-weight="400" fill="#1f2937">Bone conduction,</text>
+    <text x="366" y="135" font-size="12" font-weight="400" fill="#1f2937">directional</text>
+    <text x="536" y="120" font-size="12" font-weight="400" fill="#1f2937">Neural audio bypass</text>
+    <text x="16" y="158" font-size="12" font-weight="600" fill="#1f2937">Haptic</text>
+    <text x="216" y="158" font-size="12" font-weight="400" fill="#1f2937">Vibration, Taptic</text>
+    <text x="216" y="173" font-size="12" font-weight="400" fill="#1f2937">Engine</text>
+    <text x="366" y="158" font-size="12" font-weight="400" fill="#1f2937">Force gloves, mid-air</text>
+    <text x="536" y="158" font-size="12" font-weight="400" fill="#1f2937">Suits or neural touch</text>
+    <text x="16" y="196" font-size="12" font-weight="600" fill="#1f2937">Olfactory</text>
+    <text x="216" y="196" font-size="12" font-weight="400" fill="#1f2937">None viable</text>
+    <text x="216" y="211" font-size="12" font-weight="400" fill="#1f2937">commercially</text>
+    <text x="366" y="196" font-size="12" font-weight="400" fill="#1f2937">Scent cartridges, niche</text>
+    <text x="536" y="196" font-size="12" font-weight="400" fill="#1f2937">Neural smell</text>
+    <text x="16" y="234" font-size="12" font-weight="600" fill="#1f2937">Proprioceptive</text>
+    <text x="216" y="234" font-size="12" font-weight="400" fill="#1f2937">None</text>
+    <text x="366" y="234" font-size="12" font-weight="400" fill="#1f2937">Motion platforms, vests</text>
+    <text x="536" y="234" font-size="12" font-weight="400" fill="#1f2937">Neural proprioception</text>
+    <text x="16" y="257" font-size="12" font-weight="600" fill="#1f2937">Neural</text>
+    <text x="216" y="257" font-size="12" font-weight="400" fill="#1f2937">Medical motor-cortex</text>
+    <text x="216" y="272" font-size="12" font-weight="400" fill="#1f2937">BCI</text>
+    <text x="366" y="257" font-size="12" font-weight="400" fill="#1f2937">Broader medical,</text>
+    <text x="366" y="272" font-size="12" font-weight="400" fill="#1f2937">non-invasive</text>
+    <text x="536" y="257" font-size="12" font-weight="400" fill="#1f2937">Bidirectional, high bandwidth</text>
+    <text x="16" y="315" font-size="11" font-weight="400" fill="#6b7280">Rows are the current, near-term, and long-term channels on the sensory stack chart.</text>
+  </g>
+</svg>

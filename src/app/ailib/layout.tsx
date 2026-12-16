@@ -7,6 +7,8 @@ export const metadata: Metadata = generateMetadata({
   title: pageMetadata.aiReports.title,
   description: pageMetadata.aiReports.description,
   url: pageMetadata.aiReports.url,
+  ogImage: pageMetadata.aiReports.ogImage,
+  ogImageAlt: 'AI Reports & Research Library',
 });
 
 export default function AIReportsLayout({ children }: { children: ReactNode }) {

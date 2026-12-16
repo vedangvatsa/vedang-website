@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="227" viewBox="0 0 800 227" role="img">
+  <title>infrastructure-overview</title>
+  <rect width="800" height="227" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Infrastructure Overview</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Named players on the chart</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Layer</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Players</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Frameworks</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">LangChain; AutoGen (Microsoft); CrewAI; Vertex AI; ElizaOS</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Identity</text>
+    <text x="316" y="105" font-size="12" font-weight="400" fill="#1f2937">Worldcoin; Civic; KILT Protocol</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Payments</text>
+    <text x="316" y="128" font-size="12" font-weight="400" fill="#1f2937">x402 (Coinbase), 107M+ micropayments; ACP (OpenAI + Stripe); MPP (Stripe</text>
+    <text x="316" y="143" font-size="12" font-weight="400" fill="#1f2937">+ Paradigm)</text>
+    <text x="16" y="166" font-size="12" font-weight="600" fill="#1f2937">Settlement</text>
+    <text x="316" y="166" font-size="12" font-weight="400" fill="#1f2937">Solana; Ethereum / Base; Circle USDC</text>
+    <text x="16" y="209" font-size="11" font-weight="400" fill="#6b7280">x402 figure is the one printed on the chart: 107M+ micropayments processed.</text>
+  </g>
+</svg>

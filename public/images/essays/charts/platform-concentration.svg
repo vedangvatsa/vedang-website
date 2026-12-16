@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="256" viewBox="0 0 800 256" role="img">
+  <title>platform-concentration</title>
+  <rect width="800" height="256" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Platform Concentration</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Approximate market cap, USD trillions, March 2026</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Nvidia</text>
+    <rect x="268" y="62" width="339.3" height="14" rx="3" fill="#18181b"/>
+    <text x="615.3280000000001" y="72" font-size="12" font-weight="700" fill="#111827">$4.4T (rev $130B)</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Apple</text>
+    <rect x="268" y="86" width="314.9" height="14" rx="3" fill="#3f3f46"/>
+    <text x="590.944" y="96" font-size="12" font-weight="700" fill="#111827">$3.8T ($391B)</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Alphabet</text>
+    <rect x="268" y="110" width="290.1" height="14" rx="3" fill="#52525b"/>
+    <text x="566.0799999999999" y="120" font-size="12" font-weight="700" fill="#111827">$3.5T ($350B)</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Microsoft</text>
+    <rect x="268" y="134" width="232.1" height="14" rx="3" fill="#71717a"/>
+    <text x="508.06399999999996" y="144" font-size="12" font-weight="700" fill="#111827">$2.8T ($245B)</text>
+    <text x="254" y="168" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Amazon</text>
+    <rect x="268" y="158" width="182.3" height="14" rx="3" fill="#71717a"/>
+    <text x="458.336" y="168" font-size="12" font-weight="700" fill="#111827">$2.2T ($710B)</text>
+    <text x="254" y="192" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Meta</text>
+    <rect x="268" y="182" width="149.2" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="425.18399999999997" y="192" font-size="12" font-weight="700" fill="#111827">$1.8T ($165B)</text>
+    <text x="16" y="224" font-size="11" font-weight="400" fill="#6b7280">Sources: Visual Capitalist, Forbes, The Street. Market caps approximate as of March 2026. Parenthetical figures are</text>
+    <text x="16" y="238" font-size="11" font-weight="400" fill="#6b7280">revenue.</text>
+  </g>
+</svg>

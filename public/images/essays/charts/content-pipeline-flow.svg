@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="258" viewBox="0 0 800 258" role="img">
+  <title>content-pipeline-flow</title>
+  <rect width="800" height="258" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Content Pipeline</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">From idea to published. Human time on the chart is about 45 minutes.</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Stage</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Tools</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Time</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">1. Ideation</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Sheets, Perplexity</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">15 min</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">2. Research</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">Firecrawl, web search</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">10 min (agent)</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">3. Draft</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">Claude Code / Antigravity</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">5 min (agent)</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">4. Edit</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">Human review</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">30 min</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">5. Publish</text>
+    <text x="226" y="174" font-size="12" font-weight="400" fill="#1f2937">Git + Vercel</text>
+    <text x="426" y="174" font-size="12" font-weight="400" fill="#1f2937">2 min</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">6. Distribute</text>
+    <text x="226" y="197" font-size="12" font-weight="400" fill="#1f2937">Social agents</text>
+    <text x="426" y="197" font-size="12" font-weight="400" fill="#1f2937">3 min (agent)</text>
+    <text x="16" y="240" font-size="11" font-weight="400" fill="#6b7280">Outputs: calendar entry, research notes, full draft, final article, live page, platform posts.</text>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="287" viewBox="0 0 800 287" role="img">
+  <title>security-threat-matrix</title>
+  <rect width="800" height="287" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Agent Security Threat Map</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Documented incidents, 2025-2026</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Threat</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Severity</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">What happened</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Indirect prompt injection</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Critical</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">CVE-2025-68143: Anthropic MCP server RCE via README</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Excessive agency</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">Critical</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">700+ organization breach via a cascaded chatbot</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Memory poisoning</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">High</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">Sleeper-agent scenario: a policy override that persists</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Cascading failures</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">High</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">770K-agent simulation: agents attacking each other</text>
+    <text x="426" y="166" font-size="12" font-weight="400" fill="#1f2937">within days</text>
+    <text x="16" y="189" font-size="12" font-weight="600" fill="#1f2937">Supply chain</text>
+    <text x="226" y="189" font-size="12" font-weight="400" fill="#1f2937">High</text>
+    <text x="426" y="189" font-size="12" font-weight="400" fill="#1f2937">Backdoored packages in AI libraries</text>
+    <text x="16" y="212" font-size="12" font-weight="600" fill="#1f2937">Agency abuse</text>
+    <text x="226" y="212" font-size="12" font-weight="400" fill="#1f2937">Medium</text>
+    <text x="426" y="212" font-size="12" font-weight="400" fill="#1f2937">A permitted action that was not the intended one</text>
+    <text x="16" y="255" font-size="11" font-weight="400" fill="#6b7280">Sources: Anthropic disclosure (Nov 2025), RWNY (Jan 2026), SC World, Palo Alto Networks, Stellar Cyber. The chart says</text>
+    <text x="16" y="269" font-size="11" font-weight="400" fill="#6b7280">these are documented incidents.</text>
+  </g>
+</svg>

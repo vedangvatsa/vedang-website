@@ -2,6 +2,9 @@
   "name": "vedang",
   "version": "0.1.0",
   "private": false,
+  "workspaces": [
+    "apps/viralonsocial"
+  ],
   "description": "Official repository and TypeScript/JavaScript SDK for Vedang Vatsa and Veda (veda.ng) APIs and Model Context Protocol (MCP) servers.",
   "keywords": [
     "mcp",
@@ -46,9 +49,11 @@
     "typecheck": "tsc --noEmit",
     "typecheck:worker": "tsc --noEmit -p tsconfig.cloudflare.json",
     "test": "npx tsx --test tests/**/*.test.ts",
-    "build:worker": "opennextjs-cloudflare build",
+    "build:worker": "opennextjs-cloudflare build && node scripts/patch-opennext-worker.mjs",
     "preview:worker": "opennextjs-cloudflare preview",
-    "deploy:worker": "opennextjs-cloudflare deploy --keep-vars",
+    "deploy:worker": "bash scripts/deploy-worker.sh",
+    "cf:whoami": "bash scripts/wrangler-veda.sh whoami",
+    "cf:deployments": "bash scripts/wrangler-veda.sh deployments list --name veda-ng",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "x:authorize": "npx tsx scripts/x-authorize.ts",
     "x:post-essays": "npx tsx scripts/x-auto-post.ts",
@@ -57,7 +62,15 @@
     "indexnow:ts": "npx tsx scripts/submit-indexnow.ts",
     "build:leaderboard": "npx tsx scripts/build-leaderboard.ts",
     "backlink:matrix": "npx tsx scripts/backlink-tool.ts",
-    "backlink:ping": "npx tsx scripts/mass-1000-backlink-indexer.ts"
+    "backlink:ping": "npx tsx scripts/mass-1000-backlink-indexer.ts",
+    "dev:viralonsocial": "npm run dev --prefix apps/viralonsocial",
+    "build:viralonsocial": "npm run build --prefix apps/viralonsocial",
+    "build:viral-x": "npm run build:viral-x --prefix apps/viralonsocial",
+    "build:viral-reddit": "npm run build:viral-reddit --prefix apps/viralonsocial",
+    "build:viral": "npm run build:viral --prefix apps/viralonsocial",
+    "build:viralonsocial:worker": "npm run build:worker --prefix apps/viralonsocial",
+    "preview:viralonsocial:worker": "npm run preview:worker --prefix apps/viralonsocial",
+    "deploy:viralonsocial": "npm run deploy:worker --prefix apps/viralonsocial"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",

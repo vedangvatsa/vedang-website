@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="194" viewBox="0 0 800 194" role="img">
+  <title>ai-job-exposure</title>
+  <rect width="800" height="194" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">AI Employment Exposure</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Share of jobs exposed. Exposure includes augmentation and automation.</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Advanced economies</text>
+    <rect x="268" y="62" width="291.8" height="14" rx="3" fill="#18181b"/>
+    <text x="567.8399999999999" y="72" font-size="12" font-weight="700" fill="#111827">60%</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Emerging markets</text>
+    <rect x="268" y="86" width="194.6" height="14" rx="3" fill="#52525b"/>
+    <text x="470.56" y="96" font-size="12" font-weight="700" fill="#111827">40%</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Global average</text>
+    <rect x="268" y="110" width="194.6" height="14" rx="3" fill="#71717a"/>
+    <text x="470.56" y="120" font-size="12" font-weight="700" fill="#111827">40%</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Low-income countries</text>
+    <rect x="268" y="134" width="126.5" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="402.464" y="144" font-size="12" font-weight="700" fill="#111827">26%</text>
+    <text x="16" y="176" font-size="11" font-weight="400" fill="#6b7280">Source: IMF Staff Discussion Note, January 2024.</text>
+  </g>
+</svg>

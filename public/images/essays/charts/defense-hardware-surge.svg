@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="325" viewBox="0 0 800 325" role="img">
+  <title>defense-hardware-surge</title>
+  <rect width="800" height="325" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Hard-Tech Resurgence</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Named companies in recent YC batches</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Category</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Count</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Vs 2024</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Examples</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Defense</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">12</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">3x vs 2024</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Maquoketa, 9 Mothers, Icarus,</text>
+    <text x="536" y="97" font-size="12" font-weight="400" fill="#1f2937">Wardstone, Perseus, Tenet, Seeing</text>
+    <text x="536" y="112" font-size="12" font-weight="400" fill="#1f2937">Systems</text>
+    <text x="16" y="135" font-size="12" font-weight="600" fill="#1f2937">Robotics</text>
+    <text x="216" y="135" font-size="12" font-weight="400" fill="#1f2937">18</text>
+    <text x="366" y="135" font-size="12" font-weight="400" fill="#1f2937">2x vs 2024</text>
+    <text x="536" y="135" font-size="12" font-weight="400" fill="#1f2937">Philon, Almond, Mbodi, Servo7, InLoop,</text>
+    <text x="536" y="150" font-size="12" font-weight="400" fill="#1f2937">Forge, Verne, One Robot</text>
+    <text x="16" y="173" font-size="12" font-weight="600" fill="#1f2937">Space</text>
+    <text x="216" y="173" font-size="12" font-weight="400" fill="#1f2937">8</text>
+    <text x="366" y="173" font-size="12" font-weight="400" fill="#1f2937">Steady</text>
+    <text x="536" y="173" font-size="12" font-weight="400" fill="#1f2937">Cascade Space, GRU Space, Beyond</text>
+    <text x="536" y="188" font-size="12" font-weight="400" fill="#1f2937">Reach, Constellation, Dispatch</text>
+    <text x="16" y="211" font-size="12" font-weight="600" fill="#1f2937">Energy</text>
+    <text x="216" y="211" font-size="12" font-weight="400" fill="#1f2937">10</text>
+    <text x="366" y="211" font-size="12" font-weight="400" fill="#1f2937">1.5x</text>
+    <text x="536" y="211" font-size="12" font-weight="400" fill="#1f2937">Voxel Energy, Zephyr Fusion, Squid,</text>
+    <text x="536" y="226" font-size="12" font-weight="400" fill="#1f2937">AICE Power, Condor, matforge</text>
+    <text x="16" y="249" font-size="12" font-weight="600" fill="#1f2937">Drones</text>
+    <text x="216" y="249" font-size="12" font-weight="400" fill="#1f2937">5</text>
+    <text x="366" y="249" font-size="12" font-weight="400" fill="#1f2937">New</text>
+    <text x="536" y="249" font-size="12" font-weight="400" fill="#1f2937">Tornyol, Voltair, Milliray, Seeing</text>
+    <text x="536" y="264" font-size="12" font-weight="400" fill="#1f2937">Systems, GrazeMate</text>
+    <text x="16" y="307" font-size="11" font-weight="400" fill="#6b7280">Source: YC Directory. Trends versus 2023-2024 batches.</text>
+  </g>
+</svg>

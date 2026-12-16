@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="256" viewBox="0 0 800 256" role="img">
+  <title>reputation-infra-chart</title>
+  <rect width="800" height="256" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Pseudonymous Reputation Infrastructure</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Directional maturity, out of 100</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">ENS</text>
+    <rect x="268" y="62" width="376.7" height="14" rx="3" fill="#18181b"/>
+    <text x="652.72" y="72" font-size="12" font-weight="700" fill="#111827">2M+ names</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Human Passport</text>
+    <rect x="268" y="86" width="332.4" height="14" rx="3" fill="#3f3f46"/>
+    <text x="608.4" y="96" font-size="12" font-weight="700" fill="#111827">2M+ users</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">W3C DIDs</text>
+    <rect x="268" y="110" width="295.1" height="14" rx="3" fill="#52525b"/>
+    <text x="571.12" y="120" font-size="12" font-weight="700" fill="#111827">W3C standard</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Verifiable Credentials</text>
+    <rect x="268" y="134" width="288.1" height="14" rx="3" fill="#71717a"/>
+    <text x="564.0799999999999" y="144" font-size="12" font-weight="700" fill="#111827">eIDAS 2.0</text>
+    <text x="254" y="168" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">EAS attestations</text>
+    <rect x="268" y="158" width="291.8" height="14" rx="3" fill="#71717a"/>
+    <text x="567.8399999999999" y="168" font-size="12" font-weight="700" fill="#111827">4M+</text>
+    <text x="254" y="192" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">World ID</text>
+    <rect x="268" y="182" width="207.2" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="483.2" y="192" font-size="12" font-weight="700" fill="#111827">10M+ verified</text>
+    <text x="16" y="224" font-size="11" font-weight="400" fill="#6b7280">Sources: ENS Labs, human.tech (2025), W3C, EU Official Journal, EAS Explorer, Worldcoin. Human Passport also cites</text>
+    <text x="16" y="238" font-size="11" font-weight="400" fill="#6b7280">43M+ credentials. Maturity is directional.</text>
+  </g>
+</svg>

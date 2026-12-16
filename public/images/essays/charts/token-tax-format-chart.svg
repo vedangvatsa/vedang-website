@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="234" viewBox="0 0 800 234" role="img" aria-labelledby="title desc">
+  <title id="title">Complete input tokens by page format</title>
+  <desc id="desc">Whole request, including questions and instructions. Replies excluded.</desc>
+  <rect width="800" height="234" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#111827">
+<text x="16" y="24" font-size="16" font-weight="700">Complete input tokens by page format</text>
+<text x="16" y="42" font-size="12" fill="#6b7280">Whole request, including questions and instructions. Replies excluded.</text>
+<text x="150" y="71" text-anchor="end" font-size="13" fill="#1f2937">Saved HTML</text>
+<rect x="164" y="58" width="468" height="16" rx="3" fill="#18181b"/>
+<text x="640" y="71" font-size="13" font-weight="600">724,469 · 805</text>
+<text x="150" y="101" text-anchor="end" font-size="13" fill="#1f2937">Nested JSON</text>
+<rect x="164" y="88" width="289" height="16" rx="3" fill="#71717a"/>
+<text x="461" y="101" font-size="13" font-weight="600">447,197 · 795</text>
+<text x="150" y="131" text-anchor="end" font-size="13" fill="#1f2937">Cleaned HTML</text>
+<rect x="164" y="118" width="249" height="16" rx="3" fill="#71717a"/>
+<text x="421" y="131" font-size="13" font-weight="600">385,326 · 798</text>
+<text x="150" y="161" text-anchor="end" font-size="13" fill="#1f2937">Markdown</text>
+<rect x="164" y="148" width="125" height="16" rx="3" fill="#2563eb"/>
+<text x="297" y="161" font-size="13" font-weight="600">194,035 · 798</text>
+<text x="150" y="191" text-anchor="end" font-size="13" fill="#1f2937">Plain text</text>
+<rect x="164" y="178" width="108" height="16" rx="3" fill="#a1a1aa"/>
+<text x="280" y="191" font-size="13" font-weight="600">166,936 · 784</text>
+<text x="16" y="222" font-size="11" fill="#6b7280">Main run. Answer-key matches are out of 888. Page-text counts are in the table above.</text>
+  </g>
+</svg>

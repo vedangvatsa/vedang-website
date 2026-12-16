@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="295" viewBox="0 0 800 295" role="img">
+  <title>polarization-findings</title>
+  <rect width="800" height="295" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">What the Research Actually Shows</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Field experiments on feeds and polarization</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Study</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">N</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Finding</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Meta/Science 2023, chronological</text>
+    <text x="16" y="97" font-size="12" font-weight="600" fill="#1f2937">feed</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">23,000</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Chronological feed did not reduce polarization</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">Meta/Science 2023, remove</text>
+    <text x="16" y="135" font-size="12" font-weight="600" fill="#1f2937">reshares</text>
+    <text x="226" y="120" font-size="12" font-weight="400" fill="#1f2937">23,000</text>
+    <text x="426" y="120" font-size="12" font-weight="400" fill="#1f2937">Less political news and misinformation exposure</text>
+    <text x="16" y="158" font-size="12" font-weight="600" fill="#1f2937">Meta/Science 2023, like-minded</text>
+    <text x="16" y="173" font-size="12" font-weight="600" fill="#1f2937">sources</text>
+    <text x="226" y="158" font-size="12" font-weight="400" fill="#1f2937">23,000</text>
+    <text x="426" y="158" font-size="12" font-weight="400" fill="#1f2937">Less news from untrustworthy sources</text>
+    <text x="16" y="196" font-size="12" font-weight="600" fill="#1f2937">Bail et al. 2018, opposing views</text>
+    <text x="226" y="196" font-size="12" font-weight="400" fill="#1f2937">1,220</text>
+    <text x="426" y="196" font-size="12" font-weight="400" fill="#1f2937">Opposing views raised polarization for Republicans</text>
+    <text x="16" y="219" font-size="12" font-weight="600" fill="#1f2937">Allcott et al. 2020,</text>
+    <text x="16" y="234" font-size="12" font-weight="600" fill="#1f2937">deactivation</text>
+    <text x="226" y="219" font-size="12" font-weight="400" fill="#1f2937">2,743</text>
+    <text x="426" y="219" font-size="12" font-weight="400" fill="#1f2937">Four weeks off Facebook: less knowledge, slightly less</text>
+    <text x="426" y="234" font-size="12" font-weight="400" fill="#1f2937">polarization</text>
+    <text x="16" y="277" font-size="11" font-weight="400" fill="#6b7280">Sources: Science (2023), PNAS (2018, 2020). Meta studies ran during the 2020 US election.</text>
+  </g>
+</svg>

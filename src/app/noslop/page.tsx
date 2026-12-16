@@ -34,13 +34,32 @@ export const metadata: Metadata = {
   },
 };
 
+function formatPromptForCopy(raw: string): string {
+  return raw
+    // Drop the Install section
+    .replace(/\n---\n+## Install[\s\S]*?(?=\n---\n)/, '')
+    // Drop Lineage and License sections at the end
+    .replace(/\n---\n+## Lineage[\s\S]*$/, '')
+    // Remove horizontal rules
+    .replace(/^---$/gm, '')
+    // Strip markdown heading hashes while keeping the heading text
+    .replace(/^#{1,6}\s+(.*)$/gm, '$1')
+    // Strip bold and italic markers
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    // Collapse 3+ newlines into 2
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 export default async function NoSlopPage() {
   // Load prompt at request/build time so the client copy handler never has to
   // fetch first (Safari drops clipboard permission after await fetch).
-  const prompt = await readFile(
+  const rawPrompt = await readFile(
     path.join(process.cwd(), 'public', 'noslop.md'),
     'utf8',
   );
+  const prompt = formatPromptForCopy(rawPrompt);
 
   return (
     <PageLayout wide center>

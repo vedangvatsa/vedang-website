@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="235" viewBox="0 0 800 235" role="img">
+  <title>sim-cost-comparison</title>
+  <rect width="800" height="235" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Cost Collapse</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Physical trial versus a simulated one</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Activity</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Physical</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Simulated</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Ratio</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">One AV test mile</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">$2-5</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">~$0.001</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">2,000-5,000x</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">One protein structure</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">$100-500K</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">Minutes of compute</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">100,000x+</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">One labeled image</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">$1-5</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">~$0.001</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">1,000-5,000x</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Factory commissioning</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">$50M+ rework</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">Software license</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">500x+</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Drug candidate to market</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">$2.6B</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">$10-100K screen</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">26,000x+</text>
+    <text x="16" y="217" font-size="11" font-weight="400" fill="#6b7280">Sources: Tufts CSDD, Waymo, DeepMind/EMBL, Boeing/Siemens, Scale AI.</text>
+  </g>
+</svg>

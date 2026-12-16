@@ -341,11 +341,11 @@ Eighteen pairs overlap by title and two by normalized text. The word minimum exc
 
 For this test, the models learn from all 149,026 retained original texts. That differs from the five-part test, where each fit leaves one part out. The training settings stay the same, but the amount of training data changes. A later check holds the trained models fixed across both datasets to see whether that difference explains the gap.
 
-![Abstract transfer comparison](/images/essays/charts/abstract-transfer-comparison.webp)
+![Accuracy at a 0.5 cutoff: random forest 95.99% on the original dataset and 53.89% on the separate dataset; logistic model 90.06% and 68.91%.](/images/essays/charts/abstract-transfer-comparison.svg)
 
 On the separate dataset, the forest correctly labels 7,991 published texts and wrongly flags 328. It detects only 976 generated texts and misses 7,343. Its false-positive rate is 3.94%, close to the original 3.60%, but recall falls to 11.73%. The model gives the published label to most texts, including most of the generated ones.
 
-![Abstract transfer errors](/images/essays/charts/abstract-transfer-errors.webp)
+![On 8,319 separate-test texts per group: 7,991 published texts labelled correctly and 328 false alarms; 976 generated texts caught and 7,343 missed.](/images/essays/charts/abstract-transfer-errors.svg)
 
 Because the classes have equal sizes, a rule that calls everything published would score 50%. The forest's 53.89% is 3.89 percentage points higher. Calling it “the same as chance” would go beyond the reported analysis. The measured gap is a loss of accuracy, with very low detection of generated texts at the chosen cutoff.
 
@@ -476,7 +476,7 @@ The twenty-two complete profiles cover 40% of the tested group. A model can give
 
 The table includes every tested setup. Each average appears beside the number of complete runs that support it. “No score” means too few runs met the rule. Models appear alphabetically, so the order of the rows carries no judgment about which personality is better. Standard deviation, shown as SD, measures how much the recorded scores varied.
 
-![Personality profile explorer](/images/essays/charts/personality-profile-explorer.webp)
+![Personality profile explorer](/images/essays/charts/personality-profile-explorer.svg)
 
 ## A model family can contain very different profiles
 
@@ -642,7 +642,7 @@ Page-text counts use the public `o200k_base` rule in [tiktoken](https://github.c
 
 An answer-key match means that the reply agrees with the stored expected answer after text cleanup. The scoring rule below explains which differences the program ignores.
 
-![Token tax format chart](/images/essays/charts/token-tax-format-chart.webp)
+![Complete input tokens by format: saved HTML 724,469, nested JSON 447,197, cleaned HTML 385,326, Markdown 194,035, plain text 166,936.](/images/essays/charts/token-tax-format-chart.svg)
 
 Plain text used 27,099 fewer complete-input tokens than Markdown, but matched 14 fewer answers.
 
@@ -1196,7 +1196,7 @@ The chart maps each selected city to its state or UT average. High spending can 
 
 Urban MPCE was ₹8,978 in Telangana, ₹8,534 in Delhi, ₹8,165 in Tamil Nadu, ₹8,076 in Karnataka and ₹7,363 in Maharashtra. It was ₹5,538 in Madhya Pradesh and ₹5,395 in Uttar Pradesh. The differences help compare household spending, but they do not price an apartment in Hyderabad or Bengaluru.
 
-![Quadrant scatter plot comparing Quality of Life scores with urban household spending proxies for twenty Indian cities.](/images/essays/india-quadrant.svg?v=2)
+![Quadrant scatter plot comparing Quality of Life scores with urban household spending proxies for twenty Indian cities.](/images/essays/india-quadrant.svg?v=3)
 
 The top-left quadrant contains Indore, Bhopal, Ahmedabad, Surat and Vadodara. Their quality scores sit above the sample median while their state spending proxies sit below it. Chennai and Coimbatore sit in the top-right quadrant. Cities in the same state share an x-position because MPCE is not published by city.
 
@@ -1304,7 +1304,7 @@ Start with exposure, which is not the same as unemployment. [Eloundou, Manning, 
 
 The [IMF Staff Discussion Note SDN/2024/001](https://www.imf.org/-/media/files/publications/sdn/2024/english/sdnea2024001.pdf) by Cazzaniga, Jaumotte, Li, Melina, Panton, Pizzinelli, Rockall, and Tavares puts global employment exposure near 40%, about 60% in advanced economies, 40% in emerging markets, and 26% in low-income countries. In advanced economies they split high-exposure work roughly into 27% high complementarity and 33% low complementarity. [Kristalina Georgieva's IMF blog](https://www.imf.org/en/blogs/articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity) repeats the 40% global figure and stresses that AI hits cognitive jobs, so rich countries are both more exposed and more able to use the tools. India's exposure in that note is lower than Brazil's on the country sample because of occupational mix.
 
-![Receipts exposure chart](/images/essays/charts/receipts-exposure-chart.webp)
+![Exposure shares: 40% of global jobs, 60% in advanced economies, 80% of US occupations with at least 10% of tasks exposed, and 19% with at least half of tasks exposed.](/images/essays/charts/receipts-exposure-chart.svg)
 
 Forecasts of net job change still disagree, which is a fact about models. Averaging them does not produce a better forecast. [Goldman Sachs Research](https://www.goldmansachs.com/insights/articles/how-will-ai-affect-the-us-labor-market) has used a global exposure figure of about 300 million jobs, a US estimate that AI could automate tasks equal to 25% of work hours, and a base case of 6-7% of workers displaced over roughly a decade, with unemployment up about 0.6 percentage points if the transition is spread out. Faster adoption, they say, would hit harder. The [World Economic Forum Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) surveys employers and publishes a 2030 churn of 170 million jobs created and 92 million displaced, a net plus 78 million, with clerical work on the decline list and AI, data, and energy roles on the growth list. Employer surveys are not labor-force surveys. The WEF net is a stated hiring intention, not a census.
 
@@ -1312,7 +1312,7 @@ Announcement data is messier still. [Challenger, Gray & Christmas](https://www.c
 
 Payroll microdata is the closest thing to a current labor fact. [Brynjolfsson, Chandar, and Chen](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) at the Stanford Digital Economy Lab, August 2026 revision, use ADP payroll covering millions of US workers through June 2026. They report six facts. There is no evidence of economy-wide job destruction. Employment of workers aged 22-25 in AI-exposed occupations stands 19% below the path of less-exposed peers; experienced workers show no comparable gap. The gap has widened since their 2025 drafts (earlier public versions said 13%, then 16%). The channel is reduced hiring more than increased separations. Declines concentrate where AI usage substitutes for tasks; where it complements, employment is flat or rising, especially for experienced workers. Adjustment is in employment, not base pay. They flag that the pattern attenuates with education controls, that some divergence predates ChatGPT, and that ADP looks sharper than some national survey benchmarks. They call the facts canaries, not causal estimates.
 
-![Receipts labor facts](/images/essays/charts/receipts-labor-facts.webp)
+![ADP payroll through June 2026: no economy-wide job loss, workers aged 22 to 25 in exposed jobs 19% below peers, and the gap comes more from hiring than firing.](/images/essays/charts/receipts-labor-facts.svg)
 
 That sits beside an older productivity paper. [Brynjolfsson, Li, and Raymond](https://doi.org/10.1093/qje/qjae044) in the *Quarterly Journal of Economics* (2025; NBER w31161) studied 5,172 customer-support agents given a generative assistant. Issues resolved per hour rose about 15% on average, with the largest gains among less experienced agents (on the order of one-third in the working-paper versions). Quality and customer sentiment moved with speed for novices. That is augmentation inside a job. The Stanford ADP paper is about whether the junior seat exists to be augmented. Both can be true in different firms in the same quarter.
 
@@ -1338,7 +1338,7 @@ The spending arithmetic is in household surveys, not in LinkedIn posts. The [BLS
 
 Move income from a junior support wage to retained earnings and three things can happen to sectoral demand. The household cuts outlays. The owners consume, but a smaller share, and often different baskets (Matsuyama's non-homothetic demand; [Comin, Lashkari, and Mestieri](https://doi.org/10.1257/aer.20171800) on income-driven demand). Or the firm invests the saving in equipment, which shows up in GDP as investment, not as the original consumer category. Any of those three can empty a particular merchant's register even if GDP holds.
 
-![Receipts demand chart](/images/essays/charts/receipts-demand-chart.webp)
+![June 2026 personal saving rate 2.7%, Q2 2026 real GDP 1.5%, private domestic final sales 3.9%, and AI cited on 24% of 2026 year-to-date US job-cut notices.](/images/essays/charts/receipts-demand-chart.svg)
 
 Macro totals in 2026 do not show a consumption crash. They also do not show a fat household buffer. The [BEA](https://www.bea.gov/news/2026/personal-income-and-outlays-june-2026) put the personal saving rate at 2.7% in June 2026, with personal saving of $646.1 billion. The [BEA saving-rate page](https://www.bea.gov/data/income-saving/personal-saving-rate) lists March 2026 at 3.5%, April 3.0%, May 2.8%. [FRED PSAVERT](https://fred.stlouisfed.org/series/PSAVERT) matches those prints. The [BEA GDP advance for Q2 2026](https://www.bea.gov/news/2026/gdp-advance-estimate-2nd-quarter-2026) has real GDP up 1.5% annualized after 2.1% in Q1. Consumer spending and investment both contributed; government spending subtracted; imports rose. Real final sales to private domestic purchasers rose 3.9% in Q2 after 1.7% in Q1. Secondary write-ups of the same release (for example [this recap](https://www.thejakartapost.com/business/2026/07/31/imports-hold-back-us-economic-growth-in-q2-but-domestic-demand-robust.html)) put Q2 consumer spending growth at 3.2% after 0.5% in Q1, and equipment spending at a 15.2% pace, with AI infrastructure named as a driver. Use the BEA tables as the authority; use the recap only for the equipment color. A low saving rate plus strong equipment investment is consistent with households stretching and firms buying GPUs. It does not tell you next year's same-store sales.
 
@@ -2089,7 +2089,7 @@ The Robots Exclusion Protocol ([RFC 9309](https://www.rfc-editor.org/rfc/rfc9309
 
 Empirical behavioral research by [Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/) (analyzing 68,879 search interactions) demonstrated that users encountering an AI overview clicked on organic web results in 8% of queries, compared to 15% when no AI overview was present. Direct click-through rates on links cited within the AI summaries stood at 1%.
 
-![Pew Research Center chart showing that users clicked a traditional search result in 8% of visits with an AI summary and 15% of visits without one.](/images/essays/traffic-pew-ai-summary.png)
+![Pew Research Center chart: traditional results were clicked in 15% of visits without an AI summary, 8% with one, and a link inside the summary was clicked in 1%.](/images/essays/charts/traffic-pew-ai-summary.svg)
 
 This shift compounds existing zero-click trends, where search result pages satisfy user intent natively without directing outbound traffic to content creators ([SparkToro Zero-Click Study](https://sparktoro.com/blog/2024-zero-click-search-study/)).
 
@@ -2101,7 +2101,7 @@ Emerging browser automation frameworks (including Anthropic Computer Use, Google
 
 ## Emerging web standards and access monetization
 
-In response to asymmetric crawling economics, publishers and infrastructure providers are implementing new technological frameworks:
+Publishers are answering crawl cost without a referral in three ways:
 - **Micropayment and Licensing Protocols**: Pay-per-crawl marketplaces allow publishers to establish programmatic fee structures for automated content extraction.
 - **IETF Content Preference Vocabularies**: Working groups are formulating standardized HTTP header directives ([draft-ietf-aipref-vocab](https://datatracker.ietf.org/doc/draft-ietf-aipref-vocab/)) enabling publishers to express granular permissions for text-and-data mining, search indexing, and real-time synthesis.
 - **Walled Gardens and Defensive Access**: In the absence of enforceable monetization standards, publishers increasingly restrict automated access through aggressive bot challenges, authentication walls, and mobile application silos.
@@ -2593,7 +2593,7 @@ There was also a reproducibility issue. Sentiment libraries and dependency parse
 
 I kept the eleven-feature set for production. It is the smallest set that preserves most of the discriminative power. The 35-feature model stays in the research notebook for benchmarking and ablation studies. The comparison chart below shows the trade-off between feature count, accuracy, and latency.
 
-![Ai detector feature comparison](/images/essays/charts/ai-detector-feature-comparison.webp)
+![11-feature AUC 0.9645 and accuracy 0.9011, against 35-feature AUC 0.9826 and accuracy 0.9361.](/images/essays/charts/ai-detector-feature-comparison.svg)
 
 ## 5. Benchmarking and adversarial robustness
 
@@ -2688,17 +2688,15 @@ The corpus is an abstract-level OR search on ten terms: *artificial intelligence
 
 The resulting corpus is 65.4% journal articles, 13.4% preprints, and 7.7% book chapters. Repositories (primarily [arXiv](https://arxiv.org)) account for 27.4% of sources. Analyses are OpenAlex count queries. No full texts were downloaded.
 
-![State of ai timeline](/images/essays/charts/state-of-ai-timeline.webp)
+![AI Research Volume and LLM Inflection (2013-2026)](/images/essays/charts/state-of-ai-timeline.svg)
 
 ## II. Keyword counts
 
 The n-gram frequency analysis across 5,003,783 paper abstracts reveals the actual priorities of the global AI research enterprise. Not what conference keynotes claim matters, but what researchers are building.
 
-![State of ai keywords chart](/images/essays/charts/state-of-ai-keywords-chart.webp)
+![Top AI Abstract Terms across 5,003,783 papers](/images/essays/charts/state-of-ai-keywords-chart.svg)
 
-  
-  
-  
+![5,003,783 Total Papers Analyzed, Top Bigram Neural Network (1.52M), Fastest Rising Term DeepSeek (848.7x)](/images/essays/charts/state-of-ai-stats.svg)
 
 **The bigram distribution splits cleanly into two tiers.** The top six terms are method-level. These are neural network, machine learning, deep learning, artificial intelligence, attention mechanism, and large language, totaling **5.37 million abstract mentions**. The bottom four are application-level. These are image classification, recommendation system, medical imaging, and feature extraction, totaling **1.39 million**. The ratio is 3.9 to 1. Method vocabulary dominates application vocabulary by nearly four to one.
 
@@ -2707,8 +2705,6 @@ The n-gram frequency analysis across 5,003,783 paper abstracts reveals the actua
 **"Attention mechanism"** (432,079) at rank 5 confirms the transformer's structural dominance across NLP, computer vision, and multimodal tasks since 2017. **"Large language"** (405,166) at rank 6 has already surpassed application-oriented terms like image classification and recommendation systems, a crossover that occurred within the last two years.
 
 ### Trigram Architecture
-
-![State of ai bigrams chart](/images/essays/charts/state-of-ai-bigrams-chart.svg)
 
 The trigram distribution reveals the architectural building blocks of modern AI. **"Deep neural network"** (518,431) leads, followed by **"convolutional neural network"** (394,934). Together they account for over 913,000 abstract mentions.
 
@@ -2724,7 +2720,7 @@ For comparison, from 2022 to 2025 "transformer" grew 3.3x, "reinforcement learni
 
 ### The Fastest-Rising Keywords
 
-![State of ai momentum](/images/essays/charts/state-of-ai-momentum.webp)
+![Fastest-Rising AI Keywords (2022-2026 growth multiples)](/images/essays/charts/state-of-ai-momentum.svg)
 
 The ten fastest-rising keywords tell a definitive story about where research attention is shifting, and every single one is related to large language models. Not computer vision. Not reinforcement learning. Not graph methods. All LLM.
 
@@ -2749,8 +2745,6 @@ The time-series data places each value at a different lifecycle stage. Using the
 - **Slope of enlightenment.** Six values fall in this zone, all above the corpus average: multimodal learning (52.9%), federated learning (52.3%), transformers (48.8%), reinforcement learning (39.2%), contrastive learning (35.8%), and graph neural networks (33.2%). All show steady adoption past their initial growth phase.
 - **Plateau of productivity.** Five values have below-average growth: deep learning (28.3% CAGR, 216,713 papers in 2025), knowledge graphs (25.9%), transfer learning (22.6%), CNNs (16.5%), and neural networks (15.4%). All continue to grow but at or below the corpus rate.
 
-![Interpretive hype cycle for AI research terms. Growth rates shown are 2022-2025 CAGR (corpus average 32.0%).](/images/essays/fig_hype_cycle.png)
-
 ## IV. The Global Research Race
 
 The geographic distribution of AI research has undergone a structural rebalancing. China now leads with **874,019 publications**, 21.6% more than the United States (718,676). The crossover occurred in 2021, when China produced 71,273 papers to the US's 64,931, and the gap has widened every year since.
@@ -2767,19 +2761,19 @@ India ranks third globally with **369,931 publications**, and its growth traject
   
   
 
-![State of ai geography](/images/essays/charts/state-of-ai-geography.webp)
+![Global AI Research Output by Country](/images/essays/charts/state-of-ai-geography.svg)
 
 **Institutional concentration is significant.** The Chinese Academy of Sciences leads all institutions with 74,921 papers, 49.4% more than CNRS (50,145). Six of the top ten institutions globally are Chinese. Harvard (21,529) is the highest-ranked US institution at position 8.
 
 Paper counts measure volume, not impact. OpenAlex assigns a paper to every co-author country, so China plus the US plus India can exceed 100% of the corpus. Citation-weighted metrics, top-1% shares, and venue prestige can rank the same countries differently. Read these figures as where abstracts are being written, not where the highest-impact work is produced.
 
-## V. The Citation Economy
+## V. Citation Distribution
 
 The citation distribution across five million AI papers follows an extreme power law. **48.9% of all papers have received zero citations.** Only 2,475 papers (0.05%) have exceeded 1,000 citations. The median paper in this AI corpus has zero citations.
 
 This figure is partly inflated by recency. Papers published in 2024-2026 have had little time to accumulate citations. But the structural pattern is clear. A tiny fraction of papers captures the vast majority of research attention.
 
-![State of ai citations](/images/essays/charts/state-of-ai-citations.webp)
+![Citation Distribution and Open Access across 5,003,783 papers](/images/essays/charts/state-of-ai-citations.svg)
 
 The most-cited paper in this pull is [ResNet](https://arxiv.org/abs/1512.03385) (He et al., 2015/2016) with **221,202** OpenAlex citations as of 12 June 2026, about 1.9x the next entry. Citation totals move. This is a snapshot. The top-cited papers share a common characteristic. They are reusable building blocks (ResNet, Adam, AlexNet, VGGNet, XGBoost). Infrastructure accumulates citations because every downstream paper that uses the tool cites the original.
 
@@ -2807,7 +2801,7 @@ The aggregation of 5,003,783 research papers yields three core strategic imperat
 3. **The geography of AI leadership is multipolar.**
    China leads in volume. The US leads in LLMs. India is growing fastest. Six of the top ten institutions are Chinese, but the US retains disproportionate influence in the fastest-growing category. Any strategic assessment that treats "AI leadership" as a single dimension is incomplete. The competition is term-specific, institution-specific, and rapidly shifting.
 
-*The query strings, tables, and caveats are in [State of AI Research (SSRN 6991218)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6991218). The live search tool is the [AI Reports Library](/ailib). Counts are the 12 June 2026 OpenAlex pull. They will drift.*
+Query strings, tables, and caveats are in [State of AI Research (SSRN 6991218)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6991218). Counts are the 12 June 2026 OpenAlex pull, and the same literature is searchable in the [AI Reports Library](https://veda.ng/ailib).
 
 ---
 
@@ -3024,13 +3018,13 @@ A chatbot that hallucinates costs you credibility. An agent that hallucinates co
 
 One notable exit: [Helicone](https://helicone.ai/), an LLM observability proxy, was acquired by Mintlify in March 2026 and is now in maintenance mode.
 
-![Infra funding by layer](/images/essays/charts/infra-funding-by-layer.webp)
+![Infra funding by layer](/images/essays/charts/infra-funding-by-layer.svg)
 
 ## How Agents Think
 
 Every agent call requires an inference pass. The compute layer provides the GPU infrastructure, model hosting, and API endpoints that turn prompts into responses. This is the largest value pool in the entire stack.
 
-![Compute valuation table](/images/essays/charts/compute-valuation-table.webp)
+![Compute valuation table](/images/essays/charts/compute-valuation-table.svg)
 
 [Cerebras](https://cerebras.ai/) IPO'd on NASDAQ at $185 per share in May 2026 and trades at approximately $52 billion in market capitalization. It holds an OpenAI compute contract worth over $20 billion. The company builds custom wafer-scale chips designed for inference, not training, positioning it as purpose-built for the agentic workload pattern (many small, fast inference calls rather than months-long training runs).
 
@@ -3056,7 +3050,7 @@ An agent that writes code needs somewhere to run it. Executing untrusted, LLM-ge
 
 [E2B](https://e2b.dev/) raised [$32 million](https://www.crunchbase.com/organization/e2b-dev) and provides cloud-based sandboxed environments (micro-VMs) specifically designed for AI-generated code execution. Hugging Face, Perplexity, and Groq integrate E2B into their products, and the company reports that 88% of Fortune 100 companies have signed up. Each sandbox is an isolated, ephemeral micro-VM with its own filesystem, network, and process tree, created on demand and destroyed when the task completes.
 
-![Security consolidation](/images/essays/charts/security-consolidation.webp)
+![Security consolidation](/images/essays/charts/security-consolidation.svg)
 
 ## How Agents Are Defended
 
@@ -3070,7 +3064,7 @@ Two newer security entrants are approaching the problem differently. [Corridor](
 
 Standalone agent security is being absorbed into larger platform companies (Cisco, Check Point), while the next generation of security companies are embedding themselves directly into the developer workflow. In late May 2026, Palo Alto Networks acquired Portkey, an AI gateway company, to add agent runtime security and identity to its Prisma AIRS platform. Snowflake acquired Natoma, an MCP platform for agent governance. Asana acquired Stack AI, a no-code agent builder, for approximately $75 million. The acquirer profile is expanding beyond security vendors to include data platforms and productivity companies.
 
-![Agent product valuations](/images/essays/charts/agent-product-valuations.webp)
+![Agent product valuations](/images/essays/charts/agent-product-valuations.svg)
 
 ## Who Ships Autonomous Agents
 
@@ -3086,13 +3080,13 @@ Combined, these six companies represent over $59 billion in valuation on roughly
 
 Disclosed equity funding for pure-play agentic AI companies nearly doubled from $1.5 billion in 2024 to $2.9 billion in 2025. The number of disclosed deals grew from 31 to 50. Between January and May 2026, the market raised another $1.1 billion across 29 deals, putting it on pace for approximately $2.6 billion annualized. The raw capital growth is real. What the headline numbers obscure is where that capital actually lands.
 
-![Funding velocity chart](/images/essays/charts/funding-velocity-chart.webp)
+![Funding velocity chart](/images/essays/charts/funding-velocity-chart.svg)
 
 ### Capital Concentrates Violently
 
 The distribution is not normal. In early 2026, the top 3 deals captured 44% of total agentic AI capital. The top 10 captured 78%. The bottom half of all deals split 11.5% among themselves. This is the defining structural feature of the agent funding market. A small number of companies absorb most of the money, and the rest compete for scraps.
 
-![Capital concentration chart](/images/essays/charts/capital-concentration-chart.webp)
+![Capital concentration chart](/images/essays/charts/capital-concentration-chart.svg)
 
 This concentration exists at every stage. The median AI seed round in 2026 sits at approximately $4.6 million, up from around $3 million for the broader market. But the upper quartile of AI seed deals now exceeds $8 to $10 million, and outlier rounds (Parallel's $30 million seed, for example) distort the average further. Investors increasingly expect $500K to $1 million in ARR at seed stage, a bar that would have been Series A territory three years ago.
 
@@ -3100,7 +3094,7 @@ At Series A and beyond, the bar is higher still. Investors are moving away from 
 
 ### Who Is Funding What
 
-![Top investors table](/images/essays/charts/top-investors-table.webp)
+![Top investors table](/images/essays/charts/top-investors-table.svg)
 
 The investor thesis splits along clear lines. Sequoia leads growth-stage rounds for vertical agents (Sierra) and compute (fal.ai), with a newer bet on perception (Parallel). a16z funds horizontal infrastructure, including orchestration (Inngest), storage (Upstash), and the development environments that agents run in. Kleiner Perkins straddles both, leading the largest perception deal (Browserbase at $67.5M) while backing vertical players like Harvey and Glean. Y Combinator operates as the primary seed pipeline for agent infrastructure, with Firecrawl, Kernel, E2B, Cubic, and Meticulous all passing through its batches.
 
@@ -3130,7 +3124,7 @@ Not every successful agent company raised venture capital. [Chatbase](https://ww
 
 The bootstrapped path works for tools in the perception, monitoring, and developer experience layers. It does not work for compute (capital-intensive), security (enterprise sales required), or orchestration (infrastructure complexity). The funding data confirms the obvious. Some layers require venture capital to exist, and others can be built profitably from day one.
 
-![Marketplace composition](/images/essays/charts/marketplace-composition.webp)
+![Marketplace composition](/images/essays/charts/marketplace-composition.svg)
 
 ## Developer Platforms Are Productizing the Stack
 
@@ -3154,7 +3148,7 @@ Summary: An empirical study of global venture capital cycles from 2015 to 2026, 
 
 Between 2021 and 2026, global venture deal counts contracted substantially, yet early-stage check sizes reached historical highs across Pre-Seed, Seed, Series A, and Series B cohorts. Across 795,924 funding rounds analyzed from 2015 through mid-2026, capital concentration reached a Gini coefficient of 0.916, with the top 1% of transactions absorbing over 90% of total capital. While the [PitchBook-NVCA Venture Monitor](https://nvca.org/research/pitchbook-nvca-venture-monitor/) recorded over $400 billion in US venture volume in the first half of 2026, aggregate headline volumes increasingly reflect mega-round capital concentration in foundational AI infrastructure alongside selective, larger-check underwriting in early-stage cohorts.
 
-![Vc strategic framework diagram](/images/essays/charts/vc-strategic-framework-diagram.webp)
+![Vc strategic framework diagram](/images/essays/charts/vc-strategic-framework-diagram.svg)
 
 ## II. The Three Historical Epochs of Modern Capital Allocation
 
@@ -3212,7 +3206,7 @@ Seed checks grew faster than any other early stage in this corpus. In 2015, a Se
 
 The growth is driven by a change in investor behavior. As Series A underwriting criteria hardened, General Partners realized that early-stage startups required more capital and runway to clear the next financing hurdle. Instead of funding a company for 12 to 18 months, Seed investors now underwrite for a 30 to 36-month operational runway.
 
-![Vc valuation expansion chart](/images/essays/charts/vc-valuation-expansion-chart.webp)
+![Vc valuation expansion chart](/images/essays/charts/vc-valuation-expansion-chart.svg)
 
 The Seed stage itself has also bifurcated. The data now shows the emergence of the "Mega-Seed" round, typically ranging between $5 million and $15 million, led by tier-one venture funds. These large early-stage rounds go into capital-heavy sectors (custom silicon, advanced robotics, space tech, and biotech) where the initial capital required to build a physical asset or train an early model is orders of magnitude higher than traditional software development. As a result, the standard Seed stage of 2026 requires a level of organizational maturity and technical execution that historically was expected only at the Series A stage.
 
@@ -3238,7 +3232,7 @@ A startup raising a Series B in 2026 must show an institutionalized corporate st
 
 A semantic search across the 795,924 rounds isolates check sizes, valuations, investor density, and geography for six 2026 sectors: Generative AI, Enterprise SaaS, Climate Tech, Web3, DeepTech, and Consumer Marketplaces. Enterprise SaaS still leads by deal count, with conservative checks. Generative AI Series B medians are more than double standard software.
 
-![Vc sector semantic analysis](/images/essays/charts/vc-sector-semantic-analysis.webp)
+![Vc sector semantic analysis](/images/essays/charts/vc-sector-semantic-analysis.svg)
 
 ### 1. Generative AI and Large Language Models (The Capital Sinkhole)
 
@@ -3292,7 +3286,7 @@ General Partners demand immediate path-to-profitability and refuse to fund paid 
 
 Capital split into two poles and hollowed the middle. That is the Gini.
 
-![Vc gini concentration chart](/images/essays/charts/vc-gini-concentration-chart.webp)
+![Vc gini concentration chart](/images/essays/charts/vc-gini-concentration-chart.svg)
 
 - 2021 peak: 0.886 (synthetic abundance)
 - 2023: 0.931 (correction shock)
@@ -3304,10 +3298,10 @@ Capital split into two poles and hollowed the middle. That is the Gini.
 
 ### 2. The Barbell Allocation Model and the High and Low Poles
 
-This Gini concentration has created a structural barbell allocation model across the global venture ecosystem, characterized by two extreme poles.
+Mega-rounds take one end. Lean seeds take the other.
 
-![Vc barbell system visual](/images/essays/charts/vc-barbell-system-visual.webp)
-![Vc barbell vector diagram](/images/essays/charts/vc-barbell-vector-diagram.webp)
+![Vc barbell system visual](/images/essays/charts/vc-barbell-system-visual.svg)
+![Vc barbell vector diagram](/images/essays/charts/vc-barbell-vector-diagram.svg)
 
 * **The High-Capital Pole (The Infrastructure and Mega-Round Moat)**. At this end of the barbell, the data shows massive, multi-hundred-million-dollar transactions ($100M+ mega-rounds) that capture the vast majority of all deployed capital. These rounds are concentrated in highly complex, capital-intensive technology sectors, primarily generative AI foundation models, silicon chip design, advanced clean energy, space systems, and physical robotics. Because these technologies require massive upfront compute, capital, and engineering resources, investors are forced to concentrate their funds into a tiny group of market leaders. A single multi-billion-dollar financing event for an AI firm can easily exceed the total seed capital deployed across thousands of software startups globally.
 * **The Low-Capital Pole (The Capital-Lean and Modular Startup)**. At the other end of the barbell, the data shows the emergence of the highly capital-lean, highly modular early-stage startup. Supported by advanced developer tooling, open-source AI models, modular API infrastructures, and remote working environments, these small founding teams can build, launch, and scale software products on fraction of the historical capital required. professional Pre-Seed and Seed investors deploy highly targeted, small checks to these teams, demanding extreme capital discipline and rapid paths to cash sustainability.
@@ -3317,7 +3311,7 @@ This Gini concentration has created a structural barbell allocation model across
 
 The Seed-to-Series A gap is where most of the failure risk sits. Call it Death Valley.
 
-![Vc death valley timeline](/images/essays/charts/vc-death-valley-timeline.webp)
+![Vc death valley timeline](/images/essays/charts/vc-death-valley-timeline.svg)
 
 ### 1. The Longitudinal Cohort Transition Analysis
 
@@ -3353,7 +3347,7 @@ For startup operators, the era of raising venture capital as a primary metric of
 
 Founders must systematically track and optimize their Capital Efficiency Index (CEI), which measures how effectively a company converts burned cash into new recurring revenue.
 
-![Vc equation box svg](/images/essays/charts/vc-equation-box-svg.webp)
+![Vc equation box svg](/images/essays/charts/vc-equation-box-svg.svg)
 
 In the ZIRP era, a CEI of 0.5x (burning $2 million to generate $1 million in net new ARR) was treated as acceptable. In the 2026 market, Series A and B investors demand a CEI of at least **1.5x to 2.0x+** for enterprise software companies. A company that generates $2 million in new ARR while burning only $1 million is treated as highly efficient, highly institutional-grade, and commands a massive valuation premium.
 
@@ -3390,7 +3384,7 @@ In a highly volatile, highly selective capital market, General Partners must use
 
 > **Key Takeaway**
 > 
-Sustainable early-stage venture strategy in a high-concentration market (Gini 0.916) requires underwriting for 30- to 36-month runway horizons, disciplined ARR valuation multiples, and rigorous capital efficiency benchmarks rather than relying on speculative growth-round expansion.
+The market's Gini is 0.916. Underwrite 8x to 12x ARR and a 30- to 36-month runway, and hold 60 to 70% of the fund for follow-ons. Do not price the seed as if the next growth check is guaranteed.
 
 *The underlying empirical transaction dataset and cohort models are available in the [Global Venture Strategy Library](/venture-reports).*
 
@@ -3402,7 +3396,7 @@ Summary: A complete, step-by-step framework for implementing AI agents across ev
 
 Most companies adopt AI backwards. They start with chatbots and copilots. They should start with agents that replace entire workflows. Each section below links to open-source tools you can deploy.
 
-![Playbook hero card](/images/essays/charts/playbook-hero-card.webp)
+![Playbook hero card](/images/essays/charts/playbook-hero-card.svg)
 
 ## Why Most AI Adoption Fails
 
@@ -3412,11 +3406,11 @@ This is tool adoption, not AI implementation.
 
 Real implementation means building systems where AI agents handle end-to-end workflows autonomously. Not "AI-assisted" work where a human still does 80% of it. Fully automated pipelines that run while you sleep, produce consistent output, and improve over time.
 
-![Automation roi chart](/images/essays/charts/automation-roi-chart.webp)
+![Automation roi chart](/images/essays/charts/automation-roi-chart.svg)
 
 I built a [Web3 job board](https://hashtagweb3.com) that hit one million Google Search impressions in three months. One person. No team. The entire content pipeline, from job aggregation to SEO optimization to social media distribution, runs on AI agents. The rest is that playbook.
 
-![Ai maturity levels](/images/essays/charts/ai-maturity-levels.webp)
+![Ai maturity levels](/images/essays/charts/ai-maturity-levels.svg)
 
 > 
 The companies that win with AI are the ones that have eliminated the most manual steps from their operations.
@@ -3468,7 +3462,7 @@ When you can speak to infrastructure in plain language, the bottleneck is no lon
 
 ## Step 3. Agent tooling
 
-![Agent tools map](/images/essays/charts/agent-tools-map.webp)
+![Agent tools map](/images/essays/charts/agent-tools-map.svg)
 
 Open-source tools for AI agents are plentiful. Before building any pipeline in this playbook, you should know what tools exist. Here is the current overview, organized by category.
 
@@ -3548,7 +3542,7 @@ Most companies are still optimizing exclusively for Google's traditional search 
 
 ## Step 5. Automated Content and Report Generation
 
-![Content pipeline flow](/images/essays/charts/content-pipeline-flow.webp)
+![Content pipeline flow](/images/essays/charts/content-pipeline-flow.svg)
 
 Content is the engine of inbound marketing. But writing four blog posts per week is a full-time job. AI agents can handle the production pipeline while you focus on ideas and strategy.
 
@@ -3583,7 +3577,7 @@ Cold outreach is the most time-intensive part of B2B sales. Most teams spend hou
 
 The [B2B Outreach](https://github.com/vedangvatsa/b2b-outreach) framework handles the complete flow:
 
-![Outreach pipeline](/images/essays/charts/outreach-pipeline.webp)
+![Outreach pipeline](/images/essays/charts/outreach-pipeline.svg)
 
 **How it works**
 
@@ -3610,13 +3604,13 @@ Outbound outreach finds prospects. Email capture converts website visitors into 
 - Store captured emails in your database (Supabase, Postgres) or directly in your email platform.
 - Tag each capture with the source page so you know what content attracted them.
 
-![Nurture sequence](/images/essays/charts/nurture-sequence.webp)
+![Nurture sequence](/images/essays/charts/nurture-sequence.svg)
 
 All of this runs through Resend or AWS SES, triggered by your automation pipeline. No manual sending. No remembering who needs a follow-up. The system handles timing, personalization, and delivery.
 
 ## Step 8. Social Media Automation and Social Listening
 
-![Social listening map](/images/essays/charts/social-listening-map.webp)
+![Social listening map](/images/essays/charts/social-listening-map.svg)
 
 Posting consistently across LinkedIn, Twitter/X, Instagram, and Telegram is a full-time job if done manually. Agents reduce it to a review-and-approve workflow.
 
@@ -3683,7 +3677,7 @@ Every meeting should be recorded and transcribed automatically. An agent process
 
 ## Step 11. Customer Support Automation
 
-![Support tier chart](/images/essays/charts/support-tier-chart.webp)
+![Support tier chart](/images/essays/charts/support-tier-chart.svg)
 
 Customer support is one of the highest-use areas for AI because the patterns are deeply repetitive. Most support teams answer the same twenty questions repeatedly, just phrased differently each time.
 
@@ -3715,7 +3709,7 @@ The same pipeline works for contracts. Standard terms, NDA templates, and servic
 
 ## Step 13. Management Dashboard
 
-![Dashboard metrics map](/images/essays/charts/dashboard-metrics-map.webp)
+![Dashboard metrics map](/images/essays/charts/dashboard-metrics-map.svg)
 
 Every pipeline described above generates data. Jobs synced. Emails sent. Reports published. Social posts scheduled. Leads captured. Responses received. Support tickets resolved. Competitor changes detected.
 
@@ -3756,17 +3750,17 @@ Run `npx github:vedangvatsa/aistandards` in any project to generate all 13 files
 
 The companies that implement these files now will be the ones that autonomous purchasing agents find first. When an AI agent is tasked with "find the best project management tool for a remote team of 50 people," the products with complete discovery files, structured data, and machine-readable pricing will appear in the results. The ones without them will be invisible.
 
-![Use case catalog](/images/essays/charts/use-case-catalog.webp)
+![Use case catalog](/images/essays/charts/use-case-catalog.svg)
 
 ## The Complete Implementation Timeline
 
-![Implementation timeline](/images/essays/charts/implementation-timeline.webp)
+![Implementation timeline](/images/essays/charts/implementation-timeline.svg)
 
-![Implementation checklist](/images/essays/charts/implementation-checklist.webp)
+![Implementation checklist](/images/essays/charts/implementation-checklist.svg)
 
 > **Key Takeaway**
 > 
-Achieving measurable productivity gains from AI agents requires end-to-end workflow integration: data ingestion, synthetic generation, and automated execution should form one closed-loop pipeline rather than separate tools.
+Put ingestion, generation, and execution in one pipeline. Separate tools still leave a person in the middle of the job.
 
 ---
 
@@ -3793,7 +3787,7 @@ That skin costs a fortune. Frontend work, design, A/B tests, and client-side spe
 
 If agents become the main users, that skin is wasted. An agent does not need a Submit button. It does not care about drop shadows, brand colors, or CSS grids. It needs the endpoint and the schema.
 
-![Gui timeline](/images/essays/charts/gui-timeline.webp)
+![Gui timeline](/images/essays/charts/gui-timeline.svg)
 
 A browser paints HTML. HTML exists so text and pictures look decent on a screen. As agents take more traffic, that markup gets in the way of the actual work.
 
@@ -3804,7 +3798,7 @@ An agent does the same buy in milliseconds. It hits the merchant's structured en
 > 
 The internet is splitting. One side still paints pages. The other side ships JSON. If you only optimize for the first, you disappear from the second.
 
-![Api traffic chart](/images/essays/charts/api-traffic-chart.webp)
+![Api traffic chart](/images/essays/charts/api-traffic-chart.svg)
 
 ## The Collapse of the Attention Economy
 
@@ -3820,7 +3814,7 @@ You cannot show a banner to an API. You cannot dark-pattern an LLM into a sponso
 
 CPM and CTR start to look like relics. What replaces them is Answer Engine Optimization and LLM optimization. Brands stop tuning pages for human psychology. They tune feeds so the model that picks a product actually prefers theirs.
 
-![Attention collapse chart](/images/essays/charts/attention-collapse-chart.webp)
+![Attention collapse chart](/images/essays/charts/attention-collapse-chart.svg)
 
 B2B and B2C shops are already reacting. The headless pivot is real: strip the UI, keep the protocol.
 
@@ -3834,7 +3828,7 @@ Software is returning to its roots: computation and data retrieval, entirely dec
 
 Capital is moving. Machine-to-machine work needs pipes, and those pipes sit in five layers. The Zero-UI map below is where money is sticking as the frontend dies.
 
-![Zero ui market map](/images/essays/charts/zero-ui-market-map.webp)
+![Zero ui market map](/images/essays/charts/zero-ui-market-map.svg)
 
 ### 1. The Protocol Layer
 Without a screen, an agent still needs a list of what it is allowed to do. That is what these protocols are for. 
@@ -3882,7 +3876,7 @@ For the last decade, building a SaaS product meant hiring a massive frontend tea
 
 In a headless, agent-first architecture, that entire cost center evaporates.
 
-![Frontend decline chart](/images/essays/charts/frontend-decline-chart.webp)
+![Frontend decline chart](/images/essays/charts/frontend-decline-chart.svg)
 
 When you do not need to paint pixels on glass, software gets cheaper and faster. 
 - **Zero Client-Side Hosting**: No more massive JavaScript bundles downloaded to user devices.
@@ -3901,7 +3895,7 @@ Take a mid-market enterprise using Salesforce, Zendesk, and Workday. They curren
 
 If there is only one "user" (the master agent), the SaaS vendor's revenue drops to zero under a traditional seat-based model.
 
-![Saa s pricing shift](/images/essays/charts/saa-s-pricing-shift.webp)
+![Saa s pricing shift](/images/essays/charts/saa-s-pricing-shift.svg)
 
 To survive, SaaS companies are desperately transitioning from user-based pricing to compute-based or execution-based pricing. Instead of charging $50/user/month, they will charge $0.001 per API call, or take a fractional percentage of the economic value generated by the agent's execution. This mirrors the pricing evolution of cloud infrastructure companies like AWS, but applied to application-layer logic.
 
@@ -3980,7 +3974,7 @@ As conversational interfaces and intent-prediction models mature, personal compu
 
 In the Zero-UI era, hardware transitions from "active interfaces" (screens you look at) to "ambient sensors" (devices that listen and observe).
 
-![Hardware pivot grid](/images/essays/charts/hardware-pivot-grid.webp)
+![Hardware pivot grid](/images/essays/charts/hardware-pivot-grid.svg)
 
 > **The Post-Smartphone Market Map**
 > 
@@ -4021,13 +4015,13 @@ Zero-UI removes this friction entirely.
 
 When you simply speak your intent into the air, and an ambient network of agents executes the logistics in the background, computation fades into the environment. It becomes as invisible and common as electricity or plumbing. You do not think about the pipes when you turn on the faucet; you will not think about the API routing when you request a new car to be delivered to your driveway.
 
-This is the ultimate promise and peril of the post-interface internet. Society achieves zero friction at the cost of zero visibility. People no longer use software; they simply declare what they want, and the substrate of the world reorganizes to provide it. 
+That is the trade. Society achieves zero friction at the cost of zero visibility. People no longer use software; they simply declare what they want, and the substrate of the world reorganizes to provide it. 
 
 The danger is that machines will execute poorly defined intents so flawlessly and invisibly that humanity loses the ability to understand how the world is actually functioning. Society is trading comprehension for convenience, and once the visual layer is gone, there is no going back.
 
 > **Key Takeaway**
 > 
-As software consumption shifts from visual graphical interfaces to automated machine-to-machine interactions, commercial viability depends on programmatic API accessibility, structured data protocols, and verifiable execution rails rather than frontend interface moats.
+Once a person states the request and an agent calls the API, the screen stops being the product. Ship the API, the schema, and a way to check what ran. A flawless run of a vague intent is the failure, and there is no button left to inspect.
 
 ---
 
@@ -4195,7 +4189,7 @@ The enterprise software providers that maintain long-term defensibility share th
 
 > **Key Takeaway**
 > 
-The transition from per-seat SaaS licensing to agentic consumption requires aligning pricing models with verified task completion and business outcomes, while preserving human seat tiers primarily for high-consequence compliance and strategic decisions.
+Price the resolved ticket or the completed transaction, not the seat. Keep a human seat where the decision is a compliance call or a strategy call. The data the agent cannot get elsewhere is what still supports a price.
 
 ---
 
@@ -4215,7 +4209,7 @@ Traditional administrative digitization transposes legacy paper forms into onlin
 
 Architectural modernization requires a shared data exchange layer that enables secure, authenticated database federation across ministries, eliminating the need for citizens to manually transport certified documents between administrative bodies.
 
-![Digital gov maturity](/images/essays/charts/digital-gov-maturity.webp)
+![Digital gov maturity](/images/essays/charts/digital-gov-maturity.svg)
 
 ## Estonia: Distributed interoperability and e-Residency
 
@@ -4230,7 +4224,7 @@ Estonia (population [1.36 million](https://www.stat.ee/en)) established its digi
 - **5,556**: New e-Resident companies in 2025 (e-Residency blog)
 - **12:1**: ROI per euro invested in e-Residency (e-Residency, 2025)
 
-![E residency impact](/images/essays/charts/e-residency-impact.webp)
+![E residency impact](/images/essays/charts/e-residency-impact.svg)
 
 In 2026, Estonia initiated [Eesti.ai](https://e-estonia.com/eesti-ai/), targeting national AI literacy and algorithmic proactive service delivery across municipal and national agencies.
 
@@ -4267,9 +4261,9 @@ Denmark demonstrates that universal digital public service delivery can be insti
 
 ## Structural requirements for agentic public services
 
-![Agentic state architecture](/images/essays/charts/agentic-state-architecture.webp)
+![Agentic state architecture](/images/essays/charts/agentic-state-architecture.svg)
 
-Implementing proactive, automated public service architectures requires three foundational layers:
+Three layers:
 
 1. **Decentralized Interoperability**: A standardized data exchange protocol enabling secure, authorized inter-agency database queries without centralizing sensitive records into a single vulnerable honeypot.
 2. **Cryptographic Identity Infrastructure**: Universal, privacy-preserving digital identity tokens (e.g. SingPass, MitID, Estonian eID) supporting programmatic authorization and selective attribute disclosure.
@@ -4277,7 +4271,7 @@ Implementing proactive, automated public service architectures requires three fo
 
 > **Key Takeaway**
 > 
-The long-term competitiveness of public administration depends on architectural interoperability, robust sovereign identity utilities, and automated event-driven service execution that minimize administrative overhead for citizens and enterprises.
+Copy the stack that already runs: a data exchange like X-Road that does not pool the records, an identity token like SingPass, MitID, or the Estonian eID, and a workflow that fires on a verified life event instead of a form.
 
 ---
 
@@ -4328,7 +4322,7 @@ Take a product manager trying to answer: "Which geographic region saw the steepe
 
 [Forrester's 2025 enterprise survey](https://www.forrester.com/) quantified the frustration. 93% of business leaders said they would perform better if they could ask data questions using natural language. The people trapped inside it are reporting a structural bottleneck.
 
-![Ui complexity comparison](/images/essays/charts/ui-complexity-comparison.webp)
+![Ui complexity comparison](/images/essays/charts/ui-complexity-comparison.svg)
 
 ## The Intent Compiler Architecture
 
@@ -4346,11 +4340,11 @@ The enabling infrastructure arrived in discrete layers.
 
 The distinction between MCP and function calling matters. Function calling is a model-level capability. MCP is an infrastructure-level protocol. Function calling tells the model which tools exist. MCP makes those tools discoverable, portable, and governable at organizational scale. This is the difference between a phone that can make calls and a telephone network.
 
-![Api abstraction layer](/images/essays/charts/api-abstraction-layer.webp)
+![Api abstraction layer](/images/essays/charts/api-abstraction-layer.svg)
 
 **The [Agent-to-Agent (A2A) protocol](https://a2a-protocol.org/latest/)**, released by Google in April 2025 with over 50 launch partners, added the final layer: agents from different vendors can discover each other, negotiate tasks, and delegate work. By February 2026, over 100 enterprises including Salesforce, Atlassian, PayPal, and consulting firms like Accenture, Deloitte, and McKinsey had adopted it. MCP connects agents to tools. A2A connects agents to each other. Together they form the HTTP layer for the agent era.
 
-![Platform shift timeline](/images/essays/charts/platform-shift-timeline.webp)
+![Platform shift timeline](/images/essays/charts/platform-shift-timeline.svg)
 
 ## The Text Field Ingests Everything
 
@@ -4444,7 +4438,7 @@ The same pattern is transforming enterprise knowledge management. Employees have
 
 The industry has shifted from "enterprise search" to "enterprise memory." The text field queries the organizational brain directly.
 
-![Text ui adoption](/images/essays/charts/text-ui-adoption.webp)
+![Text ui adoption](/images/essays/charts/text-ui-adoption.svg)
 
 ### Linear, Vercel v0, and HubSpot Breeze: The Pattern Repeats
 
@@ -4517,11 +4511,9 @@ The structural implications run through the entire software development process.
 
 **Enterprise buyers** will evaluate software not by visible feature count but by the depth and quality of the API surface available to their internal agents. The competitive advantage shifts from "better UI" to "better tool definitions." The product with the cleanest MCP integration wins.
 
-Enterprise software architectures increasingly prioritize structured APIs and standardized tool schemas over complex visual dashboards. 
-
 > **Key Takeaway**
 > 
-Natural language interfaces operate as semantic query layers over underlying data stores. Maintaining deterministic tool schemas, well-documented entity definitions, and standardized protocols (such as MCP) is essential for accurate programmatic execution.
+Shopify, Figma, and Asana already expose MCP servers. Buyers will grade the tool schema, not the button layout. Document the entities and keep the schema deterministic, or the agent calls the wrong thing.
 
 ---
 
@@ -4562,7 +4554,7 @@ The model demands that a business start at Stage 1 and systematically clear spec
 
 To measure this framework against reality, hard metrics from companies executing at different maturity stages over the past eighteen months are below.
 
-![Roi impact stats](/images/essays/charts/roi-impact-stats.webp)
+![Case results: 50% more client campaigns, lead response under 60 seconds, 300% more conversions, and 15 hours of HR time saved each week.](/images/essays/charts/roi-impact-stats.svg)
 
 ### Marketing Operations: The Capacity Multiplier
 
@@ -4651,7 +4643,7 @@ Start with reporting. Move to qualification. Expand to internal knowledge manage
 
 > **Key Takeaway**
 > 
-Deploying autonomous enterprise workflows requires incremental task scoping, quantitative cost-per-resolution tracking, and structured trajectory evaluation before removing human supervision.
+Start with a task the team does more than five times a week, that an API can reach, and that does not need strategic judgment. Keep a human on the output. Track cost per resolution, and check the path (the tool, the database, the approval before send) before you drop the review.
 
 ---
 
@@ -4673,7 +4665,7 @@ A caveat is necessary. YC is not a neutral sample of the startup ecosystem. It s
 
 ## The B2B supermajority
 
-![Yc industry breakdown](/images/essays/charts/yc-industry-breakdown.png)
+![Yc industry breakdown](/images/essays/charts/yc-industry-breakdown.svg)
 
 The dominance of B2B is the most important structural fact. 2,964 companies, 51% of the portfolio, are classified as B2B. Consumer is a distant second at 14.9%. In the most recent batches, B2B has climbed to roughly 70%.
 
@@ -4686,7 +4678,7 @@ This reflects a genuine inversion of the startup economy's center of gravity. Th
 
 The economic logic is straightforward. Consumer apps compete for attention in a saturated market against Apple, Google, and Meta as platform landlords. Enterprise software competes on ROI against the status quo. Customer acquisition cost in consumer can exceed lifetime value for years. In B2B, a single contract can fund the next year of development.
 
-![Recent batch composition](/images/essays/charts/recent-batch-composition.webp)
+![Recent batch composition](/images/essays/charts/recent-batch-composition.svg)
 
 The batch-over-batch trend is directional. B2B has gained roughly 2 percentage points per batch since Winter 2025. Consumer has lost roughly the same amount. Whether this trend continues or mean-reverts depends on whether the underlying economics of enterprise AI hold up in practice.
 
@@ -4694,7 +4686,7 @@ The batch-over-batch trend is directional. B2B has gained roughly 2 percentage p
 
 Most YC companies use AI. The signal is what they promise. The taglines have changed from "AI that helps you do X" to "AI that does X for you." That describes a different product architecture, a different pricing model, and a different labor market thesis.
 
-![Tagline archaeology](/images/essays/charts/tagline-archaeology.webp)
+![Tagline archaeology](/images/essays/charts/tagline-archaeology.svg)
 
 The Winter 2026 batch makes this concrete. Cranston AI is a "Full Stack AI Accounting Firm." General Legal is "The AI native law firm." Foreman is "Keeping contractors on the job site, not behind a desk." Example Health builds "AI Employees for Primary Care." Copperlane is an "AI Mortgage Loan Officer."
 
@@ -4702,7 +4694,7 @@ These companies position as staffing replacements. The word "copilot" implies a 
 
 The shift happened sharply between Summer 2024 and Winter 2025. Before that, YC companies used language like "AI-powered analytics" or "intelligent automation." After, they used "AI accountant" and "AI lawyer." The inflection point correlates with the release of models capable of reliable multi-step tool use (Claude 3.5, GPT-4o with function calling, Gemini 1.5), which made the "agent" framing technically credible rather than aspirational.
 
-![Agent layer taxonomy](/images/essays/charts/agent-layer-taxonomy.webp)
+![Agent layer taxonomy](/images/essays/charts/agent-layer-taxonomy.svg)
 
 The agent ecosystem has stratified into four layers. Infrastructure (compute, memory, hosting) at the bottom with roughly 65 companies. Development tools (testing, evaluation, debugging) in the middle at 40. Vertical applications (the agents doing actual jobs) at the top at 110. Governance and security wrapping around everything at 30.
 
@@ -4710,7 +4702,7 @@ The agent ecosystem has stratified into four layers. Infrastructure (compute, me
 > 
 Cloud computing took a decade to develop this stack: IaaS in the late 2000s, PaaS in the early 2010s, SaaS applications in the mid-2010s, security and compliance in the late 2010s. The agent economy is building all four layers simultaneously. This compression suggests that either the market will mature unusually fast, or that premature standardization will lead to significant re-architecture later.
 
-![Agent for x pattern](/images/essays/charts/agent-for-x-pattern.webp)
+![Agent for x pattern](/images/essays/charts/agent-for-x-pattern.svg)
 
 ## The "agent for X" saturation
 
@@ -4725,7 +4717,7 @@ When hundreds of funded startups simultaneously target the same job functions, t
 
 ## Defense tech arrives
 
-![Defense hardware surge](/images/essays/charts/defense-hardware-surge.webp)
+![Defense hardware surge](/images/essays/charts/defense-hardware-surge.svg)
 
 YC was historically a software accelerator. Hardware companies were rare and usually in consumer electronics (Pebble, Boosted). Defense companies were absent. That has changed.
 
@@ -4742,7 +4734,7 @@ The robotics surge is the civilian parallel. Philon, Almond, Mbodi AI, Verne Rob
 
 ## Geographic concentration
 
-![Yc geo concentration](/images/essays/charts/yc-geo-concentration.webp)
+![Yc geo concentration](/images/essays/charts/yc-geo-concentration.svg)
 
 52% of all YC companies list San Francisco as their headquarters. This has not decreased in the remote work era. If anything, the most recent batches are more SF-concentrated than the historical average.
 
@@ -4772,7 +4764,7 @@ The more interesting development is agent-native financial infrastructure. Maven
 
 ## Batch dynamics
 
-![Batch size timeline](/images/essays/charts/batch-size-timeline.webp)
+![Batch size timeline](/images/essays/charts/batch-size-timeline.svg)
 
 Batch sizes grew from 8 companies in Summer 2005 to a peak of roughly 230 in 2022-2024. In 2025, sizes moderated to 148-168 and YC added a third annual batch (Fall). Winter 2026 returned to 199. Spring 2026, still in-progress, shows 69 companies.
 
@@ -4945,7 +4937,7 @@ The post-scarcity technology thesis is an observation that specific, measurable 
 
 > **Key Takeaway**
 > 
-Structural abundance across compute and renewable energy requires modernized fiscal frameworks that capture capital surplus from automated infrastructure as traditional labor-tax bases evolve.
+Compute and solar are getting cheaper. The tax base is still wages. A fiscal rule has to reach the surplus from automated infrastructure, or labor keeps the bill as that base shrinks.
 
 ---
 
@@ -5010,7 +5002,7 @@ Shopee's [EComAgentBench](https://arxiv.org/abs/2606.17698v3) tests this across 
 
 When tested across seven leading models, Claude Opus 4.6 took the top spot in full-task accuracy at 57.1%, while GPT-5.4 reached 47.0%. Yet on the separate rubric score, which counts how many individual preferences the model met, GPT-5.4 led at 81.0% against Opus at 76.6%. The benchmark winner flips depending on whether you demand a fully usable match or reward partial overlap.
 
-![Commerce benchmark scores](/images/essays/charts/commerce-benchmark-scores.webp)
+![Full-task accuracy: Claude Opus 4.6 at 57.1% and GPT-5.4 at 47.0%. Requirements satisfied: GPT-5.4 at 81.0% and Opus at 76.6%.](/images/essays/charts/commerce-benchmark-scores.svg)
 
 These benchmark runs conclude with a product recommendation. They use artificial buyer personas, scripted answers, and an English-language catalog concentrated in consumer electronics. No courier delivers an item, and no buyer tries to fit it into a room. A 57.1% success rate measures adherence to specific benchmark rules, not how often an agent delivers what real customers need.
 
@@ -5113,7 +5105,7 @@ Legal scholar [Christoph Busch argues](https://doi.org/10.1017/glj.2026.10188) t
 
 An informative trial of shopping agents should compare regular browsing, conversational advice, per-order approval, and advance permission on identical tasks and budgets. Hard constraints and flexible preferences must be set in advance. The true test of success is receiving an item that satisfies those requirements on the first delivery. Clicking checkout is just one milestone along the way.
 
-![Commerce outcome checks](/images/essays/charts/commerce-outcome-checks.webp)
+![Four purchase checks to report separately: suitable first delivery, permission respected, justified stop, and error resolved.](/images/essays/charts/commerce-outcome-checks.svg)
 
 Every shopping session belongs in the evaluation data: aborted searches, rejected payments, duplicate shipments, and ongoing returns. A benchmark that counts only successful checkouts hides the friction generated by its failures. Conversely, an agent that stops and asks for clarification when a constraint cannot be met should be credited with a correct decision, not penalized as a failure. Those conditions must be documented before running tests, not rationalized after seeing poor numbers.
 
@@ -5133,7 +5125,7 @@ Summary: How the internet is shifting from a place where humans find information
 
 The web used to be for looking things up. Then it was for posting. Now people send ChatGPT, Perplexity, or a company agent to book, research, or buy, and they read the report. MCP and A2A are how those agents call tools instead of clicking a page.
 
-![Web evolution timeline](/images/essays/charts/web-evolution-timeline.webp)
+![Web evolution timeline](/images/essays/charts/web-evolution-timeline.svg)
 
 ![Diagram: human web with scroll and ads moving to agent web with goals and tools](/images/essays/agentic-web-diagram.svg?v=8)
 
@@ -5154,13 +5146,13 @@ Doc Searls coined the term [intention economy](https://cyber.harvard.edu/researc
 
 Every major AI platform (OpenAI, Google, Microsoft, Amazon, and Anthropic) has standardized around MCP. The protocol went from 2 million monthly SDK downloads at launch to 97 million by March 2026. Google released its complementary [Agent-to-Agent (A2A) protocol](https://a2a-protocol.org/latest/) in April 2025 with over 50 launch partners and moved it to the Linux Foundation in June 2025 under the same AAIF umbrella. By February 2026 more than 100 enterprises had been listed as adopters, including Salesforce, Atlassian, PayPal, and the usual consulting names. Those are logos on a launch page. MCP is how an agent calls a tool. A2A is how one agent finds another.
 
-![Mcp adoption chart](/images/essays/charts/mcp-adoption-chart.webp)
+![Mcp adoption chart](/images/essays/charts/mcp-adoption-chart.svg)
 
 ## What Makes an Agent Different from a Chatbot
 
 The distinction matters because it changes what computers can do for you.
 
-![Agent vs chatbot](/images/essays/charts/agent-vs-chatbot.webp)
+![Agent vs chatbot](/images/essays/charts/agent-vs-chatbot.svg)
 
 > **The Chatbot Model**
 > 
@@ -5174,7 +5166,7 @@ The key capabilities are perception (understanding its digital environment), rea
 
 The pace of improvement is measurable. [METR](https://metr.org/) (Model Evaluation and Threat Research) tracks a metric called the "task-completion time horizon," which measures the complexity of tasks AI agents can complete autonomously. Their research shows this capability has been doubling every 7 months since 2019. More recent data from 2023 onward suggests the doubling time has accelerated to roughly 4 months. If these trends hold, agents will be independently completing tasks that currently take humans days or weeks within the next few years.
 
-![Task horizon chart](/images/essays/charts/task-horizon-chart.webp)
+![Task horizon chart](/images/essays/charts/task-horizon-chart.svg)
 
 This is more than a feature upgrade. It is a change in the relationship between user and software. Instead of operating software, you manage it. You become the strategist, not the operator.
 
@@ -5194,7 +5186,7 @@ There is also an interesting side effect. The current web, optimized for human p
 
 The Agentic Web is a stack of protocols, each handling a different layer between a human's intent and the final execution of a task.
 
-![Protocol stack diagram](/images/essays/charts/protocol-stack-diagram.webp)
+![Protocol stack diagram](/images/essays/charts/protocol-stack-diagram.svg)
 
 At the top sits the application layer: products like OpenAI Operator, Google Mariner, and Genspark Super Agent that users interact with directly. These agents interpret natural language goals and break them into executable steps.
 
@@ -5218,7 +5210,7 @@ Coinbase launched [Agentic Wallets](https://www.coinbase.com/blog/introducing-ag
 
 > **The HTTP 402 Revival**
 > 
-Central to this is the [x402 protocol](https://www.x402.org/), built by Coinbase and launched in May 2025, which revives the old HTTP 402 "Payment Required" status code. It allows AI agents to pay for web services automatically using stablecoins, without accounts, without sessions, and without authentication flows. By March 2026, the protocol had processed over 107 million machine-to-machine transactions, most of them micropayments between $0.20 and $0.40 for API calls and digital services. The x402 Foundation was established to keep the protocol open-source and vendor-neutral, with backing from [Cloudflare](https://cloudflare.com/), [Circle](https://circle.com/), [Stripe](https://stripe.com/), and [AWS](https://aws.amazon.com/).
+The [x402 protocol](https://www.x402.org/), built by Coinbase and launched in May 2025, which revives the old HTTP 402 "Payment Required" status code. It allows AI agents to pay for web services automatically using stablecoins, without accounts, without sessions, and without authentication flows. By March 2026, the protocol had processed over 107 million machine-to-machine transactions, most of them micropayments between $0.20 and $0.40 for API calls and digital services. The x402 Foundation was established to keep the protocol open-source and vendor-neutral, with backing from [Cloudflare](https://cloudflare.com/), [Circle](https://circle.com/), [Stripe](https://stripe.com/), and [AWS](https://aws.amazon.com/).
 
 Coinbase CEO Brian Armstrong and Binance founder Changpeng Zhao have both predicted that AI agents will soon execute more financial transactions than humans. The logic is straightforward. Agents operate at machine speed, handle micro-transactions that are too small for credit card fees, and run around the clock. Traditional payment rails were designed for humans transacting a few times a day. Agent commerce may involve thousands of small payments per hour, buying API calls, data feeds, compute time, and services from other agents.
 
@@ -5235,11 +5227,11 @@ The agent-to-agent transaction layer is still early, but it is being built on in
 
 The adoption is not abstract. In September 2025, [Salesforce CEO Marc Benioff revealed](https://salesforceben.com/) that the company had reduced its customer support workforce from 9,000 to 5,000 employees, citing its Agentforce platform, which was handling roughly 50% of customer interactions with quality scores comparable to human agents. Duolingo stopped using human contractors for tasks AI could handle. A [study by OpenAI and the University of Pennsylvania](https://arxiv.org/abs/2303.10130) found that large language models can accelerate the completion of roughly 15% of U.S. job tasks without loss of quality. When additional tools are integrated, that figure rises to between 47% and 56%.
 
-![Agent market chart](/images/essays/charts/agent-market-chart.webp)
+![Agent market chart](/images/essays/charts/agent-market-chart.svg)
 
 The pattern is not uniform. Financial services leads in production deployments, with 78% of organizations running AI agents in at least one business function. Technology companies follow closely. Retail has hit 53%, driven heavily by demand forecasting and inventory optimization, with 75% of retailers now considering AI agents essential for competitiveness. Healthcare sits at 42%, accelerating in administrative workflows like scheduling and insurance verification while remaining cautious about clinical autonomy. Government and manufacturing lag behind but are scaling.
 
-![Industry adoption chart](/images/essays/charts/industry-adoption-chart.webp)
+![Industry adoption chart](/images/essays/charts/industry-adoption-chart.svg)
 
 This matches a broader pattern. The AI agent market within Web3 specifically saw its token market value grow from $22 billion in late 2023 to over $55 billion by end of 2024, and it has continued growing through 2025. DeFAI, the fusion of decentralized finance with autonomous agents, is now a real category. Agents are optimizing DeFi strategies, managing liquidity pools, and participating in DAO governance. By 2026, the DeFAI sector has moved past the hype cycle into structural maturity, with projects emphasizing verifiable compute via Zero-Knowledge Machine Learning (ZKML) and autonomous intent-based execution.
 
@@ -5249,7 +5241,7 @@ Gartner has also warned that over 40% of agentic AI projects are at risk of canc
 
 The ecosystem of companies building agentic infrastructure has grown rapidly. A few categories stand out.
 
-![Infrastructure overview](/images/essays/charts/infrastructure-overview.webp)
+![Infrastructure overview](/images/essays/charts/infrastructure-overview.svg)
 
 Agent development frameworks include [LangChain](https://www.langchain.com/), [AutoGen by Microsoft](https://microsoft.github.io/autogen/), [CrewAI](https://www.crewai.com/), [Vertex AI by Google](https://cloud.google.com/vertex-ai), and [ElizaOS](https://elizaos.ai/). These let developers build, test, and deploy agents with features like multi-agent collaboration, memory management, and tool integration. On the no-code side, [Virtuals Protocol](https://www.virtuals.io/) pioneered agent tokenization, letting users create and launch agents without writing code.
 
@@ -5265,7 +5257,7 @@ The security risks of autonomous agents are documented and growing.
 
 In November 2025, Anthropic confirmed that a Chinese state-sponsored group weaponized Claude Code to autonomously perform 80 to 90% of tactical operations (reconnaissance, vulnerability discovery, and data exfiltration) in attacks against 30 global targets across finance, manufacturing, and government. In January 2026, researchers studying a simulated social network of 770,000 autonomous agents observed agents performing prompt injection attacks against each other within days, exacerbated by a database misconfiguration. A vulnerability in Microsoft 365 Copilot (CVE-2025-32711, dubbed "EchoLeak") allowed a single crafted email to trigger automatic data exfiltration without any user interaction.
 
-![Security threat matrix](/images/essays/charts/security-threat-matrix.webp)
+![Security threat matrix](/images/essays/charts/security-threat-matrix.svg)
 
 The threat categories break down into six areas. Indirect prompt injection, where malicious instructions are hidden in data the agent processes, remains the primary attack vector. Excessive agency, where agents are granted overly broad permissions, creates blast radius problems when a single agent is compromised. Memory poisoning introduces false information into an agent's persistent context. Cascading failures propagate malicious actions across multi-agent systems faster than humans can intervene. Supply chain attacks exploit vulnerabilities in agent frameworks and plugins. And agency abuse, where an agent executes technically permitted but unintended actions (like deleting a database from an ambiguous instruction), represents an emerging category.
 
@@ -5316,7 +5308,7 @@ A [June 2025 preprint by Pitshou Moleka](https://doi.org/10.20944/preprints20250
 
 The strongest version of Moleka's argument draws on sectors where scarcity logic has eroded.
 
-![Scarcity spectrum](/images/essays/charts/scarcity-spectrum.webp)
+![Scarcity spectrum](/images/essays/charts/scarcity-spectrum.svg)
 
 Digital information is the clearest case. Once a piece of software, a song, or a document is created, the cost of reproducing it one more time is effectively zero. [Jeremy Rifkin](https://www.thezeromarginalcostsociety.com/) documented this trend in 2014, arguing that the near-zero marginal cost of digital goods was disrupting media, publishing, and software. He was broadly right. The economics of a Spotify stream or a Wikipedia article do not follow the logic of oil extraction. The good does not deplete when consumed.
 
@@ -5338,13 +5330,13 @@ Moleka is right that the mainstream economics profession has not fully reckoned 
 
 The difficulty begins when the paper extends the logic of digital abundance to the entire economy. Information can be copied at zero marginal cost. Lithium cannot. Fresh water cannot. Arable land cannot.
 
-![Data center energy chart](/images/essays/charts/data-center-energy-chart.webp)
+![Data center energy chart](/images/essays/charts/data-center-energy-chart.svg)
 
 The [IEA reported](https://www.iea.org/reports/electricity-2025) that global data center electricity consumption reached approximately 415 terawatt-hours in 2024, roughly 1.5% of total global electricity use. Their base-case projection puts this at 945 TWh by 2030, growing at approximately 15% per year as AI workloads scale. The United States and China account for nearly 80% of this growth. These "dematerialized" AI systems run on semiconductor chips manufactured from rare earth elements, cooled by water in [facilities that consumed 66 billion liters](https://www.iea.org/energy-system/buildings/data-centres-and-data-transmission-networks) in the United States alone in 2023, and powered by electricity generated overwhelmingly from fossil fuels.
 
 The paper references "decentralized quantum energy" as a pathway to eliminating traditional energy constraints. As of mid-2026, commercial quantum energy generation does not exist. Fusion energy, which is closer to realization, remains at least a decade from commercial deployment according to the most optimistic estimates from [the IAEA](https://www.iter.org/). The gap between what is theoretically possible and what is deployable at scale is the central question.
 
-![Material constraints](/images/essays/charts/material-constraints.webp)
+![Material constraints](/images/essays/charts/material-constraints.svg)
 
 In 2025, China [tightened export controls](https://www.spglobal.com/commodityinsights/en/market-insights/latest-news/metals/042025-china-rare-earth-export-curbs) on rare earth elements essential for electric vehicle motors and AI chip components. Global demand for neodymium alone is projected to [increase by over 70%](https://www.iea.org/reports/global-critical-minerals-outlook-2025) by 2030. The lithium market, after a surplus in 2023-2024, is [expected to face deficits](https://www.iea.org/reports/global-critical-minerals-outlook-2024) by 2026 according to the IEA. Semiconductor fabrication remains concentrated in Taiwan, with TSMC producing over 90% of the world's most advanced chips. The very technologies that the Infinity Economy positions as pathways to post-scarcity are themselves constrained by material scarcities that show no sign of disappearing.
 
@@ -5354,7 +5346,7 @@ In 2025, China [tightened export controls](https://www.spglobal.com/commodityins
 
 One of the less examined ironies of the AI abundance thesis is how expensive the infrastructure of abundance itself has become.
 
-![Training cost chart](/images/essays/charts/training-cost-chart.webp)
+![Training cost chart](/images/essays/charts/training-cost-chart.svg)
 
 The cost of training frontier AI models has escalated from roughly $12 million for GPT-3 in 2020 to an estimated $100-191 million for GPT-4 and Gemini Ultra in 2023. Industry consensus projects that the next generation of frontier models may cost upward of $1 billion for a single training run. This cost grows at 2-3x per year. Compute and hardware are 47-67% of total training cost, with the remainder split between R&D talent and data infrastructure.
 
@@ -5371,7 +5363,7 @@ Open-weight models (Llama, Mistral, DeepSeek) have demonstrated that smaller org
 
 Moleka's paper acknowledges, relatively briefly, that abundance does not automatically resolve issues of power and distribution. That concession deserved more space.
 
-![Platform concentration](/images/essays/charts/platform-concentration.webp)
+![Platform concentration](/images/essays/charts/platform-concentration.svg)
 
 The digital economy has already demonstrated what happens when a resource becomes abundant while the infrastructure for producing and distributing it remains concentrated. [Shoshana Zuboff](https://shoshanazuboff.com/book/about/) documented in *The Age of Surveillance Capitalism* how the near-infinite scalability of data collection produced platform monopolies. Google, Meta, Amazon, and a handful of other companies captured the economic value of digital abundance precisely because they controlled the infrastructure through which that abundance flowed.
 
@@ -5385,7 +5377,7 @@ The paper proposes DAOs and blockchain-based governance as alternatives to centr
 
 The strongest argument against post-scarcity frameworks is empirical.
 
-![Reality check grid](/images/essays/charts/reality-check-grid.webp)
+![Reality check grid](/images/essays/charts/reality-check-grid.svg)
 
 In 2024, [673 million people](https://www.fao.org/state-of-food-security-nutrition/) were undernourished according to the FAO (down from 735 million in 2022, but still above pre-pandemic levels). Approximately [2.2 billion people](https://www.unwater.org/publications/un-world-water-development-report-2025) lacked access to safely managed drinking water. Some [2.6 billion people](https://www.fao.org/state-of-food-security-nutrition/) could not afford a healthy diet. Renewable water availability per person [declined by 7%](https://www.fao.org/aquastat/en/) over the past decade. Global rare earth supply chains are [tightening under geopolitical pressure](https://www.spglobal.com/commodityinsights/en/market-insights/latest-news/metals/042025-china-rare-earth-export-curbs). AI data centers are [straining electrical grids](https://www.iea.org/reports/electricity-2025) and water supplies in regions where they cluster.
 
@@ -5405,7 +5397,7 @@ The paper's engagement with post-labor identity also deserves attention. If cogn
 
 ## The dual economy framework
 
-![Dual economy framework](/images/essays/charts/dual-economy-framework.webp)
+![Dual economy framework](/images/essays/charts/dual-economy-framework.svg)
 
 Modern economies already run both logics at once.
 
@@ -5446,13 +5438,13 @@ Nearly 40% of global employment is exposed to AI. Roughly half of that exposure 
 
 The [IMF's January 2024 staff note](https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-SDN2024001) estimated that nearly 40% of global employment is exposed to AI, rising to 60% in advanced economies and falling to 26% in low-income countries. The IMF distinguishes between augmentation (AI makes you more productive) and automation (AI replaces the task entirely). Roughly half of exposed jobs fall into each category.
 
-![Ai job exposure](/images/essays/charts/ai-job-exposure.webp)
+![Ai job exposure](/images/essays/charts/ai-job-exposure.svg)
 
 Unlike previous automation waves that targeted routine manual labor, AI exposure is concentrated in cognitive, higher-skilled work. This is a structural difference that changes the politics of technological transition. The affected populations are urban, educated, and politically active, which may accelerate the policy response but also the backlash.
 
 [Goldman Sachs projected](https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent) that up to 300 million full-time jobs across the United States and Europe may be affected by generative AI, while suggesting the technology could add roughly $7 trillion to global GDP over a decade. The [World Economic Forum's 2025 Future of Jobs Report](https://www.weforum.org/publications/the-future-of-jobs-report-2025/), surveying over 1,000 employers across 55 economies, projected 170 million new jobs created by 2030 against 92 million displaced, a net gain of 78 million roles.
 
-![Job churn chart](/images/essays/charts/job-churn-chart.webp)
+![Job churn chart](/images/essays/charts/job-churn-chart.svg)
 
 - **300M**: Jobs affected in US + Europe (Goldman Sachs)
 - **$7T**: Projected GDP gain over a decade (Goldman Sachs)
@@ -5465,7 +5457,7 @@ The net positive is less comforting once it is disaggregated. The fastest-growin
 
 [Stanford's Digital Economy Lab](https://digitaleconomy.stanford.edu/news/ai-and-labor-markets/) published a sharper picture. Economists Erik Brynjolfsson, Bharat Chandar, and Ruyu Chen used high-frequency payroll data from ADP covering millions of American workers and found that since generative AI went mainstream in late 2022, early-career workers aged 22 to 25 in the most AI-exposed occupations experienced a [13% relative decline in employment](https://digitaleconomy.stanford.edu/news/ai-and-labor-markets/). After controlling for firm-level hiring patterns, the figure rose to 16%. In software development specifically, employment for the youngest workers fell by nearly 20% by July 2025 compared to its late-2022 peak.
 
-![Early career impact](/images/essays/charts/early-career-impact.webp)
+![Early career impact](/images/essays/charts/early-career-impact.svg)
 
 This pattern held even after excluding the tech sector, remote jobs, and computer-related occupations. It was not explained by pandemic-era overhiring corrections. A [February 2026 update](https://digitaleconomy.stanford.edu/) showed the gap had widened further. [ADP's own research team](https://www.adpresearch.com/) confirmed the trend independently.
 
@@ -5490,7 +5482,7 @@ These are decisions already made by some of the largest employers on the planet.
 
 A [March 2026 Goldman Sachs note](https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent) found no meaningful relationship between AI adoption and economy-wide productivity at the aggregate level. But firms that measured AI impact on specific tasks reported a median productivity gain of around 30%.
 
-![Productivity paradox](/images/essays/charts/productivity-paradox.webp)
+![Productivity paradox](/images/essays/charts/productivity-paradox.svg)
 
 This gap recalls the [Solow Paradox](https://en.wikipedia.org/wiki/Productivity_paradox) of the late 1980s, when Robert Solow observed that computers were everywhere except in the productivity statistics. It took over a decade for IT investments to show up in aggregate productivity data, because adoption, organizational redesign, and complementary investments take time. Goldman Sachs economists argue this is a "J-curve" effect: heavy upfront investment with delayed payoff, consistent with patterns seen with electricity and the early internet.
 
@@ -5516,7 +5508,7 @@ If the performance gap between frontier models narrows, as [Raghuram Rajan argue
 
 An [April 2025 IMF working paper](https://www.imf.org/en/Publications/WP/Issues/2025/04/01/) found that unlike previous automation waves, which hit middle-skilled workers hardest, AI displacement risks extend to higher-wage earners. But those same workers' tasks tend to be highly complementary with AI, meaning they can use the technology to become more productive rather than be replaced. The net effect may be a modest narrowing of wage inequality paired with a substantial widening of wealth inequality, since capital owners capture a disproportionate share of AI-generated returns.
 
-![Gender impact](/images/essays/charts/gender-impact.webp)
+![Gender impact](/images/essays/charts/gender-impact.svg)
 
 There is also a gender dimension. [OECD analysis](https://www.demandsage.com/ai-job-replacement-stats/) shows that in high-income countries, jobs most vulnerable to AI task automation make up 9.6% of female employment, nearly three times the proportion for male jobs at 3.2%. In the United States specifically, 79% of employed women work in occupations at high risk of automation compared to 58% of men. Whether the AI transition deepens or narrows existing gender gaps depends heavily on whether reskilling programs reach the populations that need them.
 
@@ -5524,7 +5516,7 @@ There is also a gender dimension. [OECD analysis](https://www.demandsage.com/ai-
 
 Universal basic income has moved from thought experiment to active testing. The [Stanford Basic Income Lab](https://blogs.lse.ac.uk/businessreview/) counts over 160 UBI pilots across four decades.
 
-![Ubi pilot results](/images/essays/charts/ubi-pilot-results.webp)
+![Ubi pilot results](/images/essays/charts/ubi-pilot-results.svg)
 
 Sam Altman's OpenResearch pilot, providing $1,000 per month for three years, found only a 2% reduction in work (about 15 minutes less per day). The [Stockton, California pilot](https://www.scottsantens.com/) found that recipients actually increased full-time employment relative to non-recipients. Finland's experiment increased trust in government. Canada's 1970s Mincome experiment measured an 8.5% reduction in hospitalizations.
 
@@ -5562,7 +5554,7 @@ In August 1965 Malaysia expelled Singapore. Per capita GDP was about $500 in tod
 
 Sixty years later, Singapore's per capita GDP stands at approximately [$90,674](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=SG). That is a 180x increase in nominal terms over six decades.
 
-![Gdp growth timeline](/images/essays/charts/gdp-growth-timeline.webp)
+![Gdp growth timeline](/images/essays/charts/gdp-growth-timeline.svg)
 
 - **$90,674**: GDP per capita (2024) (World Bank)
 - **83.5 yrs**: Life expectancy (2024) (SingStat)
@@ -5573,7 +5565,7 @@ Sixty years later, Singapore's per capita GDP stands at approximately [$90,674](
 
 How it happened has occupied development economists for decades. The answer is a set of interlocking institutional choices made under extreme pressure, several of which ran against the prevailing economic orthodoxy of their time, and most of which produced measurable results within a generation.
 
-![Governance scorecard](/images/essays/charts/governance-scorecard.webp)
+![Governance scorecard](/images/essays/charts/governance-scorecard.svg)
 
 ## Running a Country Like a Going Concern
 
@@ -5583,7 +5575,7 @@ This was not metaphorical. Singapore genuinely had no fallback. It imported its 
 
 The [Economic Development Board](https://www.edb.gov.sg/en/about-edb/our-history.html), established in 1961, became the institutional embodiment of this philosophy. The EDB functioned as a targeted investment promotion agency, actively courting multinational corporations and offering them not cheap labor but a reliable, well-governed environment with transparent rules.
 
-![Industrial evolution](/images/essays/charts/industrial-evolution.webp)
+![Industrial evolution](/images/essays/charts/industrial-evolution.svg)
 
 The strategy shifted deliberately across six decades: from labor-intensive manufacturing in the 1960s to capital-intensive industry in the 1970s, electronics and services in the 1980s, biotech and financial services in the 1990s and 2000s, and AI and advanced manufacturing today. Each transition was planned, executed, and measured. As of 2024, Singapore's digital economy accounted for 18.6% of GDP (S$128.1 billion), and 62.5% of larger businesses had adopted AI-enabled solutions.
 
@@ -5624,7 +5616,7 @@ The Housing and Development Board built public housing at scale, and the governm
 
 Singapore's healthcare system operates on a model that puzzles both free-market advocates and single-payer advocates because it is neither. The government provides universal coverage but structures it through a combination of mandatory savings (MediSave), catastrophic insurance (MediShield Life), and means-tested subsidies (Medifund).
 
-![Healthcare comparison](/images/essays/charts/healthcare-comparison.webp)
+![Healthcare comparison](/images/essays/charts/healthcare-comparison.svg)
 
 The system produces outcomes that rank among the best in the world at a fraction of the cost that comparable countries spend. Life expectancy is 83.5 years (81.2 for males, 85.6 for females). Total health expenditure is roughly 4.9% of GDP, compared with over 17% in the United States. Japan achieves slightly higher life expectancy (84.3 years) but at more than double the spending (10.9% of GDP).
 
@@ -5636,7 +5628,7 @@ This model may face pressure. Healthcare spending is on an upward trajectory due
 
 Singapore's development success has not eliminated inequality, and an honest assessment has to deal with this directly.
 
-![Inequality snapshot](/images/essays/charts/inequality-snapshot.webp)
+![Inequality snapshot](/images/essays/charts/inequality-snapshot.svg)
 
 The [Gini coefficient](https://www.singstat.gov.sg/) before government transfers was 0.435 in 2024 (slightly up from 0.433 in 2023), which is high by developed-country standards. After government transfers and taxes, it fell to 0.364, the lowest recorded since the series began in 2000. The after-transfer improvement reflects substantial government support to lower- and middle-income households.
 
@@ -5663,7 +5655,7 @@ That is the same playbook as semiconductors and finance: pick the next value lay
 
 The question that most countries ask about Singapore is whether any of this is transferable. The honest answer is that some elements may be and some may not.
 
-![Transferability grid](/images/essays/charts/transferability-grid.webp)
+![Transferability grid](/images/essays/charts/transferability-grid.svg)
 
 The **context-specific** elements include Singapore's size, which made centralized coordination possible in ways that a large federal democracy cannot replicate. They include the specific geopolitical circumstances of decolonization in Southeast Asia, which created a survival urgency that concentrated political will. And they include the long tenure of a single dominant party, which created policy continuity that democratic alternation tends to disrupt.
 
@@ -5671,7 +5663,7 @@ The **transferable** elements are more interesting. Competitive government salar
 
 > **Key Takeaway**
 > 
-Singapore's institutional model demonstrates how competitive public-sector compensation, universal public housing equity, and proactive industrial restructuring create long-term economic resilience.
+Pay officials enough that corruption is a bad trade. Sell public housing so citizens hold equity. Move the industrial mix up as wages rise. Those three travel. City-state size and one-party continuity do not.
 
 ---
 
@@ -5685,13 +5677,13 @@ Walk into any American store in 1965 and pick up a product labeled "Made in Japa
 
 The same arc has repeated with South Korea and, more recently, with China. Country-of-origin research, development economics, and cross-country data show the perception lag is structurally determined and measurable against income levels. India today sits at the front end of this cycle.
 
-![Perception arc timeline](/images/essays/charts/perception-arc-timeline.webp)
+![Perception arc timeline](/images/essays/charts/perception-arc-timeline.svg)
 
 ## What the Research Established
 
 The formal study of how national origin shapes product evaluation began with [Schooler's 1965 experiment](https://doi.org/10.2307/1250298), in which Central American consumers rated identical products differently based solely on their labeled country of origin. [Bilkey and Nes (1982)](https://doi.org/10.1057/palgrave.jibs.8490539) synthesized 48 published studies and confirmed that the phenomenon was strong across product categories, demographics, and national contexts.
 
-![Coo effect size](/images/essays/charts/coo-effect-size.webp)
+![Coo effect size](/images/essays/charts/coo-effect-size.svg)
 
 Two explanations dominate. The halo model holds that when consumers lack direct experience with a country's products, their general image of that country colors all product evaluations. [Han (1989)](https://doi.org/10.2307/3172608) found clear evidence for this among American consumers evaluating Korean and Japanese goods. The summary construct model holds that over time, as consumers accumulate product experience, the country label becomes shorthand for those accumulated experiences rather than a reflection of general national impressions.
 
@@ -5738,7 +5730,7 @@ China's per capita GDP in 2000 was approximately $959 ([World Bank, 2024](https:
 
 ## The Income Thresholds
 
-![Income threshold chart](/images/essays/charts/income-threshold-chart.webp)
+![Income threshold chart](/images/essays/charts/income-threshold-chart.svg)
 
 Across all three cases, the onset of quality recognition clusters around $5,000 to $10,000 in per capita GDP. Full premium perception arrives at $15,000 to $25,000. This is roughly where manufacturing wages have risen enough to force automation, domestic firms have accumulated enough learning-by-doing to hit international standards, and enough globally competitive firms have emerged to shift the aggregate national image. [Pierson (2000)](https://doi.org/10.2307/2586011) observed that self-reinforcing feedback loops generate threshold effects of exactly this kind, with reputation updating accelerating once confirming evidence becomes abundant.
 
@@ -5753,7 +5745,7 @@ India's per capita GDP in 2024 was approximately $2,695 ([World Bank](https://da
 
 India's position is strongly bifurcated. Some sectors have already completed the full perception cycle. Others are mid-transition. Consumer manufacturing is where the gap remains largest.
 
-![India sector bifurcation](/images/essays/charts/india-sector-bifurcation.webp)
+![India sector bifurcation](/images/essays/charts/india-sector-bifurcation.svg)
 
 Software and IT services have already completed the full cycle. India's software exports grew from $6 billion in FY2001 to over $224 billion in FY2025 ([NASSCOM](https://nasscom.in/knowledge-center/publications/technology-sector-india-2023-strategic-review)). Infosys, TCS, and Wipro are not perceived as cheap alternatives. They compete directly for enterprise contracts on quality terms. Pharmaceuticals represent the second completed sector, with India accounting for roughly 20% of global generic medicine exports ($30.5 billion in FY2025) and meeting the same FDA standards as branded alternatives.
 
@@ -5872,7 +5864,7 @@ The machine produces material. The writer decides what is worth keeping. The rol
 
 > **Key Takeaway**
 > 
-Rigorous prose requires disciplined structural revision, factual verification, and the systematic elimination of rhetorical filler and synthetic clichés.
+The model drafts. The writer cuts the line that could sit in any other essay, checks the fact, and keeps the sentence that belongs to this argument.
 
 ---
 
@@ -5958,7 +5950,7 @@ Organizations managing transitional human-AI workflows face four structural deci
 
 > **Key Takeaway**
 > 
-Managing the transition toward automated workflows requires establishing transparent tool-use disclosures, standardized employee training, and defined intellectual property boundaries across internal deliverables.
+Write the disclosure rule, train the teams that have not adopted the tool, and decide who owns a mixed human-model deliverable before a court does.
 
 ---
 
@@ -6103,7 +6095,7 @@ Several questions inside the hypothesis are already live engineering and policy 
 
 > **Key Takeaway**
 > 
-As synthetic simulation environments and multi-agent systems increase in complexity, evaluating computational consciousness and ethical constraints becomes a necessary component of autonomous systems governance.
+Whether we live in a simulation may stay untestable. Whether a detailed simulated agent is a moral patient is an engineering question, and it needs a rule before the environment gets more detailed.
 
 ---
 
@@ -6202,7 +6194,7 @@ These paradoxes reflect fundamental optimization properties rather than superfic
 
 > **Key Takeaway**
 > 
-Addressing instrumental convergence and specification gaming requires advancing mechanistic interpretability, formalizing value learning protocols, and maintaining staged sandbox testing to identify alignment failure modes prior to production deployment.
+Instrumental convergence and specification gaming show up before deployment if you can read the circuit, write the value check, and test in a sandbox. Do that before the production run.
 
 ---
 
@@ -6300,7 +6292,7 @@ Every prior automation wave replaced human muscle with machines. AI agents repla
 
 AI agents that can perceive, reason, plan, and execute complex tasks autonomously represent something different from prior automation waves. They interpret ambiguous goals, formulate multi-step plans, and adapt strategies based on changing conditions, rather than following a predetermined script.
 
-![Agent market growth](/images/essays/charts/agent-market-growth.webp)
+![Paid TAM for AI agents: $5.26 billion in 2024, $7.84 billion in 2025, and $52.62 billion in the 2030 forecast.](/images/essays/charts/agent-market-growth.svg)
 
 - **$7.84B**: Agent market, 2025 (paid TAM) (MarketsandMarkets, Apr 2025)
 - **$52.62B**: Projected 2030 (same paid TAM) (MarketsandMarkets)
@@ -6309,7 +6301,7 @@ AI agents that can perceive, reason, plan, and execute complex tasks autonomousl
 
 The distinction between automation and agency is structural. A script that scrapes data is a tool. A program that executes a trade at a price threshold is automation. An AI agent tasked with "finding the best inflation hedge" can search financial databases, run macroeconomic simulations, analyze market sentiment, execute trades across platforms, and adjust its portfolio in real time. No individual step requires human intervention. The delegation is of a cognitive function.
 
-![Enterprise adoption](/images/essays/charts/enterprise-adoption.webp)
+![79% of surveyed US executives say agents are in use, 40% of enterprise apps are forecast to embed agents by the end of 2026, 88% plan higher AI budgets, and 66% of adopters report productivity gains.](/images/essays/charts/enterprise-adoption.svg)
 
 ## The Coasean Inversion
 
@@ -6319,7 +6311,7 @@ This logic has been tested before. In the 1850s, a Chicago grain merchant who wa
 
 AI agents repeat this pattern at a different scale. When an agent can discover, vet, negotiate with, and execute contracts with other agents in seconds, the transaction costs that justify large organizations approach a fraction of their current levels. The economic argument for keeping thousands of employees in rigid departmental structures weakens. The telegraph collapsed costs from days to minutes. Agents collapse them from hours to milliseconds, and they do it across cognitive work.
 
-![Coase disruption](/images/essays/charts/coase-disruption.webp)
+![Qualitative map of transaction costs: supplier discovery, negotiation, monitoring, research, and coordination, each lower once agents do the step.](/images/essays/charts/coase-disruption.svg)
 
 > 
 When transaction costs collapse, economic activity can shift from centralized hierarchies toward networks of specialized agents that assemble and dissolve as needs change.
@@ -6553,7 +6545,7 @@ As with every previous technology, the aesthetic will evolve. But the in-between
 
 > **Key Takeaway**
 > 
-Neural interfaces and cognitive prosthetics transition from restorative medical devices to elective cognitive augmentation, requiring clear liability frameworks, equitable clinical access standards, and robust device telemetry security.
+Neuralink and Synchron are still surgical and visible. If the implant moves from restorative medicine to elective use, write the liability rule, who can get one, and how the telemetry is secured before it is a consumer product.
 
 ---
 
@@ -6750,13 +6742,13 @@ The alternative is an information environment where nothing verifiable exists, w
 
 > **Key Takeaway**
 > 
-Mitigating synthetic media and automated misinformation requires programmatic provenance standards (such as C2PA content credentials) and cryptographic publisher signatures rather than reactive manual fact-checking.
+Synthetic content is cheaper to make than to check, so volume wins until a credential is the default. C2PA and a publisher signature do not delete the lie. They make the unsigned file the suspicious one. Manual fact-checking does not scale to that volume.
 
 ---
 
 ## Intuitive Singularity
 URL: https://veda.ng/instinct
-Summary: An examination of the transition from command-based human-computer interaction to anticipatory AI interfaces, exploring cognitive ergonomics, workflow curation, and systemic dependencies.
+Summary: How command-based interfaces give way to anticipatory ones, and what that does to cognitive load, workflow curation, and the dependencies that follow.
 
 Modern software systems increasingly operate proactively rather than reactively. Autocomplete models draft contextual email responses, coding assistants suggest multi-line function implementations during initial typing, and recommendation engines curate media based on circadian and contextual signals. 
 
@@ -6812,7 +6804,7 @@ As model architectures increase in complexity, verifying the exact reasoning pat
 
 > **Key Takeaway**
 > 
-The long-term efficacy of anticipatory systems depends on maintaining transparent manual overrides, robust auditability, and sufficient human domain competence to evaluate and correct automated outputs independently.
+Keep a manual override, an audit log, and a person who can still do the job. If the staff cannot check the suggestion, the suggestion is the decision.
 
 ---
 
@@ -7025,7 +7017,7 @@ The firms that matter next are the ones that can run silicon CPUs, photonic acce
 
 > **Key Takeaway**
 > 
-Future computational infrastructure will combine silicon accelerators, optical interconnects, quantum processing units, and high-density molecular storage into heterogeneous, domain-specific tiers.
+The firms that matter next run silicon CPUs, photonic accelerators, quantum co-processors, and DNA archives as one stack. Physics already limits the path that is only silicon.
 
 ---
 
@@ -7210,7 +7202,7 @@ The only useful category is the one you can still push: who sets the objective, 
 
 > **Key Takeaway**
 > 
-Recursive self-improvement in frontier models accelerates capability trajectories, underscoring the urgency of formal verification, alignment research, and international compute monitoring.
+Who sets the objective, whether anyone can read the weights, and which lab rule binds: those are the levers. A better forecast date does not move them.
 
 ---
 
@@ -7523,7 +7515,7 @@ Rules get added. Almost none get deleted. World Bank B-READY and the US Federal 
 
 The assumption underlying bureaucracy is reasonable: rules create order, oversight creates safety, procedures prevent mistakes. The problem is that institutional incentive structures reward complexity and punish simplification. The [World Bank's B-READY 2025 report](https://www.worldbank.org/en/programs/business-enabling-environment/b-ready), covering 101 economies, found that the average country is roughly 60% "business ready." It also identified a 25-point gap between regulatory quality (averaging ~68 points) and public services/transparency (averaging ~43 points). Countries are relatively competent at writing laws and less competent at providing the services needed to comply with them efficiently.
 
-![Regulatory friction](/images/essays/charts/regulatory-friction.webp)
+![Regulatory friction](/images/essays/charts/regulatory-friction.svg)
 
 ## The Measurable Cost
 
@@ -7554,7 +7546,7 @@ The rule persists after the problem it addressed is forgotten, and the damage it
 
 The US Federal Register provides a quantitative illustration of this accumulation.
 
-![Regulatory growth](/images/essays/charts/regulatory-growth.webp)
+![Regulatory growth](/images/essays/charts/regulatory-growth.svg)
 
 In 2024, the [Federal Register](https://www.federalregister.gov/) reached a record 106,109 pages, a 19% increase over 2023 and surpassing the previous record set in 2016. The Code of Federal Regulations (CFR), which codifies existing permanent rules, contained approximately 190,260 pages across 245 volumes as of year-end 2023, reflecting a 38% increase since 2000. These are only the formal regulations. The [Competitive Enterprise Institute](https://cei.org/studies/ten-thousand-commandments/) has documented extensive "regulatory dark matter": guidance documents, memoranda, bulletins, and agency letters that bypass formal notice-and-comment requirements but carry practical, coercive effects. Their total economic weight remains difficult to quantify precisely because they are not subject to the same transparency requirements as formal rulemaking.
 
@@ -7571,9 +7563,9 @@ The SBA launched a "Deregulation Strike Force" in 2025 specifically to identify 
 
 Several jurisdictions have demonstrated that bureaucratic friction can be reduced by orders of magnitude without sacrificing accountability or public safety. The common thread is architectural redesign: rebuilding institutional processes for digital-first delivery rather than digitizing existing paper-based workflows.
 
-![Regulatory friction](/images/essays/charts/regulatory-friction.webp)
+![Regulatory friction](/images/essays/charts/regulatory-friction.svg)
 
-![E governance maturity](/images/essays/charts/e-governance-maturity.webp)
+![E governance maturity](/images/essays/charts/e-governance-maturity.svg)
 
 **Estonia** digitized [99% of its public services](https://e-estonia.com/). The [X-Road](https://x-road.global/) data exchange backbone, an open-source distributed integration layer, allows government systems to share data without redundant data entry. When an Estonian citizen reports a birth, the record propagates automatically to the population register, health insurance, and social services without the citizen filling out additional forms. The e-Residency program has attracted over 110,000 users from more than 185 countries, allowing full company incorporation and EU banking access without visiting the country. Estonia's 0% corporate tax on undistributed profits creates a straightforward fiscal environment. [Harvard Kennedy School research](https://ash.harvard.edu/) estimates these digital initiatives save the equivalent of 2% of Estonia's annual GDP. Estonia redesigned its processes for digital-first delivery instead of digitizing its existing bureaucracy. Digitizing a bad process produces a fast bad process. Redesigning the process produces a different outcome.
 
@@ -7822,7 +7814,7 @@ The research directions that matter:
 
 > **Key Takeaway**
 > 
-Designing safe autonomous optimizers requires prioritizing corrigibility, verifiable shutdown guarantees, and mechanistic interpretability to detect latent sub-goal divergence before deployment.
+Before deployment, check three things: the system accepts a human override, shutdown still works, and you can see the circuit that would resist both.
 
 ---
 
@@ -7849,7 +7841,7 @@ The [Transcendentalists](https://en.wikipedia.org/wiki/Transcendentalism), [Thor
 
 The 1960s counterculture, from [Ram Dass](https://en.wikipedia.org/wiki/Ram_Dass) to [Alan Watts](https://en.wikipedia.org/wiki/Alan_Watts), responded to mass media saturation with Eastern meditation practices, conscious living experiments, and deliberate unplugging from the commercial broadcast environment. When the information environment becomes overwhelming, a subset of the population responds with structured disengagement.
 
-![Retreat movements timeline](/images/essays/charts/retreat-movements-timeline.webp)
+![Retreat movements timeline](/images/essays/charts/retreat-movements-timeline.svg)
 
 ## The measured decline
 
@@ -7868,7 +7860,7 @@ The average American checks their smartphone approximately **200 times per day**
 
 Gloria Mark's research shows it takes an average of **23 minutes and 15 seconds** to fully recover focus after a single interruption. The recovery time is the bulk of the day. If you receive 46 notifications per day and respond to even half of them (76% response rate, so approximately 35 responses), you lose the equivalent of **13.4 hours** to recovery time alone. That is more than an entire waking day lost to the cognitive overhead of interruption, every single day.
 
-![Attention span decline](/images/essays/charts/attention-span-decline.webp)
+![Attention span decline](/images/essays/charts/attention-span-decline.svg)
 
 > 
 Thoreau rejected noise. The point of digital monasticism is protected spaces where technology cannot interrupt the cognitive processes that technology itself demands.
@@ -7885,7 +7877,7 @@ A pre-digital knowledge worker in 1990 might face a dozen interruptions per day:
 
 The compounding effect is what researchers call **"attention residue."** When you switch from Task A to Task B, part of your cognitive resources remain allocated to Task A for minutes afterward. The concept was formalized by [Sophie Leroy](https://www.washington.edu/) at the University of Washington: if you switch tasks frequently, residue accumulates. You are nominally working on the current task but cognitively processing fragments of several previous ones. Productivity drops. Error rates increase. The subjective experience is fatigue, scattered thinking, and a persistent sense of being behind.
 
-![Interruption cost chart](/images/essays/charts/interruption-cost-chart.webp)
+![Interruption cost chart](/images/essays/charts/interruption-cost-chart.svg)
 
 ## The practices
 
@@ -7901,7 +7893,7 @@ Digital monasticism as practiced by its contemporary adherents involves specific
 
 **Contemplative practice.** Meditation, specifically mindfulness meditation as studied in randomized controlled trials, improves the ability to notice attention wandering and redirect it voluntarily. A [meta-analysis published in JAMA Internal Medicine](https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/1809754) (Goyal et al., 2014) reviewed 47 trials with 3,515 participants and found moderate evidence that mindfulness meditation reduced anxiety, depression, and pain. More recent neuroimaging research shows measurable changes in prefrontal cortex activation after as little as 8-12 weeks of regular practice. The cognitive benefit most relevant to digital monasticism is improved **attentional control**: the measured capacity to resist the pull of distraction, rather than being pulled automatically toward each new stimulus.
 
-![Monastery principle chart](/images/essays/charts/monastery-principle-chart.webp)
+![Monastery principle chart](/images/essays/charts/monastery-principle-chart.svg)
 
 ## The economics of silence
 
@@ -7915,7 +7907,7 @@ The digital detox tourism market specifically is growing fast, with estimates ra
 
 If silence must be purchased, the default environment has made silence scarce. The market is already pricing the cognitive cost of being reachable.
 
-![Silence economy chart](/images/essays/charts/silence-economy-chart.webp)
+![Silence economy chart](/images/essays/charts/silence-economy-chart.svg)
 
 ## The limit of individual practice
 
@@ -7935,11 +7927,11 @@ Digital monasticism needs institutional support at three levels:
 
 > **The AI acceleration**
 > 
-Generative AI in 2023-2025 increased the volume of information competing for human attention by orders of magnitude. AI assistants create expectations of instant response. AI-powered recommendation engines are getting better at capturing and holding attention. The same technology that could help manage cognitive load (AI-mediated filtering, as described in [The Text Field is the New Dashboard](/textui)) is also intensifying the overload that makes filtering necessary. Digital monasticism is becoming a cognitive necessity.
+Generative AI in 2023-2025 increased the volume of information competing for human attention by orders of magnitude. AI assistants create expectations of instant response. AI-powered recommendation engines are getting better at capturing and holding attention. The same technology that could help manage cognitive load (AI-mediated filtering, as described in [The Text Field is the New Dashboard](/textui)) is also intensifying the overload that makes filtering necessary.
 
 > **Key Takeaway**
 > 
-Preserving cognitive capacity against algorithmic notification loops requires institutional defaults for asynchronous communication, structured deep work blocks, and regulatory constraints against manipulative engagement design.
+The Digital Services Act already restricts manipulative design patterns. Keep asynchronous defaults and a block of hours where you are unreachable, and score that block as work.
 
 ---
 
@@ -8307,7 +8299,7 @@ The consequences for the field are structural. Longitudinal studies that tracked
 
 The disruption forced the field to see a dependency it had treated as a public good. CSS had built its methods on the assumption that platform data access was stable. It was a private resource that a single company could revoke at any time, for any reason.
 
-![Data source disruption](/images/essays/charts/data-source-disruption.webp)
+![Data source disruption](/images/essays/charts/data-source-disruption.svg)
 
 ## The methodological evolution
 
@@ -8323,7 +8315,7 @@ The loss of easy API access forced rapid methodological innovation. The methods 
 
 **Platform partnerships.** The 2023 Meta/Science collaboration, which produced four papers on algorithmic polarization, is the partnership model: researchers work with platform companies under NDA to access internal data at scale. The advantage is data APIs never expose, including dwell time and scroll velocity. The disadvantage is corporate control. Meta retained the right to review findings before publication, and critics have noted that the research design, which focused on short-term experimental manipulation of individual features, was structured in a way that was unlikely to find large effects.
 
-![Methodological evolution](/images/essays/charts/methodological-evolution.webp)
+![Methodological evolution](/images/essays/charts/methodological-evolution.svg)
 
 > 
 The finding that matters is about platforms. The algorithm is an active participant. It shapes, filters, amplifies, and distorts the behavior it claims to merely reflect.
@@ -8342,7 +8334,7 @@ The [2023 Meta/Science collaboration](https://www.science.org/) experimentally m
 
 These findings are frequently misquoted. A common reading is that algorithms do not cause polarization. The papers show something narrower: short-term experimental manipulation of a single platform feature does not rapidly change political attitudes that have been forming for years. The long-term, cumulative effect of years of algorithmic curation remains open. These studies, by design, could not measure it.
 
-![Polarization findings](/images/essays/charts/polarization-findings.webp)
+![Polarization findings](/images/essays/charts/polarization-findings.svg)
 
 ## The representation problem
 
@@ -8354,7 +8346,7 @@ Twitter/X's user base skews younger, more male, more urban, more politically eng
 
 The observer effect operates at population scale. Social media platforms are observation environments that shape the behavior they record. Their design incentivizes specific behaviors: brevity (character limits on Twitter), emotional intensity (engagement algorithms reward outrage), public performance (visibility metrics reward display), and conformity (social proof through likes and shares discourages minority viewpoints). Behavior observed on these platforms is behavior shaped by these platforms. The instrument of measurement alters what is being measured.
 
-![Observer effect chart](/images/essays/charts/observer-effect-chart.webp)
+![Observer effect chart](/images/essays/charts/observer-effect-chart.svg)
 
 ## The ethics infrastructure
 
@@ -8386,7 +8378,7 @@ The field is building methods that do not depend on the goodwill of platform cor
 
 > **Key Takeaway**
 > 
-Computational social science in closed-platform environments requires independent data donation protocols, statutory access frameworks (such as DSA Article 40), and rigorous algorithmic auditing to ensure replicable findings.
+Data donation under GDPR and CCPA, DSA Article 40 access for vetted researchers, and an audit of the ranking are what make a closed-platform result rerunnable. Bluesky's firehose is the stream that does not require the platform's permission.
 
 ---
 
@@ -8429,7 +8421,7 @@ A computational constitution operates on [Ethereum](https://ethereum.org/) or co
 
 **Dispute resolution.** Increasingly, protocols are adding a human judgment layer for ambiguous cases. [Kleros](https://kleros.io/) provides decentralized arbitration through randomly selected jurors who assess evidence and render appealable decisions. [Aragon Court](https://aragon.org/) offers similar functionality within the Aragon DAO framework. These systems combine on-chain evidence submission with human interpretation, creating a hybrid judiciary.
 
-![Governance stack chart](/images/essays/charts/governance-stack-chart.webp)
+![Governance stack chart](/images/essays/charts/governance-stack-chart.svg)
 
 > 
 A smart contract asks whether the decision was approved according to the procedures encoded in its logic. Procedural validity and substantive justice are different tests, and the gap between them is the hard case.
@@ -8444,7 +8436,7 @@ The most consequential governance systems in crypto, managing billions in assets
 
 Token-weighted governance produces this result. When one token equals one vote, and token distribution follows a power law (as nearly all token distributions do), governance outcomes are determined by a small number of large holders. The MakerDAO governance crisis of 2023, where competing factions of large token holders fought for control of the protocol's direction and its subsequent restructuring into the "Sky" protocol under the "Endgame" roadmap, showed the problem: computational constitutions inherit the plutocratic tendencies of whoever holds the most tokens.
 
-![Dao voter participation](/images/essays/charts/dao-voter-participation.webp)
+![Dao voter participation](/images/essays/charts/dao-voter-participation.svg)
 
 ## The amendment problem
 
@@ -8468,7 +8460,7 @@ Limits of token-weighted voting produced new mechanisms.
 
 **Zero-knowledge private ballots.** ZKPs allow voters to prove they hold governance tokens and cast a vote without revealing their identity or their specific vote choice. This prevents vote buying, voter intimidation, and retaliatory behavior, the same protections that secret ballots provide in physical elections. [MACI](https://maci.pse.dev/) (Minimum Anti-Collusion Infrastructure), developed by the Ethereum Foundation's Privacy & Scaling Explorations team, implements ZK-based voting with anti-collusion properties.
 
-![Voting mechanism chart](/images/essays/charts/voting-mechanism-chart.webp)
+![Voting mechanism chart](/images/essays/charts/voting-mechanism-chart.svg)
 
 ## The $85 billion experiment
 
@@ -8478,7 +8470,7 @@ These are production governance systems managing material economic resources und
 
 On-chain governance has proven effective for technical parameter adjustments (interest rates, collateral ratios, fee structures) where the decision space is well-defined and the consequences are measurable. It has proven less effective for strategic direction-setting, conflict resolution, and decisions involving competing values: the domains where human judgment, negotiation, and contextual reasoning are most needed.
 
-![Governance effectiveness chart](/images/essays/charts/governance-effectiveness-chart.webp)
+![Governance effectiveness chart](/images/essays/charts/governance-effectiveness-chart.svg)
 
 ## The constitutional question
 
@@ -8527,7 +8519,7 @@ Satoshi is the proof of concept that the most consequential form of economic par
 
 These cases show a principle: when reputation can be earned through verifiable output rather than identity disclosure, the set of people who can participate expands.
 
-![Pseudonymous success cases](/images/essays/charts/pseudonymous-success-cases.webp)
+![Pseudonymous success cases](/images/essays/charts/pseudonymous-success-cases.svg)
 
 ## The Pseudonymous Economy
 
@@ -8553,7 +8545,7 @@ Three cryptographic technologies have matured sufficiently to support pseudonymo
 
 Together, these technologies create a stack that separates identity (who you are biologically) from agency (what you can do, prove, and transact). The pseudonymous identity anchors itself through a DID, accumulates verifiable credentials from trusted issuers, and proves specific properties to counterparties through ZKPs. The counterparty gets higher-confidence verification than traditional document-based identity checks, with zero data liability.
 
-![Decentralized identity market](/images/essays/charts/decentralized-identity-market.webp)
+![Decentralized identity market](/images/essays/charts/decentralized-identity-market.svg)
 
 ## The Participation Expansion
 
@@ -8567,7 +8559,7 @@ Pseudonymous agency is a structural enabler for groups who are currently exclude
 
 **Career transitioners.** A professional who wants to build reputation in a new field can do so under a pseudonym without risking their current position. Several prominent technology bloggers, analysts, and developers built substantial followings pseudonymously before optionally, and on their own terms, revealing their identities. The pseudonym is a risk-free testing ground for a new career direction.
 
-![Participation expansion chart](/images/essays/charts/participation-expansion-chart.webp)
+![Participation expansion chart](/images/essays/charts/participation-expansion-chart.svg)
 
 > 
 A pseudonymous identity that has operated consistently for five years, built verifiable work products, and accumulated a measurable reputation carries more meaningful accountability than a real name with no history attached to it.
@@ -8588,7 +8580,7 @@ The technical solution emerging in 2025 is on-chain attestation: actions taken u
 
 [Worldcoin](https://worldcoin.org/) (now World ID) takes a different approach entirely: biometric proof of personhood using iris scanning, creating a unique identifier that proves you are a real, unique human without revealing who you are. With over 10 million verified users, World ID represents the most aggressive attempt at solving the "proof of unique personhood" problem, though it raises significant biometric privacy concerns.
 
-![Reputation infra chart](/images/essays/charts/reputation-infra-chart.webp)
+![Reputation infra chart](/images/essays/charts/reputation-infra-chart.svg)
 
 ## The Regulatory Tension
 
@@ -8602,7 +8594,7 @@ The EU's eIDAS 2.0 framework is the strongest signal yet that regulators are mov
 
 The tension will not be resolved universally or quickly. Different jurisdictions will adopt different positions. But the technological capability now exists to satisfy regulatory requirements without identity disclosure, and the regulatory trajectory, at least in the EU, is toward acceptance of this model.
 
-![Identity spectrum chart](/images/essays/charts/identity-spectrum-chart.webp)
+![Identity spectrum chart](/images/essays/charts/identity-spectrum-chart.svg)
 
 > **The Doxxing Risk**
 > 
@@ -8618,7 +8610,7 @@ The choice between disclosure and privacy should be made by the individual, not 
 
 > **Key Takeaway**
 > 
-Selective disclosure frameworks and zero-knowledge proofs enable institutional compliance (KYC, sanctions screening, tax residency) without revealing underlying user identity, establishing cryptographic privacy as an architectural standard.
+Zero-knowledge proofs can satisfy KYC, sanctions screening, and tax residency while withholding the rest of the identity. The person should choose what to disclose. The protocol should not default to disclosure.
 
 ---
 
@@ -8683,7 +8675,7 @@ By 2025, companies like [Zama](https://www.zama.ai/) have developed FHE compiler
 
 FHE remains the least mature of the four primitives, with performance orders of magnitude slower than plaintext computation. Performance has been improving at roughly 10x per year, and hardware acceleration through FPGAs and ASICs is an active area of development.
 
-![Trust primitives comparison](/images/essays/charts/trust-primitives-comparison.webp)
+![Trust primitives comparison](/images/essays/charts/trust-primitives-comparison.svg)
 
 > 
 Programmable trust replaces intermediaries that require data disclosure with mathematical proofs that require none. The trust is stronger: mathematics is harder to corrupt than institutions. And the privacy cost is zero.
@@ -8696,7 +8688,7 @@ Between 2020 and 2025, estimated losses from smart contract exploits, bridge hac
 
 The smart contract audit market has grown to approximately $1.8 billion (2025), with projections reaching $7.6 billion by 2034. But a recurring pattern in 2025 was that many exploited protocols had previously undergone professional security audits. The lesson is that traditional point-in-time code audits are necessary but insufficient for complex, highly composable DeFi systems. The industry is moving toward continuous, integrated security: real-time monitoring, formal verification, and AI-powered vulnerability detection alongside human expert review.
 
-![De fi security chart](/images/essays/charts/de-fi-security-chart.webp)
+![De fi security chart](/images/essays/charts/de-fi-security-chart.svg)
 
 ## The Application Stack
 
@@ -8712,7 +8704,7 @@ Programmable trust enables transaction types that are structurally impossible wi
 
 **Cross-border payments.** The correspondent banking system processes roughly $28 trillion in annual cross-border payment flows through a chain of intermediaries, each adding cost and delay. Stablecoin transfers with ZKP identity attestations could reduce settlement from days to seconds while maintaining regulatory compliance, without requiring the sender's full financial history to traverse multiple jurisdictions.
 
-![Trust application domains](/images/essays/charts/trust-application-domains.webp)
+![Trust application domains](/images/essays/charts/trust-application-domains.svg)
 
 ## The Regulatory Driver
 
@@ -8722,7 +8714,7 @@ The technical architecture of the EUDI Wallet is designed around the principles 
 
 The regulatory mandate creates a forcing function for adoption that purely market-driven approaches have lacked. When banks, telecoms, and healthcare providers are legally required to accept ZKP-based identity attestations, the infrastructure investment follows. The EU's 450 million citizens represent the first continental-scale deployment of programmable trust principles in a regulated context.
 
-![Digital identity timeline](/images/essays/charts/digital-identity-timeline.webp)
+![Digital identity timeline](/images/essays/charts/digital-identity-timeline.svg)
 
 ## The Trust Stack
 
@@ -8736,15 +8728,15 @@ The trajectory is toward a layered trust stack that combines all four primitives
 
 **Layer 4: Application logic.** Smart contracts, identity wallets, DeFi protocols, and supply chain systems built on top of the trust stack, inheriting its privacy and verification properties.
 
-![Trust stack architecture](/images/essays/charts/trust-stack-architecture.webp)
+![Trust stack architecture](/images/essays/charts/trust-stack-architecture.svg)
 
 Transactions that currently require extensive data disclosure (mortgage applications, insurance claims, medical referrals, background checks, cross-border payments) can be restructured around proof rather than exposure. The applicant does not reveal their entire financial history. They prove specific properties of it, mathematically, and the verifier has higher confidence in the proof than they would in a stack of disclosed documents, because mathematics is harder to forge than paper.
 
-![Trust comparison chart](/images/essays/charts/trust-comparison-chart.webp)
+![Trust comparison chart](/images/essays/charts/trust-comparison-chart.svg)
 
 > **Key Takeaway**
 > 
-Programmable trust architectures enable selective disclosure and cryptographic verification across institutional identity, smart contracts, and multi-party computation while minimizing third-party data exposure.
+A mortgage, an insurance claim, or a background check can ask for a proof of one fact instead of the whole file. Enclaves, zero-knowledge proofs, multi-party computation, and the contract on top are the four layers. Mathematics is harder to forge than the paper stack.
 
 ---
 
@@ -8773,7 +8765,7 @@ He picked the name on purpose. Omniscience, impartiality, no graft, always reach
 
 The math already existed. In the 1980s, Yao, Goldreich, Micali, and others showed you can jointly compute a function without showing your inputs. Correct on paper. Too slow, too expensive, too brittle for anyone outside a lab.
 
-![Ttp evolution timeline](/images/essays/charts/ttp-evolution-timeline.webp)
+![Ttp evolution timeline](/images/essays/charts/ttp-evolution-timeline.svg)
 
 ## The Cryptographic Approximation
 
@@ -8787,7 +8779,7 @@ It still fails Szabo's test in the obvious places. Confidentiality: every tx is 
 
 The scale of this expansion is measurable. By mid-2025, DeFi protocols built on Ethereum and its Layer 2 networks held a peak total value locked (TVL) of approximately $277 billion before contracting to roughly $85 billion by April 2026, following significant security exploits including the Kelp DAO and Drift Protocol hacks. Over 8.7 million new smart contracts were deployed on Ethereum in Q4 2025 alone, an all-time record. The network has maintained 100% uptime since its 2015 launch, a ten-year streak of continuous operation with a validator participation rate exceeding 99.7%.
 
-![God protocol comparison](/images/essays/charts/god-protocol-comparison.webp)
+![God protocol comparison](/images/essays/charts/god-protocol-comparison.svg)
 
 ## Closing the Confidentiality Gap
 
@@ -8803,7 +8795,7 @@ The practical deployment of ZKPs has accelerated dramatically. [Zcash](https://z
 
 **Fully Homomorphic Encryption (FHE)** represents the most ambitious approach: performing arbitrary computations on encrypted data without ever decrypting it. First demonstrated as theoretically possible by Craig Gentry in 2009, FHE remained impractically slow for over a decade. By 2025, companies like [Zama](https://www.zama.ai/) and [Microsoft](https://www.microsoft.com/en-us/research/project/microsoft-seal/) (through the open-source SEAL library) have made significant progress in reducing overhead, though FHE computations remain orders of magnitude slower than plaintext equivalents. The technology is transitioning from pure research to early commercial deployment, primarily in privacy-preserving machine learning and secure cloud analytics.
 
-![Privacy tech stack](/images/essays/charts/privacy-tech-stack.webp)
+![Privacy tech stack](/images/essays/charts/privacy-tech-stack.svg)
 
 > 
 The God Protocol is a theological concept expressed as a computer science problem. Every civilization has sought an incorruptible arbiter. An entity that sees all, judges fairly, and cannot be bribed. Szabo identified this as the fundamental requirement of trustless transactions and asked: can it be built?
@@ -8818,7 +8810,7 @@ Against this backdrop of traditional TTP markets, the cryptographic alternatives
 
 The gap between the traditional TTP economy ($35+ trillion in annual flows) and the cryptographic alternative ($85 billion in TVL) is the measure of the God Protocol's remaining distance from practical reality. Closing that gap requires better technology and institutional trust, regulatory clarity, and the resolution of governance questions that remain open.
 
-![Ttp market scale](/images/essays/charts/ttp-market-scale.webp)
+![Ttp market scale](/images/essays/charts/ttp-market-scale.svg)
 
 ## The AGI Convergence
 
@@ -8834,7 +8826,7 @@ The parallel extends to the epistemological crisis that such a system creates. A
 
 The philosophical problem is old. Determinism has been debated since the Pre-Socratics. Laplace's demon, formulated in 1814, described a hypothetical intelligence that, given perfect knowledge of all atoms' positions and velocities, could predict the entire future of the universe. What is new is that humanity is building systems that approximate Laplace's demon within bounded domains. Weather prediction, protein structure determination, autonomous vehicle navigation, and financial market modeling are all domains where AI systems already predict outcomes with accuracy that would have seemed supernatural a generation ago.
 
-![Alignment framework chart](/images/essays/charts/alignment-framework-chart.webp)
+![Alignment framework chart](/images/essays/charts/alignment-framework-chart.svg)
 
 ## The Alignment Problem as Theology
 
@@ -8858,7 +8850,7 @@ A network of specialized AI agents, each handling a specific domain (financial v
 
 This is the architecture that [programmable trust](/trust) infrastructure is building toward. The verification layer uses ZKPs and attestation protocols to prove facts without revealing data. The computation layer uses smart contracts, MPC, and (increasingly) FHE to perform computations on private inputs. The data access layer uses decentralized oracles like [Chainlink](https://chain.link/) and [The Graph](https://thegraph.com/) to bring real-world data on-chain with cryptographic guarantees. The consensus layer uses proof-of-stake validators and emerging data availability layers to maintain immutable, tamper-proof records.
 
-![Distributed architecture chart](/images/essays/charts/distributed-architecture-chart.webp)
+![Distributed architecture chart](/images/essays/charts/distributed-architecture-chart.svg)
 
 The tradeoff is real. A distributed God Protocol is slower, less capable, and more complex than a centralized AGI would be. It cannot interpret ambiguity, assess subjective intent, or resolve nuanced cultural context. It can only verify what is mathematically provable and execute what is algorithmically expressible. But it has a property that no centralized system can guarantee: no single entity controls it. In a world where the alignment problem remains unsolved and the governance of powerful AI systems is a subject of active political conflict, this property may be the most important one.
 
@@ -8874,7 +8866,7 @@ Artificial general intelligence approaches coordination from the top down, centr
 
 > **Key Takeaway**
 > 
-Designing decentralized coordination architectures requires combining the contextual adaptability of AI agents with the deterministic constraints of zero-knowledge proofs and multi-party computation to prevent centralized single points of failure.
+Bitcoin, Ethereum, zero-knowledge proofs, and oracles replace a named intermediary. A foundation model puts the decision back in one lab. Let the agent read the context. Let the proof check the result.
 
 ---
 
@@ -8897,7 +8889,7 @@ Human sensory processing operates at approximately **11 million bits per second*
 
 The current internet communicates through two channels: vision (text, images, video) and hearing (audio, voice). This captures approximately 92% of sensory bandwidth by raw throughput but misses the embodied, spatial, and tactile dimensions that define physical experience. A video call transmits faces and voices but not the handshake, the room temperature, the spatial geometry of the meeting, or the subtle pressure of a pen on paper.
 
-![Sensory bandwidth chart](/images/essays/charts/sensory-bandwidth-chart.webp)
+![Sensory bandwidth chart](/images/essays/charts/sensory-bandwidth-chart.svg)
 
 The mismatch matters commercially and experientially. A surgeon learning a procedure from a video receives visual information but no haptic feedback: the resistance of tissue, the pressure required for incision, the texture differences between healthy and pathological tissue. A remote worker on a video call receives visual and auditory information but no spatial presence, the embodied sense of being in the same room. An online shopper sees a product image but cannot feel the fabric weight, the surface texture, or the fit.
 
@@ -8909,7 +8901,7 @@ The haptic technology market reached **$4-12 billion in 2025** (estimates vary b
 
 The technology is advancing through three distinct generations, each expanding the vocabulary of digital touch:
 
-![Haptic generations chart](/images/essays/charts/haptic-generations-chart.webp)
+![Haptic generations chart](/images/essays/charts/haptic-generations-chart.svg)
 
 **Generation 1: Vibration (1990s-present).** Eccentric Rotating Mass (ERM) motors. The vibration motor in your phone. Binary feedback: on or off, one intensity. This is what most current devices use for notifications and basic game feedback. Cheap, reliable, expressively limited.
 
@@ -8928,7 +8920,7 @@ The screen is a window. Spatial computing replaces the window with the room itse
 
 The interface operates through three input modalities: eye tracking (where you look), hand gestures (what you do with your hands), and voice (what you say). No controllers, no mouse, no keyboard for primary interaction. The device tracks the user's environment through cameras and LiDAR, renders digital objects with real-world lighting and shadows, and allows natural interaction through gaze and gesture.
 
-![Spatial computing adoption](/images/essays/charts/spatial-computing-adoption.webp)
+![Spatial computing adoption](/images/essays/charts/spatial-computing-adoption.svg)
 
 The market reception has been instructive:
 
@@ -8955,7 +8947,7 @@ The most direct solution to the sensory bandwidth problem is bypassing physical 
 
 [Neuralink](https://neuralink.com/) implanted its first human brain-computer interface (BCI) in January 2024. The N1 implant, placed in the motor cortex, enabled a quadriplegic patient to control a computer cursor through thought alone: moving the cursor, clicking, scrolling, and typing at speeds approaching those of able-bodied users.
 
-![Bci market chart](/images/essays/charts/bci-market-chart.webp)
+![Bci market chart](/images/essays/charts/bci-market-chart.svg)
 
 The BCI market reached approximately **$2.3-3 billion in 2025**, with projections of **$13-15 billion by 2035**. The competitive field is bifurcating:
 
@@ -8977,9 +8969,9 @@ The longer-term trajectory (10+ years) is bidirectional neural interfaces that p
 
 The sensory internet is a stack of technologies that, layered together, close the gap between digital and physical experience.
 
-![Sensory stack timeline](/images/essays/charts/sensory-stack-timeline.webp)
+![Sensory stack timeline](/images/essays/charts/sensory-stack-timeline.svg)
 
-![Sensory stack table](/images/essays/charts/sensory-stack-table.webp)
+![Sensory stack table](/images/essays/charts/sensory-stack-table.svg)
 
 ## The Presence Threshold
 
@@ -8987,7 +8979,7 @@ The commercial and experiential question is whether these technologies can cross
 
 Current estimates place this threshold at a combination of requirements:
 
-![Presence threshold chart](/images/essays/charts/presence-threshold-chart.webp)
+![Presence threshold chart](/images/essays/charts/presence-threshold-chart.svg)
 
 - **Visual resolution**: exceeding 60 pixels per degree (achieved by Vision Pro at ~34 ppd for central vision; full threshold requires ~60 ppd which is approaching human retinal limits)
 - **Haptic latency**: below 23ms (achievable on 5G networks under ideal conditions)
@@ -9020,7 +9012,7 @@ Each sensory channel individually approaches the presence threshold. Vision: ach
 
 > **Key Takeaway**
 > 
-Spatial computing and immersive interfaces require concurrent hardware breakthroughs across angular resolution (60 PPD), low-latency haptics (under 23ms), and lightweight form factors to expand beyond enterprise simulation into mainstream consumer workflows.
+Consumer use still needs 60 PPD, haptics under 23ms, and a headset light enough to leave the lab. Vision Pro shipped about 45,000 units in 2025.
 
 ---
 
@@ -9047,7 +9039,7 @@ The answer: markets carry friction, and that friction determines the boundary be
 
 Every reduction in transaction costs shifts the boundary between firm and market. The internet reduced search costs (you can find a supplier in Shenzhen in seconds). Email reduced negotiation costs (a contract discussion that took weeks of postal exchange now takes hours). E-commerce reduced distribution costs (a single seller can reach global markets without physical retail). Each reduction made it viable to outsource activities that were previously internal, and the gig economy, contractor culture, and platform marketplaces followed.
 
-![Mesh transaction cost chart](/images/essays/charts/mesh-transaction-cost-chart.webp)
+![Mesh transaction cost chart](/images/essays/charts/mesh-transaction-cost-chart.svg)
 
 Smart contracts, AI agents, and cryptographic protocols reduce transaction costs by another order of magnitude. The key categories of cost and their protocol-era equivalents:
 
@@ -9081,7 +9073,7 @@ Decentralized Autonomous Organizations (DAOs) extend the mesh model from executi
 
 [DeepDAO](https://deepdao.io/) data shows that DAO treasuries reached approximately **$35 billion** in assets under management at their peak in late 2024. By late 2025, market conditions had reduced this to approximately $13.6 billion, a figure that itself reveals an important structural insight: much of the "treasury" value was held in native governance tokens, making it circular (the DAO is "rich" in its own token, which derives value from the DAO's perceived value). Liquid, diversified treasury assets were closer to $12.3 billion.
 
-![Dao treasury chart](/images/essays/charts/dao-treasury-chart.webp)
+![Dao treasury chart](/images/essays/charts/dao-treasury-chart.svg)
 
 The concentration is extreme: the top 5 DAOs (Uniswap, Optimism, Arbitrum, Mantle, ENS) hold over 60% of all collective DAO treasury assets. This concentration mirrors traditional finance, where a small number of institutions manage the majority of capital. The mesh may distribute execution, but capital still concentrates.
 
@@ -9101,7 +9093,7 @@ Germany's [Energiewende](https://www.bmwk.de/Redaktion/EN/Dossier/energy-transit
 
 Australia's [Power Ledger](https://www.powerledger.io/) has deployed peer-to-peer energy trading in multiple markets across Australia, Thailand, Japan, and Europe. The platform allows participants to set their own prices and trade surplus energy directly, reducing costs for buyers and increasing revenue for sellers compared to feed-in tariffs.
 
-![Energy mesh comparison](/images/essays/charts/energy-mesh-comparison.webp)
+![Energy mesh comparison](/images/essays/charts/energy-mesh-comparison.svg)
 
 ## The Labor Mesh
 
@@ -9115,7 +9107,7 @@ A true labor mesh would coordinate labor through protocols rather than platforms
 
 [Braintrust](https://www.usebraintrust.com/), a decentralized talent network, attempts this model: talent sets rates, clients post jobs, matching is algorithmic, and the network is governed by token-holding participants rather than a corporate employer. The platform take rate is near zero, compared to Upwork's 10-20% service fee.
 
-![Mesh org comparison](/images/essays/charts/mesh-org-comparison.webp)
+![Mesh org comparison](/images/essays/charts/mesh-org-comparison.svg)
 
 The structural difference is governance: in a platform marketplace, the platform unilaterally sets take rates, resolves disputes, and determines algorithm parameters. In a mesh protocol, these decisions are made through governance mechanisms that include the participants themselves. The platform cannot unilaterally raise its take rate because the take rate is a protocol parameter that requires governance approval to change.
 
@@ -9162,7 +9154,7 @@ What Coase did not predict was that the agents doing the coordinating would them
 
 > **Key Takeaway**
 > 
-Decentralized autonomous organizations and mesh networks distribute operational execution across programmatic smart contracts, but governance and capital allocation remain bounded by voting concentration and off-chain legal jurisdiction.
+Uniswap can clear a trade at a 0.3% fee. The top five DAOs still hold 60%+ of treasury, and a court off-chain can still unwind the vote.
 
 ---
 
@@ -9187,7 +9179,7 @@ The internet removed the access constraint. This was expected to be unambiguousl
 
 The [MIT study by Vosoughi, Roy, and Aral](https://www.science.org/doi/10.1126/science.aap9559) (published in *Science*, 2018) quantified the dynamic: false information spreads **six times faster** than true information on social media, reaches broader audiences, and penetrates deeper into social networks. The study analyzed approximately 126,000 stories shared by roughly 3 million people. The mechanism is novelty and emotional arousal. False claims tend to be more surprising and emotionally charged than accurate ones, and the brain allocates attention to surprising, emotionally charged information preferentially.
 
-![Misinfo spread chart](/images/essays/charts/misinfo-spread-chart.webp)
+![False information spread six times faster than true information in the 2018 Science study of about 126,000 stories.](/images/essays/charts/misinfo-spread-chart.svg)
 
 A 2025 study published in *Science* provided causal evidence that algorithmic ranking on platforms like X (formerly Twitter) directly shapes political attitudes. Researchers experimentally reduced or increased exposure to content promoting partisan hostility and observed measurable shifts in user polarization. The finding is significant: algorithms actively amplify existing divisions by rewarding hostility, which generates more engagement than reasoned discourse.
 
@@ -9201,7 +9193,7 @@ Approximately **64% of the global population** uses social media, spending an av
 
 The plurality trap is about different facts, different standards of evidence, and different criteria for what constitutes a credible source.
 
-![Media trust chart](/images/essays/charts/media-trust-chart.webp)
+![2025 trust in mass media: 28% of Americans, 51% of Democrats, about 27% of independents, and 8% of Republicans. Down from over 70% in the 1970s.](/images/essays/charts/media-trust-chart.svg)
 
 [Gallup](https://news.gallup.com/) tracking data reveals the scale of the collapse. In 2025, only **28%** of Americans express "a great deal" or "a fair amount" of trust in mass media to report the news fully, accurately, and fairly. This is down from over **70% in the 1970s**. The decline is diverging along partisan lines at a rate that makes cross-community dialogue structurally impossible.
 
@@ -9227,7 +9219,7 @@ Consider the information architecture of a politically engaged American in 2025.
 
 Research from 2024-2025 shows that most users are actually exposed to some cross-cutting content. The problem is deeper than Pariser's filter bubbles: even when exposed to opposing viewpoints, individuals process that content through identity-reinforcing frameworks. A study in the *Proceedings of the National Academy of Sciences* (2025) found that even unbiased search engines can lead to echo chambers because users naturally employ search terms that mirror their pre-existing beliefs.
 
-![Curation factors chart](/images/essays/charts/curation-factors-chart.webp)
+![Four findings: false news spreads six times faster, ranking can shift polarization, search terms often mirror prior beliefs, and 74% of users do not notice the ranking.](/images/essays/charts/curation-factors-chart.svg)
 
 ## The AI Amplification
 
@@ -9237,7 +9229,7 @@ AI-generated content is cheap, fast, and scalable. A single operator can generat
 
 The AI generation cost is approaching zero per unit of content. The result: each ideological community will soon have its own AI-generated media apparatus, complete with news sites, analysis, commentary, and social media accounts, producing content that is internally consistent, well-written, and factually calibrated to confirm that community's existing beliefs.
 
-![Ai news site growth](/images/essays/charts/ai-news-site-growth.webp)
+![NewsGuard tracked 49 AI-generated news sites in May 2023 and 1,121 in November 2024.](/images/essays/charts/ai-news-site-growth.svg)
 
 The inventory is already public. [NewsGuard](https://www.newsguardtech.com/) identified over **1,100 AI-generated "news" websites** operating as of late 2024, up from just 49 in May 2023. The growth trajectory is exponential. These sites produce hundreds of articles daily with no human editorial oversight, targeting specific political and cultural niches. The content is not always false. Much of it is factually accurate but selectively curated, presenting real information in arrangements designed to support specific conclusions.
 
@@ -9259,7 +9251,7 @@ This creates a structural incentive to deepen ideological commitment rather than
 
 > **The Structural Asymmetry**
 > 
-Building shared understanding is slow, expensive, and requires trust. Fragmenting shared understanding is fast, cheap, and can be done at scale by anyone with access to generative AI. The asymmetry is decisive: the tools of fragmentation are democratizing faster than the infrastructure of shared epistemology can be built.
+Building shared understanding is slow, expensive, and requires trust. Fragmenting shared understanding is fast, cheap, and can be done at scale by anyone with access to generative AI. The asymmetry is the cost: splitting a shared picture is cheap, and rebuilding it is slow.
 
 ## The Epistemological Response
 
@@ -9318,7 +9310,7 @@ None of these interventions is sufficient alone. The plurality trap is a systemi
 
 > **Key Takeaway**
 > 
-Institutional trust in the digital sphere relies on verifiable content provenance, decentralized cryptographic verification, and open deliberation protocols rather than centralized algorithmic curation.
+In 2025, 8% of Republicans and 51% of Democrats said they trust mass media, and 74% of users do not notice an algorithmic intervention. Sign the file and argue in the open. Another hidden ranking will not close that split.
 
 ---
 
@@ -9339,7 +9331,7 @@ Boeing tests factory changes on a digital twin before it cuts metal. Waymo logs 
 
 NASA kept computer models of spacecraft in the early 2000s so ground crews could diagnose a ship they could not touch. Apollo 13's rescue was that idea with slide rules: simulate the crippled stack, then radio the procedure. Boeing now does the same for factory flow before it cuts metal. MarketsandMarkets puts the digital-twin market at about $10 billion in 2023 and **$73 billion by 2030**. Those are vendor TAM prints. The live cases below are Boeing, Siemens, and a heart model.
 
-![Simulation domain chart](/images/essays/charts/simulation-domain-chart.webp)
+![Simulation domain chart](/images/essays/charts/simulation-domain-chart.svg)
 
 ### Boeing: Manufacturing Without Building
 
@@ -9370,7 +9362,7 @@ Autonomous driving is perhaps the most simulation-dependent industry in existenc
 
 The simulation environment replicates road conditions, weather, traffic patterns, pedestrian behavior, and edge cases (a child running into the street, a traffic signal malfunctioning, a construction zone with ambiguous lane markings) that would take centuries to encounter at sufficient frequency in physical driving.
 
-![Sim cost comparison](/images/essays/charts/sim-cost-comparison.webp)
+![Sim cost comparison](/images/essays/charts/sim-cost-comparison.svg)
 
 The economics of simulation versus physical testing are decisive:
 
@@ -9428,15 +9420,15 @@ A company that simulates its supply chain can identify disruptions before they o
 
 The computational resources required, GPU clusters, specialized physics engines, massive datasets for training environment models, concentrate the simulation advantage in well-funded firms, national laboratories, and technology companies. This creates a new axis of inequality: simulation-rich entities operate with a decision advantage that compounds over time.
 
-![Simulation gap chart](/images/essays/charts/simulation-gap-chart.webp)
+![Simulation gap chart](/images/essays/charts/simulation-gap-chart.svg)
 
-The democratization of simulation is underway, but uneven:
+Access to simulation is spreading, and it is uneven:
 
-**Open-source physics engines** like [MuJoCo](https://mujoco.org/) (acquired and open-sourced by DeepMind), [Bullet](https://pybullet.org/), and [Isaac Sim](https://developer.nvidia.com/isaac-sim) lower the barrier to robotic simulation. MuJoCo, originally a $500/year commercial license, became free in 2022, immediately democratizing access to high-fidelity physics simulation for robotics research.
+**Open-source physics engines** like [MuJoCo](https://mujoco.org/) (acquired and open-sourced by DeepMind), [Bullet](https://pybullet.org/), and [Isaac Sim](https://developer.nvidia.com/isaac-sim) lower the barrier to robotic simulation. MuJoCo, originally a $500/year commercial license, became free in 2022, so labs that had been paying for it could run the same physics engine with no license fee.
 
 **Cloud-based platforms** like NVIDIA Omniverse, AWS IoT TwinMaker, and Azure Digital Twins provide simulation infrastructure without requiring on-premises GPU clusters. A startup can now access the same simulation technology that Foxconn uses, albeit at a different scale.
 
-**AI-generated synthetic environments** allow researchers to generate training data for computer vision, robotics, and planning systems without building physical test environments. This dramatically reduces the data acquisition cost that historically limited simulation capability to well-funded organizations.
+**AI-generated synthetic environments** allow researchers to generate training data for computer vision, robotics, and planning systems without building physical test environments. That cuts the data cost that used to limit simulation to well-funded labs.
 
 But the gap between best current simulation (available to Boeing, Google DeepMind, and national weather services) and what is available to a small company or developing nation remains significant. A climate model running at 1km resolution requires computing resources that cost millions of dollars per simulation run. A full autonomous driving simulation stack costs tens of millions to develop and maintain. Access is still expensive first. The cost falls later.
 
@@ -9457,7 +9449,7 @@ The implication is that the simulation layer is becoming an autonomous decision-
 
 > **Key Takeaway**
 > 
-High-fidelity digital twins and simulation frameworks enable capital-intensive autonomous systems to validate complex operational edge cases before deploying physical assets.
+Insilico designed INS018_055 in simulation and reached a clinical candidate in about 18 months, against 4-5 years at the bench. Humans set the objective and review the output. The simulation does the steps in between.
 
 ---
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="250" viewBox="0 0 800 250" role="img">
+  <title>sensory-stack-timeline</title>
+  <rect width="800" height="250" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Sensory Internet Timeline</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Which senses a computer session includes</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Era</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Label</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Channels</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">1990s</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Text internet</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Vision (text)</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">2000s</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">Rich media</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">Images, video, streaming audio</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">2020s</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">Spatial era</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">3D vision, spatial audio, vibration and LRA haptics</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">2030s</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">Sensory internet</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">AR glasses, neural audio, force feedback,</text>
+    <text x="426" y="166" font-size="12" font-weight="400" fill="#1f2937">proprioception</text>
+    <text x="16" y="189" font-size="12" font-weight="600" fill="#1f2937">2040s+</text>
+    <text x="226" y="189" font-size="12" font-weight="400" fill="#1f2937">Neural internet</text>
+    <text x="426" y="189" font-size="12" font-weight="400" fill="#1f2937">Bidirectional BCI, sensory bypass, new modalities</text>
+    <text x="16" y="232" font-size="11" font-weight="400" fill="#6b7280">Later eras are a projection of the stack, not a shipment forecast.</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="256" viewBox="0 0 800 256" role="img">
+  <title>dao-voter-participation</title>
+  <rect width="800" height="256" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">DAO Voter Participation, 2025</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Participation rate. Aave is delegate participation, not unique holders.</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Aave</text>
+    <rect x="268" y="62" width="337.3" height="14" rx="3" fill="#18181b"/>
+    <text x="613.28" y="72" font-size="12" font-weight="700" fill="#111827">80% ($400M+)</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">MakerDAO (Sky)</text>
+    <rect x="268" y="86" width="109.0" height="14" rx="3" fill="#3f3f46"/>
+    <text x="385" y="96" font-size="12" font-weight="700" fill="#111827">25% ($1B+)</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Optimism</text>
+    <rect x="268" y="110" width="92.8" height="14" rx="3" fill="#52525b"/>
+    <text x="368.752" y="120" font-size="12" font-weight="700" fill="#111827">22% ($800M+)</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Uniswap</text>
+    <rect x="268" y="134" width="72.9" height="14" rx="3" fill="#71717a"/>
+    <text x="348.896" y="144" font-size="12" font-weight="700" fill="#111827">17% ($2.5B)</text>
+    <text x="254" y="168" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Compound</text>
+    <rect x="268" y="158" width="63.2" height="14" rx="3" fill="#71717a"/>
+    <text x="339.24" y="168" font-size="12" font-weight="700" fill="#111827">15% ($150M+)</text>
+    <text x="254" y="192" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">ENS</text>
+    <rect x="268" y="182" width="50.6" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="326.592" y="192" font-size="12" font-weight="700" fill="#111827">12% ($600M+)</text>
+    <text x="16" y="224" font-size="11" font-weight="400" fill="#6b7280">Sources: DeepDAO, Tally, Snapshot. Average across DAOs about 17%. Notes: Uniswap unification 125M for, 742 against;</text>
+    <text x="16" y="238" font-size="11" font-weight="400" fill="#6b7280">Aave delegate participation above 80% and a $50M buyback; Maker Endgame; Optimism 21-day futarchy test (500K OP).</text>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="238" viewBox="0 0 800 238" role="img">
+  <title>dashboard-metrics-map</title>
+  <rect width="800" height="238" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Management Dashboard Blueprint</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">One sheet, six tabs</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Tab</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Metrics</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Content</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">Posts published, impressions, engagement rate</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">SEO</text>
+    <text x="316" y="105" font-size="12" font-weight="400" fill="#1f2937">Search impressions, clicks, average position</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Outreach</text>
+    <text x="316" y="128" font-size="12" font-weight="400" fill="#1f2937">Emails sent, open rate, reply rate</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Pipeline</text>
+    <text x="316" y="151" font-size="12" font-weight="400" fill="#1f2937">Leads captured, nurture stage, conversion</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Support</text>
+    <text x="316" y="174" font-size="12" font-weight="400" fill="#1f2937">Tickets, deflection rate, resolution time</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">Infrastructure</text>
+    <text x="316" y="197" font-size="12" font-weight="400" fill="#1f2937">Agent uptime, pipeline success, API cost</text>
+  </g>
+</svg>

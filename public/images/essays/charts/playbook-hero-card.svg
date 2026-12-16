@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="182" viewBox="0 0 800 182" role="img">
+  <title>playbook-hero-card</title>
+  <rect width="800" height="182" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Implementation Playbook</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">From scattered tools to agent ops in 90 days</text>
+    <text x="112" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">14</text>
+    <text x="112" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">implementation steps</text>
+    <text x="304" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">40+</text>
+    <text x="304" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">use cases covered</text>
+    <text x="496" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">20+</text>
+    <text x="496" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">open-source tools</text>
+    <text x="688" y="82" font-size="20" font-weight="700" fill="#18181b" text-anchor="middle">90 days</text>
+    <text x="688" y="102" font-size="12" font-weight="400" fill="#71717a" text-anchor="middle">to full automation</text>
+    <text x="16" y="136" font-size="11" font-weight="400" fill="#6b7280">Before: 20 people and 20 tools, no shared brand, copy-paste, SEO only, one email at a time, monthly competitor checks.</text>
+    <text x="16" y="150" font-size="11" font-weight="400" fill="#6b7280">After: one operator plus agents, one guidelines file, end-to-end pipelines, SEO plus AEO/GEO/agents.json, 50+</text>
+    <text x="16" y="164" font-size="11" font-weight="400" fill="#6b7280">personalized sends a day, continuous monitoring.</text>
+  </g>
+</svg>

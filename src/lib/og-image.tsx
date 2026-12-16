@@ -82,13 +82,25 @@ function wrapWords(text: string, maxChars: number, maxLines: number) {
   return lines;
 }
 
+const LEFT_TEXT_WIDTH = 620;
+
 function titleFontSize(line1: string, line2: string) {
   const longest = Math.max(line1.length, line2.length);
-  if (longest > 26) return 44;
-  if (longest > 20) return 52;
-  if (longest > 16) return 64;
-  if (longest > 12) return 72;
-  return 82;
+  if (longest > 26) return 64;
+  if (longest > 20) return 76;
+  if (longest > 16) return 88;
+  if (longest > 12) return 100;
+  return 112;
+}
+
+function maxCharsFor(fontSize: number) {
+  return Math.max(8, Math.floor(LEFT_TEXT_WIDTH / (fontSize * 0.58)));
+}
+
+function urlFontSize(url: string) {
+  if (url.length > 36) return 30;
+  if (url.length > 26) return 34;
+  return 40;
 }
 
 export interface TerminalLine {
@@ -124,10 +136,12 @@ export function generateTerminalOgImage(
   const line1 = stripOgPunctuation(titleLine1);
   const line2 = stripOgPunctuation(titleLine2);
   const fontSize = titleFontSize(line1, line2);
-  const maxTitleChars = fontSize >= 72 ? 16 : fontSize >= 64 ? 18 : fontSize >= 52 ? 22 : 26;
+  const maxTitleChars = maxCharsFor(fontSize);
   const line1Rows = wrapWords(line1, maxTitleChars, 2);
   const line2Rows = line2 ? wrapWords(line2, maxTitleChars, 2) : [];
-  const subtitleLines = subtitle ? wrapWords(subtitle, 36, 2) : [];
+  const subtitleSize = 36;
+  const subtitleLines = subtitle ? wrapWords(subtitle, Math.floor(LEFT_TEXT_WIDTH / (subtitleSize * 0.5)), 2) : [];
+  const urlSize = urlFontSize(url);
 
   return new ImageResponse(
     (
@@ -140,23 +154,12 @@ export function generateTerminalOgImage(
           alignItems: 'center',
           justifyContent: 'space-between',
           fontFamily: 'Inter',
-          padding: '60px 70px 60px 78px',
+          padding: '52px 48px',
           background: '#f8fafc',
           color: '#0f172a',
-          position: 'relative',
         }}
       >
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: 8,
-          height: '100%',
-          background: '#4f46e5',
-          display: 'flex',
-        }} />
-
-        <div style={{ display: 'flex', flexDirection: 'column', width: 560 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', width: LEFT_TEXT_WIDTH }}>
           {line1Rows.map((row) => (
             <div
               key={`t1-${row}`}
@@ -180,7 +183,7 @@ export function generateTerminalOgImage(
                 fontWeight: 700,
                 lineHeight: 1.05,
                 letterSpacing: '-0.03em',
-                color: '#6366f1',
+                color: '#0f172a',
                 display: 'flex',
               }}
             >
@@ -188,14 +191,14 @@ export function generateTerminalOgImage(
             </div>
           ))}
           {subtitleLines.length > 0 ? (
-            <div style={{ display: 'flex', flexDirection: 'column', marginTop: 24 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', marginTop: 28 }}>
               {subtitleLines.map((row) => (
                 <div
                   key={row}
                   style={{
-                    fontSize: 30,
-                    color: '#64748b',
-                    lineHeight: 1.3,
+                    fontSize: subtitleSize,
+                    color: '#0f172a',
+                    lineHeight: 1.25,
                     display: 'flex',
                   }}
                 >
@@ -205,11 +208,11 @@ export function generateTerminalOgImage(
             </div>
           ) : null}
           <div style={{
-            fontSize: 26,
+            fontSize: urlSize,
             fontWeight: 700,
-            color: '#6366f1',
+            color: '#0f172a',
             display: 'flex',
-            marginTop: subtitleLines.length > 0 ? 36 : 60,
+            marginTop: subtitleLines.length > 0 ? 32 : 48,
           }}>
             {url}
           </div>
@@ -219,7 +222,7 @@ export function generateTerminalOgImage(
           display: 'flex',
           flexDirection: 'column',
           width: 440,
-          height: 420,
+          height: 400,
           borderRadius: 16,
           background: '#f1f5f9',
           border: '2px solid #cbd5e1',

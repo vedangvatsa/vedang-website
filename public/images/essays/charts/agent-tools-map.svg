@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="258" viewBox="0 0 800 258" role="img">
+  <title>agent-tools-map</title>
+  <rect width="800" height="258" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Open-Source Agent Ecosystem</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Building blocks named on the chart. Star counts as of May 2026.</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Category</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Tools</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Agent browsers</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">Browser Use (78k stars), Stagehand (21k), Playwright MCP (29k)</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Orchestration</text>
+    <text x="316" y="105" font-size="12" font-weight="400" fill="#1f2937">LangGraph, CrewAI, smolagents (Hugging Face)</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Agent email</text>
+    <text x="316" y="128" font-size="12" font-weight="400" fill="#1f2937">Inbox Zero, AgenticMail, Resend / SES</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Video</text>
+    <text x="316" y="151" font-size="12" font-weight="400" fill="#1f2937">Wan2.1 (Alibaba), CogVideo (Tsinghua), Manim</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Voice and audio</text>
+    <text x="316" y="174" font-size="12" font-weight="400" fill="#1f2937">Kokoro (TTS), F5-TTS, Whisper</text>
+    <text x="16" y="197" font-size="12" font-weight="600" fill="#1f2937">Data extraction</text>
+    <text x="316" y="197" font-size="12" font-weight="400" fill="#1f2937">Firecrawl, Crawl4AI, Docling</text>
+    <text x="16" y="240" font-size="11" font-weight="400" fill="#6b7280">GitHub star counts as of May 2026. The chart lists these tools as open source.</text>
+  </g>
+</svg>

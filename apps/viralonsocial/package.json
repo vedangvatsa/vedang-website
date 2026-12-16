@@ -1,0 +1,33 @@
+{
+  "name": "viralonsocial",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3001 --webpack",
+    "build": "next build --webpack",
+    "start": "next start -p 3001",
+    "build:viral-x": "node scripts/build-viral-x.mjs",
+    "build:viral-reddit": "python3 scripts/build-viral-reddit.py",
+    "build:viral": "npm run build:viral-x && npm run build:viral-reddit",
+    "build:worker": "opennextjs-cloudflare build",
+    "preview:worker": "opennextjs-cloudflare preview",
+    "deploy:worker": "bash scripts/deploy-worker.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@opennextjs/cloudflare": "1.19.11",
+    "lucide-react": "^0.475.0",
+    "next": "^16.1.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5",
+    "wrangler": "4.151.1"
+  }
+}

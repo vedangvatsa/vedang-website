@@ -1,6 +1,6 @@
-# /viral (local only)
+# /viral (local only on veda.ng)
 
-X + Reddit top-post browser. **Not on production** until you choose to ship it.
+X + Reddit top-post browser. **Not on veda.ng production.** The product app is **`apps/viralonsocial`** for **viralonsocial.xyz** — see [viralonsocial.md](./viralonsocial.md).
 
 ## Run locally
 

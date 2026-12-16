@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="265" viewBox="0 0 800 265" role="img">
+  <title>transferability-grid</title>
+  <rect width="800" height="265" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">What Can Be Transferred</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Policy lessons versus conditions that do not travel</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Transferable</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Context-specific</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Competitive public salaries tied to private</text>
+    <text x="16" y="97" font-size="12" font-weight="600" fill="#1f2937">benchmarks</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">City-state size</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">Public housing that creates owners</text>
+    <text x="316" y="120" font-size="12" font-weight="400" fill="#1f2937">Decolonization-era survival urgency</text>
+    <text x="16" y="143" font-size="12" font-weight="600" fill="#1f2937">Industrial policy that moves up as wages rise</text>
+    <text x="316" y="143" font-size="12" font-weight="400" fill="#1f2937">One dominant party for decades</text>
+    <text x="16" y="166" font-size="12" font-weight="600" fill="#1f2937">Mandatory savings for health and retirement</text>
+    <text x="316" y="166" font-size="12" font-weight="400" fill="#1f2937">No farm sector or hinterland</text>
+    <text x="16" y="189" font-size="12" font-weight="600" fill="#1f2937">Ethnic integration in housing and military</text>
+    <text x="16" y="204" font-size="12" font-weight="600" fill="#1f2937">service</text>
+    <text x="316" y="189" font-size="12" font-weight="400" fill="#1f2937">Position on global shipping routes</text>
+    <text x="16" y="247" font-size="11" font-weight="400" fill="#6b7280">Transferable policies on the left. Conditions that depend on Singapore's setting on the right.</text>
+  </g>
+</svg>

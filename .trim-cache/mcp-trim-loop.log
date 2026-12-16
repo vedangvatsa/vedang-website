@@ -1,0 +1,13 @@
+[mcp-trim] session=50 ok=0 gone=50 429=1 after=f71178e5-8889-4257-bfb4-f1ef117906e1
+[mcp-trim] session=100 ok=0 gone=100 429=1 after=f099272f-2a3f-49a9-bdb2-babbca732e57
+[mcp-trim] session=150 ok=2 gone=148 429=2 after=f099272f-2a3f-49a9-bdb2-babbca732e57
+[mcp-trim] session=200 ok=2 gone=198 429=5 after=e8572ef4-402a-4223-b0e6-84744512f920
+[mcp-trim] session=250 ok=2 gone=248 429=6 after=e8572ef4-402a-4223-b0e6-84744512f920
+[mcp-trim] session=50 ok=0 gone=50 429=0 after=dd41fd6f-0255-46f7-b6b6-10e316f513a1
+[mcp-trim] session=100 ok=0 gone=100 429=0 after=dd41fd6f-0255-46f7-b6b6-10e316f513a1
+[mcp-trim] session=150 ok=0 gone=150 429=1 after=d805dd2a-cdf9-4ff6-98a7-7d7b5b212085
+[mcp-trim] session=200 ok=0 gone=200 429=1 after=d805dd2a-cdf9-4ff6-98a7-7d7b5b212085
+[mcp-trim] session=250 ok=0 gone=250 429=2 after=d0484efb-ee68-4a50-bb21-5a880be19674
+[mcp-trim] session=300 ok=0 gone=300 429=2 after=c7e652c5-af6a-41bc-abf8-351e28142b06
+[mcp-trim] session=350 ok=0 gone=350 429=3 after=c7e652c5-af6a-41bc-abf8-351e28142b06
+[mcp-trim] session=400 ok=2 gone=398 429=3 after=bd79827f-a030-4601-b15a-d0fb766efb03

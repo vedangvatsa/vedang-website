@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="274" viewBox="0 0 800 274" role="img">
+  <title>trust-stack-architecture</title>
+  <rect width="800" height="274" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Trust Stack</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Upper layers inherit the trust properties below them</text>
+    <rect x="16" y="60" width="768" height="36" rx="3" fill="#f4f4f5" stroke="#e4e4e7"/>
+    <text x="28" y="83" font-size="13" font-weight="600" fill="#18181b">4. Application logic: smart contracts, identity wallets, DeFi, supply chain</text>
+    <rect x="16" y="104" width="768" height="36" rx="3" fill="#ffffff" stroke="#e4e4e7"/>
+    <text x="28" y="127" font-size="13" font-weight="600" fill="#18181b">3. Protocol coordination: MPC, bridges, sequencers, data-availability layers</text>
+    <rect x="16" y="148" width="768" height="36" rx="3" fill="#ffffff" stroke="#e4e4e7"/>
+    <text x="28" y="171" font-size="13" font-weight="600" fill="#18181b">2. Cryptographic verification: ZKPs, signatures, fully homomorphic encryption</text>
+    <rect x="16" y="192" width="768" height="36" rx="3" fill="#ffffff" stroke="#e4e4e7"/>
+    <text x="28" y="215" font-size="13" font-weight="600" fill="#18181b">1. Hardware trust: Intel SGX, AMD SEV, Apple Secure Enclave, ARM TrustZone</text>
+    <text x="16" y="256" font-size="11" font-weight="400" fill="#6b7280">Layer 2 is mathematical proof. Layer 1 is a physical security boundary.</text>
+  </g>
+</svg>

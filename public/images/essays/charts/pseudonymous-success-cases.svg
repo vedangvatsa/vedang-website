@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="302" viewBox="0 0 800 302" role="img">
+  <title>pseudonymous-success-cases</title>
+  <rect width="800" height="302" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Pseudonymous Success Cases</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Work that shipped before a legal name did</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Name</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Domain</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Achievement</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Status</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Satoshi Nakamoto</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">Protocol</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">Bitcoin, $1.56T market cap</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Never revealed (2008-2010)</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Banksy</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">Art</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">Sotheby's record above</text>
+    <text x="366" y="120" font-size="12" font-weight="400" fill="#1f2937">$25M</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">Never confirmed</text>
+    <text x="16" y="143" font-size="12" font-weight="600" fill="#1f2937">@PlanB</text>
+    <text x="216" y="143" font-size="12" font-weight="400" fill="#1f2937">Quant finance</text>
+    <text x="366" y="143" font-size="12" font-weight="400" fill="#1f2937">Stock-to-Flow, 1.8M</text>
+    <text x="366" y="158" font-size="12" font-weight="400" fill="#1f2937">followers</text>
+    <text x="536" y="143" font-size="12" font-weight="400" fill="#1f2937">Revealed voluntarily</text>
+    <text x="16" y="181" font-size="12" font-weight="600" fill="#1f2937">Bored Ape creators</text>
+    <text x="216" y="181" font-size="12" font-weight="400" fill="#1f2937">NFT / IP</text>
+    <text x="366" y="181" font-size="12" font-weight="400" fill="#1f2937">Yuga Labs, $4B+ valuation</text>
+    <text x="536" y="181" font-size="12" font-weight="400" fill="#1f2937">Doxxed by BuzzFeed</text>
+    <text x="16" y="204" font-size="12" font-weight="600" fill="#1f2937">Chef Nomi</text>
+    <text x="216" y="204" font-size="12" font-weight="400" fill="#1f2937">DeFi</text>
+    <text x="366" y="204" font-size="12" font-weight="400" fill="#1f2937">SushiSwap, $1B+ TVL</text>
+    <text x="536" y="204" font-size="12" font-weight="400" fill="#1f2937">Revealed after controversy</text>
+    <text x="16" y="227" font-size="12" font-weight="600" fill="#1f2937">Elena Ferrante</text>
+    <text x="216" y="227" font-size="12" font-weight="400" fill="#1f2937">Literature</text>
+    <text x="366" y="227" font-size="12" font-weight="400" fill="#1f2937">Neapolitan Novels</text>
+    <text x="536" y="227" font-size="12" font-weight="400" fill="#1f2937">Never confirmed</text>
+    <text x="16" y="270" font-size="11" font-weight="400" fill="#6b7280">Sources: CoinMarketCap, Sotheby's, BuzzFeed News, DeFiLlama. Values as of April 2026. PlanB and Ferrante have no</text>
+    <text x="16" y="284" font-size="11" font-weight="400" fill="#6b7280">dollar figure on the chart.</text>
+  </g>
+</svg>

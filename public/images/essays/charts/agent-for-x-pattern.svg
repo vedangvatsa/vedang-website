@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="424" viewBox="0 0 800 424" role="img">
+  <title>agent-for-x-pattern</title>
+  <rect width="800" height="424" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Agent for X Pattern</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">White-collar verticals with dedicated YC agents</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Vertical</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Examples</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Batches</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Legal</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">Lexi, Crimson, General Legal,</text>
+    <text x="226" y="97" font-size="12" font-weight="400" fill="#1f2937">Arcline, Fed10</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">S25-W26</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">Healthcare ops</text>
+    <text x="226" y="120" font-size="12" font-weight="400" fill="#1f2937">Aegis, Eos AI, Example Health,</text>
+    <text x="226" y="135" font-size="12" font-weight="400" fill="#1f2937">Kaigo, Ruma Care</text>
+    <text x="426" y="120" font-size="12" font-weight="400" fill="#1f2937">S25-W26</text>
+    <text x="16" y="158" font-size="12" font-weight="600" fill="#1f2937">Accounting</text>
+    <text x="226" y="158" font-size="12" font-weight="400" fill="#1f2937">Cranston AI, Minerva, Balance,</text>
+    <text x="226" y="173" font-size="12" font-weight="400" fill="#1f2937">FullSeam, Copperlane</text>
+    <text x="426" y="158" font-size="12" font-weight="400" fill="#1f2937">F25-W26</text>
+    <text x="16" y="196" font-size="12" font-weight="600" fill="#1f2937">Construction</text>
+    <text x="226" y="196" font-size="12" font-weight="400" fill="#1f2937">Foreman, Articulate, Semble AI,</text>
+    <text x="226" y="211" font-size="12" font-weight="400" fill="#1f2937">BidFlow, Structured AI</text>
+    <text x="426" y="196" font-size="12" font-weight="400" fill="#1f2937">F25-W26</text>
+    <text x="16" y="234" font-size="12" font-weight="600" fill="#1f2937">Insurance</text>
+    <text x="226" y="234" font-size="12" font-weight="400" fill="#1f2937">Casey, Panta, Verdex, Acolite,</text>
+    <text x="226" y="249" font-size="12" font-weight="400" fill="#1f2937">Avallon AI</text>
+    <text x="426" y="234" font-size="12" font-weight="400" fill="#1f2937">F25-W26</text>
+    <text x="16" y="272" font-size="12" font-weight="600" fill="#1f2937">Sales / GTM</text>
+    <text x="226" y="272" font-size="12" font-weight="400" fill="#1f2937">Nomi, Caretta, Pulcent,</text>
+    <text x="226" y="287" font-size="12" font-weight="400" fill="#1f2937">Gojiberry, Salesgraph</text>
+    <text x="426" y="272" font-size="12" font-weight="400" fill="#1f2937">F25-S26</text>
+    <text x="16" y="310" font-size="12" font-weight="600" fill="#1f2937">DevOps / SRE</text>
+    <text x="226" y="310" font-size="12" font-weight="400" fill="#1f2937">IncidentFox, Kestrel AI,</text>
+    <text x="226" y="325" font-size="12" font-weight="400" fill="#1f2937">Deeptrace, Mendral</text>
+    <text x="426" y="310" font-size="12" font-weight="400" fill="#1f2937">F25-W26</text>
+    <text x="16" y="348" font-size="12" font-weight="600" fill="#1f2937">Supply chain</text>
+    <text x="226" y="348" font-size="12" font-weight="400" fill="#1f2937">Burt, Pollinate, Lumari,</text>
+    <text x="226" y="363" font-size="12" font-weight="400" fill="#1f2937">MarkIt, Comena</text>
+    <text x="426" y="348" font-size="12" font-weight="400" fill="#1f2937">F25-S26</text>
+    <text x="16" y="406" font-size="11" font-weight="400" fill="#6b7280">Source: YC company descriptions, F25-S26 batches.</text>
+  </g>
+</svg>

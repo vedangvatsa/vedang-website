@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="227" viewBox="0 0 800 227" role="img">
+  <title>agent-layer-taxonomy</title>
+  <rect width="800" height="227" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The Agent Stack</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">YC agent portfolio by infrastructure layer</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Layer</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Count</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">What it covers</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Agent infrastructure</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">~65</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">Compute, hosting, orchestration, memory, identity</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Agent development</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">~40</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">IDEs, testing, evaluation, debugging</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Vertical agent apps</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">~110</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">Legal, healthcare, finance, and other job-specific</text>
+    <text x="426" y="143" font-size="12" font-weight="400" fill="#1f2937">agents</text>
+    <text x="16" y="166" font-size="12" font-weight="600" fill="#1f2937">Agent enablement</text>
+    <text x="226" y="166" font-size="12" font-weight="400" fill="#1f2937">~30</text>
+    <text x="426" y="166" font-size="12" font-weight="400" fill="#1f2937">Security, compliance, monitoring, payments</text>
+    <text x="16" y="209" font-size="11" font-weight="400" fill="#6b7280">Counts are approximate company tallies from the YC agent portfolio.</text>
+  </g>
+</svg>

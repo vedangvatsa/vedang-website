@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="324" viewBox="0 0 800 324" role="img">
+  <title>ui-complexity-comparison</title>
+  <rect width="800" height="324" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Dashboard Interface vs Text Interface</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Time estimates from published case studies</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Task</text>
+    <text x="176" y="60" font-size="11" font-weight="700" fill="#111827">Dashboard path</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Text path</text>
+    <text x="456" y="60" font-size="11" font-weight="700" fill="#111827">Old</text>
+    <text x="606" y="60" font-size="11" font-weight="700" fill="#111827">New</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Find drop-off by country</text>
+    <text x="176" y="82" font-size="12" font-weight="400" fill="#1f2937">7 clicks, 3 menus,</text>
+    <text x="176" y="97" font-size="12" font-weight="400" fill="#1f2937">SQL</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">1 natural language</text>
+    <text x="316" y="97" font-size="12" font-weight="400" fill="#1f2937">prompt</text>
+    <text x="456" y="82" font-size="12" font-weight="400" fill="#1f2937">180s</text>
+    <text x="606" y="82" font-size="12" font-weight="400" fill="#1f2937">10s</text>
+    <text x="16" y="120" font-size="12" font-weight="600" fill="#1f2937">Refactor auth and run</text>
+    <text x="16" y="135" font-size="12" font-weight="600" fill="#1f2937">tests</text>
+    <text x="176" y="120" font-size="12" font-weight="400" fill="#1f2937">12 files, manual</text>
+    <text x="176" y="135" font-size="12" font-weight="400" fill="#1f2937">terminal</text>
+    <text x="316" y="120" font-size="12" font-weight="400" fill="#1f2937">1 instruction to an</text>
+    <text x="316" y="135" font-size="12" font-weight="400" fill="#1f2937">agent</text>
+    <text x="456" y="120" font-size="12" font-weight="400" fill="#1f2937">60 min</text>
+    <text x="606" y="120" font-size="12" font-weight="400" fill="#1f2937">5 min</text>
+    <text x="16" y="158" font-size="12" font-weight="600" fill="#1f2937">Draft 50 sales emails</text>
+    <text x="176" y="158" font-size="12" font-weight="400" fill="#1f2937">CRM export, sheet,</text>
+    <text x="176" y="173" font-size="12" font-weight="400" fill="#1f2937">mail merge</text>
+    <text x="316" y="158" font-size="12" font-weight="400" fill="#1f2937">1 prompt with CRM</text>
+    <text x="316" y="173" font-size="12" font-weight="400" fill="#1f2937">context</text>
+    <text x="456" y="158" font-size="12" font-weight="400" fill="#1f2937">40 min</text>
+    <text x="606" y="158" font-size="12" font-weight="400" fill="#1f2937">2 min</text>
+    <text x="16" y="196" font-size="12" font-weight="600" fill="#1f2937">Quarterly board report</text>
+    <text x="176" y="196" font-size="12" font-weight="400" fill="#1f2937">Analyst request,</text>
+    <text x="176" y="211" font-size="12" font-weight="400" fill="#1f2937">3-day wait</text>
+    <text x="316" y="196" font-size="12" font-weight="400" fill="#1f2937">1 prompt across APIs</text>
+    <text x="456" y="196" font-size="12" font-weight="400" fill="#1f2937">4 hr</text>
+    <text x="606" y="196" font-size="12" font-weight="400" fill="#1f2937">3 min</text>
+    <text x="16" y="234" font-size="12" font-weight="600" fill="#1f2937">Screen 200 applications</text>
+    <text x="176" y="234" font-size="12" font-weight="400" fill="#1f2937">2-3 min per resume</text>
+    <text x="316" y="234" font-size="12" font-weight="400" fill="#1f2937">RAG ranking plus</text>
+    <text x="316" y="249" font-size="12" font-weight="400" fill="#1f2937">summary</text>
+    <text x="456" y="234" font-size="12" font-weight="400" fill="#1f2937">10 hr</text>
+    <text x="606" y="234" font-size="12" font-weight="400" fill="#1f2937">30 min</text>
+    <text x="16" y="292" font-size="11" font-weight="400" fill="#6b7280">Sources: GitHub (2025), Salesforce Agentforce metrics (2026), PostHog internal benchmarks. Times are the chart</text>
+    <text x="16" y="306" font-size="11" font-weight="400" fill="#6b7280">estimates: 180/10 sec, 3600/300 sec, 2400/120 sec, 14400/180 sec, 36000/1800 sec.</text>
+  </g>
+</svg>

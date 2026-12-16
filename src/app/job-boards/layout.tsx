@@ -6,6 +6,8 @@ export const metadata: Metadata = {
     title: pageMetadata.jobBoards.title,
     description: pageMetadata.jobBoards.description,
     url: pageMetadata.jobBoards.url,
+    ogImage: pageMetadata.jobBoards.ogImage,
+    ogImageAlt: 'Job Board Comparison Dashboard',
   }),
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };

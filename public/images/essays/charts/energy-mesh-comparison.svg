@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="215" viewBox="0 0 800 215" role="img">
+  <title>energy-mesh-comparison</title>
+  <rect width="800" height="215" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Energy Mesh Economics</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Utility billing versus peer-to-peer clearing</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Metric</text>
+    <text x="216" y="60" font-size="11" font-weight="700" fill="#111827">Traditional</text>
+    <text x="366" y="60" font-size="11" font-weight="700" fill="#111827">Mesh</text>
+    <text x="536" y="60" font-size="11" font-weight="700" fill="#111827">Advantage</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Consumer cost</text>
+    <text x="216" y="82" font-size="12" font-weight="400" fill="#1f2937">$0.15-0.35/kWh retail</text>
+    <text x="366" y="82" font-size="12" font-weight="400" fill="#1f2937">$0.08-0.20/kWh P2P</text>
+    <text x="536" y="82" font-size="12" font-weight="400" fill="#1f2937">Down 40-55%</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Producer revenue</text>
+    <text x="216" y="105" font-size="12" font-weight="400" fill="#1f2937">$0.03-0.08/kWh feed-in</text>
+    <text x="366" y="105" font-size="12" font-weight="400" fill="#1f2937">$0.08-0.20/kWh P2P</text>
+    <text x="536" y="105" font-size="12" font-weight="400" fill="#1f2937">Up 2-5x</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">Intermediary margin</text>
+    <text x="216" y="128" font-size="12" font-weight="400" fill="#1f2937">40-60%</text>
+    <text x="366" y="128" font-size="12" font-weight="400" fill="#1f2937">0-5% protocol fee</text>
+    <text x="536" y="128" font-size="12" font-weight="400" fill="#1f2937">Down 90%+</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Settlement</text>
+    <text x="216" y="151" font-size="12" font-weight="400" fill="#1f2937">Monthly bill</text>
+    <text x="366" y="151" font-size="12" font-weight="400" fill="#1f2937">Real-time or daily</text>
+    <text x="536" y="151" font-size="12" font-weight="400" fill="#1f2937">30x faster</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Data ownership</text>
+    <text x="216" y="174" font-size="12" font-weight="400" fill="#1f2937">Utility owns usage</text>
+    <text x="366" y="174" font-size="12" font-weight="400" fill="#1f2937">User owns usage</text>
+    <text x="536" y="174" font-size="12" font-weight="400" fill="#1f2937">Full control</text>
+  </g>
+</svg>

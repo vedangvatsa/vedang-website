@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="204" viewBox="0 0 800 204" role="img">
+  <title>haptic-generations-chart</title>
+  <rect width="800" height="204" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Three Generations of Haptic Technology</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">From a buzz to a surface you can feel</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Gen</text>
+    <text x="176" y="60" font-size="11" font-weight="700" fill="#111827">Name</text>
+    <text x="316" y="60" font-size="11" font-weight="700" fill="#111827">Era</text>
+    <text x="456" y="60" font-size="11" font-weight="700" fill="#111827">Fidelity</text>
+    <text x="606" y="60" font-size="11" font-weight="700" fill="#111827">Examples</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">1</text>
+    <text x="176" y="82" font-size="12" font-weight="400" fill="#1f2937">Vibration (ERM)</text>
+    <text x="316" y="82" font-size="12" font-weight="400" fill="#1f2937">1990s-present</text>
+    <text x="456" y="82" font-size="12" font-weight="400" fill="#1f2937">Binary on/off</text>
+    <text x="606" y="82" font-size="12" font-weight="400" fill="#1f2937">Phone buzz, basic rumble</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">2</text>
+    <text x="176" y="105" font-size="12" font-weight="400" fill="#1f2937">Linear actuators</text>
+    <text x="316" y="105" font-size="12" font-weight="400" fill="#1f2937">2015-present</text>
+    <text x="456" y="105" font-size="12" font-weight="400" fill="#1f2937">Variable waveform</text>
+    <text x="606" y="105" font-size="12" font-weight="400" fill="#1f2937">Taptic Engine, DualSense</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">3</text>
+    <text x="176" y="128" font-size="12" font-weight="400" fill="#1f2937">Force and surface</text>
+    <text x="316" y="128" font-size="12" font-weight="400" fill="#1f2937">2020s, emerging</text>
+    <text x="456" y="128" font-size="12" font-weight="400" fill="#1f2937">Space, heat, texture</text>
+    <text x="606" y="128" font-size="12" font-weight="400" fill="#1f2937">Ultraleap, HaptX,</text>
+    <text x="606" y="143" font-size="12" font-weight="400" fill="#1f2937">electroactive polymers</text>
+    <text x="16" y="186" font-size="11" font-weight="400" fill="#6b7280">Relative bar widths on the source chart: 20, 55, and 90.</text>
+  </g>
+</svg>

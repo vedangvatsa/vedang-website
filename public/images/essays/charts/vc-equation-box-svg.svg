@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="162" viewBox="0 0 800 162" role="img">
+  <title>vc-equation-box-svg</title>
+  <rect width="800" height="162" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">Capital Efficiency Index</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Net new ARR divided by net capital burned</text>
+    <text x="80" y="96" font-size="18" font-weight="700" fill="#18181b">CEI  =</text>
+    <text x="400" y="78" font-size="16" font-weight="700" fill="#18181b" text-anchor="middle">Net new ARR generated</text>
+    <line x1="180" y1="88" x2="620" y2="88" stroke="#18181b" stroke-width="2"/>
+    <text x="400" y="110" font-size="16" font-weight="700" fill="#18181b" text-anchor="middle">Net capital burned</text>
+    <text x="16" y="144" font-size="11" font-weight="400" fill="#6b7280">A ratio above 1.5x is the institutional-grade line printed on the chart.</text>
+  </g>
+</svg>

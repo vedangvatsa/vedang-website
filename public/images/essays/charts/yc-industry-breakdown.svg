@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="266" viewBox="0 0 800 266" role="img">
+  <title>yc-industry-breakdown</title>
+  <rect width="800" height="266" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">YC Portfolio by Industry</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">5,818 companies, all-time</text>
+    <text x="254" y="72" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">B2B</text>
+    <rect x="268" y="62" width="409.4" height="14" rx="3" fill="#18181b"/>
+    <text x="685.4272" y="72" font-size="12" font-weight="700" fill="#111827">50.9% (2,964)</text>
+    <text x="254" y="96" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Consumer</text>
+    <rect x="268" y="86" width="123.9" height="14" rx="3" fill="#3f3f46"/>
+    <text x="399.9232" y="96" font-size="12" font-weight="700" fill="#111827">14.9% (867)</text>
+    <text x="254" y="120" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Healthcare</text>
+    <rect x="268" y="110" width="95.1" height="14" rx="3" fill="#52525b"/>
+    <text x="371.05066666666664" y="120" font-size="12" font-weight="700" fill="#111827">11.4% (665)</text>
+    <text x="254" y="144" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Fintech</text>
+    <rect x="268" y="134" width="88.3" height="14" rx="3" fill="#71717a"/>
+    <text x="364.3328" y="144" font-size="12" font-weight="700" fill="#111827">10.6% (618)</text>
+    <text x="254" y="168" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Industrials</text>
+    <rect x="268" y="158" width="53.5" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="329.48266666666666" y="168" font-size="12" font-weight="700" fill="#111827">6.3% (368)</text>
+    <text x="254" y="192" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Real Estate</text>
+    <rect x="268" y="182" width="22.2" height="14" rx="3" fill="#a1a1aa"/>
+    <text x="298.236" y="192" font-size="12" font-weight="700" fill="#111827">2.6% (153)</text>
+    <text x="254" y="216" font-size="12" font-weight="500" fill="#1f2937" text-anchor="end">Education</text>
+    <rect x="268" y="206" width="18.2" height="14" rx="3" fill="#d4d4d8"/>
+    <text x="294.1666666666667" y="216" font-size="12" font-weight="700" fill="#111827">2.1% (125)</text>
+    <text x="16" y="248" font-size="11" font-weight="400" fill="#6b7280">Source: YC Startup Directory (ycombinator.com/companies), April 2026.</text>
+  </g>
+</svg>

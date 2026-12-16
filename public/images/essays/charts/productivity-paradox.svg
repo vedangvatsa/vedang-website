@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="249" viewBox="0 0 800 249" role="img">
+  <title>productivity-paradox</title>
+  <rect width="800" height="249" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="16" y="28" font-size="16" font-weight="700" fill="#111827">The AI Productivity Paradox</text>
+    <text x="16" y="44" font-size="12" font-weight="400" fill="#6b7280">Task-level gains versus the national accounts</text>
+    <text x="16" y="60" font-size="11" font-weight="700" fill="#111827">Source</text>
+    <text x="226" y="60" font-size="11" font-weight="700" fill="#111827">Estimate</text>
+    <text x="426" y="60" font-size="11" font-weight="700" fill="#111827">Window</text>
+    <line x1="16" y1="66" x2="784" y2="66" stroke="#e4e4e7" stroke-width="1"/>
+    <text x="16" y="82" font-size="12" font-weight="600" fill="#1f2937">Acemoglu (MIT)</text>
+    <text x="226" y="82" font-size="12" font-weight="400" fill="#1f2937">1.1-1.6%</text>
+    <text x="426" y="82" font-size="12" font-weight="400" fill="#1f2937">GDP gain over 10 years</text>
+    <text x="16" y="105" font-size="12" font-weight="600" fill="#1f2937">Goldman Sachs</text>
+    <text x="226" y="105" font-size="12" font-weight="400" fill="#1f2937">7%</text>
+    <text x="426" y="105" font-size="12" font-weight="400" fill="#1f2937">GDP gain over 10 years</text>
+    <text x="16" y="128" font-size="12" font-weight="600" fill="#1f2937">IMF</text>
+    <text x="226" y="128" font-size="12" font-weight="400" fill="#1f2937">40%</text>
+    <text x="426" y="128" font-size="12" font-weight="400" fill="#1f2937">Jobs exposed globally</text>
+    <text x="16" y="151" font-size="12" font-weight="600" fill="#1f2937">Task-level studies</text>
+    <text x="226" y="151" font-size="12" font-weight="400" fill="#1f2937">~30%</text>
+    <text x="426" y="151" font-size="12" font-weight="400" fill="#1f2937">Median productivity gain</text>
+    <text x="16" y="174" font-size="12" font-weight="600" fill="#1f2937">Aggregate data</text>
+    <text x="226" y="174" font-size="12" font-weight="400" fill="#1f2937">~0%</text>
+    <text x="426" y="174" font-size="12" font-weight="400" fill="#1f2937">Macro productivity signal so far</text>
+    <text x="16" y="217" font-size="11" font-weight="400" fill="#6b7280">Sources: Acemoglu (MIT, 2024), Goldman Sachs (2024-2026), IMF (2024), firm-level studies. The chart frames this as a</text>
+    <text x="16" y="231" font-size="11" font-weight="400" fill="#6b7280">Solow paradox: task gains have not shown up in national productivity.</text>
+  </g>
+</svg>

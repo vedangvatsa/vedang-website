@@ -151,10 +151,10 @@ export const pageMetadata = {
   web3Reports: {
     title: 'Web3 Reports Library | Vedang Vatsa',
     description:
-      'Search 250M+ academic papers via OpenAlex and browse 100,000+ curated blockchain and Web3 reports on veda.ng.',
+      'Browse 100,000+ curated blockchain and Web3 reports on veda.ng.',
     url: '/web3lib',
     ogImage: '/web3lib/opengraph-image',
-    keywords: ['Web3 Reports', 'Blockchain Research', 'DeFi Reports', 'Crypto Industry Analysis', 'OpenAlex', 'Vedang Vatsa'],
+    keywords: ['Web3 Reports', 'Blockchain Research', 'DeFi Reports', 'Crypto Industry Analysis', 'Vedang Vatsa'],
   },
   jobBoards: {
     title: 'Job Board Comparison Dashboard | Vedang Vatsa',
