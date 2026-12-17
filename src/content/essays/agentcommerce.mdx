@@ -1,6 +1,7 @@
 ---
 title: 'When an AI Buys the Wrong Thing'
 summary: 'A valid payment can buy an unsuitable item. What shopping-agent research says about product choice, buyer control, and the cost of fixing an order.'
+description: 'A valid payment can buy an unsuitable item. What shopping-agent research says about product choice, buyer control, and the cost of fixing an order.'
 date: '2026-03-24'
 updated: '2026-10-17'
 author: 'Vedang Vatsa'
@@ -96,7 +97,7 @@ An assistant cannot evaluate data it never reads. Critical details hide inside s
 
 In [Tool-Lab](https://arxiv.org/abs/2609.28372v1), McGill researchers Wadi and Ma tested this trade-off. They had eight models choose ground coffee while placing key specifications behind tool lookups. When they attached simulated fees of $10 or $50 to each lookup, models faced with vague shopping goals cut their tool queries short, skipping important product details. Clear prompts, such as minimizing price per ounce, kept models searching more consistently.
 
-Those $10 and $50 request fees were experimental levers, not real-world lookup costs. Furthermore, the benchmark calculated final product efficiency strictly on price per ounce, ignoring the accumulated lookup charges. In practice, if an extra query costs more than the discount it uncovers, stopping early is the rational choice. Finding a lower item price only helps if it does not cost more to find than it saves at checkout.
+Those $10 and $50 request fees were experimental levers, not real-world lookup costs. Also, the benchmark calculated final product efficiency strictly on price per ounce, ignoring the accumulated lookup charges. In practice, if an extra query costs more than the discount it uncovers, stopping early is the rational choice. Finding a lower item price only helps if it does not cost more to find than it saves at checkout.
 
 For anyone engineering these systems, the takeaway is straightforward: put key details directly in front of the agent. Place package weight beside list price. Surface delivery fees and return terms in the primary response. Force the model to collect missing measurements before suggesting an appliance. Then verify that the retrieved data actually guided the decision. Pulling a specification into context does not mean the model factored it into the cart.
 
@@ -147,7 +148,7 @@ Vendor surveys often blend different questions into an aggressive adoption narra
 | [September-October 2025](https://www.riskified.com/press/global-study-73-of-shoppers-using-ai-in-shopping-journey-but-merchants-face-new-agentic-commerce-risks/) | 5,400 respondents across nine global markets | 73% used AI while shopping; 13% bought after an AI referral; 70% were at least somewhat comfortable with an agent buying |
 | [Q1 2026 edition](https://www.riskified.com/press/riskified-agentic-commerce-pulse/) | 2,000 respondents in the US and UK | 61.5% used AI for discovery or recommendations; 55.0% were uncomfortable with AI buying on their behalf |
 
-The geographic footprint shifted from nine international markets to two Western countries, and the published materials do not include identical question wordings or full answer distributions. Subtracting one percentage from another does not prove that consumer sentiment turned negative over time. Furthermore, reporting that 55.0% felt uncomfortable delegating purchases does not imply the remaining 45.0% were ready to do so; neutral responses often sit between those extremes.
+The geographic footprint shifted from nine international markets to two Western countries, and the published materials do not include identical question wordings or full answer distributions. Subtracting one percentage from another does not prove that consumer sentiment turned negative over time. Also, reporting that 55.0% felt uncomfortable delegating purchases does not imply the remaining 45.0% were ready to do so; neutral responses often sit between those extremes.
 
 A purchase that starts with an AI recommendation usually ends with standard human checkout. It tells us nothing about whether an agent selected the item, authorized payment, or coordinated delivery. Within the 2026 survey, published summaries do not show how many consumers using AI for search would also allow it to spend their money. Citing those figures as evidence of autonomous purchasing invents claims the data cannot back.
 

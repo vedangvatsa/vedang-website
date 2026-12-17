@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" fill="none">
+  <style>
+    .axis { font: 600 11px system-ui, -apple-system, sans-serif; fill: #6b7280; letter-spacing: 0.04em; text-transform: uppercase; }
+    .head { font: 600 13px system-ui, -apple-system, sans-serif; fill: #111827; }
+    .good { font: 600 13px system-ui, -apple-system, sans-serif; fill: #15803d; }
+    .bad { font: 600 13px system-ui, -apple-system, sans-serif; fill: #b91c1c; }
+    .warn { font: 600 13px system-ui, -apple-system, sans-serif; fill: #b45309; }
+    .sub { font: 400 11.5px system-ui, -apple-system, sans-serif; fill: #4b5563; }
+  </style>
+
+  <!-- Column headers (Receiver Respect) -->
+  <text x="295" y="22" text-anchor="middle" class="axis">Low Receiver Respect</text>
+  <text x="585" y="22" text-anchor="middle" class="axis">High Receiver Respect</text>
+
+  <!-- Row headers (Your Effort) -->
+  <text x="75" y="102" text-anchor="middle" class="axis">High</text>
+  <text x="75" y="116" text-anchor="middle" class="axis">Your Effort</text>
+
+  <text x="75" y="232" text-anchor="middle" class="axis">Low</text>
+  <text x="75" y="246" text-anchor="middle" class="axis">Your Effort</text>
+
+  <!-- Top-Left: High Effort + Low Respect -->
+  <rect x="155" y="40" width="280" height="120" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="295" y="74" text-anchor="middle" class="bad">Wasted Effort</text>
+  <text x="295" y="96" text-anchor="middle" class="sub">You put in 90%, they put in 10%.</text>
+  <text x="295" y="114" text-anchor="middle" class="sub">Outcome caps near 10%.</text>
+  <text x="295" y="132" text-anchor="middle" class="sub">Chasing, delays, weak calls.</text>
+
+  <!-- Top-Right: High Effort + High Respect -->
+  <rect x="445" y="40" width="280" height="120" rx="6" fill="#f9fafb" stroke="#15803d" stroke-width="1.5"/>
+  <text x="585" y="74" text-anchor="middle" class="good">Compounding Outcome</text>
+  <text x="585" y="96" text-anchor="middle" class="sub">Both sides match priority.</text>
+  <text x="585" y="114" text-anchor="middle" class="sub">Fast replies, low friction.</text>
+  <text x="585" y="132" text-anchor="middle" class="sub">Result exceeds expectations.</text>
+
+  <!-- Bottom-Left: Low Effort + Low Respect -->
+  <rect x="155" y="170" width="280" height="120" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="295" y="204" text-anchor="middle" class="head">Dead on Arrival</text>
+  <text x="295" y="226" text-anchor="middle" class="sub">Vague ask meets low interest.</text>
+  <text x="295" y="244" text-anchor="middle" class="sub">Ignored or forgotten</text>
+  <text x="295" y="262" text-anchor="middle" class="sub">before anything starts.</text>
+
+  <!-- Bottom-Right: Low Effort + High Respect -->
+  <rect x="445" y="170" width="280" height="120" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="585" y="204" text-anchor="middle" class="warn">Missed Chance</text>
+  <text x="585" y="226" text-anchor="middle" class="sub">They were ready to engage,</text>
+  <text x="585" y="244" text-anchor="middle" class="sub">but your unclear or lazy ask</text>
+  <text x="585" y="262" text-anchor="middle" class="sub">never gave them a hook.</text>
+</svg>

@@ -1,6 +1,7 @@
 ---
 title: 'The AI Implementation Playbook'
 summary: >-
+description: >-
   A complete, step-by-step framework for implementing AI agents across every
   function of a startup. From brand consistency to automated outreach to
   SEO that runs itself.
@@ -73,7 +74,7 @@ Ask yourself this. If you took one tweet, one email, one blog post, and one cust
 
 ## Step 2. Centralize Operations in a Single Agent Window
 
-The traditional startup workflow involves switching between fifteen browser tabs. Slack for communication. Google Sheets for data. GitHub for code. Vercel for deployment. Notion for docs. AWS for infrastructure. Resend for email. Analytics dashboards for metrics.
+The traditional startup workflow involves switching between fifteen browser tabs. Slack for communication. Google Sheets for data. GitHub for code. Vercel for deployment. Notion for docs. AWS for core systems. Resend for email. Analytics dashboards for metrics.
 
 The [text field is the new dashboard](https://veda.ng/textui). When a text field backed by an LLM can answer any question by calling internal APIs directly, the dashboard becomes redundant.
 
@@ -92,7 +93,7 @@ Tools like [Antigravity](https://gemini.google.com) and [Claude Code](https://do
 
 The practical effect is that a task like "check if the job sync ran successfully last night, and if any companies failed, re-run them and post the results to the tracking sheet" becomes a single natural language instruction instead of a fifteen-minute multi-tab operation.
 
-When you can speak to infrastructure in plain language, the bottleneck is no longer "how do I wire this." It is "what should run." The agent executes. You set the job.
+When you can speak to core systems in plain language, the bottleneck is no longer "how do I wire this." It is "what should run." The agent executes. You set the job.
 
 ## Step 3. Agent tooling
 
@@ -117,7 +118,7 @@ Open-source tools for AI agents are plentiful. Before building any pipeline in t
 - [Inbox Zero](https://github.com/elie222/inbox-zero). Open-source AI email assistant. Automated categorization, bulk unsubscribe, smart archiving, and draft generation. Human-in-the-loop by default.
 - [AgenticMail](https://github.com/topics/agentic-mail). Self-hosted system that gives AI agents their own persistent email address. Agents can send, receive, search, and organize emails autonomously. Useful for multi-agent coordination where bots need to communicate with external services via email.
 
-**Agent orchestration frameworks.** When you need multiple agents working together on complex tasks.
+**Agent coordination frameworks.** When you need multiple agents working together on complex tasks.
 
 - [LangGraph](https://github.com/langchain-ai/langgraph). The production standard for stateful, multi-agent workflows. Models agents as directed graphs with explicit state management, checkpointing, and human-in-the-loop support. Use this when you need reliability and auditability.
 - [CrewAI](https://github.com/crewAIInc/crewAI). Models agents as team members with roles, backstories, and goals. The fastest path from zero to working multi-agent prototype. Ideal when work decomposes cleanly into roles (researcher, writer, reviewer).
@@ -240,11 +241,11 @@ The [B2B Outreach](https://github.com/vedangvatsa/b2b-outreach) framework handle
 5. **Tracking.** Opens, clicks, and replies are tracked. Hot leads (those who open multiple times or click links) get flagged immediately.
 6. **CRM sync.** Everything syncs to Google Sheets as a lightweight CRM. Every lead, every message sent, every response, every status change.
 
-**Email infrastructure**
+**Email core systems**
 
 For sending at scale, connect [AWS SES](https://aws.amazon.com/ses/) or [Resend](https://resend.com) as your email delivery provider. Both offer high deliverability and transactional email support at low cost. The setup involves verifying your domain (DNS records for SPF, DKIM, DMARC), configuring sending limits and warm-up schedules, setting up bounce and complaint handling, and connecting the delivery API to your outreach pipeline.
 
-The difference between landing in the inbox and landing in spam is entirely in the infrastructure. Proper domain authentication, warm-up, and reputation management matter more than the content of the email.
+The difference between landing in the inbox and landing in spam is entirely in the core systems. Proper domain authentication, warm-up, and reputation management matter more than the content of the email.
 
 ## Step 7. Email Capture and Automated Nurture Cycles
 
@@ -399,7 +400,7 @@ Without a dashboard, this data lives in scattered Google Sheets, terminal logs, 
 - **Pipeline.** Leads captured, nurture stage distribution, conversion rate
 - **Support.** Tickets received, deflection rate, average resolution time
 - **Competitive.** Pricing changes detected, new features shipped, hiring signals
-- **Infrastructure.** Agent uptime, pipeline success/failure rates, API costs
+- **Core systems.** Agent uptime, pipeline success/failure rates, API costs
 
 **Implementation options**
 

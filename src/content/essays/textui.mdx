@@ -1,6 +1,7 @@
 ---
 title: 'The Text Field is the New Dashboard'
 summary: >-
+description: >-
   When a text field backed by an LLM can answer any question by calling
   internal APIs directly, the dashboard becomes redundant.
 date: '2026-04-08'
@@ -69,13 +70,13 @@ This is architecturally distinct from a chatbot. A chatbot generates text respon
 
 The concept maps to an "hourglass" architecture described in [recent research](https://arxiv.org/abs/2402.11568): a generative UI layer at the top (where the user expresses intent), a standardized protocol in the middle (the intent compiler), and a competitive ecosystem of micro-specialized execution agents at the bottom. The hourglass narrows at the protocol layer, where intent is translated into structured instructions.
 
-The enabling infrastructure arrived in discrete layers.
+The enabling core systems arrived in discrete layers.
 
 **Function calling** (introduced by [OpenAI](https://platform.openai.com/docs/guides/function-calling) in June 2023) gave models the ability to output structured JSON arguments for pre-defined tools. But function calling was tightly coupled to specific model providers. Adding a new tool required updating application code for each LLM integration.
 
 **The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/)**, released by [Anthropic](https://anthropic.com) in November 2024 and [transferred to the Linux Foundation](https://linuxfoundation.org/) in December 2025, solved the coupling problem. MCP decouples tool definitions from the model. An MCP server encapsulates a tool's implementation, authentication, and execution logic. Any MCP-compatible host can discover and invoke it. The protocol went from 2 million monthly SDK downloads at launch to [97 million by March 2026](https://thenewstack.io/). Over 10,000 MCP servers have been published, covering GitHub, Slack, Salesforce, databases, and thousands of internal enterprise APIs.
 
-The distinction between MCP and function calling matters. Function calling is a model-level capability. MCP is an infrastructure-level protocol. Function calling tells the model which tools exist. MCP makes those tools discoverable, portable, and governable at organizational scale. This is the difference between a phone that can make calls and a telephone network.
+The distinction between MCP and function calling matters. Function calling is a model-level capability. MCP is an core systems-level protocol. Function calling tells the model which tools exist. MCP makes those tools discoverable, portable, and governable at organizational scale. This is the difference between a phone that can make calls and a telephone network.
 
 <Figure
   src="/images/essays/charts/api-abstraction-layer.svg"
@@ -129,7 +130,7 @@ The system is integrated throughout the platform, not a sidebar chatbot pasted o
 
 The dashboard remains accessible. But the primary interaction point has shifted. The text field handles the novel questions that no dashboard predicted.
 
-The infrastructure that makes this possible is the [PostHog MCP server](https://posthog.com/docs/model-context-protocol). Any MCP-compatible client (Claude, Cursor, VS Code) can connect directly to a PostHog project and run HogQL queries, manage feature flags, retrieve insights, and monitor LLM costs. The data science workflow changes structurally. Instead of opening a dashboard, filtering by date, exporting a CSV, and writing Python to analyze it, a product manager types a sentence into their IDE or chat client. The agent writes the query, runs it against the event stream, and returns the answer.
+The core systems that makes this possible is the [PostHog MCP server](https://posthog.com/docs/model-context-protocol). Any MCP-compatible client (Claude, Cursor, VS Code) can connect directly to a PostHog project and run HogQL queries, manage feature flags, retrieve insights, and monitor LLM costs. The data science workflow changes structurally. Instead of opening a dashboard, filtering by date, exporting a CSV, and writing Python to analyze it, a product manager types a sentence into their IDE or chat client. The agent writes the query, runs it against the event stream, and returns the answer.
 
 The same pattern applies to [Google Analytics](https://developers.google.com/analytics/devguides/reporting/data/v1). The GA Data API v1 exposes every metric and dimension programmatically: sessions, conversions, user paths, traffic sources, e-commerce transactions. An LLM with access to this API can answer "Which landing page had the highest bounce rate increase this week?" by constructing the correct `runReport` request, parsing the JSON response, and explaining the result in plain language. No analyst needed. No dashboard tab opened.
 
@@ -268,7 +269,7 @@ The structural implications run through the entire software development process.
 
 **Product teams** shift from designing navigation flows to designing API surfaces and tool definitions. If the primary interaction is a text field, the quality of experience depends on the quality of tool schemas exposed via MCP, not the arrangement of buttons on a screen. [Shopify](https://shopify.dev/), [Figma](https://www.figma.com/), and [Asana](https://asana.com/) have already deployed remote MCP servers as HTTP endpoints, letting AI agents interact with their platforms programmatically.
 
-**Data teams** become infrastructure teams. The value of a data warehouse is no longer in the dashboards it powers but in the API endpoints and semantic layer it exposes to agents. Schema documentation, data quality monitoring, and business term governance become first-order product concerns.
+**Data teams** become core systems teams. The value of a data warehouse is no longer in the dashboards it powers but in the API endpoints and semantic layer it exposes to agents. Schema documentation, data quality monitoring, and business term governance become first-order product concerns.
 
 **Enterprise buyers** will evaluate software not by visible feature count but by the depth and quality of the API surface available to their internal agents. The competitive advantage shifts from "better UI" to "better tool definitions." The product with the cleanest MCP integration wins.
 

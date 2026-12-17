@@ -1,6 +1,7 @@
 ---
 title: The AI Agent Economy
 summary: >-
+description: >-
   When software starts acting as an economic agent, sourcing suppliers,
   executing trades, managing projects, the corporation as it exists today faces...
 date: '2026-01-20'
@@ -63,7 +64,7 @@ AI agents repeat this pattern at a different scale. When an agent can discover, 
 When transaction costs collapse, economic activity can shift from centralized hierarchies toward networks of specialized agents that assemble and dissolve as needs change.
 </PullQuote>
 
-This does not mean all firms vanish. A [2025 California Management Review essay from Berkeley Haas](https://cmr.berkeley.edu/2025/07/rethinking-ai-agents-a-principal-agent-perspective/) argues that multi-agent systems need an orchestration layer, and that whoever runs that layer sets the rules. That can concentrate power even as transaction costs fall. The telegraph killed small-town commodity brokers and concentrated power in the [Chicago Board of Trade](https://www.cmegroup.com/company/cbot.html). Same fork: dispersal, or a new clearinghouse.
+This does not mean all firms vanish. A [2025 California Management Review essay from Berkeley Haas](https://cmr.berkeley.edu/2025/07/rethinking-ai-agents-a-principal-agent-perspective/) argues that multi-agent systems need an coordination layer, and that whoever runs that layer sets the rules. That can concentrate power even as transaction costs fall. The telegraph killed small-town commodity brokers and concentrated power in the [Chicago Board of Trade](https://www.cmegroup.com/company/cbot.html). Same fork: dispersal, or a new clearinghouse.
 
 ## What a Firm Could Look Like
 
@@ -75,9 +76,9 @@ While AI agents can reduce micro-level transaction costs, their fragmented adopt
 
 ## The Protocol Layer
 
-No agent economy functions without interoperability. An agent that can only communicate with other agents from the same vendor is a chatbot with extra steps. The critical infrastructure is the protocol layer: shared standards that let agents from different providers discover each other's capabilities, negotiate terms, and exchange structured data.
+No agent economy functions without interoperability. An agent that can only communicate with other agents from the same vendor is a chatbot with extra steps. The critical core systems is the protocol layer: shared standards that let agents from different providers discover each other's capabilities, negotiate terms, and exchange structured data.
 
-Two protocols have emerged as leading candidates. Anthropic released the Model Context Protocol (MCP) in late 2024, providing a standardized way for agents to connect to external tools, databases, and services through a common interface. Google followed with Agent-to-Agent (A2A) in April 2025, designed specifically for inter-agent communication: discovery, task delegation, status updates, and result exchange between agents that may run on entirely different models and infrastructure. By early 2026, MCP had attracted integration from over 30 tooling providers, and A2A had backing from Salesforce, SAP, and several enterprise platform vendors.
+Two protocols have emerged as leading candidates. Anthropic released the Model Context Protocol (MCP) in late 2024, providing a standardized way for agents to connect to external tools, databases, and services through a common interface. Google followed with Agent-to-Agent (A2A) in April 2025, designed specifically for inter-agent communication: discovery, task delegation, status updates, and result exchange between agents that may run on entirely different models and core systems. By early 2026, MCP had attracted integration from over 30 tooling providers, and A2A had backing from Salesforce, SAP, and several enterprise platform vendors.
 
 The historical parallel is HTTP. In 1991, Tim Berners-Lee published the specification for HTTP/0.9 at CERN. Before HTTP, networked computers could exchange files through FTP, Gopher, and proprietary protocols, but each required specialized clients and offered no unified way to link documents across servers. HTTP made networking composable: any document could link to any other document, regardless of server software, operating system, or institutional affiliation. The web exploded not because of any single application but because the protocol layer removed coordination costs between publishers.
 
@@ -90,12 +91,12 @@ HTTP took roughly four years (1991 to 1995) to go from specification to mass ado
 The risk is fragmentation. If MCP and A2A do not converge or at least bridge cleanly, the agent economy could split into incompatible camps, each vendor's agents unable to coordinate with the other's. This happened with instant messaging in the 2000s (AIM, MSN, Yahoo, ICQ, all walled off), and the cost was a decade of lost interoperability until XMPP and later open APIs partially resolved it. The protocol layer is not glamorous, but it determines whether the agent economy becomes a connected network or a collection of proprietary silos.
 
 <ResearchPaper
-  title="The Agent Infrastructure Stack"
+  title="The Agent Core systems Stack"
   authors="Vedang Ratan Vatsa"
   date="June 2026"
   venue="SSRN"
   doi="10.2139/ssrn.6874178"
-  abstract="A detailed mapping of the eight infrastructure layers powering autonomous AI agents, with funding analysis of $5B+ in disclosed venture capital across perception, orchestration, evaluation, reasoning, memory, sandboxing, security, and deployment."
+  abstract="A detailed mapping of the eight core systems layers powering autonomous AI agents, with funding analysis of $5B+ in disclosed venture capital across perception, coordination, evaluation, reasoning, memory, sandboxing, security, and deployment."
 />
 
 ## The Labor Recomposition
@@ -118,7 +119,7 @@ The "true cost" of AI agents can run well above LLM token costs. Enterprise depl
 
 For three decades, the internet has been built around capturing human attention. Interfaces, content, and business models all chase eyeballs. The agent economy operates on a different axis. Agents have objectives. They move through APIs, structured data, and semantic metadata to fulfill goals with minimal friction.
 
-This creates pressure to rebuild digital infrastructure. A hotel booking service's value shifts from its photo gallery to whether a travel-planning agent can query availability, pricing, and attributes through a single API call. A news service's relevance depends on providing semantically tagged, machine-readable content that a research agent can ingest, not on clickbait headlines.
+This creates pressure to rebuild digital core systems. A hotel booking service's value shifts from its photo gallery to whether a travel-planning agent can query availability, pricing, and attributes through a single API call. A news service's relevance depends on providing semantically tagged, machine-readable content that a research agent can ingest, not on clickbait headlines.
 
 <StatRow>
 <Stat value="40%" label="Enterprise apps with task-specific agents by end-2026 (forecast)" source="Gartner, 26 Aug 2025" sourceUrl="https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025" />
@@ -135,7 +136,7 @@ This shift could produce a more honest digital commons. Agents, being logical an
 
 ## The Risks
 
-**Concentration.** The companies that control foundation models and orchestration platforms can become the access point for economic activity. Whoever owns that layer owns the gate.
+**Concentration.** The companies that control foundation models and coordination platforms can become the access point for economic activity. Whoever owns that layer owns the gate.
 
 **Systemic fragility.** A cascading failure in interconnected financial agents could trigger a market crash in seconds. The speed of agent-to-agent interaction means errors compound exponentially before humans can intervene.
 

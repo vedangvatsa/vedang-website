@@ -1,6 +1,7 @@
 ---
 title: Towards the Agentic Web
 summary: >-
+description: >-
   How the internet is shifting from a place where humans find information to 
   a platform where autonomous AI agents get things done on your behalf.
 date: '2026-03-16'
@@ -28,7 +29,7 @@ Agents invert that. They do not scroll. They have a job and they finish it. A tr
 
 Ads feel it first. If a chunk of traffic is agents, display ads get weaker. Agents do not see banners. They do not click sponsored links. They read structured data. If you live on attention, you now have to be findable by a machine as well as a person.
 
-Doc Searls coined the term [intention economy](https://cyber.harvard.edu/research/projectvrm) back in 2006 in a *Linux Journal* article, describing a world where buyers broadcast their needs and sellers compete to fill them. He launched [Project VRM](https://projectvrm.org/) at Harvard's Berkman Klein Center to build the infrastructure. The technology was not ready then. Now it is. Large language models gave agents the ability to understand ambiguous requests. [Model Context Protocol](https://modelcontextprotocol.io/) (MCP), introduced by Anthropic in November 2024, gave agents a standard way to connect to tools. In December 2025, Anthropic donated MCP to the [Agentic AI Foundation (AAIF)](https://linuxfoundation.org/) under the Linux Foundation, co-founded with Block and OpenAI, making it a vendor-neutral industry standard.
+Doc Searls coined the term [intention economy](https://cyber.harvard.edu/research/projectvrm) back in 2006 in a *Linux Journal* article, describing a world where buyers broadcast their needs and sellers compete to fill them. He launched [Project VRM](https://projectvrm.org/) at Harvard's Berkman Klein Center to build the core systems. The technology was not ready then. Now it is. Large language models gave agents the ability to understand ambiguous requests. [Model Context Protocol](https://modelcontextprotocol.io/) (MCP), introduced by Anthropic in November 2024, gave agents a standard way to connect to tools. In December 2025, Anthropic donated MCP to the [Agentic AI Foundation (AAIF)](https://linuxfoundation.org/) under the Linux Foundation, co-founded with Block and OpenAI, making it a vendor-neutral industry standard.
 
 <StatRow>
 <Stat value="10,000+" label="Published MCP servers (Mar 2026, ecosystem count)" source="MCP ecosystem reporting" sourceUrl="https://modelcontextprotocol.io/" />
@@ -124,7 +125,7 @@ At the bottom is the settlement layer. Ethereum, Solana, and Base provide final 
 
 One of the most concrete intersections between AI agents and blockchain is payments. AI agents cannot open bank accounts. They cannot pass KYC (Know Your Customer) checks. They cannot hold credit cards. But they can hold crypto wallets. This makes blockchain a natural payment rail for autonomous software.
 
-Coinbase launched [Agentic Wallets](https://www.coinbase.com/blog/introducing-agentic-wallets) in February 2026, the first wallet infrastructure built specifically for AI agents. These wallets allow agents to hold stablecoins like USDC, swap tokens, pay for API services, and execute financial operations without human intervention. The private keys sit inside Trusted Execution Environments with programmable guardrails like spending limits and transaction screening.
+Coinbase launched [Agentic Wallets](https://www.coinbase.com/blog/introducing-agentic-wallets) in February 2026, the first wallet core systems built specifically for AI agents. These wallets allow agents to hold stablecoins like USDC, swap tokens, pay for API services, and execute financial operations without human intervention. The private keys sit inside Trusted Execution Environments with programmable guardrails like spending limits and transaction screening.
 
 <StatRow>
 <Stat value="107M+" label="x402 transactions processed" source="KuCoin Research (Mar 2026)" sourceUrl="https://www.x402.org/" />
@@ -138,7 +139,7 @@ The [x402 protocol](https://www.x402.org/), built by Coinbase and launched in Ma
 
 Coinbase CEO Brian Armstrong and Binance founder Changpeng Zhao have both predicted that AI agents will soon execute more financial transactions than humans. The logic is straightforward. Agents operate at machine speed, handle micro-transactions that are too small for credit card fees, and run around the clock. Traditional payment rails were designed for humans transacting a few times a day. Agent commerce may involve thousands of small payments per hour, buying API calls, data feeds, compute time, and services from other agents.
 
-The agent-to-agent transaction layer is still early, but it is being built on infrastructure that already works. Stablecoins handle the value transfer. Smart contracts handle the rules. Blockchain handles the settlement. The missing piece was the autonomous software that could use all three without human oversight, and that piece now exists.
+The agent-to-agent transaction layer is still early, but it is being built on core systems that already works. Stablecoins handle the value transfer. Smart contracts handle the rules. Blockchain handles the settlement. The missing piece was the autonomous software that could use all three without human oversight, and that piece now exists.
 
 ## The Adoption Arc
 
@@ -175,25 +176,25 @@ This matches a broader pattern. The AI agent market within Web3 specifically saw
 
 Gartner has also warned that over 40% of agentic AI projects are at risk of cancellation by 2027 if companies fail to establish clear ROI, governance, and monitoring frameworks. The technology works. The organizational readiness often does not.
 
-## The Infrastructure Layer
+## The Core systems Layer
 
-The ecosystem of companies building agentic infrastructure has grown rapidly. A few categories stand out.
+The ecosystem of companies building agentic core systems has grown rapidly. A few categories stand out.
 
 <Figure
   src="/images/essays/charts/infrastructure-overview.svg"
-  alt="Infrastructure overview"
+  alt="Core systems overview"
   width={800}
   height={227}
   wide
 />
 
 <ResearchPaper
-  title="The Agent Infrastructure Stack"
+  title="The Agent Core systems Stack"
   authors="Vedang Ratan Vatsa"
   date="June 2026"
   venue="SSRN"
   doi="10.2139/ssrn.6874178"
-  abstract="Maps the eight-layer infrastructure stack for autonomous AI agents at production scale. Analysis of $5B+ in venture funding reveals extreme capital concentration, with the top ten deals capturing 78% of total investment."
+  abstract="Maps the eight-layer core systems stack for autonomous AI agents at production scale. Analysis of $5B+ in venture funding reveals extreme capital concentration, with the top ten deals capturing 78% of total investment."
 />
 
 Agent development frameworks include [LangChain](https://www.langchain.com/), [AutoGen by Microsoft](https://microsoft.github.io/autogen/), [CrewAI](https://www.crewai.com/), [Vertex AI by Google](https://cloud.google.com/vertex-ai), and [ElizaOS](https://elizaos.ai/). These let developers build, test, and deploy agents with features like multi-agent collaboration, memory management, and tool integration. On the no-code side, [Virtuals Protocol](https://www.virtuals.io/) pioneered agent tokenization, letting users create and launch agents without writing code.
@@ -232,7 +233,7 @@ Platform concentration is the structural risk. MCP and A2A are under the Linux F
 
 Liability has no answer. When an agent misbehaves, the blame chain runs through the user, the agent developer, the model provider, the MCP server operator, and the payment protocol. No legal framework currently assigns responsibility across that stack. The EU AI Act addresses some of it. The US has not started.
 
-The jobs question is already playing out. Salesforce cut 4,000 support roles. Duolingo dropped human contractors. The pattern: structured, repeatable digital tasks (support tickets, data entry, scheduling, invoice processing) are the first to go. The new jobs are in building and auditing the agents: prompt engineering, orchestration, AI infrastructure. Whether those new roles absorb the displaced ones is not guaranteed.
+The jobs question is already playing out. Salesforce cut 4,000 support roles. Duolingo dropped human contractors. The pattern: structured, repeatable digital tasks (support tickets, data entry, scheduling, invoice processing) are the first to go. The new jobs are in building and auditing the agents: prompt engineering, coordination, AI core systems. Whether those new roles absorb the displaced ones is not guaranteed.
 
 ## Where This Is Heading
 
@@ -247,8 +248,8 @@ The protocols are live. The agents are shipping. What remains is speed and distr
 
 Adoption will be uneven. Finance and tech are already deep in. Healthcare and government will move slower. Gartner's warning that 40% of agentic projects risk cancellation by 2027 says the bottleneck is organizational readiness, not technology.
 
-The web is moving from something you click to something that acts for you. The fight is who owns the orchestration layer when that is the default.
+The web is moving from something you click to something that acts for you. The fight is who owns the coordination layer when that is the default.
 
 <KeyTakeaway>
-Whoever owns the orchestration layer is the new ISP. Contract for portability now. Agents will make the commons more gated before they make it more honest.
+Whoever owns the coordination layer is the new ISP. Contract for portability now. Agents will make the commons more gated before they make it more honest.
 </KeyTakeaway>
