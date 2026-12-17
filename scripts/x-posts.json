@@ -5698,7 +5698,7 @@
     "topic": "web-infra",
     "date": "2026-04-14",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Traditional Node.js containers take seconds to cold-start. Edge compute runtimes leverage V8 isolates and Wasm to boot in sub-milliseconds.\n\n8 edge compute & serverless JS runtimes 🧵👇",
@@ -5745,7 +5745,9 @@
       }
     ],
     "scheduleDate": "2026-12-05",
-    "scheduleTime": "09:05"
+    "scheduleTime": "09:05",
+    "postedAt": "2026-12-17T17:21:33.286Z",
+    "tweetId": "6b241a15e535da71b755f6eb"
   },
   {
     "id": "browser-extension-agent-bridges-thread",
