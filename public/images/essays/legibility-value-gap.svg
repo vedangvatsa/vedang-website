@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" fill="none">
+  <style>
+    .head { font: 600 13px system-ui, -apple-system, sans-serif; fill: #111827; }
+    .sub { font: 400 11.5px system-ui, -apple-system, sans-serif; fill: #4b5563; }
+    .accent { font: 600 13px system-ui, -apple-system, sans-serif; fill: #15803d; }
+    .muted { font: 600 13px system-ui, -apple-system, sans-serif; fill: #6b7280; }
+  </style>
+
+  <!-- Left: What dashboards measure -->
+  <rect x="20" y="30" width="330" height="200" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="185" y="64" text-anchor="middle" class="muted">Easy to Measure (Legible)</text>
+  <line x1="50" y1="80" x2="320" y2="80" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="185" y="108" text-anchor="middle" class="sub">Hours logged &amp; tickets closed</text>
+  <text x="185" y="132" text-anchor="middle" class="sub">Keyword-stuffed resumes</text>
+  <text x="185" y="156" text-anchor="middle" class="sub">Vanity clicks &amp; raw output volume</text>
+  <text x="185" y="196" text-anchor="middle" class="head">Priced high by software</text>
+
+  <!-- Right: What actually creates value -->
+  <rect x="410" y="30" width="330" height="200" rx="6" fill="#f9fafb" stroke="#15803d" stroke-width="1.5"/>
+  <text x="575" y="64" text-anchor="middle" class="accent">Hard to Measure (High Value)</text>
+  <line x1="440" y1="80" x2="710" y2="80" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="575" y="108" text-anchor="middle" class="sub">Taste &amp; knowing what not to build</text>
+  <text x="575" y="132" text-anchor="middle" class="sub">Judgment under uncertainty</text>
+  <text x="575" y="156" text-anchor="middle" class="sub">Trust &amp; quiet reliability</text>
+  <text x="575" y="196" text-anchor="middle" class="accent">Often priced at zero by filters</text>
+</svg>

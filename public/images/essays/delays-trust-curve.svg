@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" fill="none">
+  <style>
+    .label { font: 600 12px system-ui, -apple-system, sans-serif; fill: #111827; }
+    .sub { font: 400 11px system-ui, -apple-system, sans-serif; fill: #4b5563; }
+    .good { font: 600 11px system-ui, -apple-system, sans-serif; fill: #15803d; }
+    .bad { font: 600 11px system-ui, -apple-system, sans-serif; fill: #b91c1c; }
+  </style>
+
+  <!-- Axes -->
+  <line x1="70" y1="30" x2="70" y2="210" stroke="#d1d5db" stroke-width="1.5"/>
+  <line x1="70" y1="210" x2="720" y2="210" stroke="#d1d5db" stroke-width="1.5"/>
+
+  <text x="20" y="120" text-anchor="middle" class="sub" transform="rotate(-90 20 120)">Trust Level</text>
+  <text x="395" y="242" text-anchor="middle" class="sub">Interactions Over Time</text>
+
+  <!-- Slow climb: 10 fast replies -->
+  <path d="M70 175 L130 165 L190 155 L250 144 L310 132 L370 119 L430 105 L490 90 L550 74 L610 58" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sharp drop: 1 late / ignored deadline -->
+  <path d="M610 58 L630 168 L700 162" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Annotations -->
+  <text x="300" y="112" text-anchor="middle" class="good">10 fast replies build trust slowly</text>
+  <circle cx="610" cy="58" r="4" fill="#15803d"/>
+  <circle cx="630" cy="168" r="4" fill="#b91c1c"/>
+  <text x="640" y="186" class="bad">1 careless delay</text>
+  <text x="640" y="200" class="sub">erases months of credit</text>
+</svg>
