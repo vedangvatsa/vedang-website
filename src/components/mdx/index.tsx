@@ -55,7 +55,7 @@ export function Figure({ src, alt, caption, source, sourceUrl, wide = false, wid
         height={height}
       />
       {(caption || source) && (
-        <figcaption className="mt-2 text-xs text-muted-foreground text-center">
+        <figcaption className="mt-2 text-xs text-muted-foreground !text-center">
           {caption && <span>{caption}</span>}
           {caption && source && <span> · </span>}
           {source && (
