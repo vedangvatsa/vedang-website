@@ -5642,7 +5642,7 @@
     "topic": "rag",
     "date": "2026-04-13",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ RAG systems retrieve garbage when names and accounts are fractured across silos. Entity resolution unifies disparate records into clean graphs.\n\n8 entity resolution & knowledge graph engines 🧵👇",
@@ -5689,7 +5689,9 @@
       }
     ],
     "scheduleDate": "2026-12-05",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-17T10:31:15.819Z",
+    "tweetId": "6b23b9eee686150189d69a88"
   },
   {
     "id": "edge-compute-runtimes-thread",
