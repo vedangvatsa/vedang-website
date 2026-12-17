@@ -24,7 +24,7 @@ A detector that is useful has to be cheap, explainable, okay on short and long t
 
 ## 1. Building a domain-aware training corpus
 
-The first and most important lesson was that the corpus shapes everything. A detector trained on news articles will think academic writing sounds like AI. A detector trained on tweets will mistake formal prose for machine text. Style and authorship overlap, so the model has to learn the difference between human and machine within each domain, rather than only memorizing domain signatures.
+The first and most important lesson was that the corpus forms everything. A detector trained on news articles will think academic writing sounds like AI. A detector trained on tweets will mistake formal prose for machine text. Style and authorship overlap, so the model has to learn the difference between human and machine within each domain, rather than only memorizing domain signatures.
 
 I built a dataset of 2.77 million texts across four registers: academic writing, news, social media, and creative writing. The split was 1.85 million AI-generated samples and 920,000 human samples. Academic texts came from student essays and research abstracts. News came from wire services and online outlets. Social media covered Reddit posts and short-form comments. Creative writing included fiction and personal narratives. Each domain has a different baseline rhythm. Academic writing leans on formal connectors such as "furthermore" and "in contrast." Social media uses short sentences, self-mentions, and informal punctuation. Creative writing has irregular sentence lengths, deliberate repetition, and idiosyncratic word choice.
 
@@ -134,7 +134,7 @@ I also added logging and health checks. Every request logs the domain, the pipel
 
 Once the API was stable, I audited the codebase. The goal was to make the project reproducible for anyone who cloned it. I started by aligning the README benchmarks with the actual experimental results. Several numbers in the original README were from early runs and no longer matched the current models. I traced each number back to the experiment that produced it and either updated the README or removed the claim.
 
-I removed duplicate batch endpoints that had been added during testing but never hardened. They accepted the same input formats but returned slightly different response shapes, which confused early users. I consolidated the feature extraction logic into a single module so that research and production used the same definitions. Previously, the notebook used one tokenizer setting and the API used another, which caused subtle mismatches between offline and online scores.
+I removed duplicate batch endpoints that had been added during testing but never hardened. They accepted the same input formats but returned slightly different response forms, which confused early users. I consolidated the feature extraction logic into a single module so that research and production used the same definitions. Previously, the notebook used one tokenizer setting and the API used another, which caused subtle mismatches between offline and online scores.
 
 Security checks had been copied across endpoints. I extracted them into a shared middleware module. This included input length validation, content-type checks, and API key authentication. Putting them in one place made it easier to review and test the security surface. It also prevented the drift that happens when the same logic is duplicated in multiple files.
 

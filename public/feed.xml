@@ -8,6 +8,27 @@
     <atom:link href="https://veda.ng/feed.xml" rel="self" type="application/rss+xml" />
     
     <item>
+      <title>Asymmetric Memory of Delays</title>
+      <link>https://veda.ng/delays</link>
+      <guid>https://veda.ng/delays</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Why one careless delay costs more trust than ten fast replies earn.</description>
+    </item>
+    <item>
+      <title>The Cost of Legibility</title>
+      <link>https://veda.ng/legibility</link>
+      <guid>https://veda.ng/legibility</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>When metrics force everything to be measurable, taste and trust get priced at zero.</description>
+    </item>
+    <item>
+      <title>The Economics of Respect</title>
+      <link>https://veda.ng/respect</link>
+      <guid>https://veda.ng/respect</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How respect and priority decide the outcome.</description>
+    </item>
+    <item>
       <title>Agentic Finance</title>
       <link>https://veda.ng/agenticfinance</link>
       <guid>https://veda.ng/agenticfinance</guid>

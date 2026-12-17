@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.org/sitemap",
-  "generatedAt": "2026-12-16T13:10:24.391Z",
+  "generatedAt": "2026-12-17T13:53:09.192Z",
   "publisher": {
     "name": "Vedang Vatsa",
     "url": "https://veda.ng"
@@ -45,6 +45,27 @@
       "url": "https://veda.ng/web3lib",
       "priority": 0.8,
       "changefreq": "weekly"
+    },
+    {
+      "url": "https://veda.ng/delays",
+      "title": "Asymmetric Memory of Delays",
+      "lastmod": "2026-12-17",
+      "changefreq": "monthly",
+      "priority": 0.8
+    },
+    {
+      "url": "https://veda.ng/legibility",
+      "title": "The Cost of Legibility",
+      "lastmod": "2026-12-17",
+      "changefreq": "monthly",
+      "priority": 0.8
+    },
+    {
+      "url": "https://veda.ng/respect",
+      "title": "The Economics of Respect",
+      "lastmod": "2026-12-17",
+      "changefreq": "monthly",
+      "priority": 0.8
     },
     {
       "url": "https://veda.ng/agenticfinance",
