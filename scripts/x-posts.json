@@ -5754,7 +5754,7 @@
     "topic": "browser-ai",
     "date": "2026-04-15",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Web agents that run in headless cloud browsers miss authenticated user cookies. Extension bridges let agents act directly in user sessions.\n\n8 browser extension & in-page agent bridges 🧵👇",
@@ -5802,7 +5802,9 @@
       }
     ],
     "scheduleDate": "2026-12-05",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-17T23:04:00.358Z",
+    "tweetId": "6b246a5bfe56bf747cd11734"
   },
   {
     "id": "ai-agent-testing-benchmarks-thread",
