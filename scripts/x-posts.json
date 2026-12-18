@@ -5923,7 +5923,7 @@
     "topic": "seo",
     "date": "2026-04-18",
     "category": "SEO",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Traditional SEO targeted Googlebot. In 2026, AI search engines deploy dedicated crawlers to power live citations and model training.\n\n8 AI search crawlers & user-agent standards 🧵👇",
@@ -5971,7 +5971,9 @@
       }
     ],
     "scheduleDate": "2026-12-06",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-18T23:05:10.184Z",
+    "tweetId": "6b25bc1f14ea2117978bd6e5"
   },
   {
     "id": "content-negotiation-ai-thread",
