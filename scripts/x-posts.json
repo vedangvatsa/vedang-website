@@ -5867,7 +5867,7 @@
     "topic": "web3",
     "date": "2026-04-17",
     "category": "Web3",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Autonomous agents interact with financial rails and APIs. To prevent Sybil attacks, agents need cryptographically verifiable identities.\n\n8 decentralized identity & attestation protocols 🧵👇",
@@ -5914,7 +5914,9 @@
       }
     ],
     "scheduleDate": "2026-12-06",
-    "scheduleTime": "09:05"
+    "scheduleTime": "09:05",
+    "postedAt": "2026-12-18T16:56:30.994Z",
+    "tweetId": "6b2565b9b0080467bdb98e3b"
   },
   {
     "id": "geo-ai-search-crawlers-thread",
