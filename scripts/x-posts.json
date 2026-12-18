@@ -5811,7 +5811,7 @@
     "topic": "ai-eval",
     "date": "2026-04-16",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Generic LLM benchmarks like MMLU do not measure agent competence. Dedicated agent benchmarks test real tool usage, coding, and loops.\n\n8 AI agent benchmarking & evaluation suites 🧵👇",
@@ -5858,7 +5858,9 @@
       }
     ],
     "scheduleDate": "2026-12-06",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-18T10:01:45.102Z",
+    "tweetId": "6b2504832bc32512fae6fc22"
   },
   {
     "id": "decentralized-identity-attestation-thread",
