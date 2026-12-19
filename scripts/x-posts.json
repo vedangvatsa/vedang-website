@@ -5980,7 +5980,7 @@
     "topic": "web-infra",
     "date": "2026-04-19",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Web servers send megabytes of CSS and JS bundles to AI bots that only want text. Content negotiation lets servers stream clean markdown directly.\n\n8 content negotiation & markdown protocols 🧵👇",
@@ -6027,7 +6027,9 @@
       }
     ],
     "scheduleDate": "2026-12-07",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-19T09:38:04.672Z",
+    "tweetId": "6b26507787352906be143030"
   },
   {
     "id": "autonomous-qa-test-generators-thread",
