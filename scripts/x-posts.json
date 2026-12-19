@@ -6092,7 +6092,7 @@
     "topic": "ai-safety",
     "date": "2026-04-21",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Granting agents unrestricted bash and database access invites disastrous accidents. Fine-grained guardrails enforce least privilege.\n\n8 agent permissioning & sandbox guardrails 🧵👇",
@@ -6139,7 +6139,9 @@
       }
     ],
     "scheduleDate": "2026-12-07",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-19T22:32:25.371Z",
+    "tweetId": "6b2705f4544619e160c72282"
   },
   {
     "id": "hardware-accelerated-crypto-thread",
