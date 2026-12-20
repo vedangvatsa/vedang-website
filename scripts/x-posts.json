@@ -6260,7 +6260,7 @@
     "topic": "devops",
     "date": "2026-04-24",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Testing autonomous agents against real third-party APIs burns quota and risks destructive state changes. Mocking engines provide deterministic testbeds.\n\n8 API mocking & sandbox engines 🧵👇",
@@ -6307,7 +6307,9 @@
       }
     ],
     "scheduleDate": "2026-12-08",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-20T22:47:35.585Z",
+    "tweetId": "6b285b020a2e7b2b42a15d02"
   },
   {
     "id": "differential-privacy-ml-thread",
