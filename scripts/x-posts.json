@@ -6204,7 +6204,7 @@
     "topic": "rag",
     "date": "2026-04-23",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Vector search alone fails when filtering by date, author, or department. Metadata enrichment adds structured facets to vector stores.\n\n8 automated metadata tagging & enrichment tools 🧵👇",
@@ -6251,7 +6251,9 @@
       }
     ],
     "scheduleDate": "2026-12-08",
-    "scheduleTime": "09:05"
+    "scheduleTime": "09:05",
+    "postedAt": "2026-12-20T16:19:29.575Z",
+    "tweetId": "6b28000c544619e1601edbe4"
   },
   {
     "id": "api-mocking-synthetic-data-thread",
