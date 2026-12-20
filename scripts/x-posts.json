@@ -6148,7 +6148,7 @@
     "topic": "web3",
     "date": "2026-04-22",
     "category": "Web3",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Generating zero-knowledge proofs on standard CPUs takes minutes. Hardware acceleration with GPUs and FPGAs makes real-time proving viable.\n\n8 hardware acceleration toolkits for ZK 🧵👇",
@@ -6195,7 +6195,9 @@
       }
     ],
     "scheduleDate": "2026-12-08",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-20T09:45:21.192Z",
+    "tweetId": "6b27a3abcdca2b4c2a74f3b1"
   },
   {
     "id": "metadata-enrichment-pipelines-thread",
