@@ -6316,7 +6316,7 @@
     "topic": "ai-privacy",
     "date": "2026-04-25",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ LLMs trained on private data can accidentally memorize and leak sensitive PII. Differential privacy injects calibrated noise to mathematically guarantee privacy.\n\n8 differential privacy & secure ML tools 🧵👇",
@@ -6364,7 +6364,9 @@
       }
     ],
     "scheduleDate": "2026-12-09",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-21T11:10:50.144Z",
+    "tweetId": "6b2909345697d6cc9210236e"
   },
   {
     "id": "free-ai-llm-courses-thread",
