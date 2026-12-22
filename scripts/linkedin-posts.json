@@ -1975,10 +1975,9 @@
     "image": "scripts/post-images/post_130_1.jpg",
     "scheduleDate": "2026-07-30",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
-    "postId": null,
-    "error": null
+    "posted": true,
+    "postedAt": "2026-12-22T18:16:08.242Z",
+    "postId": "urn:li:share:7541204945799274499"
   },
   {
     "id": "viral-rewrite-70",
