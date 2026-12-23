@@ -6546,7 +6546,7 @@
     "topic": "agentic-commerce-paper",
     "date": "2026-12-21",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "scheduleDate": "2026-12-23",
     "scheduleTime": "01:05",
     "tweets": [
@@ -6590,7 +6590,9 @@
         "text": "9/ Read the academic paper on Zenodo:\n\nhttps://doi.org/10.5281/zenodo.23661069",
         "image": "https://raw.githubusercontent.com/vedangvatsa/vedang-website/main/public/images/thread/delegation_trust_agentic_commerce/11_zenodo_paper.png"
       }
-    ]
+    ],
+    "postedAt": "2026-12-23T23:52:43.065Z",
+    "tweetId": "6b2c5ec519ced2050a7d195a"
   },
   {
     "id": "free-solidity-security-courses-thread",
