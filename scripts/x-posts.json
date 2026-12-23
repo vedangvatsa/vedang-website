@@ -6488,7 +6488,7 @@
     "topic": "blockchain-courses",
     "date": "2026-12-19",
     "category": "Web3",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Most Web3 tutorials skip the fundamentals and leave you copying outdated starter code.\n\n8 free courses to learn blockchain and smart contracts 🧵👇",
@@ -6537,7 +6537,8 @@
     ],
     "scheduleDate": "2026-12-22",
     "scheduleTime": "17:05",
-    "error": "Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart."
+    "postedAt": "2026-12-23T18:13:05.095Z",
+    "tweetId": "6b2c0f2abec2c2a85430a6d0"
   },
   {
     "id": "delegation-trust-agentic-commerce-paper-thread",
