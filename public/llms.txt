@@ -63,9 +63,9 @@ Tip: send an HTTP Accept header of text/markdown on any page URL to get the Mark
 ## Core Content Index
 
 ### Published Research Essays
-- [Asymmetric Memory of Delays](https://veda.ng/delays): Why one careless delay costs more trust than ten fast replies earn.
-- [The Cost of Legibility](https://veda.ng/legibility): When metrics force everything to be measurable, taste and trust get pric...
 - [The Economics of Respect](https://veda.ng/respect): How respect and priority decide the outcome.
+- [Cost of Legibility](https://veda.ng/legibility): Why numbers miss taste, judgment, and trust.
+- [Asymmetric Memory of Delays](https://veda.ng/delays): Why one careless delay costs more trust than ten fast replies earn.
 - [Agentic Finance](https://veda.ng/agenticfinance): Financial agents across banking, investing, payments, and business finan...
 - [AI Text Detection and the Limits of 96% Accuracy](https://veda.ng/aidetection): Why a high test score does not prove how someone wrote a piece of text.
 - [What AI Personality Tests Tell Us](https://veda.ng/llmpersonality): Why I look at an AI’s work before trusting its personality score.

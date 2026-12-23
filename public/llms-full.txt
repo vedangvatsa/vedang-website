@@ -2,146 +2,144 @@
 
 > Official personal website and research publication platform of Vedang Vatsa (FRSA). Complete unpaginated full-text of all published essays, profile references, and machine interfaces on veda.ng.
 
-## Asymmetric Memory of Delays
-URL: https://veda.ng/delays
-Summary: Why one careless delay costs more trust than ten fast replies earn.
+## The Economics of Respect
+URL: https://veda.ng/respect
+Summary: How respect and priority decide the outcome.
 
-If you reply to someone's message in five minutes ten times in a row, they barely notice. It feels normal. You are simply doing what a reliable person does.
+Most people think respect is just about good manners. You say please, you hold the door, and you do not cut people off when they talk. In work and daily life, that idea of respect is too small.
 
-If you show up ten minutes late to one important call, or leave one time-sensitive message unanswered for three days, they remember it for months.
+When you bring an idea, an introduction, or a task to someone else, you are testing a different kind of respect. You are seeing whether the other person takes what you brought seriously enough to match your effort with their own. Here, respect means alignment. It means how much priority, time, and care someone puts into the thing you put in front of them.
 
-Trust does not move in a straight line. It builds in small steps and drops in large ones. In psychology, economics, and everyday work, people have an uneven memory for delays. They forget ten smooth interactions faster than they forget one careless wait.
+The final result depends heavily on that. Even if you do everything right on your side, the quality of what comes out at the end is limited by how much respect the other person has for the work.
 
-## 1. Why bad waits stick in memory
+## 1. Respect decides the outcome
 
-Psychologists call this loss aversion. Daniel Kahneman and Amos Tversky showed that people feel the pain of a loss roughly twice as strongly as the pleasure of an equal gain.
+Most books about work and money assume people only care about price and pay. If you pay someone enough, you get good work. If a deal makes money, it goes through.
 
-Time and attention work the same way. When someone is waiting on you, every extra hour feels like a small loss. They cannot move their own work forward. They have to check their inbox again. They have to wonder if you forgot, or if you simply do not care.
+Anyone who has tried to introduce two people, hire someone, or pitch a busy person knows that is only half the story. Two people can be given the exact same offer and produce two completely different results. One treats it as important, replies with real thought, asks good questions, and follows through. The other replies three days later with one word, misses the call, or hands it off to someone who does not care.
 
-When you reply on time, you do not give them a surprise gift. You just meet the baseline. When you are late, you break the baseline, and the brain flags it as a risk.
+Researchers have started studying what people who work in teams already know. In a paper from the Stockholm School of Economics called [*Paying Respect*](https://www.hhs.se/), the authors showed that people do not work only for money. They also care about attention, trust, and how others treat them. When you add respect to the equation, people put in extra care that no contract can force out of them.
 
-![Line chart showing trust climbing slowly over 10 fast replies and then dropping sharply after 1 careless delay.](/images/essays/delays-trust-curve.svg)
+Economists [George Akerlof and Rachel Kranton](https://press.princeton.edu/books/hardcover/9780691146485/identity-economics) found something similar. People have a clear sense of how they should be treated and how seriously a situation is being taken. When someone feels respected, and when they respect the work itself, they give extra effort without being asked. When respect is missing, effort drops to the bare minimum, or stops completely.
 
-## 2. What a delay signals
+Respect is a real part of what makes things work.
 
-Most people think a ten-minute delay is just ten minutes. In reality, the other person rarely reads it that way.
+## 2. The introduction test
 
-When you make someone wait without a heads-up, they do not just lose ten minutes on the clock. They update their mental model of you. They start asking quiet questions:
+Take a simple example: introducing two people.
 
-- If they cannot manage a 30-minute calendar slot, how will they handle a real deadline?
-- If they take three days to answer a two-line question, what happens when something breaks in production?
-- Am I low on their list, or are they disorganized?
+Suppose you want to connect Person A and Person B. Because you care about how it goes, you do the homework first. You check that both sides actually have a reason to talk, write a clear note explaining why they should meet, and send it at a good time.
 
-A small delay acts like a sample of how you work when nobody is watching. That is why it costs so much more than the minutes lost.
+On your side, you did the job well. Still, two very different things can happen next:
 
-## 3. Speed removes uncertainty
+1. **Low respect:** Person B reads your note, feels no urgency, and replies four days later with "Sure" or "Let's see next month." Even if the call happens, it starts cold. Person B has not read what you sent, shows up distracted, and acts like they are doing you a favor. The meeting goes nowhere, or nothing happens at all.
+2. **High respect:** Person B sees the value right away, replies in a few hours with clear times, reads the background note you shared, and shows up ready to talk. Because they respect the chance, everything moves faster, there is less friction, and the result is even better than you expected.
 
-In fast-moving teams and markets, speed is not about rushing. It is about removing uncertainty.
+Look at what changed between the two cases. Your homework did not change. Your note did not change. The one thing that decided the result was how much respect the other person had for the opportunity.
 
-When you reply quickly, even if the answer is "I will look at this tomorrow at 4 PM," you close the open loop in the other person's head. They can stop wondering and go work on something else.
+![Diagram showing how the same upfront effort splits into two paths: High Respect leads to fast replies, matched priority, and a better outcome; Low Respect leads to late or one-word replies and a capped outcome.](/images/essays/respect-outcome-model.svg)
 
-Compare two responses to a Friday afternoon request:
+## 3. How disrespect shows up
 
-1. **Silence until Tuesday:** The sender spends the weekend and Monday guessing whether you saw it, whether they should nudge you, or whether they need a backup plan.
-2. **A 20-second reply on Friday:** "Got it. Will review Monday morning and send notes by noon."
+In work, disrespect rarely sounds rude. Most people are too polite for that. Instead, it shows up as small signs of low care:
 
-Both responses deliver the work on Monday. Yet the first one burns trust, while the second one builds it. The difference is not how fast you did the work. The difference is that you respected the other person's need to plan.
+- **Late replies with no reason:** Taking days to answer a simple, time-sensitive message when two lines would have settled it.
+- **One-word replies:** Answering a thoughtful note with "ok", "noted", or "let's circle back" without responding to anything you actually wrote.
+- **Moving the goalposts:** Changing meeting times again and again, showing up late, or taking a call while clearly doing something else.
+- **Passing it down without context:** Handing a warm intro to someone else on the team without explaining why it matters.
+- **Half-done work:** Sending back a draft or deliverable that clearly ignored the brief, forcing you to point out things you already wrote down.
 
-![Comparison of Silence until Tuesday versus a 20-Second Friday Reply: both deliver work early in the week, but closing the loop on Friday builds trust while silence burns it.](/images/essays/delays-response-loop.svg)
+The writer [Karen Joy Fowler](https://www.goodreads.com/quotes/142862-arriving-late-is-a-way-of-saying-that-your-own) put it simply: "Arriving late is a way of saying that your own time is more valuable than the time of the person who waited for you." The same rule applies to emails, messages, and shared work.
 
-## 4. How reliability compounds like interest
+None of these habits mean the other person is a bad person. Most of the time, it just means they do not care much about what you brought them. On their list of priorities, it sits near the bottom.
 
-Because most people are slightly flaky, basic reliability is an unfair advantage.
+That difference matters. A lack of respect is not always personal. Often, it is just an honest sign of low interest. Someone who is truly excited about an idea almost never needs to be chased. When someone is serious about something, they put more weight on it than usual. They reply faster, write clearer notes, and protect the timeline.
 
-If you show up on time, reply within a few hours, and send things when you said you would, people notice without you ever having to brag about it. Over six months or a year, that reputation compounds:
+## 4. Why this happens in hiring and freelance work
 
-- People bring you into better projects because they know you will not drop the ball.
-- Decision-makers say yes faster because they do not have to price in the risk of chasing you.
-- You spend less time explaining yourself, apologizing, or repairing small misunderstandings.
+You can see the exact same pattern when you hire someone or bring on a freelancer.
 
-In finance, compound interest looks boring in year one and huge in year ten. Reliability works the same way. Each on-time reply looks tiny on its own. Together, they turn you into the person everyone trusts when the stakes are high.
+Suppose you write a clear brief, share examples, and pay a fair rate. If the person you hired respects the project, they ask smart questions on day one, flag risks early, and deliver something you can actually use. You spend very little time managing them because they are already managing the quality themselves.
 
-## 5. Why "I'll get back to you" hurts
+If the person does not respect the project, every step feels heavy. You have to follow up for updates. You get files right before the deadline with obvious mistakes. When you ask for fixes, they do the smallest possible change instead of fixing the root issue.
 
-One of the easiest ways people lose trust is the vague promise.
+In both cases, the money and the brief were the same. What changed was how seriously the other person took the task. When respect is high, your job as the owner gets easier and the output gets better. When respect is low, you end up doing half the work yourself just to get it across the line.
 
-"I'll get back to you soon."
-"Let me check and ping you."
-"Will send this over in a bit."
+## 5. You cannot carry both sides
 
-When you say "soon" and take four days, the other person's memory records a broken promise, even if you never gave a real date. You would have been better off saying "I cannot get to this until Thursday" upfront.
+There is a common belief that if you just work hard enough on your own side, you can force a good result. If you write a better pitch, make a cleaner slide deck, or follow up five times, the other side will eventually match you.
 
-Specificity protects trust. A clear "no" or a realistic later date is almost always better than an optimistic "soon" that slips. When you give a real time and hit it, you train people to believe your word. When you give a vague word and miss it, you train them to discount everything you say next.
+In real life, shared work has a ceiling set by the person who cares the least.
 
-## 6. Delays in hiring, sales, and deals
+If you put in 90 percent of the effort and the other person puts in 10 percent, the result does not land in the middle at 50. It usually lands closer to 10. Worse, your 90 percent is now wasted on something going nowhere. You spent hours preparing and following up, only to end up with a weak call and no real next step.
 
-You can see the cost of delays most clearly when money or jobs are on the line.
+![2x2 matrix comparing Your Effort against Receiver Respect: High Effort + High Respect yields Compounding Outcome; High Effort + Low Respect yields Wasted Effort; Low Effort + High Respect yields Missed Chance; Low Effort + Low Respect is Dead on Arrival.](/images/essays/respect-quality-ceiling.svg)
 
-In hiring, a strong candidate rarely waits around for three weeks while a team decides when to schedule the next round. Even if the company eventually makes an offer, the slow process tells the candidate how decisions get made inside that company. Many good people walk away before the offer arrives.
+This is why people who get things done pay close attention to early signs of respect. They do not wait three months to find out the other person never cared. They look at the first two or three replies:
 
-In sales and partnerships, a slow reply kills momentum. When a buyer asks a question while they are excited, a same-day answer keeps the deal moving. A four-day delay gives them time to cool off, get pulled into another project, or talk to a competitor who replied in an hour.
+- Did they read what was sent?
+- Did they reply in a reasonable time?
+- Did they match the care of the message?
 
-In investing and fundraising, founders and investors both read response speed as a signal of priority. If an investor takes two weeks to reply to a simple update, the founder knows where they stand. If a founder takes a week to send basic numbers they promised on a call, the investor wonders what else is messy behind the scenes.
+If the answer to all three is no, pushing harder rarely fixes it. You cannot out-work someone else's lack of interest.
 
-## 7. Why tech makes delays louder
+## 6. When respect works in your favor
 
-Modern tools were supposed to make coordination effortless. Instead, they made delays louder.
+The reverse is just as true. When both sides respect the opportunity, everything gets easier.
 
-Read receipts, "active now" dots, and instant messaging mean people know you saw the message. When a reply used to take three days by post, nobody took it personally. When a message sits unanswered for three days while you are posting online, the silence is a clear signal.
+Instead of spending energy chasing replies, repeating basic facts, or fixing misunderstandings, both sides spend their energy on the actual work. Trust builds fast because each person can see the other taking it seriously.
 
-At the same time, because sending a message is free, inboxes are flooded. Everyone is busy, so the temptation is to leave small messages for later. The people who stand out are the ones who either answer in thirty seconds or say clearly when they will.
+Writer [Neil Strauss](https://www.goodreads.com/quotes/668109-how-you-do-anything-is-how-you-do-everything) said, "How you do anything is how you do everything." In good working relationships, small habits show care early. Someone sends the file when they promised. Someone reads the note before the call. Someone tells you about a problem two days early instead of two hours late.
 
-## 8. The cost of always being behind
+Each small habit saves time and removes friction. Over a project or a long working relationship, those saved hours add up. The work finishes faster and turns out better, not because anyone is a genius, but because neither side is fighting the other's lack of care.
 
-When you are behind on replies, you pay a hidden tax on your own focus.
+## 7. Respect in cold outreach and partnerships
 
-Every unanswered message sits in the back of your mind as an open task. You see the unread count, feel a small spike of guilt, and spend mental energy deciding what to answer first. Then, when you finally reply days later, you have to spend extra time apologizing for the delay and re-reading the thread to remember what it was about.
+Cold outreach is where the economics of respect is easiest to see.
 
-Answering fast is actually less work. A two-line reply takes twenty seconds when the context is fresh. Putting it off turns a twenty-second task into three days of low-grade stress and a longer, awkward message later.
+Most cold emails fail not because the writing is bad, but because the sender is asking for attention from someone who has zero reason to care. Even when the sender spends an hour researching the company, if the person on the other end does not feel the problem is urgent, the reply will be silence or a polite brush-off.
 
-## 9. Delays inside a team
+When the timing and fit are right, the opposite happens. The person on the other side sees that you understood their problem, respects the effort you put in, and replies with real interest. From that first message, the whole conversation moves at a different speed. You do not have to beg for a 15-minute slot. They make time because they want the outcome too.
 
-The same math applies inside a company, not just with outside clients.
+The same goes for partnerships. A partnership where one side is excited and the other side is just being polite never goes anywhere. Both sides have to see enough value to put real weight behind it.
 
-When an engineer waits two days for a code review, they lose context on what they built. When a designer waits a week for copy feedback, they move on to another task and have to reload the whole file later. When a founder sits on a teammate's blocked question for three days, the teammate learns to stop asking and just guess.
+## 8. Using respect as a filter
 
-Most teams think they have a talent problem or a tooling problem when they actually have a latency problem. Slow internal replies quietly multiply the time every project takes. A team where people unblock each other in thirty minutes ships twice as fast as a team of smarter people who take two days to answer a Slack thread.
+Once you see how respect works, you change how you spend your time.
 
-## 10. How to recover after a delay
+Most people waste too much energy trying to win over people who already showed they do not care. They treat a vague reply like a puzzle to solve, or a missed call like something they just have to accept. They keep putting effort into a door that is already telling them it will not open.
 
-Everyone slips up eventually. You miss a message, run late to a call, or let a deadline slide.
+A better way is to use respect as a simple filter:
 
-When that happens, most people make it worse by hiding or over-explaining. They wait another day because they feel awkward about being late, or they write a three-paragraph excuse about how busy their week was.
+1. **Be clear upfront:** Make your message easy to read and easy to answer. Give the other person what they need to say yes or no quickly.
+2. **Watch how they reply:** Look at their actions, not just their words. Real interest is hard to fake over two or three messages.
+3. **Move on quickly:** When you see clear signs of low interest or disrespect, stop putting energy there. Spend your time on people who match your seriousness.
 
-The fastest way to stop the trust drop is simple:
+This is not about pride. If someone is too busy for what you brought, that is fine. Everyone has limited time and has to say no to most things. The mistake is pretending that a low-respect exchange will somehow turn into a great result if you just push a little harder.
 
-1. **Own it in one line:** "Sorry for the delay on this." No long backstory.
-2. **Deliver the answer or a hard time:** Attach the file right there, or give the exact hour it will land.
-3. **Never miss twice:** One delay is human. Two delays in a row turn into a pattern.
+## 9. Giving respect when it comes to you
 
-## 11. Three habits that protect your reputation
+The same rule works in reverse when someone brings something to you.
 
-You do not need a complex productivity system to fix this. Three simple habits cover almost everything:
+Every time someone sends you an introduction, an idea, a draft, or a request, your reply sets the limit for what can come out of it. If you treat it carelessly, you are not just slowing them down. You are making sure you will only ever get weak results from it.
 
-1. **Send a heads-up before you are late:** If you are running five minutes behind, say so ten minutes before the call, not five minutes after.
-2. **Give a real time, not "soon":** If you cannot answer now, reply with the exact day or hour you will.
-3. **Close loops fast:** A two-line reply today beats a perfect paragraph four days later.
+People remember who respects their time and effort. They bring their best introductions, their best ideas, and their best chances to the people who reply with care. They simply stop bringing them to the people who leave them waiting or send back half-hearted answers.
 
-People rarely remember every good thing you did on time. They almost always remember the time you left them waiting. Protect the baseline, and reliability will do the compounding for you.
+Respect is one of the main things that decides which ideas turn into real results and which ones die in an inbox.
 
 ---
 
-## The Cost of Legibility
+## Cost of Legibility
 URL: https://veda.ng/legibility
-Summary: When metrics force everything to be measurable, taste and trust get priced at zero.
+Summary: Why numbers miss taste, judgment, and trust.
 
 Modern organizations love what fits into a spreadsheet. If something can be counted, ranked, and put on a dashboard, it gets funded, promoted, and rewarded. If it cannot be measured cleanly, it often gets treated as if it does not exist.
 
-This is the cost of legibility. When software, hiring filters, and performance reviews force everything to be easy to read at a glance, the things that actually create long-term value, like taste, judgment, and trust, get priced at zero.
+This is the cost of legibility. When software, hiring filters, and performance reviews only reward what is easy to count, things like taste, judgment, and trust get ignored.
 
 ## 1. What legibility means
 
-In his book *Seeing Like a State*, James C. Scott wrote about how large systems simplify messy reality so they can manage it from afar. A forest is not a living ecosystem to a central planner; it is a neat grid of timber yields.
+In his book [*Seeing Like a State*](https://en.wikipedia.org/wiki/Seeing_Like_a_State), James C. Scott wrote about how large systems simplify messy reality so they can manage it from afar. A forest is not a living ecosystem to a central planner; it is a neat grid of timber yields.
 
 Companies and software platforms do the exact same thing. A hiring manager cannot read a thousand messy life stories, so an applicant tracking system reduces people to keyword matches and years of experience. A manager cannot watch every conversation, so a dashboard reduces work to tickets closed, lines of code, or meetings booked.
 
@@ -151,13 +149,13 @@ Legibility makes things easy to sort. The problem is that sorting for what is ea
 
 ## 2. Goodhart's Law in everyday work
 
-Economist Charles Goodhart warned that when a measure becomes a target, it ceases to be a good measure.
+Economist [Charles Goodhart](https://en.wikipedia.org/wiki/Goodhart%27s_law) warned that when a measure becomes a target, it ceases to be a good measure.
 
-Once people know what the software or the boss is counting, they optimize for the counter instead of the outcome:
+Once people know what the software or the boss is counting, they game the counter instead of the outcome:
 
 - **Resumes:** Candidates stuff job descriptions with buzzwords to pass automated filters, while genuinely original builders get rejected because their work does not fit a standard title.
 - **Content and marketing:** Teams chase raw impressions and clickbait because those numbers look good on a weekly slide, even when zero qualified buyers show up.
-- **Engineering:** Developers ship noisy, fragmented pull requests to look busy on activity graphs, while the person who quietly deletes 500 lines of bad code looks less productive.
+- **Engineering:** Developers ship noisy, split-up pull requests to look busy on activity graphs, while the person who deletes 500 lines of bad code looks less productive.
 - **Customer support:** Teams close tickets as fast as possible to hit a response-time target, even if the customer's actual problem is still broken and they have to write back twice.
 
 The metric goes up. The real quality goes down.
@@ -168,7 +166,7 @@ The highest-value skills in any team are almost impossible to score automaticall
 
 - **Taste** is knowing what *not* to ship, which feature to cut, and why a sentence sounds wrong even when the grammar is fine.
 - **Judgment** is making the right call when the data is incomplete and the stakes are real.
-- **Trust** is the quiet confidence that someone will handle a hard problem without creating drama or needing to be chased.
+- **Trust** is knowing that someone will handle a hard problem without creating drama or needing to be chased.
 
 None of these show up cleanly on a dashboard. You cannot put "good taste" into a SQL query, and you cannot verify "sound judgment" with a 30-second keyword scan. Because they are hard to measure, automated systems price them at zero.
 
@@ -192,13 +190,13 @@ A platform cannot easily measure whether a post changed how someone thinks or he
 
 Thoughtful work that takes ten minutes to read rarely wins on surface metrics in the first hour. Yet over a year, that is the exact work that builds real authority, attracts serious partners, and turns readers into customers. Teams that only chase legible engagement numbers end up sounding like everyone else on the feed.
 
-## 6. The AI multiplier
+## 6. How AI makes this worse
 
 AI makes this gap much wider.
 
 When generating text, code, and slides becomes nearly free, legible output explodes. Everyone can now produce a clean-looking report, a polished resume, and ten blog posts a day. The surface looks great, so surface-level metrics stop working.
 
-In a world flooded with cheap, legible output, the scarce thing is no longer production. It is judgment. Knowing what is true, what is worth building, and who you can actually trust becomes the whole game. Yet most hiring and software tools are still built to reward volume and keywords.
+When cheap, legible output floods every inbox and feed, the scarce thing is no longer production. It is judgment. Knowing what is true, what is worth building, and who you can actually trust becomes the whole game. Yet most hiring and software tools are still built to reward volume and keywords.
 
 ![Comparison of Before AI versus After AI: before AI, legible output took time and volume proxied effort; after AI, legible output is nearly free and judgment becomes the bottleneck.](/images/essays/legibility-ai-flood.svg)
 
@@ -250,130 +248,132 @@ Legibility is useful for running systems at scale. Just do not mistake what is e
 
 ---
 
-## The Economics of Respect
-URL: https://veda.ng/respect
-Summary: How respect and priority decide the outcome.
+## Asymmetric Memory of Delays
+URL: https://veda.ng/delays
+Summary: Why one careless delay costs more trust than ten fast replies earn.
 
-Most people think respect is just about good manners. You say please, you hold the door, and you do not cut people off when they talk. In work and daily life, that idea of respect is too small.
+If you reply to someone's message in five minutes ten times in a row, they barely notice. It feels normal. You are simply doing what a reliable person does.
 
-When you bring an idea, an introduction, or a task to someone else, you are testing a different kind of respect. You are seeing whether the other person takes what you brought seriously enough to match your effort with their own. Here, respect means alignment. It means how much priority, time, and care someone puts into the thing you put in front of them.
+If you show up ten minutes late to one important call, or leave one time-sensitive message unanswered for three days, they remember it for months.
 
-The final result depends heavily on that. Even if you do everything right on your side, the quality of what comes out at the end is limited by how much respect the other person has for the work.
+Trust does not move in a straight line. It builds in small steps and drops in large ones. In psychology, economics, and everyday work, people have an uneven memory for delays. They forget ten smooth interactions faster than they forget one careless wait.
 
-## 1. Respect shapes the outcome
+## 1. Why bad waits stick in memory
 
-Most books about work and money assume people only care about price and pay. If you pay someone enough, you get good work. If a deal makes money, it goes through.
+Psychologists call this [loss aversion](https://en.wikipedia.org/wiki/Loss_aversion). Daniel Kahneman and Amos Tversky showed that people feel the pain of a loss roughly twice as strongly as the pleasure of an equal gain.
 
-Anyone who has tried to introduce two people, hire someone, or pitch a busy person knows that is only half the story. Two people can be given the exact same offer and produce two completely different results. One treats it as important, replies with real thought, asks good questions, and follows through. The other replies three days later with one word, misses the call, or hands it off to someone who does not care.
+Time and attention work the same way. When someone is waiting on you, every extra hour feels like a small loss. They cannot move their own work forward. They have to check their inbox again. They have to wonder if you forgot, or if you simply do not care.
 
-Researchers have started studying what people who work in teams already know. In a paper from the Stockholm School of Economics called *Paying Respect*, the authors showed that people do not work only for money. They also care about attention, trust, and how others treat them. When you add respect to the equation, people put in extra care that no contract can force out of them.
+When you reply on time, you do not give them a surprise gift. You just meet the baseline. When you are late, you break the baseline, and the brain flags it as a risk.
 
-Economists George Akerlof and Rachel Kranton found something similar. People have a clear sense of how they should be treated and how seriously a situation is being taken. When someone feels respected, and when they respect the work itself, they give extra effort without being asked. When respect is missing, effort drops to the bare minimum, or stops completely.
+![Line chart showing trust climbing slowly over 10 fast replies and then dropping sharply after 1 careless delay.](/images/essays/delays-trust-curve.svg)
 
-Respect is not just a nice feeling. It is a real part of what makes things work.
+## 2. What a delay signals
 
-## 2. The introduction test
+Most people think a ten-minute delay is just ten minutes. The other person rarely reads it that way.
 
-Take a simple example: introducing two people.
+When you make someone wait without a heads-up, they do not just lose ten minutes on the clock. They update their mental model of you. They start asking themselves:
 
-Suppose you want to connect Person A and Person B. Because you care about how it goes, you do the homework first. You check that both sides actually have a reason to talk, write a clear note explaining why they should meet, and send it at a good time.
+- If they cannot manage a 30-minute calendar slot, how will they handle a real deadline?
+- If they take three days to answer a two-line question, what happens when something breaks in production?
+- Am I low on their list, or are they disorganized?
 
-On your side, you did the job well. Still, two very different things can happen next:
+A small delay acts like a sample of how you work when nobody is watching. That is why it costs so much more than the minutes lost.
 
-1. **Low respect:** Person B reads your note, feels no urgency, and replies four days later with "Sure" or "Let's see next month." Even if the call happens, it starts cold. Person B has not read what you sent, shows up distracted, and acts like they are doing you a favor. The meeting goes nowhere, or nothing happens at all.
-2. **High respect:** Person B sees the value right away, replies in a few hours with clear times, reads the background note you shared, and shows up ready to talk. Because they respect the chance, everything moves faster, there is less friction, and the result is even better than you expected.
+## 3. Speed removes uncertainty
 
-Look at what changed between the two cases. Your homework did not change. Your note did not change. The one thing that decided the result was how much respect the other person had for the opportunity.
+In fast-moving teams and markets, speed is not about rushing. It is about removing uncertainty.
 
-![Diagram showing how the same upfront effort splits into two paths: High Respect leads to fast replies, matched priority, and a better outcome; Low Respect leads to late or one-word replies and a capped outcome.](/images/essays/respect-outcome-model.svg)
+When you reply quickly, even if the answer is "I will look at this tomorrow at 4 PM," you close the open loop in the other person's head. They can stop wondering and go work on something else.
 
-## 3. How disrespect shows up
+Compare two responses to a Friday afternoon request:
 
-In work, disrespect rarely sounds rude. Most people are too polite for that. Instead, it shows up as small signs of low care:
+1. **Silence until Tuesday:** The sender spends the weekend and Monday guessing whether you saw it, whether they should nudge you, or whether they need a backup plan.
+2. **A 20-second reply on Friday:** "Got it. Will review Monday morning and send notes by noon."
 
-- **Late replies with no reason:** Taking days to answer a simple, time-sensitive message when two lines would have settled it.
-- **One-word replies:** Answering a thoughtful note with "ok", "noted", or "let's circle back" without responding to anything you actually wrote.
-- **Moving the goalposts:** Changing meeting times again and again, showing up late, or taking a call while clearly doing something else.
-- **Passing it down without context:** Handing a warm intro to someone else on the team without explaining why it matters.
-- **Half-done work:** Sending back a draft or deliverable that clearly ignored the brief, forcing you to point out things you already wrote down.
+Both responses deliver the work on Monday. Yet the first one burns trust, while the second one builds it. The difference is not how fast you did the work. The difference is that you respected the other person's need to plan.
 
-The writer Karen Joy Fowler put it simply: "Arriving late is a way of saying that your own time is more valuable than the time of the person who waited for you." The same rule applies to emails, messages, and shared work.
+![Comparison of Silence until Tuesday versus a 20-Second Friday Reply: both deliver work early in the week, but closing the loop on Friday builds trust while silence burns it.](/images/essays/delays-response-loop.svg)
 
-None of these habits mean the other person is a bad person. Most of the time, it just means they do not care much about what you brought them. On their list of priorities, it sits near the bottom.
+## 4. How reliability compounds like interest
 
-That difference matters. A lack of respect is not always personal. Often, it is just an honest sign of low interest. Someone who is truly excited about an idea almost never needs to be chased. When someone is serious about something, they put more weight on it than usual. They reply faster, write clearer notes, and protect the timeline.
+Because most people are slightly flaky, basic reliability is a huge advantage.
 
-## 4. Why this happens in hiring and freelance work
+If you show up on time, reply within a few hours, and send things when you said you would, people notice without you ever having to brag about it. Over six months or a year, that reputation compounds:
 
-You can see the exact same pattern when you hire someone or bring on a freelancer.
+- People bring you into better projects because they know you will not drop the ball.
+- Decision-makers say yes faster because they do not have to price in the risk of chasing you.
+- You spend less time explaining yourself, apologizing, or repairing small misunderstandings.
 
-Suppose you write a clear brief, share examples, and pay a fair rate. If the person you hired respects the project, they ask smart questions on day one, flag risks early, and deliver something you can actually use. You spend very little time managing them because they are already managing the quality themselves.
+In finance, compound interest looks boring in year one and huge in year ten. Reliability works the same way. Each on-time reply looks tiny on its own. Together, they turn you into the person everyone trusts when the stakes are high.
 
-If the person does not respect the project, every step feels heavy. You have to follow up for updates. You get files right before the deadline with obvious mistakes. When you ask for fixes, they do the smallest possible change instead of fixing the root issue.
+## 5. Why "I'll get back to you" hurts
 
-In both cases, the money and the brief were the same. What changed was how seriously the other person took the task. When respect is high, your job as the owner gets easier and the output gets better. When respect is low, you end up doing half the work yourself just to get it across the line.
+One of the easiest ways people lose trust is the vague promise.
 
-## 5. You cannot carry both sides
+"I'll get back to you soon."
+"Let me check and ping you."
+"Will send this over in a bit."
 
-There is a common belief that if you just work hard enough on your own side, you can force a good result. If you write a better pitch, make a cleaner slide deck, or follow up five times, the other side will eventually match you.
+When you say "soon" and take four days, the other person's memory records a broken promise, even if you never gave a real date. You would have been better off saying "I cannot get to this until Thursday" upfront.
 
-In real life, shared work has a ceiling set by the person who cares the least.
+Specificity protects trust. A clear "no" or a realistic later date is almost always better than an optimistic "soon" that slips. When you give a real time and hit it, you train people to believe your word. When you give a vague word and miss it, you train them to discount everything you say next.
 
-If you put in 90 percent of the effort and the other person puts in 10 percent, the result does not land in the middle at 50. It usually lands closer to 10. Worse, your 90 percent is now wasted on something going nowhere. You spent hours preparing and following up, only to end up with a weak call and no real next step.
+## 6. Delays in hiring, sales, and deals
 
-![2x2 matrix comparing Your Effort against Receiver Respect: High Effort + High Respect yields Compounding Outcome; High Effort + Low Respect yields Wasted Effort; Low Effort + High Respect yields Missed Chance; Low Effort + Low Respect is Dead on Arrival.](/images/essays/respect-quality-ceiling.svg)
+You can see the cost of delays most clearly when money or jobs are on the line.
 
-This is why people who get things done pay close attention to early signs of respect. They do not wait three months to find out the other person never cared. They look at the first two or three replies:
+In hiring, a strong candidate rarely waits around for three weeks while a team decides when to schedule the next round. Even if the company eventually makes an offer, the slow process tells the candidate how decisions get made inside that company. Many good people walk away before the offer arrives.
 
-- Did they read what was sent?
-- Did they reply in a reasonable time?
-- Did they match the care of the message?
+In sales and partnerships, a slow reply kills momentum. When a buyer asks a question while they are excited, a same-day answer keeps the deal moving. A four-day delay gives them time to cool off, get pulled into another project, or talk to a competitor who replied in an hour.
 
-If the answer to all three is no, pushing harder rarely fixes it. You cannot out-work someone else's lack of interest.
+In investing and fundraising, founders and investors both read response speed as a signal of priority. If an investor takes two weeks to reply to a simple update, the founder knows where they stand. If a founder takes a week to send basic numbers they promised on a call, the investor wonders what else is messy behind the scenes.
 
-## 6. When respect works in your favor
+## 7. Why tech makes delays louder
 
-The reverse is just as true. When both sides respect the opportunity, everything gets easier.
+Modern tools were supposed to make coordination effortless. Instead, they made delays louder.
 
-Instead of spending energy chasing replies, repeating basic facts, or fixing misunderstandings, both sides spend their energy on the actual work. Trust builds fast because each person can see the other taking it seriously.
+Read receipts, "active now" dots, and instant messaging mean people know you saw the message. When a reply used to take three days by post, nobody took it personally. When a message sits unanswered for three days while you are posting online, the silence is a clear signal.
 
-Writer Neil Strauss said, "How you do anything is how you do everything." In good working relationships, small habits show care early. Someone sends the file when they promised. Someone reads the note before the call. Someone tells you about a problem two days early instead of two hours late.
+At the same time, because sending a message is free, inboxes are flooded. Everyone is busy, so the temptation is to leave small messages for later. The people who stand out are the ones who either answer in thirty seconds or say clearly when they will.
 
-Each small habit saves time and removes friction. Over a project or a long working relationship, those saved hours add up. The work finishes faster and turns out better, not because anyone is a genius, but because neither side is fighting the other's lack of care.
+## 8. The cost of always being behind
 
-## 7. Respect in cold outreach and partnerships
+When you are behind on replies, you hurt your own focus.
 
-Cold outreach is where the economics of respect is easiest to see.
+Every unanswered message sits in the back of your mind as an open task. You see the unread count, feel a small spike of guilt, and spend mental energy deciding what to answer first. Then, when you finally reply days later, you have to spend extra time apologizing for the delay and re-reading the thread to remember what it was about.
 
-Most cold emails fail not because the writing is bad, but because the sender is asking for attention from someone who has zero reason to care. Even when the sender spends an hour researching the company, if the person on the other end does not feel the problem is urgent, the reply will be silence or a polite brush-off.
+Answering fast is actually less work. A two-line reply takes twenty seconds when the context is fresh. Putting it off turns a twenty-second task into three days of low-grade stress and a longer, awkward message later.
 
-When the timing and fit are right, the opposite happens. The person on the other side sees that you understood their problem, respects the effort you put in, and replies with real interest. From that first message, the whole conversation moves at a different speed. You do not have to beg for a 15-minute slot. They make time because they want the outcome too.
+## 9. Delays inside a team
 
-The same goes for partnerships. A partnership where one side is excited and the other side is just being polite never goes anywhere. Both sides have to see enough value to put real weight behind it.
+The same math applies inside a company, not just with outside clients.
 
-## 8. Using respect as a filter
+When an engineer waits two days for a code review, they lose context on what they built. When a designer waits a week for copy feedback, they move on to another task and have to reload the whole file later. When a founder sits on a teammate's blocked question for three days, the teammate learns to stop asking and just guess.
 
-Once you see how respect works, you change how you spend your time.
+Most teams think they have a talent problem or a tooling problem when they actually have a latency problem. Slow internal replies multiply the time every project takes. A team where people unblock each other in thirty minutes ships twice as fast as a team of smarter people who take two days to answer a Slack thread.
 
-Most people waste too much energy trying to win over people who already showed they do not care. They treat a vague reply like a puzzle to solve, or a missed call like something they just have to accept. They keep putting effort into a door that is already telling them it will not open.
+## 10. How to recover after a delay
 
-A better way is to use respect as a simple filter:
+Everyone slips up eventually. You miss a message, run late to a call, or let a deadline slide.
 
-1. **Be clear upfront:** Make your message easy to read and easy to answer. Give the other person what they need to say yes or no quickly.
-2. **Watch how they reply:** Look at their actions, not just their words. Real interest is hard to fake over two or three messages.
-3. **Move on quickly:** When you see clear signs of low interest or disrespect, stop putting energy there. Spend your time on people who match your seriousness.
+When that happens, most people make it worse by hiding or over-explaining. They wait another day because they feel awkward about being late, or they write a three-paragraph excuse about how busy their week was.
 
-This is not about pride. If someone is too busy for what you brought, that is fine. Everyone has limited time and has to say no to most things. The mistake is pretending that a low-respect exchange will somehow turn into a great result if you just push a little harder.
+The fastest way to stop the trust drop is simple:
 
-## 9. Giving respect when it comes to you
+1. **Own it in one line:** "Sorry for the delay on this." No long backstory.
+2. **Deliver the answer or a hard time:** Attach the file right there, or give the exact hour it will land.
+3. **Never miss twice:** One delay is human. Two delays in a row turn into a pattern.
 
-The same rule works in reverse when someone brings something to you.
+## 11. Three habits that protect your reputation
 
-Every time someone sends you an introduction, an idea, a draft, or a request, your reply sets the limit for what can come out of it. If you treat it carelessly, you are not just slowing them down. You are making sure you will only ever get weak results from it.
+You do not need a complex productivity system to fix this. Three simple habits cover almost everything:
 
-People remember who respects their time and effort. They bring their best introductions, their best ideas, and their best chances to the people who reply with care. They quietly stop bringing them to the people who leave them waiting or send back half-hearted answers.
+1. **Send a heads-up before you are late:** If you are running five minutes behind, say so ten minutes before the call, not five minutes after.
+2. **Give a real time, not "soon":** If you cannot answer now, reply with the exact day or hour you will.
+3. **Close loops fast:** A two-line reply today beats a perfect paragraph four days later.
 
-Respect is not just good manners you add on top of work. It is one of the main things that decides which ideas turn into real results and which ones die in an inbox.
+People rarely remember every good thing you did on time. They almost always remember the time you left them waiting. Protect the baseline, and reliability will do the compounding for you.
 
 ---
 
@@ -1388,8 +1388,6 @@ According to [Anthropic's India Country Brief](https://www.anthropic.com/researc
 
 Public discussions frequently conflate consumer chat applications, administrative fraud detection, weather forecasting systems, and data annotation labour into a single adoption metric, despite significant differences in underlying data sources, methodology, and measurement criteria.
 
-![Simple three-column panel: chat apps, silent systems and model-training labour.](/images/essays/aiindia-layers.svg?v=2)
-
 For detailed budget, GPU allocation, and fellowship data regarding the IndiaAI Mission, see [The IndiaAI Mission](/indiaai).
 
   - **5.8%**: of global Claude.ai use from India in Anthropic's November 2025 sample (Anthropic)
@@ -1407,11 +1405,9 @@ In media interviews with the Economic Times, [WhatsApp head Will Cathcart](https
 
 Google reported that the Gemini application surpassed [1 billion monthly active users globally](https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/) by August 2026, supported by expanded Indian-language capabilities and regional features like [Personal Intelligence](https://blog.google/intl/en-in/products/personal-intelligence-launches-in-the-gemini-app-in-india/) and [Gemini Spark](https://blog.google/intl/en-in/company-news/technology/introducing-gemini-spark-your-247-personal-ai-agent-in-country/). Google has not released India-specific breakdown figures for this global user base.
 
-Distribution partnerships also shape surface-level reach. In July 2025, [Airtel offered](https://www.airtel.in/press-release/07-2025/airtel-partners-with-perplexity-powers-every-single-of-its-360mn-customers-with-perplexity-pro/) customers a complimentary one-year subscription to Perplexity Pro across its subscriber base. [TRAI subscription data](https://trai.gov.in/sites/default/files/2026-03/PR_No.32of2026.pdf) recorded 1,028.61 million total internet subscribers in December 2025 and [1,087.50 million broadband subscribers](https://www.gadgets360.com/telecom/news/trai-telecom-subscription-data-india-june-2026-total-subscribers-airtel-jio-vodafone-idea-bsnl-11838764) by June 2026. These telecom connection tallies and promotional bundle eligibilities reflect network access rather than active AI user engagement.
+Distribution partnerships also form surface-level reach. In July 2025, [Airtel offered](https://www.airtel.in/press-release/07-2025/airtel-partners-with-perplexity-powers-every-single-of-its-360mn-customers-with-perplexity-pro/) customers a complimentary one-year subscription to Perplexity Pro across its subscriber base. [TRAI subscription data](https://trai.gov.in/sites/default/files/2026-03/PR_No.32of2026.pdf) recorded 1,028.61 million total internet subscribers in December 2025 and [1,087.50 million broadband subscribers](https://www.gadgets360.com/telecom/news/trai-telecom-subscription-data-india-june-2026-total-subscribers-airtel-jio-vodafone-idea-bsnl-11838764) by June 2026. These telecom connection tallies and promotional bundle eligibilities reflect network access rather than active AI user engagement.
 
 In enterprise consumer applications, [Swiggy's FY25 annual report](https://www.swiggy.com/corporate/wp-content/uploads/2025/07/Swiggy-Annual-Report-FY-2024-25.pdf) details algorithmic recommendation engines and Pyng, an automated professional booking interface. Similarly, a joint report by Meta and the [Retailers Association of India](https://about.fb.com/news/2026/02/ai-fuels-indias-omnichannel-shopping-surge-meta-retailers-association-of-india/) found that 72% of surveyed digital product discovery occurred over WhatsApp. These metrics reflect automated commerce infrastructure rather than explicit consumer use of standalone AI assistants.
-
-![Horizontal bars showing Maharashtra 15.5%, Tamil Nadu 13.2%, Karnataka 12.7% and Delhi 10.5% of India Claude.ai use.](/images/essays/aiindia-claude-states.svg?v=2)
 
 Anthropic's telemetry data indicates that four states (Maharashtra (15.5%), Tamil Nadu (13.2%), Karnataka (12.7%), and Delhi (10.5%)) account for more than half of India's Claude.ai traffic, closely aligning with major IT services and software hubs. Software development tasks represented 45.2% of Indian Claude interactions (the highest country share in Anthropic's brief), and work-related queries accounted for 51.3% (compared to a 46% global average). This sample reflects one week of consumer Claude.ai web interactions and excludes API usage, enterprise deployments, and alternative model ecosystems.
 
@@ -1453,11 +1449,7 @@ These figures primarily capture self-reported feedback from salaried knowledge w
 
 [NASSCOM's AI Adoption Index 2.0](https://nasscom.in/knowledge-center/publications/ai-adoption-index-20-tracking-indias-sectoral-progress-ai-adoption), published with [IndiaAI.gov.in](https://indiaai.gov.in/article/ai-s-presence-within-indian-organizations-has-witnessed-notable-growth-nasscom-ai-adoption-index-2-0), evaluated 500 enterprises across seven core economic sectors, assigning India an aggregate maturity score of 2.47 on a 4-point scale in 2024 (compared to 2.45 in 2022). Roughly 87% of surveyed organizations scored within the intermediate "Enthusiast" or "Expert" bands. Salesforce's [Agentic Workplace Study India](https://www.salesforce.com/in/news/press-releases/2026/07/30/india-leads-in-workplace-ai-adoption-as-workers-push-for-more-trusted-contextual-ai-experiences/) (July 2026) observed that while Indian desk workers were 45% more likely than global peers to integrate AI into daily tasks, 38% of respondents reported unsuccessful enterprise AI pilots in the preceding year (versus 28% globally), with 34% attributing pilot failures to insufficient business domain context.
 
-![Three figures: 92% workplace AI use, 70% saving a full day, and 38% saying their organisation had an unsuccessful AI pilot.](/images/essays/aiindia-workplace.svg?v=3)
-
 Publicly listed IT service providers have begun reporting dedicated AI contract revenues. [TCS](https://www.tcs.com/who-we-are/newsroom/press-release/tcs-financial-results-q4-fy-2026) reported annualised AI-related services revenue of $2.3 billion in Q4 FY26. [Infosys](https://www.prnewswire.com/in/news-releases/infosys-ai-revenues-at-8-2-in-q1-resilient-operating-margin-of-21-1-302833364.html) stated that AI engagements accounted for 8.2% of total revenue in Q1 FY27. [HCLTech](https://www.prnewswire.com/news-releases/hcltech-fy26-revenue-up-3-9-led-by-increasing-demand-for-advanced-ai-302749099.html) posted annualised Advanced AI revenue of $620 million in FY26, while [Wipro](https://www.stocktitan.net/sec-filings/WIT/6-k-wipro-ltd-current-report-foreign-issuer-302c9cfab97d.html) disclosed that several hundred production AI agents were deployed across its global delivery pipelines.
-
-![Three figures: TCS 2.3 billion dollars annualised AI revenue, Infosys 8.2% AI revenue share, and HCLTech 620 million dollars Advanced AI.](/images/essays/aiindia-services.svg?v=2)
 
 In research talent metrics, the [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report) ranked India second globally for identified AI authors and inventors (50,460 in 2025), behind the United States. Relative skill penetration among Indian LinkedIn profiles stood at 3.0 times the global baseline, while student adoption of generative AI learning tools reached 84%.
 
@@ -1497,8 +1489,6 @@ URL: https://veda.ng/india
 Summary: A government-data view of Indian cities, covering quality of life, household spending, prices and clean-air action.
 
 India does not publish one current city score for quality of life and cost of living. The best national city ranking comes from 2020. The household spending survey covers 2023-24. The latest price data runs to July 2026. Each source answers a different question.
-
-![A simple data panel for the Cities of India essay showing the 2020 Ease of Living score, 2023-24 urban household spending and July 2026 urban inflation.](/images/essays/india-city-scorecard.svg?v=2)
 
 Sources are the [MoHUA Ease of Living report](https://smartnet.niua.org/sites/default/files/resources/final_web_ease_of_living_report_2020_.pdf), the [MoSPI Household Consumption Expenditure Survey](https://www.mospi.gov.in/sites/default/files/publication_reports/HCES%20FactSheet%202023-24.pdf), the [MoSPI July 2026 CPI release](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1786529680747_3113661d-1a2b-4b9a-af06-b340193ef9a0_Press_Release_CPI_July_2026.pdf) and CPCB air-programme results.
 
@@ -1571,13 +1561,9 @@ The chart maps each selected city to its state or UT average. High spending can 
 
 Urban MPCE was ₹8,978 in Telangana, ₹8,534 in Delhi, ₹8,165 in Tamil Nadu, ₹8,076 in Karnataka and ₹7,363 in Maharashtra. It was ₹5,538 in Madhya Pradesh and ₹5,395 in Uttar Pradesh. The differences help compare household spending, but they do not price an apartment in Hyderabad or Bengaluru.
 
-![Quadrant scatter plot comparing Quality of Life scores with urban household spending proxies for twenty Indian cities.](/images/essays/india-quadrant.svg?v=3)
-
 The top-left quadrant contains Indore, Bhopal, Ahmedabad, Surat and Vadodara. Their quality scores sit above the sample median while their state spending proxies sit below it. Chennai and Coimbatore sit in the top-right quadrant. Cities in the same state share an x-position because MPCE is not published by city.
 
 MoSPI’s [July 2026 CPI release](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1786529680747_3113661d-1a2b-4b9a-af06-b340193ef9a0_Press_Release_CPI_July_2026.pdf) gives the current price trend. Urban CPI inflation was 3.96% year on year in July. Urban housing inflation was 2.01%.
-
-![Horizontal bars showing urban CPI inflation at 3.96% and urban housing inflation at 2.01% in July 2026.](/images/essays/india-prices.svg?v=2)
 
 General urban inflation rose from 2.75% in January to 3.96% in July. Housing inflation stayed near 2%. The housing index measures price change, not the rent level in each city.
 
@@ -1591,8 +1577,6 @@ CPCB publishes four useful air sources:
 - [Swachh Vayu Survekshan 2024](https://prana.cpcb.gov.in/ncapServices/robust/fetchFilesFromDrive/Swachh_Vayu_Survekshan_2024_Result.pdf) city action results.
 
 Surat, Jabalpur and Agra lead the Million+ category in the 2024 clean-air action assessment. That result measures assessed action and PM10 improvement. It is not an annual PM2.5 exposure ranking.
-
-![Three ranked cards showing Surat first, Jabalpur second and Agra third in the 2024 Swachh Vayu Survekshan Million-plus category.](/images/essays/india-air.svg?v=2)
 
 ## Why there is no new combined rank
 
@@ -1668,8 +1652,6 @@ URL: https://veda.ng/receipts
 Summary: AI can cut a wage without cutting a customer, change a job, or create a new one. The open question is which of those three happens to the receipt.
 
 On 27 February 2024, [Klarna](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/) said an OpenAI-powered assistant had handled 2.3 million conversations in its first month, two-thirds of customer-service chats, work equal to 700 full-time agents, and an estimated $40 million of 2024 profit improvement. The company also said customers could still choose a live agent. [American Banker](https://www.americanbanker.com/payments/news/klarnas-ai-does-the-work-of-700-people-whats-that-really-mean) later reported Klarna's own clarification: the 700 figure was an equivalent, not a same-day headcount cut, and outsourced agents could be moved to other clients. In May 2025, [Fortune](https://fortune.com/2025/05/09/klarna-ai-humans-return-on-investment/) and [Fast Company](https://www.fastcompany.com/91332763/going-ai-first-appears-to-be-backfiring-on-klarna-and-duolingo) reported CEO Sebastian Siemiatkowski telling Bloomberg that cost had been too dominant a metric, quality had fallen, and Klarna would hire humans again while still using AI.
-
-![Three replacements for a lost wage: another job, a transfer, or an agent spending capital income](/images/essays/receipts.svg?v=2)
 
 The public argument about AI and work is usually binary: jobs die, or jobs multiply. Neither claim matches the record as of August 2026. Some tasks are automated, some jobs change composition, and some new roles appear, especially around energy, chips, and data centers. Some entry-level hiring stalls. A wage is also a shopping budget. If the wage leaves a household faster than another budget replaces it, someone who used to buy groceries, software seats, and sneakers buys less. If a new paycheck, a transfer, or an authorized agent replaces that budget, receipts can hold even as the original job does not. The sections below check which of those three replacements the data currently support, and which they do not.
 
@@ -1843,7 +1825,7 @@ MCP also supports structured tool results. The following illustrative reply comb
 }
 ```
 
-The temperature is fictional. The example shows a representation choice, not a measured advantage. A charting function can read the number and unit, while a language model can use the sentence. MCP's cited tool specification also allows an output schema, so the client can check the shape of structured results. The protocol supports this mix rather than requiring every response to become a conversation.
+The temperature is fictional. The example shows a representation choice, not a measured advantage. A charting function can read the number and unit, while a language model can use the sentence. MCP's cited tool specification also allows an output schema, so the client can check the form of structured results. The protocol supports this mix rather than requiring every response to become a conversation.
 
 ## 3. A2A connects independently built agents
 
@@ -2024,15 +2006,11 @@ Financial tracking for the mission spans four distinct fiscal accounting categor
 
 Parliamentary disclosures have detailed overall estimates and receipts for IndiaAI alongside pillar-level outlay ceilings, while granular pillar-by-pillar expenditure breakdowns remain unpublished.
 
-![IndiaAI Cabinet outlay by pillar. Compute Capacity 4,563.36 crore (44%). Safe and Trusted AI 20.46 crore (0.2%).](/images/essays/indiaai-pillars.svg?v=2)
-
 Compute Capacity represents the largest single program allocation at ₹4,563.36 crore (44% of total outlay), while the Safe & Trusted AI pillar accounts for ₹20.46 crore (0.2%).
 
 ## Year-by-year budgetary adjustments
 
 In both completed financial years, mid-year Revised Estimates were adjusted downward from initial Budget Estimates, with actual disbursements following the revised targets:
-
-![IndiaAI cash: year 1 asked 551.75 crore, received 21.79 crore. Year 2 asked 2,000 crore, received 379.15 crore.](/images/essays/indiaai-cascade.svg?v=5)
 
 - **FY 2024-25**: Budget Estimate was reduced by 69% from ₹551.75 crore to ₹173.00 crore, with actual disbursements reaching ₹21.79 crore (3.9% of opening BE).
 - **FY 2025-26**: Budget Estimate was revised down 60% from ₹2,000.00 crore to ₹800.00 crore, with ₹379.15 crore disbursed as of 9 February 2026.
@@ -2091,8 +2069,6 @@ A comparative analysis of international compute procurement models (including di
 ## Resource allocation across user categories
 
 Parliamentary disclosures outlined the initial allocation of compute access across research and enterprise cohorts:
-
-![IndiaAI named user slots from Rajya Sabha Q.1668: researchers 114, government 58, startups and MSMEs 47, early startups 36, students 32, early researchers 10, Fellows 8. Sum 305.](/images/essays/indiaai-users.svg?v=3)
 
 The 305 approved beneficiary allocations recorded in February 2026 comprised:
 - Academic Researchers: 114
@@ -2212,8 +2188,6 @@ Summary: OpenAI built ChatGPT memory for multi-year time horizons. Apple, Google
 On 4 June 2026, [OpenAI said](https://openai.com/index/chatgpt-memory-dreaming/) ChatGPT memory was built for "hundreds of millions of users and multi-year time horizons." The same company still has no public form for what happens when one of those users dies. Apple does. Google does. Facebook does. ChatGPT still does not.
 
 Photos, mail, and a Facebook wall already have a named successor. The chat log does not, and it is more intimate than the photos.
-
-![After you die, Apple, Google, and Facebook let family in. ChatGPT and Claude do not. X, Instagram, and Discord mostly delete.](/images/essays/outlives-legacy.svg?v=2)
 
 ## What ChatGPT keeps
 
@@ -2505,7 +2479,7 @@ Almost nobody runs the model that publishes the data. Allen Institute's [OLMo](h
 
 The 700 million clause sat in Llama 2 and 3. [Counsel notes](https://wcr.legal/llama-3-license-700m-mau-limit/) have walked through the text: if products made available by you or your affiliates were used by more than 700 million monthly active users in the preceding calendar month, you request a licence, which Meta may grant in its sole discretion, before any such use. Google, Microsoft, Amazon, and a handful of consumer apps sit above that line. A startup does not.
 
-The clause is a legal hook on the 3 companies that could make Llama the default inside a competing cloud. Meta does not need to charge the startup. A veto you never use still shapes who builds their own model and who comes to Menlo Park. The startup spreads the file for free.
+The clause is a legal hook on the 3 companies that could make Llama the default inside a competing cloud. Meta does not need to charge the startup. A veto you never use still forms who builds their own model and who comes to Menlo Park. The startup spreads the file for free.
 
 The same file bans using Llama outputs to train a competing model and attaches an acceptable-use policy. Llama 4 added a limit the Llama 3 text did not have. The [acceptable use policy](https://github.com/meta-llama/llama-models/blob/main/models/llama4/USE_POLICY.md) says the rights in the community licence are not granted, for the multimodal models, to a person domiciled in the EU or a company with its principal place of business there. Text-only cards are a different sentence. EU end users can still hit a service that wraps Llama 4 if the service sits outside the Union. The person who wants to fine-tune Scout in Berlin cannot. Meta's wording moved from "open source" on Llama 2 and 3 to "open-weight" on Llama 4. The 5 April blog used both. The licence file used neither.
 
@@ -2873,7 +2847,7 @@ A parent can research a symptom without panicking, then still call a doctor when
 
 ![ChatGPT productivity meme](/images/essays/chatgpt-productive.png)
 
-Free advice has always been the most expensive kind. Your uncle gives you stock tips. Your friend recommends a doctor. Your coworker suggests a framework. They mean well, but they are not paid for the outcome. Their incentive is to sound helpful, not to be right. They spend 2 minutes on a choice that will shape your year. You smile, thank them, and carry the risk alone.
+Free advice has always been the most expensive kind. Your uncle gives you stock tips. Your friend recommends a doctor. Your coworker suggests a framework. They mean well, but they are not paid for the outcome. Their incentive is to sound helpful, not to be right. They spend 2 minutes on a choice that will form your year. You smile, thank them, and carry the risk alone.
 
 Paid intelligence changes the contract. A model does not need to please you and has no reputation to protect in the room. It lists downsides you do not want to hear and asks the follow-up you were avoiding, because you can keep paying, not because it is wise. The meter resets every conversation. You get the patience of a full-time analyst for the cost of a sandwich.
 
@@ -2910,7 +2884,7 @@ A detector that is useful has to be cheap, explainable, okay on short and long t
 
 ## 1. Building a domain-aware training corpus
 
-The first and most important lesson was that the corpus shapes everything. A detector trained on news articles will think academic writing sounds like AI. A detector trained on tweets will mistake formal prose for machine text. Style and authorship overlap, so the model has to learn the difference between human and machine within each domain, rather than only memorizing domain signatures.
+The first and most important lesson was that the corpus forms everything. A detector trained on news articles will think academic writing sounds like AI. A detector trained on tweets will mistake formal prose for machine text. Style and authorship overlap, so the model has to learn the difference between human and machine within each domain, rather than only memorizing domain signatures.
 
 I built a dataset of 2.77 million texts across four registers: academic writing, news, social media, and creative writing. The split was 1.85 million AI-generated samples and 920,000 human samples. Academic texts came from student essays and research abstracts. News came from wire services and online outlets. Social media covered Reddit posts and short-form comments. Creative writing included fiction and personal narratives. Each domain has a different baseline rhythm. Academic writing leans on formal connectors such as "furthermore" and "in contrast." Social media uses short sentences, self-mentions, and informal punctuation. Creative writing has irregular sentence lengths, deliberate repetition, and idiosyncratic word choice.
 
@@ -3014,7 +2988,7 @@ I also added logging and health checks. Every request logs the domain, the pipel
 
 Once the API was stable, I audited the codebase. The goal was to make the project reproducible for anyone who cloned it. I started by aligning the README benchmarks with the actual experimental results. Several numbers in the original README were from early runs and no longer matched the current models. I traced each number back to the experiment that produced it and either updated the README or removed the claim.
 
-I removed duplicate batch endpoints that had been added during testing but never hardened. They accepted the same input formats but returned slightly different response shapes, which confused early users. I consolidated the feature extraction logic into a single module so that research and production used the same definitions. Previously, the notebook used one tokenizer setting and the API used another, which caused subtle mismatches between offline and online scores.
+I removed duplicate batch endpoints that had been added during testing but never hardened. They accepted the same input formats but returned slightly different response forms, which confused early users. I consolidated the feature extraction logic into a single module so that research and production used the same definitions. Previously, the notebook used one tokenizer setting and the API used another, which caused subtle mismatches between offline and online scores.
 
 Security checks had been copied across endpoints. I extracted them into a shared middleware module. This included input length validation, content-type checks, and API key authentication. Putting them in one place made it easier to review and test the security surface. It also prevented the drift that happens when the same logic is duplicated in multiple files.
 
@@ -3188,8 +3162,6 @@ On 12 June 2026 an OpenAlex pull tagged **128,286** papers as [blockchain](https
 
 A paper total is not a count of software that still runs. Working chains, court filings, and statutes are a separate record.
 
-![Papers tagged blockchain or cryptocurrency per year, 12 June 2026 OpenAlex pull. 176 (0.1%) in 2013 to 20,668 (16.1%) in 2025. Share of 128,286 tagged papers.](/images/essays/web3-volume.svg?v=3)
-
 ## Three counts, not one field
 
 A keyword jump can look like a boom. A tracker row can look like a currency that already exists. The June file is one tagged set of papers. It is not value locked, and it is not a list of currencies that exist.
@@ -3240,8 +3212,6 @@ Earlier counts were smaller because the field was smaller. [Miau and Yang (2018)
 
 "Blockchain" is in 68.5% of June abstracts (87,818). "Security" is in 46.3% (59,388). [Zheng, Xie, Dai, Chen, and Wang (2018)](https://doi.org/10.1504/IJWGS.2018.095647) listed failure modes early. [Khan and Salah (2018)](https://doi.org/10.1016/j.future.2017.11.022) did the same for IoT. Security stayed in the abstracts. "Smart contract" is in 29.9% (38,414). "Bitcoin" is in 27.9%.
 
-![Top two-word phrases in the June 2026 tagged set. Blockchain technology 44,102 (34.4%). Smart contract 21,134 (16.5%). Supply chain 11,418 (8.9%).](/images/essays/web3-terms.svg?v=3)
-
 "Blockchain technology" (44,102) and "blockchain based" (18,516) are how authors add a ledger to some other system. "Supply chain" is the largest non-finance job at 11,418. [Saberi, Kouhizadeh, Sarkis, and Shen (2019)](https://doi.org/10.1080/00207543.2018.1533261) tied it to sustainability claims. [Christidis and Devetsikiotis (2016)](https://doi.org/10.1109/ACCESS.2016.2566339) tied it to IoT.
 
 The largest industry test of that claim was TradeLens, a Maersk and IBM shipping platform announced in 2018. On 29 November 2022, [Maersk said it would shut the platform](https://www.maersk.com/news/articles/2022/11/29/maersk-and-ibm-to-discontinue-tradelens). The [19 December 2022 Wayback capture](https://web.archive.org/web/20221219103843/https://www.maersk.com/news/articles/2022/11/29/maersk-and-ibm-to-discontinue-tradelens) still has the text. The companies wrote that they had built a working platform, but "the need for full global industry collaboration has not been achieved," and it had not reached "the level of commercial viability necessary to continue work and meet the financial expectations as an independent business." The plan was to go offline by the end of Q1 2023. Supply-chain papers kept arriving after that. The tagged set still includes papers about products that later shut.
@@ -3251,8 +3221,6 @@ Health and privacy have early papers and smaller counts. [Zyskind, Nathan, and P
 ## DeFi papers rose while locked dollars split
 
 DeFi mentions: 7 papers in 2019, 12 in 2020, 63 in 2021, **516 in 2025**. That is 74 times in six years. NFT mentions: 60 in 2021, **426 in 2023**, 334 in 2024, 366 in 2025.
-
-![DeFi abstract mentions 7 in 2019 (0.07% of that year) to 516 in 2025 (2.5%). NFT mentions peaked at 426 in 2023 (2.4%).](/images/essays/web3-defi-nft.svg?v=3)
 
 [Uniswap's docs](https://docs.uniswap.org) still describe the pool that replaced the order book. Live value locked is a different meter. [DefiLlama](https://defillama.com) is the public index. Its [2025 sector note](https://defillama.com/research/report/state-of-defi-2025) does not give one number for "DeFi." It splits:
 
@@ -3272,8 +3240,6 @@ Stablecoins already move money. The payment claim is smaller than the chain volu
 ## Keywords that rose, and what actually shipped
 
 Growth ratios in the June file compare 2025-2026 mentions to 2022-2023. A 6x jump off 37 papers is not the same as a 3x jump off 4,000.
-
-![Fastest-rising terms in the June file, 2025-26 counts with growth vs 2022-23 in brackets. Quantum resistant 243 (+560%). Real world asset 89 (+460%). Layer 2 275 (+320%). zk rollup 34 (+240%).](/images/essays/web3-rising.svg?v=3)
 
 **Post-quantum.** "Quantum resistant" grew 6.6x (37 to 243). "Post-quantum" grew 3.9x (95 to 367). Together, 610 papers in 2025-2026. Bitcoin and Ethereum still sign with elliptic curves. [Shor (1994)](https://arxiv.org/abs/quant-ph/9508027) showed a large quantum computer would break those signatures. There is no such machine on the public record. What moved the papers is a standards event. On 13 August 2024, [NIST published FIPS 203, 204, and 205](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards). [FIPS 203](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf) is ML-KEM. The [CSRC PQC page](https://csrc.nist.gov/groups/ST/post-quantum-crypto/) tells operators to start migrating. It does not give a date when ECDSA dies.
 
@@ -3316,8 +3282,6 @@ The [Blockchain-based Service Network introductory whitepaper](https://bsnbase.i
 
 China 17,258 papers (13.5%). India 17,037 (13.3%). United States 12,488 (9.7%). Top three: 36.5% of the June file. In most computer-science fields the US is first or second. Here it is third.
 
-![Country counts in the June file. China 17,258 (13.5%). India 17,037 (13.3%). United States 12,488 (9.7%). Indonesia 3,106 (2.4%).](/images/essays/web3-countries.svg?v=3)
-
 OpenAlex assigns a paper to every co-author country, so shares can overlap. A paper with authors in China and the US counts in both.
 
 The country split matches use more than it matches famous US universities. [Chainalysis's 2023 Global Crypto Adoption Index](https://www.chainalysis.com/blog/2023-global-crypto-adoption-index/) put India first in everyday use. Nigeria second, Vietnam third, the United States fourth. The [2023 geography report](https://www.chainalysis.com/wp-content/uploads/2024/06/the-2023-geography-of-cryptocurrency-report-release.pdf) put India second in raw estimated volume after the US, about $250 billion received in the year to June 2023. That was after [section 115BBH](https://incometaxindia.gov.in/Acts/Income-tax%20Act,%201961/2022/102120000000079592.htm) of the Income-tax Act (Finance Act 2022): 30% on transfer of a virtual digital asset, no expense other than cost of acquisition, no loss set-off. [Section 194S](https://www.incometaxindia.gov.in/w/section-194s-4) deducts 1% TDS. People used crypto anyway. Indonesia is rank 6 in the June paper file (3,106) and rank 7 on that adoption index. Saudi Arabia is rank 10 here (2,423).
@@ -3333,8 +3297,6 @@ China leads the paper count and bans the public coin. India is a close second in
 ## Most of these papers will not be cited
 
 43.5% of the 128,286 papers have zero citations. 31.5% have 1 to 13. 20% have 14 to 41. 5% have 42 or more. The 99th percentile sits at 249. [Nakamoto (2008)](https://bitcoin.org/bitcoin.pdf) is an outlier at 14,286 OpenAlex citations in the June pull. [Zheng et al. (2017)](https://doi.org/10.1109/BigDataCongress.2017.85) is the survey a thousand later papers cite instead of citing the primary system. Melanie Swan's [2015 book](https://www.oreilly.com/library/view/blockchain-blueprint/9781491920480/) still collects citations. Most later "blockchain based X for Y" papers collect none.
-
-![Citation split in the June file. 55,804 papers with zero citations (43.5%). 6,414 have 42 or more (5%).](/images/essays/web3-citations.svg?v=3)
 
 82.7% of the tagged set is from 2020 on. New papers have had little time. Average citations per paper in the yearly file fall from 85.0 in 2013 to 0.8 in 2025. Most of this file will never be read twice.
 
@@ -3353,8 +3315,6 @@ URL: https://veda.ng/agentstack
 Summary: 
 
 In 2024 I built agents by gluing fifteen vendors together by hand: a model API, a headless browser, a scraper, a workflow engine, a vector store, evals, secrets, a sandbox. Each one wanted its own account and its own invoice. By mid-2026 you can pull most of that from one marketplace page with one bill. Vercel added an "Agents" category in 2025. Sixteen integrations now. Cloudflare hosts 78 models at the edge with function calling. HuggingFace Spaces is an app directory for ML. The picks-and-shovels shops behind that consolidation have raised more than $5 billion together.
-
-![The Agent Core systems Stack: Eight layers of core systems, $5B+ in venture capital](/images/essays/agentstack.svg?v=2)
 
 ## How Agents See the Web
 
@@ -3451,8 +3411,6 @@ Combined, these six companies represent over $59 billion in valuation on roughly
 
 ## What Funding Data Reveals About Agent Core systems
 
-![Agentic AI funding: $1.5B (2024) to $2.9B (2025), top 10 deals capture 78% of capital](/images/essays/agent-funding-landscape.svg?v=1)
-
 Disclosed equity funding for pure-play agentic AI companies nearly doubled from $1.5 billion in 2024 to $2.9 billion in 2025. The number of disclosed deals grew from 31 to 50. Between January and May 2026, the market raised another $1.1 billion across 29 deals, putting it on pace for approximately $2.6 billion annualized. The raw capital growth is real. What the headline numbers obscure is where that capital actually lands.
 
 ![Funding velocity chart](/images/essays/charts/funding-velocity-chart.svg)
@@ -3504,8 +3462,6 @@ The bootstrapped path works for tools in the perception, monitoring, and develop
 ## Developer Platforms Are Productizing the Stack
 
 The clearest evidence that agent core systems has matured from GitHub repositories to managed services is the Vercel Marketplace. It contains 97+ integrations across 22 categories. The "Agents" category, added in 2025, now includes Browserbase, Firecrawl, Braintrust, CodeRabbit, Inngest, Parallel, Profound, Corridor, and others. Each can be provisioned with one click, billed through a single invoice, and connected to a Vercel project with automatic API key injection.
-
-![Vercel Marketplace: 97+ integrations across 22 categories](/images/essays/vercel-marketplace-map.svg?v=10)
 
 Vercel is one marketplace among several. Cloudflare Workers AI serves 50+ production models at the edge with OpenAI-compatible endpoints. HuggingFace Spaces operates as the largest ML application directory. LangChain's LangSmith provides a hub for reusable agent chains, prompts, and evaluation datasets. The core systems stack is being absorbed into platforms the same way databases, storage, and compute were absorbed into AWS in the 2010s.
 
@@ -4145,8 +4101,6 @@ Summary:
 
 Bots took more than half the web in 2024. [Imperva's 2025 Bad Bot Report](https://www.imperva.com/blog/2025-imperva-bad-bot-report-how-ai-is-supercharging-the-bot-threat/) put automated traffic at 51%, and that is the first time in a decade people lost the majority. We have talked to computers through a GUI since the Xerox Alto in 1973. That job is slipping. [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) says 33% of enterprise apps will include agentic AI by 2028, up from under 1% in 2024. Their IT Symposium/Xpo 2025 figure, via [Digital Commerce 360](https://www.digitalcommerce360.com/2025/11/28/gartner-ai-agents-15-trillion-in-b2b-purchases-by-2028/), is more than $15 trillion in B2B spend going through agents by 2028. Treat that as a forecast. Nobody has counted the money yet. What I can see is the medium: fewer pages built for eyes, more feeds built so a machine can actually use them.
 
-![Diagram: pages for people on the left, APIs for machines on the right, both backed by the same database](/images/essays/postinterface.svg?v=3)
-
 - **51%**: Web traffic automated in 2024 (Imperva Bad Bot Report, 2025)
 - **33%**: Enterprise software with agentic AI by 2028 (forecast) (Gartner, Jun 2025)
 - **$6.81B**: Agentic AI VC funding in 2025 (Tracxn sector tracker)
@@ -4406,8 +4360,6 @@ Summary:
 
 SaaS companies sell seats. AI agents do not need seats. When agents do the work those seats were priced for, the per-seat invoice has nothing to count. The $400 billion market was built for a person at a screen.
 
-![Infographic](/images/essays/agentsaas.svg?v=7)
-
 ## The seat problem
 
 The SaaS business model is built on a simple equation. More employees using the software means more seats purchased. More seats means more revenue. Enterprise SaaS companies have optimized for two decades around this mechanic: land a department, expand to adjacent teams, grow the seat count, increase the contract value at renewal.
@@ -4576,8 +4528,6 @@ Government digitization projects frequently focus on migrating paper forms to we
 
 Estonia, Singapore, Denmark, and the UAE provide distinct models for implementing interoperable public registries, sovereign identity frameworks, and automated public service delivery.
 
-![Infographic](/images/essays/stateagents.svg?v=7)
-
 ## Interoperability backbones vs. scanned bureaucracy
 
 Traditional administrative digitization transposes legacy paper forms into online PDF or web interfaces, leaving departmental silos and cross-agency data duplication intact.
@@ -4655,8 +4605,6 @@ URL: https://veda.ng/textui
 Summary: 
 
 A GUI makes people learn the software. An LLM text field makes the software parse the request. Wire that field to APIs through [MCP](https://modelcontextprotocol.io/) and the menu is optional. You type the question. The tool call hits the same endpoints the dashboard used.
-
-![Infographic](/images/essays/textui.svg?v=7)
 
 ## Three Paradigms in Fifty Years
 
@@ -4898,8 +4846,6 @@ Summary:
 
 [Gartner](https://www.gartner.com/en/newsroom/press-releases) put more than 40% of agentic AI projects at risk of cancellation by 2027 if they cannot show ROI, governance, and monitoring. Vendors sell a full autonomous stack. Engineering teams still have dirty data and no eval. The projects that last start on one high-frequency task and keep a human on the output.
 
-![Infographic](/images/essays/stepwise.svg?v=7)
-
 ## The Failure Mode
 
 A company announces an AI program, books a budget, and six months later the pilot is stuck on who owns the data. Twelve months later nobody can show a dollar saved and the project dies in a slide. Klarna ran a public version of that loop: savings first, then a satisfaction drop and a rehire.
@@ -5027,8 +4973,6 @@ URL: https://veda.ng/yc
 Summary: 
 
 [Y Combinator's public directory](https://www.ycombinator.com/companies) of 5,818 portfolio companies is a leading indicator for where the industry is heading. Five shifts show up in the data: B2B is 51% of the portfolio and near 70% in recent batches. The pitch moved from "AI-powered X" to "AI agent/employee for X." Defense and hard-tech appear at a scale this directory has not shown before. San Francisco's pull intensified despite remote work. Consumer internet, once YC's heartland, is under 15%.
-
-![YC portfolio 2026](/images/essays/yc-landscape-2026.svg?v=2)
 
 ## Why this dataset matters
 
@@ -5173,8 +5117,6 @@ Summary:
 
 A second copy of a PDF costs nothing to make. A second hour of a human lawyer does not. Jeremy Rifkin called the cheap-copy case the "zero marginal cost society" in 2014. AI now puts a similar squeeze on some cognitive work. Energy and housing still have a bill.
 
-![Post-Scarcity Technology Infographic showing three vectors of deflation: Intelligence, Energy, and Digital Goods converging on Structural Deflation](/images/essays/postscarcity.svg?v=8)
-
 ## The scarcity assumption
 
 > 
@@ -5289,7 +5231,7 @@ If the production of intelligence, energy, and digital goods is trending toward 
 
 **Physical execution.** Robotics, advanced manufacturing, and logistics remain tied to physical geography, material science, and engineering constraints that software cannot bypass. The "latency bound" of physical execution, the time it takes to move atoms rather than bits, creates a category of persistent scarcity even in an otherwise abundant economy.
 
-**Verification and trust.** In a world where AI can generate infinite content, code, and analysis, the ability to verify authenticity, accuracy, and provenance becomes increasingly valuable. Cryptographic provenance, human attestation frameworks, and audit systems represent a growth category built on the need to manage abundance rather than create it.
+**Verification and trust.** When where AI can generate infinite content, code, and analysis, the ability to verify authenticity, accuracy, and provenance becomes increasingly valuable. Cryptographic provenance, human attestation frameworks, and audit systems represent a growth category built on the need to manage abundance rather than create it.
 
 ## The bifurcated economy
 
@@ -5417,7 +5359,7 @@ In 1997, economist [J. Yannis Bakos modeled](https://doi.org/10.1287/mnsc.43.12.
 
 Bakos worked from theoretical assumptions about consumer preferences and seller competition, not modern language models. Yet his distinction explains why cheaper automated search does not automatically cut consumer bills. An assistant that finds a product matching your taste can reduce your incentive to keep hunting for bargains elsewhere.
 
-Raluca Ursu's [empirical study of hotel searches](https://knowledge.uchicago.edu/records/w2hvk-p7722/files/Ursu_uchicago_0330D_13283.pdf?download=1) shows how position shapes decisions. Using Expedia data with randomized hotel rankings, she found that higher positions received substantially more clicks and bookings. But among hotels that received a click, search position showed no detectable relationship with booking conversion. Consumers clicked top results first, but once they evaluated the property details, quality and price drove the final choice.
+Raluca Ursu's [empirical study of hotel searches](https://knowledge.uchicago.edu/records/w2hvk-p7722/files/Ursu_uchicago_0330D_13283.pdf?download=1) shows how position forms decisions. Using Expedia data with randomized hotel rankings, she found that higher positions received substantially more clicks and bookings. But among hotels that received a click, search position showed no detectable relationship with booking conversion. Consumers clicked top results first, but once they evaluated the property details, quality and price drove the final choice.
 
 Ursu analyzed human hotel bookings, not AI agents, and her dataset oversampled completed reservations while excluding clickless sessions. Even so, the lesson translates directly to agentic commerce: getting considered by an agent and getting selected after inspection are two distinct steps.
 
@@ -5501,8 +5443,6 @@ Summary:
 The web used to be for looking things up. Then it was for posting. Now people send ChatGPT, Perplexity, or a company agent to book, research, or buy, and they read the report. MCP and A2A are how those agents call tools instead of clicking a page.
 
 ![Web evolution timeline](/images/essays/charts/web-evolution-timeline.svg)
-
-![Diagram: human web with scroll and ads moving to agent web with goals and tools](/images/essays/agentic-web-diagram.svg?v=8)
 
 ## From Attention to Intention
 
@@ -5675,8 +5615,6 @@ Summary:
 
 Economics textbooks still open with scarcity: limited stuff, unlimited wants. Smith, Ricardo, and Marx all kept that gap even when they fought about who owns it. [Keynes](https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Keynesian-Economics) and [Hayek](https://www.econlib.org/library/Enc/bios/Hayek.html) kept it too.
 
-![Infographic](/images/essays/infinity.svg?v=7)
-
 A [June 2025 preprint by Pitshou Moleka](https://doi.org/10.20944/preprints202506.0414.v1) says that assumption is dying. He names AI, automated factories, distributed energy, and free copies of information, then calls the result an Infinity Economy: post-money, AI-run, not bound by stuff. The paper is a proposal. Energy, chips and land are the harder tests.
 
 ## Where scarcity has weakened
@@ -5802,9 +5740,7 @@ If your plan assumes AI makes everything abundant, start the spreadsheet with ne
 URL: https://veda.ng/aieconomy
 Summary: 
 
-AI already changes work. The live question is how the gains and losses distribute, and whether societies can shape that distribution or only react after the fact.
-
-![Infographic](/images/essays/aieconomy.svg?v=7)
+AI already changes work. The live question is how the gains and losses distribute, and whether societies can form that distribution or only react after the fact.
 
 > 
 Nearly 40% of global employment is exposed to AI. Roughly half of that exposure is augmentation. The other half is replacement of the task.
@@ -5922,8 +5858,6 @@ URL: https://veda.ng/singapore
 Summary: 
 
 In August 1965 Malaysia expelled Singapore. Per capita GDP was about $500 in today's dollars. Lee Kuan Yew announced the split on television and cried. The island imported food, water, and fuel. The population was about 2 million, Chinese, Malay, Indian, and others, with no shared national story yet.
-
-![The Economic Miracle Infographic](/images/essays/singapore.svg?v=7)
 
 ## From Fishing Village to First World
 
@@ -6048,15 +5982,13 @@ Summary:
 
 Walk into any American store in 1965 and pick up a product labeled "Made in Japan." The customer next to you would likely make a face. Japan at that point carried a stubborn reputation for cheap toys, imitation goods, and flimsy electronics. By 1985, those same American consumers were lining up to buy Japanese cars for their reliability. By 2000, "Made in Japan" had become one of the most powerful quality signals in global consumer markets ([Nagashima, 1970](https://doi.org/10.2307/1250298)). That rehabilitation did not happen through advertising. It followed, with a lag of roughly fifteen to twenty years, a genuine improvement in Japanese industrial capacity and per capita income.
 
-![Infographic](/images/essays/competitive.svg?v=7)
-
 The same arc has repeated with South Korea and, more recently, with China. Country-of-origin research, development economics, and cross-country data show the perception lag is structurally determined and measurable against income levels. India today sits at the front end of this cycle.
 
 ![Perception arc timeline](/images/essays/charts/perception-arc-timeline.svg)
 
 ## What the Research Established
 
-The formal study of how national origin shapes product evaluation began with [Schooler's 1965 experiment](https://doi.org/10.2307/1250298), in which Central American consumers rated identical products differently based solely on their labeled country of origin. [Bilkey and Nes (1982)](https://doi.org/10.1057/palgrave.jibs.8490539) synthesized 48 published studies and confirmed that the phenomenon was strong across product categories, demographics, and national contexts.
+The formal study of how national origin forms product evaluation began with [Schooler's 1965 experiment](https://doi.org/10.2307/1250298), in which Central American consumers rated identical products differently based solely on their labeled country of origin. [Bilkey and Nes (1982)](https://doi.org/10.1057/palgrave.jibs.8490539) synthesized 48 published studies and confirmed that the phenomenon was strong across product categories, demographics, and national contexts.
 
 ![Coo effect size](/images/essays/charts/coo-effect-size.svg)
 
@@ -6151,8 +6083,6 @@ URL: https://veda.ng/revision
 Summary: 
 
 Published writing is what survived the delete key. A model stops at the first pass. That gap is the whole fight.
-
-![Infographic](/images/essays/revision.svg?v=7)
 
 ## The Draft That Never Gets Rewritten
 
@@ -6249,8 +6179,6 @@ Summary:
 
 The replacement story is too clean. In 2025-2026, human and AI contributions to a piece of work blend to the point where attribution becomes indeterminate. You can still put a name on the file. You cannot disentangle the work.
 
-![Infographic](/images/essays/twilight.svg?v=7)
-
 ## The Zone Between Human and Machine
 
 A writer uses a language model to generate a first draft, restructures it, adds original analysis, and publishes. A programmer uses a code completion tool that writes 60% of the lines in a function, while the programmer provides the architecture and debugging. A designer uses an image generation model to produce visual concepts, then composites and refines them. In each case, the output is a product of both human and machine cognition. The question "who made this?" no longer has a clean answer.
@@ -6334,8 +6262,6 @@ URL: https://veda.ng/simulation
 Summary: 
 
 In 2003 Nick Bostrom published a three-page argument ([PDF](https://www.simulation-argument.com/simulation.pdf)) that still eats lunch on Reddit. His claim is statistical, not mystical. If a civilization can simulate its ancestors at scale, and if it chooses to, simulated minds outnumber biological ones. You might be in the majority.
-
-![Infographic](/images/essays/simulation.svg?v=7)
 
 ## The structure of the argument
 
@@ -6482,8 +6408,6 @@ The singularity is a prediction that undermines prediction. You are trying to fo
 
 Hard versus soft is [the word](/singularity). The year is [the clock](/asi). If it is actually smarter than you, the forecast is already a guess.
 
-![Infographic](/images/essays/paradox.svg?v=7)
-
 ## The Paradox at the Core
 
 > 
@@ -6579,8 +6503,6 @@ Summary:
 
 A 2025 [*NEJM AI*](https://ai.nejm.org/) trial put a therapy chatbot ("Therabot") against a waitlist. Depression scores fell 51% on average. Anxiety scores fell 31%. That is in the range of early human CBT sessions. The WHO still counts a shortage of more than 4 million mental health workers. The bot has no waitlist. Attachment to a product with no off-ramp is the other half of the same file.
 
-![Infographic](/images/essays/empathy.svg?v=7)
-
 ## The Clinical Evidence
 
 The same [*NEJM AI*](https://ai.nejm.org/) trial is the best public measure so far. Waitlist control. Therabot. **51%** drop in depression scores, **31%** in anxiety.
@@ -6631,7 +6553,7 @@ The malicious applications are equally direct. Deepfaked AI companions could bui
 
 ## The Disclosure Question
 
-The regulatory response is beginning to take shape.
+The regulatory response is beginning to take form.
 
 China's [AIGC labeling regulations](https://www.cac.gov.cn/) (effective September 2025) require explicit disclosure when users are interacting with AI-generated content, including conversational AI. The EU AI Act classifies AI systems that interact with humans as requiring transparency obligations, users must be informed they are communicating with an AI.
 
@@ -6658,8 +6580,6 @@ URL: https://veda.ng/agenteconomy
 Summary: 
 
 Every prior automation wave replaced human muscle with machines. AI agents replace human cognition with software: sourcing suppliers, executing trades, negotiating contracts, managing projects. When the cost of an agent performing a cognitive task drops below the cost of a human performing it, the economic logic that holds corporations together, [Ronald Coase's 1937 theory of the firm](https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0335.1937.tb00002.x), inverts. Agents are already in the economy. The open question is what happens to the organizations built for a world where humans were the only economic actors.
-
-![The AI Agent Economy Infographic](/images/essays/agenteconomy.svg?v=9)
 
 ## From Tools to Economic Actors
 
@@ -6773,8 +6693,6 @@ The date is the only number that tells you how much time the safety people actua
 
 I defined the word [here](/singularity). Why a precise picture of the other side is already false is [here](/paradox).
 
-![The Intelligence Explosion Infographic](/images/essays/asi.svg?v=7)
-
 ## The Uncertainty at the Heart of Every Prediction
 
 Ask ten researchers and you get ten dates. 2027. 2050. Never. That spread is the story. Some people think what is left is an engineering bill. Some think you still need a conceptual jump that does not sit on a calendar.
@@ -6860,8 +6778,6 @@ Summary:
 
 The upload stories skip the middle. Mind in the cloud, biology retired, credits roll. What you actually get is [21 Neuralink trial participants](https://www.reuters.com/legal/litigation/elon-musks-neuralink-says-it-has-21-participants-enrolled-trials-2026-01-28/), hundreds of thousands of cochlear implants, and a legal system that still assumes one brain per person. [The explosion](/singularity) is the other essay. Gmail drafting the reply is [this one](/instinct).
 
-![Infographic](/images/essays/liminal.svg?v=7)
-
 ## The Phase Nobody Talks About
 
 The in-between state is the period in which some humans are meaningfully enhanced, most are not, and the social, legal, and psychological frameworks for managing the gap have not caught up. Its early stages are observable now.
@@ -6929,8 +6845,6 @@ URL: https://veda.ng/hustle
 Summary: 
 
 Stanford economist John Pencavel measured workers on 70-hour weeks. They produced no more than the 55-hour group. The extra 15 hours added nothing. A 2025 MRI paper in *Occupational & Environmental Medicine* found a 19% volume increase in stress-response regions and damage in the hippocampus. Longer hours, worse recall.
-
-![Infographic](/images/essays/hustle.svg?v=7)
 
 ## The 55-Hour Threshold
 
@@ -7021,8 +6935,6 @@ URL: https://veda.ng/lies
 Summary: 
 
 The internet has an asymmetry problem. The cost of producing a convincing falsehood, a deepfake video, a synthetic news article, a cloned voice, has dropped to near zero. The cost of verifying whether a piece of content is real has not dropped at all. This asymmetry is the defining structural problem of the information environment, and it is getting worse every month.
-
-![Infographic](/images/essays/lies.svg?v=7)
 
 ## The Production Cost Problem
 
@@ -7129,8 +7041,6 @@ Modern software systems increasingly operate proactively rather than reactively.
 
 Historically, human-computer interaction evolved to minimize the operational friction between user intent and computational execution, progressing from punched cards and command-line interfaces to graphical user interfaces and capacitive touchscreens. Current interface architectures replace explicit user prompting with probabilistic intent anticipation.
 
-![Diagram showing the evolution from rigid interfaces to fluid human-AI co-cognition](/images/essays/singularity-diagram.svg?v=7)
-
 ## The transition to anticipatory interaction
 
 Traditional interactive computing followed a synchronous, command-and-response protocol: the user initiated an explicit instruction, the system executed the command, and the interface displayed the resulting state.
@@ -7188,8 +7098,6 @@ URL: https://veda.ng/governance
 Summary: 
 
 Every major AI lab CEO predicts AGI within 3-8 years. The three largest regulatory powers, the EU, the US, and China, are building incompatible governance frameworks for current AI, and none of them address the structural challenges that AGI will introduce. The governance gap is institutional.
-
-![Infographic](/images/essays/governance.svg?v=7)
 
 ## The Timeline Compression
 
@@ -7297,7 +7205,7 @@ The economic structure of AGI development creates a governance challenge of its 
 
 This means that AGI, potentially the most powerful technology ever created, will likely be developed and initially controlled by a small number of private companies, most of them headquartered in two countries. The governance question is who decides how AGI is governed, and on whose behalf.
 
-If AGI arrives as a product owned by a corporation, the corporation's incentives (profitability, market dominance, shareholder returns) will shape how the system is deployed. If it arrives as a government project, the government's incentives (national security, economic competitiveness, social control) will shape deployment. Neither set of incentives is aligned with the broad public interest.
+If AGI arrives as a product owned by a corporation, the corporation's incentives (profitability, market dominance, shareholder returns) will form how the system is deployed. If it arrives as a government project, the government's incentives (national security, economic competitiveness, social control) will form deployment. Neither set of incentives is aligned with the broad public interest.
 
 The most durable model spreads the capability: more than one lab, more than one country, something inspectable. If the path is downloadable weights, Mistral's Apache cards are the clean version. Llama is [a community file](/licenses) with a 700 million user veto. Meta can still say no. An international inspectorate is the other path. Whether either happens before one or two labs own the capability is the race.
 
@@ -7312,8 +7220,6 @@ URL: https://veda.ng/substrate
 Summary: 
 
 Silicon ran computing for seventy years because transistors kept shrinking. At 3nm they are about 12 atoms wide, and electrons leak. Photonic chips, DNA storage, quantum processors, and neuromorphic chips are already in labs and a few products. None of them replaces silicon alone. The stack will mix.
-
-![Infographic](/images/essays/substrate.svg?v=7)
 
 ## The Silicon Wall
 
@@ -7401,8 +7307,6 @@ URL: https://veda.ng/ambient
 Summary: 
 
 Every previous interface transition, command line to GUI, GUI to touchscreen, touchscreen to voice, replaced one mode of explicit interaction with another. Ambient intelligence is different: it eliminates explicit interaction entirely. The environment observes, infers, and acts. The user does not issue commands. The interface disappears. This transition is already underway in homes, cars, and hospitals, driven by sensor economics, edge computing, and the Matter interoperability standard.
-
-![Interface Evolution Timeline Infographic](/images/essays/ambient.svg?v=8)
 
 ## The Market Reality
 
@@ -7524,8 +7428,6 @@ Summary:
 
 In 2021, [Metaculus](https://www.metaculus.com/questions/5121/date-of-artificial-general-intelligence/) put AGI in the mid-2040s. By early 2026 the median sat at 2030-2033. Almost twenty years gone in under five. [Kurzweil's 2005 date](https://www.thesingularity.com/), 2045, now looks late. A machine that beats us at the work, then designs the next machine, used to sit in philosophy. The calendar moved it into engineering.
 
-![Infographic](/images/essays/singularity.svg?v=7)
-
 ## Defining the Singularity
 
 The claim is a system that can design a better version of itself, not merely a powerful one. [I.J. Good](https://doi.org/10.1016/S0065-2458(08)60418-0) called that an "intelligence explosion" in 1965: each generation builds the next, and the gains outrun any ministry, lab board, or statute that tries to keep up.
@@ -7586,8 +7488,6 @@ URL: https://veda.ng/apis
 Summary: 
 
 Governments ran on paper for a long time. A few countries now ship public services the way a cloud vendor ships an API. Citizens and firms hit those endpoints instead of a counter. Wait times go from weeks to hours. Compliance costs fall hard. Estonia and others put the GDP save from this stack at about 2-3.4% a year, with a decade of production data.
-
-![Infographic](/images/essays/apis.svg?v=7)
 
 ## The Operating Models
 
@@ -7702,8 +7602,6 @@ Summary:
 
 Gloria Mark's workplace logs put average screen attention at about 47 seconds, down from 2.5 minutes in 2004. Notification systems, algorithmic feeds, and always-on connectivity are the tax. The brain did not get a matching upgrade.
 
-![Attention Decline Data Infographic](/images/essays/cognition.svg?v=8)
-
 ## The measured decline
 
 [Dr. Gloria Mark](https://gloriamark.com/attention-span/), a professor of informatics at UC Irvine and author of *Attention Span*, has conducted the most rigorous longitudinal research on digital attention. In a [2023 APA interview](https://www.apa.org/news/podcasts/speaking-of-psychology/attention-spans) she restated the series: **2.5 minutes in 2004, 75 seconds around 2012, about 47 seconds in the last several years**. The median of those later observations is **40 seconds**. The data comes from shadowing and then computer logging in real workplaces, not a lab goldfish test.
@@ -7798,8 +7696,6 @@ Summary:
 
 In 2016, AlphaGo played move 37 in game 2 against Lee Sedol. Commentators called it a mistake. It won the game. The network had not walked a rule tree out loud. It had ranked a pattern from millions of board positions.
 
-![Infographic](/images/essays/intuition.svg?v=8)
-
 ## Two Modes of Human Thought
 
 Daniel Kahneman split that kind of snap judgment from slow arithmetic in *Thinking, Fast and Slow* (2011). **System 1** is the glance: a chess player seeing a move, a firefighter leaving a room before the floor goes. **System 2** is 347 times 28 in your head. AI labs spent decades on System 2: expert systems, theorem provers, planners. Those tools died on messy rooms and incomplete rules.
@@ -7881,8 +7777,6 @@ URL: https://veda.ng/bureaucracy
 Summary: 
 
 You need a permit to build a house. Then another permit. Then an inspection. Then more permits. You submit a form to your bank. Three weeks pass. Another form needs another signature. Time evaporates and nothing happens.
-
-![Infographic](/images/essays/bureaucracy.svg?v=7)
 
 ## The Friction Tax
 
@@ -8001,8 +7895,6 @@ Summary:
 
 The open web is no longer mostly people. Bots now carry more traffic than humans. Most new pages have some machine text in them. I keep watching people leave public feeds for rooms that are private, encrypted, or gated.
 
-![Infographic](/images/essays/darkforest.svg?v=7)
-
 ## The Numbers Behind the Dead Internet
 
 "Dead internet" started as a 2021 forum rant. By 2025 the security vendors were printing numbers that matched the rant.
@@ -8106,8 +7998,6 @@ Summary:
 
 A calculator never breaks a logical rule. Nobody calls it rational. GPT-4 will write a brief and then invent a case. Nick Bostrom's orthogonality thesis says more capability does not buy you a better goal. A smarter system can still maximize the wrong number.
 
-![Infographic](/images/essays/rationality.svg?v=7)
-
 ## What does it mean to be rational?
 
 Decision theorists since von Neumann and Morgenstern (*Theory of Games and Economic Behavior*, 1944) treat rationality as expected-utility: pick the action with the best probability-weighted outcome. That still needs a goal and a world model. Alignment fights are about the goal. Capability fights are about the model.
@@ -8198,8 +8088,6 @@ URL: https://veda.ng/monasticism
 Summary: 
 
 Every period of technological excess has produced a counter-movement of deliberate withdrawal. Roman complexity produced desert monasticism. Industrial mechanization produced Romanticism and Transcendentalism. Information saturation is producing digital monasticism: the structured practice of technological withdrawal as a cognitive survival strategy. The monks were protecting the conditions for thought. Cognitive science now measures the same constraints they designed around.
-
-![Infographic](/images/essays/monasticism.svg?v=7)
 
 ## The historical pattern
 
@@ -8316,8 +8204,6 @@ Summary:
 
 Digital platforms are industrial-scale attention refineries. Raw human focus enters one end. Targeted advertising revenue exits the other. Forecasters put 2025 global digital ad spend in a band, not a single official total: MAGNA at about $715 billion, eMarketer at about $754 billion. Either figure is the market price of human attention, sold per impression, per click, per completed view.
 
-![Infographic](/images/essays/attention.svg?v=8)
-
 ## The Raw Material
 
 The average person spends [2 hours and 21 minutes per day](https://www.broadbandsearch.net/blog/average-daily-time-on-social-media) on social media. Gen Z averages 3 to 4 hours. There are [5.66 billion social media users](https://blog2social.com/en/blog/social-media-statistics/) worldwide. 69% of the global population. The average user maintains accounts on 6 to 8 platforms simultaneously.
@@ -8432,8 +8318,6 @@ Summary: After five boom-and-bust cycles, stablecoins, spot Bitcoin ETFs and a t
 
 [Blockchain](/glossary/blockchain) has had at least five lives since Bitcoin shipped in 2009. Each life had a different pitch, a different crowd, and a different way to blow up. Booms, then winters, then a few engineering wins that stuck. What survived the wipeouts matters more than the slogans.
 
-![Three figures: 317 billion dollar stablecoin market cap, 85.8 billion dollar US spot Bitcoin ETF AUM, and 24 to 26 billion dollars in tokenized real-world assets.](/images/essays/blockchain.svg?v=9)
-
 ## Five phases, one filter
 
 Other base-layer technologies ran a similar cycle: a small technical community, speculative excess, a crash that filters weak projects, then infrastructure, then use that can be measured.
@@ -8470,8 +8354,6 @@ Two scaling paths ran in parallel. Layer 2 rollups (optimistic and zero-knowledg
 
 By early 2026, L2 activity clustered around three networks.
 
-![Horizontal bars showing Base over 60% of L2 transactions, Arbitrum about 20%, Optimism about 10%, and others about 10%.](/images/essays/blockchain-l2.svg?v=1)
-
 | Network | TVL (approx.) | Focus |
 | --- | --- | --- |
 | Base | ~$5B | Consumer apps, Coinbase distribution |
@@ -8495,8 +8377,6 @@ Stablecoins are the clearest utility line in the public data.
   - **~$35T**: On-chain volume, 2025 (mostly not payments) (McKinsey / Artemis, via CoinDesk)
   - **~$390B**: Estimated real-world payments, 2025 (McKinsey / Artemis, Feb 2026)
   - **~66%**: Supply held in emerging markets (est.) (Goldman Sachs Global Institute)
-
-![Three figures: about 35 trillion dollars on-chain volume, about 390 billion dollars real-world payments, and about 1% of flow that is payments.](/images/essays/blockchain-stables.svg?v=1)
 
 [CoinDesk Data](https://www.coindesk.com/research/stablecoins-and-tokenized-asset-report-january-2026) put the stablecoin market at a March 2026 high of $317 billion. [CoinGecko's Q1 2026 report](https://www.coingecko.com/research/publications/2026-q1-crypto-industry-report) closed the quarter at $309.9 billion, with USDT near 59% share. Live tickers move daily. Treat $317 billion as a March snapshot.
 
@@ -8554,8 +8434,6 @@ URL: https://veda.ng/algorithms
 Summary: 
 
 COMPAS scores defendants for US courts. ProPublica found Black defendants were more often labeled high-risk and then did not reoffend. The tool is math. The training data is history. Calling the score "objective" does not wash the history out.
-
-![Algorithmic Bias Data Infographic](/images/essays/algorithms.svg?v=8)
 
 ## The COMPAS Problem
 
@@ -8657,8 +8535,6 @@ Summary:
 
 Social science used to mean surveys, interviews, and a few hundred people in a lab. Computational social science uses the traces billions of us leave: posts, clicks, buys, GPS, search. ML instead of a simple regression. Graphs instead of a focus group. Platform logs instead of a clipboard. Millions of rows, not hundreds. The catch is the same as the gift: APIs close when a company gets bored, the feed you see is already filtered, and the sample is not "everyone." You can watch more behavior than any prior method. You can also lose the firehose overnight.
 
-![Infographic](/images/essays/socialscience.svg?v=7)
-
 ## The data source problem
 
 For two decades, [Twitter](https://x.com/) (now X) was the primary data source for computational social science. Its API provided researchers with near-real-time access to public posts for studies of political polarization, misinformation spread, disaster response, public health sentiment, and social movement dynamics. An estimated 25,000+ peer-reviewed papers were built on Twitter data, making it the single most studied platform in the history of social science.
@@ -8693,7 +8569,7 @@ The loss of easy API access forced rapid methodological innovation. The methods 
 ![Methodological evolution](/images/essays/charts/methodological-evolution.svg)
 
 > 
-The finding that matters is about platforms. The algorithm is an active participant. It shapes, filters, amplifies, and distorts the behavior it claims to merely reflect.
+The finding that matters is about platforms. The algorithm is an active participant. It forms, filters, amplifies, and distorts the behavior it claims to merely reflect.
 
 ## The polarization question
 
@@ -8715,11 +8591,11 @@ These findings are frequently misquoted. A common reading is that algorithms do 
 
 A limitation of CSS is population representativeness. No social media platform constitutes a representative sample of any national population.
 
-Twitter/X's user base skews younger, more male, more urban, more politically engaged, and more socioeconomically advantaged than the general population. Facebook's user base skews older. TikTok's skews dramatically younger (Gen Z and Gen Alpha). Reddit's skews male and tech-literate. LinkedIn's skews professional and affluent. Each platform selects for a different subset of the population, and the design of each platform shapes the behavior it observes.
+Twitter/X's user base skews younger, more male, more urban, more politically engaged, and more socioeconomically advantaged than the general population. Facebook's user base skews older. TikTok's skews dramatically younger (Gen Z and Gen Alpha). Reddit's skews male and tech-literate. LinkedIn's skews professional and affluent. Each platform selects for a different subset of the population, and the design of each platform forms the behavior it observes.
 
 "Twitter sentiment" is the sentiment of people who express opinions on Twitter, filtered through an algorithm that amplifies emotionally charged content. Research that draws conclusions about "public opinion" from any single platform's data is drawing conclusions about a non-representative subset of the public, expressed in a format the platform's design incentivizes, and filtered through an algorithm optimized for engagement.
 
-The observer effect operates at population scale. Social media platforms are observation environments that shape the behavior they record. Their design incentivizes specific behaviors: brevity (character limits on Twitter), emotional intensity (engagement algorithms reward outrage), public performance (visibility metrics reward display), and conformity (social proof through likes and shares discourages minority viewpoints). Behavior observed on these platforms is behavior shaped by these platforms. The instrument of measurement alters what is being measured.
+The observer effect operates at population scale. Social media platforms are observation environments that form the behavior they record. Their design incentivizes specific behaviors: brevity (character limits on Twitter), emotional intensity (engagement algorithms reward outrage), public performance (visibility metrics reward display), and conformity (social proof through likes and shares discourages minority viewpoints). Behavior observed on these platforms is behavior shaped by these platforms. The instrument of measurement alters what is being measured.
 
 ![Observer effect chart](/images/essays/charts/observer-effect-chart.svg)
 
@@ -8762,8 +8638,6 @@ URL: https://veda.ng/constitutions
 Summary: 
 
 Wyoming recognized DAO LLCs in 2021. Uniswap's fee, Aave's interest model, and a DAO vote are already rules that fire without a clerk. Billions sit behind those contracts. A bug or a whale vote still settles. There is no judge in the loop unless someone sues later.
-
-![Infographic](/images/essays/constitutions.svg?v=7)
 
 ## The legal status
 
@@ -8874,8 +8748,6 @@ URL: https://veda.ng/pseudonymity
 Summary: 
 
 For a long time, to publish, trade, or get a reputation online you had to show a legal name. A persistent alias inverts that. Same handle. Same score. Same consequences. No passport. DIDs, verifiable credentials, ZKPs, and on-chain attestation already run in production.
-
-![Infographic](/images/essays/pseudonymity.svg?v=7)
 
 ## The Precedent
 
@@ -8994,8 +8866,6 @@ URL: https://veda.ng/trust
 Summary: 
 
 Banks, courts, notaries, regulators: that is how trust used to work. They check identity, enforce a contract, sit in the middle of a fight. Each one costs money, time, and a place the deal can die. Programmable trust swaps the institution for a proof. You verify a fact without seeing the file and without a third party. Not "show me everything." "Show me math that this one fact is true."
-
-![Infographic](/images/essays/trust.svg?v=7)
 
 ## The Verification Problem
 
@@ -9121,8 +8991,6 @@ Summary:
 
 In 1997 [Nick Szabo](https://en.wikipedia.org/wiki/Nick_Szabo) named a thought experiment the "God Protocol." A third party that always runs the computation you asked for, never leaks the inputs, never works for itself, and is always on. No bank, court, or company has all of those at once. That is why he used the word God. Bitcoin got close for one job. AGI talk keeps reaching for the rest. We keep getting nearer. We do not arrive.
 
-![Infographic](/images/essays/godprotocol.svg?v=7)
-
 ## Szabo's Original Formulation
 
 [Szabo's write-up](https://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/ttps.html) still reads clean after almost thirty years. If a deal needs trust, it needs a trusted third party. A house needs a title company. A fight needs a court. A cross-border wire needs a correspondent bank. Each one adds cost, delay, and a place the deal can die: graft, slowness, or a weekend when nobody picks up.
@@ -9227,7 +9095,7 @@ This is the architecture that [programmable trust](/trust) infrastructure is bui
 
 ![Distributed architecture chart](/images/essays/charts/distributed-architecture-chart.svg)
 
-The tradeoff is real. A distributed God Protocol is slower, less capable, and more complex than a centralized AGI would be. It cannot interpret ambiguity, assess subjective intent, or resolve nuanced cultural context. It can only verify what is mathematically provable and execute what is algorithmically expressible. But it has a property that no centralized system can guarantee: no single entity controls it. In a world where the alignment problem remains unsolved and the governance of powerful AI systems is a subject of active political conflict, this property may be the most important one.
+The tradeoff is real. A distributed God Protocol is slower, less capable, and more complex than a centralized AGI would be. It cannot interpret ambiguity, assess subjective intent, or resolve nuanced cultural context. It can only verify what is mathematically provable and execute what is algorithmically expressible. But it has a property that no centralized system can guarantee: no single entity controls it. When where the alignment problem remains unsolved and the governance of powerful AI systems is a subject of active political conflict, this property may be the most important one.
 
 The useful path mixes centralized AGI with distributed cryptographic protocols. AI agents operating within cryptographic verification frameworks, where their outputs are constrained by zero-knowledge proofs, their data access is governed by MPC protocols, and their actions are recorded on immutable ledgers. This hybrid architecture captures some of the flexibility and contextual intelligence of AI while maintaining the trustlessness and transparency of cryptographic systems.
 
@@ -9250,8 +9118,6 @@ URL: https://veda.ng/sensory
 Summary: 
 
 The internet is a visual medium. Text, images, and video account for nearly all information transmitted. This is a fraction of human sensory capacity. Touch, proprioception, temperature, smell, and spatial awareness carry information that no screen can reproduce. The sensory internet extends digital transmission beyond sight and sound, through haptic interfaces, spatial computing, and brain-computer interfaces, creating a medium that communicates with the full bandwidth of human perception.
-
-![Infographic](/images/essays/sensory.svg?v=7)
 
 - **$4-12B**: Haptic technology market (2025) (MarketsandMarkets / Grand View Research)
 - **390K**: Apple Vision Pro units shipped (2024) (IDC)
@@ -9282,7 +9148,7 @@ The technology is advancing through three distinct generations, each expanding t
 
 **Generation 2: Linear actuators (2015-present).** Linear Resonant Actuators (LRAs). Used in [Apple](https://www.apple.com/)'s Taptic Engine and [Sony](https://www.playstation.com/)'s DualSense controller. These provide variable intensity, frequency, and waveform control, enabling textures, clicks, and directional feedback. The DualSense's adaptive triggers simulate the tension of drawing a bowstring or the resistance of pressing a car brake. Apple's Taptic Engine makes a flat glass surface feel like it has physical buttons.
 
-**Generation 3: Force feedback and surface haptics (2020s-emerging).** Ultrasonic arrays that project focused pressure in mid-air ([Ultraleap](https://www.ultraleap.com/)), electroactive polymers that change shape and stiffness when voltage is applied, and microfluidic arrays that create localized temperature and pressure sensations. These technologies enable the simulation of touching objects that exist only in digital space.
+**Generation 3: Force feedback and surface haptics (2020s-emerging).** Ultrasonic arrays that project focused pressure in mid-air ([Ultraleap](https://www.ultraleap.com/)), electroactive polymers that change form and stiffness when voltage is applied, and microfluidic arrays that create localized temperature and pressure sensations. These technologies enable the simulation of touching objects that exist only in digital space.
 
 The latency requirement for haptic realism is approximately **23 milliseconds**: the threshold below which the brain perceives touch as instantaneous. Current 5G networks achieve 10-20ms latency under ideal conditions. Earlier network generations could not consistently meet this requirement, which is why haptic interaction over networks has been impractical until the current generation of mobile infrastructure.
 
@@ -9396,8 +9262,6 @@ URL: https://veda.ng/mesh
 Summary: 
 
 In 1937 [Ronald Coase](https://en.wikipedia.org/wiki/Ronald_Coase) asked why firms exist. His answer: finding a partner, writing a contract, and enforcing it costs more than doing the work inside one shop. Drop those costs and the shop should shrink. Drop them near zero with smart contracts, agents, and protocols, and the shop unravels into a mesh: people and bots rewiring around a protocol instead of a manager.
-
-![Infographic](/images/essays/mesh.svg?v=7)
 
 - **$100B+**: Total Value Locked in DeFi (DeFiLlama)
 - **$3T+**: Uniswap cumulative trading volume (Uniswap)
@@ -9539,8 +9403,6 @@ Summary:
 
 The internet was supposed to dump every library on every desk and make us smarter. What we got is more ways to be wrong with confidence. Unlimited facts without a shared filter do not produce one public. They produce camps, each with its own experts and its own rules for what counts as true. That is the plurality trap: more information, less overlap.
 
-![Diagram: one event branching into five different feed stories](/images/essays/plurality.svg?v=8)
-
 - **28%**: Americans who trust mass media (2025) (Gallup)
 - **6x**: Faster spread of false vs. true information (MIT, Vosoughi et al. (Science, 2018))
 - **1,121**: AI-generated news sites (Nov 2024) (NewsGuard)
@@ -9556,7 +9418,7 @@ The [MIT study by Vosoughi, Roy, and Aral](https://www.science.org/doi/10.1126/s
 
 ![False information spread six times faster than true information in the 2018 Science study of about 126,000 stories.](/images/essays/charts/misinfo-spread-chart.svg)
 
-A 2025 study published in *Science* provided causal evidence that algorithmic ranking on platforms like X (formerly Twitter) directly shapes political attitudes. Researchers experimentally reduced or increased exposure to content promoting partisan hostility and observed measurable shifts in user polarization. The finding is significant: algorithms actively amplify existing divisions by rewarding hostility, which generates more engagement than reasoned discourse.
+A 2025 study published in *Science* provided causal evidence that algorithmic ranking on platforms like X (formerly Twitter) directly forms political attitudes. Researchers experimentally reduced or increased exposure to content promoting partisan hostility and observed measurable shifts in user polarization. The finding is significant: algorithms actively amplify existing divisions by rewarding hostility, which generates more engagement than reasoned discourse.
 
 The core systems of modern information consumption is designed for engagement, not comprehension. The average American receives approximately **46 push notifications per day**. Each notification competes for a finite cognitive resource: attention. The content that wins this competition is the most emotionally arousing, the most novel, and the most identity-reinforcing.
 
@@ -9694,8 +9556,6 @@ URL: https://veda.ng/simulayer
 Summary: 
 
 Boeing tests factory changes on a digital twin before it cuts metal. Waymo logs tens of billions of miles in simulation. Drug candidates get screened in software before a clinical trial. Climate models run thousands of futures. The physical object is often the second draft.
-
-![Infographic](/images/essays/simulayer.svg?v=7)
 
 - **240M+**: Protein structures predicted by AlphaFold (DeepMind)
 - **20B+**: Simulated miles driven by Waymo (Waymo)

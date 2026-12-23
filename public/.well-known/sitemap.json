@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.org/sitemap",
-  "generatedAt": "2026-12-17T13:53:09.192Z",
+  "generatedAt": "2026-12-17T22:42:07.254Z",
   "publisher": {
     "name": "Vedang Vatsa",
     "url": "https://veda.ng"
@@ -47,23 +47,23 @@
       "changefreq": "weekly"
     },
     {
-      "url": "https://veda.ng/delays",
-      "title": "Asymmetric Memory of Delays",
-      "lastmod": "2026-12-17",
+      "url": "https://veda.ng/respect",
+      "title": "The Economics of Respect",
+      "lastmod": "2026-12-07",
       "changefreq": "monthly",
       "priority": 0.8
     },
     {
       "url": "https://veda.ng/legibility",
-      "title": "The Cost of Legibility",
-      "lastmod": "2026-12-17",
+      "title": "Cost of Legibility",
+      "lastmod": "2026-11-28",
       "changefreq": "monthly",
       "priority": 0.8
     },
     {
-      "url": "https://veda.ng/respect",
-      "title": "The Economics of Respect",
-      "lastmod": "2026-12-17",
+      "url": "https://veda.ng/delays",
+      "title": "Asymmetric Memory of Delays",
+      "lastmod": "2026-11-12",
       "changefreq": "monthly",
       "priority": 0.8
     },
