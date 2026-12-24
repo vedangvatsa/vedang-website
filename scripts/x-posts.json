@@ -6708,7 +6708,7 @@
     "topic": "ml-math-python-courses",
     "date": "2026-12-19",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ Every AI engineer eventually hits a wall if they skip Python basics and core machine learning math.\n\n8 free courses to master Python, ML math, and PyTorch 🧵👇",
@@ -6755,7 +6755,9 @@
       }
     ],
     "scheduleDate": "2026-12-24",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-24T23:46:48.340Z",
+    "tweetId": "6b2daee2a2e99338951642a8"
   },
   {
     "id": "state-of-ai-research-5m-papers-thread",
