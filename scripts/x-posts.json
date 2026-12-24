@@ -6658,7 +6658,7 @@
     "topic": "web-readiness-paper",
     "date": "2026-12-22",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "scheduleDate": "2026-12-23",
     "scheduleTime": "17:05",
     "tweets": [
@@ -6698,7 +6698,9 @@
         "text": "8/ Test your own website's readiness score on https://veda.ng/scan and read the 100k paper on Zenodo:\n\nhttps://doi.org/10.5281/zenodo.24121071",
         "image": "https://raw.githubusercontent.com/vedangvatsa/vedang-website/main/public/images/thread/web_readiness_50k_deepdive/08_conclusion.png"
       }
-    ]
+    ],
+    "postedAt": "2026-12-24T17:57:16.477Z",
+    "tweetId": "6b2d5cf87d6a8c0c228415bb"
   },
   {
     "id": "free-ml-math-python-courses-thread",
