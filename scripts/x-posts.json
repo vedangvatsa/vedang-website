@@ -6600,7 +6600,7 @@
     "topic": "solidity-security-courses",
     "date": "2026-12-19",
     "category": "Web3",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ One small bug in a smart contract can drain an entire protocol in seconds.\n\n8 free resources to learn Solidity and smart contract security 🧵👇",
@@ -6648,7 +6648,9 @@
       }
     ],
     "scheduleDate": "2026-12-23",
-    "scheduleTime": "09:05"
+    "scheduleTime": "09:05",
+    "postedAt": "2026-12-24T10:54:49.370Z",
+    "tweetId": "6b2cf9f3cf4001168b700a65"
   },
   {
     "id": "web-readiness-agents-deepdive-paper-thread",
