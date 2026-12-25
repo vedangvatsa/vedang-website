@@ -6815,7 +6815,7 @@
     "topic": "ai-automation-courses",
     "date": "2026-12-19",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ You do not need to train custom models to build reliable AI workflows and ship real products.\n\n8 free courses on AI automation, prompting, and vibe coding 🧵👇",
@@ -6862,7 +6862,9 @@
       }
     ],
     "scheduleDate": "2026-12-24",
-    "scheduleTime": "17:05"
+    "scheduleTime": "17:05",
+    "postedAt": "2026-12-25T17:57:12.351Z",
+    "tweetId": "6b2eae733b7750b7eaa54909"
   },
   {
     "id": "free-zk-rust-blockchain-courses-thread",
