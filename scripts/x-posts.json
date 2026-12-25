@@ -6872,7 +6872,7 @@
     "topic": "zk-rust-courses",
     "date": "2026-12-19",
     "category": "Web3",
-    "posted": false,
+    "posted": true,
     "tweets": [
       {
         "text": "1/ High-throughput chains and zero-knowledge rollups run on Rust and applied cryptography.\n\n8 free courses to learn Rust, Solana, and ZK proofs 🧵👇",
@@ -6920,6 +6920,8 @@
       }
     ],
     "scheduleDate": "2026-12-25",
-    "scheduleTime": "01:05"
+    "scheduleTime": "01:05",
+    "postedAt": "2026-12-25T23:35:28.717Z",
+    "tweetId": "6b2efdba73b72b98a4e13207"
   }
 ]
