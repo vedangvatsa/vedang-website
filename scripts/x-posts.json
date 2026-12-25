@@ -6765,7 +6765,7 @@
     "topic": "state-of-ai-paper",
     "date": "2026-12-22",
     "category": "AI",
-    "posted": false,
+    "posted": true,
     "scheduleDate": "2026-12-24",
     "scheduleTime": "09:05",
     "tweets": [
@@ -6805,7 +6805,9 @@
         "text": "8/ Search the full AI Research Reports Library directly on:\n\nhttps://veda.ng/ailib",
         "image": "https://raw.githubusercontent.com/vedangvatsa/vedang-website/main/public/images/thread/stateofai/10_veda_ng_ailib.png"
       }
-    ]
+    ],
+    "postedAt": "2026-12-25T11:03:42.679Z",
+    "tweetId": "6b2e4d892b0a871074c70542"
   },
   {
     "id": "free-ai-automation-prompt-courses-thread",
