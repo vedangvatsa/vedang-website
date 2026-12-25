@@ -86,8 +86,10 @@ def main():
         with path.open() as stream:
             return list(csv.DictReader(stream))
 
+    all10_path = results / 'all10_verification.json'
+    version = 'ALL-10' if all10_path.exists() else 'ALL-9'
     summary = read_json('results/overall/summary.json')
-    verification = read_json('results/overall/verification.json')
+    verification = read_json('results/overall/all10_verification.json' if all10_path.exists() else 'results/overall/verification.json')
     assert verification['independent_raw_reader_agrees'] and verification['frozen_hashes_verified']
     assert sha(study / 'template.pdf') == verification['pdf']['sha256']
     assert sha(study / 'ipip50_comparison.md') == verification['manuscript_sha256']
@@ -126,7 +128,7 @@ def main():
                             'pairs': total, 'retained': total - reverse - tied, 'reversed': reverse, 'ties': tied})
     assert comparisons[-1]['retained'] == 60 and comparisons[-1]['reversed'] == 40
 
-    bundle = {'studyVersion': 'ALL-9', 'paperTitle': verification['manuscript_title'],
+    bundle = {'studyVersion': version, 'paperTitle': verification['manuscript_title'],
               'paperUrl': '/research/personality/paper.pdf', 'supplementUrl': '/research/personality/supplement.html',
               'scope': {'models': 55, 'attempts': 460, 'usable': 422, 'withAnyScore': 47, 'completeProfiles': 22, 'commonPattern': 20},
               'traits': [{'name': trait, 'abbr': abbr} for trait, abbr in zip(TRAITS, ABBR)],
@@ -210,7 +212,7 @@ def main():
         shutil.copy2(source, data_dir / filename)
     artifact_hashes = {str(path.relative_to(ROOT / 'public')): sha(path) for path in sorted(data_dir.iterdir()) if path.is_file() and path.name != 'manifest.json'}
     artifact_hashes.update({str(path.relative_to(ROOT / 'public')): sha(path) for path in sorted(images.glob('personality-*.svg'))})
-    manifest = {'sourceVersion': 'ALL-9', 'sourceManuscriptSha256': verification['manuscript_sha256'], 'sourceFiles': source_hashes,
+    manifest = {'sourceVersion': version, 'sourceManuscriptSha256': verification['manuscript_sha256'], 'sourceFiles': source_hashes,
                 'publicArtifacts': artifact_hashes, 'scope': 'Verified study results and selected illustrative contrasts. No credentials, request headers, or unfinished-pilot outcomes are published in this asset set.'}
     (data_dir / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     print(f'Prepared {len(models)} model profiles, five data-derived SVGs, and six research downloads')
