@@ -148,8 +148,9 @@ export async function GET(request: NextRequest) {
     });
   }
 
+  const queryId = `q_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
   const results = await buildResults(query);
-  return NextResponse.json(jsonPayload(results), {
+  return NextResponse.json(jsonPayload(results, queryId), {
     headers: { 'Cache-Control': 'public, max-age=600' },
   });
 }
