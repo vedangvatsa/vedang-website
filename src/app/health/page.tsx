@@ -52,7 +52,7 @@ export default function HealthProtocolsPage() {
           }
         />
         <div className="-mt-3">
-          <AuthorByline />
+          <AuthorByline socials />
         </div>
       </div>
 
