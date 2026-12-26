@@ -10,11 +10,11 @@ import { CommandBlock } from './command-block';
 
 export const metadata: Metadata = {
   title: 'NoSlop',
-  description: 'Standing agent law against AI slop in prose, UI, and code.',
+  description: 'NoSlop: a plain rulebook to stop AI slop in prose, product UI, and code. Copy it straight into CLAUDE.md, Cursor, or any agent prompt.',
   alternates: { canonical: '/noslop' },
   openGraph: {
     title: 'NoSlop',
-    description: 'Standing agent law against AI slop in prose, UI, and code.',
+    description: 'NoSlop: a plain rulebook to stop AI slop in prose, product UI, and code. Copy it straight into CLAUDE.md, Cursor, or any agent prompt.',
     url: '/noslop',
     type: 'website',
     images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'NoSlop',
-    description: 'Standing agent law against AI slop in prose, UI, and code.',
+    description: 'NoSlop: a plain rulebook to stop AI slop in prose, product UI, and code. Copy it straight into CLAUDE.md, Cursor, or any agent prompt.',
     images: ['/noslop/opengraph-image'],
   },
 };

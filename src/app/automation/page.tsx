@@ -8,7 +8,7 @@ import { CourseReferences } from '@/components/course-references';
 
 export const metadata: Metadata = {
   title: { absolute: 'AI Automation - Automate Anything with AI Agents | Vedang Vatsa' },
-  description: 'Free course on AI-powered automation. Learn to build pipelines with APIs, MCP servers, AI agents, n8n, and no-code tools. From social media broadcasting to data pipelines.',
+  description: 'Free course on AI automation: build pipelines with APIs, MCP servers, AI agents, n8n, and no-code tools.',
   keywords: ['AI Automation', 'n8n', 'MCP Automation', 'AI Agents', 'API Automation', 'Zapier Alternative', 'No-Code AI', 'Workflow Automation', 'Telegram Bot'],
   alternates: { canonical: '/automation' },
   openGraph: {

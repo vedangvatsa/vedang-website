@@ -45,6 +45,51 @@ const libraries = [
 ];
 
 
+const homePageSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Vedang Vatsa - AI & Web3 Thought Leader',
+    url: 'https://veda.ng',
+    description: 'Essays, free courses, and research on AI agents and Web3 by Vedang Vatsa, founder of Hashtag Web3 and Fellow of the Royal Society of Arts (FRSA).',
+    inLanguage: 'en-US',
+    isPartOf: { '@type': 'WebSite', name: 'Vedang Vatsa', url: 'https://veda.ng' },
+    about: { '@type': 'Person', name: 'Vedang Vatsa', url: 'https://veda.ng' },
+    mainEntity: { '@type': 'Person', name: 'Vedang Vatsa', url: 'https://veda.ng' },
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.text-4xl', 'h1'] },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Free AI & Web3 Courses by Vedang Vatsa',
+    url: 'https://veda.ng',
+    itemListElement: [
+      { name: 'Vibe Coding 101', description: 'Build real apps with AI using Firebase Studio, Replit, Cursor, and Lovable.', url: 'https://veda.ng/vibecoding' },
+      { name: 'Web3 101', description: 'Blockchain fundamentals, smart contracts, dApps, NFTs, DAOs, and DeFi.', url: 'https://veda.ng/web3' },
+      { name: 'Prompt Engineering 101', description: 'Master prompt engineering fundamentals for LLMs and AI assistants.', url: 'https://veda.ng/prompt' },
+      { name: 'The Agentic Web', description: 'Autonomous AI agents, MCP, A2A protocols, and agentic systems.', url: 'https://veda.ng/agentic' },
+      { name: 'MCP Development 101', description: 'Build MCP servers to connect AI to databases, APIs, and any data source.', url: 'https://veda.ng/mcp' },
+      { name: 'AI Automation 101', description: 'Automate workflows with APIs, MCP servers, AI agents, n8n, and no-code tools.', url: 'https://veda.ng/automation' },
+    ].map((c, i) => ({
+      '@type': 'Course',
+      position: i + 1,
+      ...c,
+      provider: { '@type': 'Organization', name: 'Hashtag Web3' },
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'veda.ng AI & Web3 Research Hub',
+    provider: { '@type': 'Person', name: 'Vedang Vatsa', url: 'https://veda.ng' },
+    serviceType: 'AI & Web3 Research and Advisory',
+    description: 'Open research publications, AI agent interoperability tools, and executive advisory on autonomous systems and Web3 protocols.',
+    url: 'https://veda.ng',
+    isAccessibleForFree: true,
+  },
+];
+
 export default function Home() {
   const recentEssays = essays.slice(0, 12).map(e => ({
     title: e.title,
@@ -54,6 +99,13 @@ export default function Home() {
 
   return (
     <PageLayout>
+      {homePageSchemas.map((schema, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <PageHero
         title="Vedang Vatsa FRSA"
         showAvatar

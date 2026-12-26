@@ -20,9 +20,6 @@ export const metadata: Metadata = {
     'Official personal website and research hub of Vedang Vatsa (FRSA) on veda.ng. Personal essays, research publications, profile, and free courses on AI agents and Web3.',
   keywords: ['Vedang Vatsa', 'veda.ng', 'Vedang', 'Essays', 'AI Thought Leader', 'Web3 Expert', 'Hashtag Web3', 'AI Researcher', 'DeFi', 'Profile'],
   openGraph: {
-    title: 'Vedang Vatsa - Essays, Research & Profile (veda.ng)',
-    description: 'Official personal website and research hub of Vedang Vatsa (FRSA) on veda.ng. Personal essays, research publications, profile, and free courses on AI agents and Web3.',
-    url: '/',
     siteName: 'Vedang Vatsa',
     locale: 'en_US',
     type: 'website',
@@ -33,7 +30,7 @@ export const metadata: Metadata = {
         height: 630,
         alt: 'Vedang Vatsa - Essays, Research & Profile',
       },
-    ]
+    ],
   },
   authors: [{ name: 'Vedang Vatsa', url: 'https://veda.ng/about' }],
   robots: {
@@ -48,7 +45,6 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: 'Vedang Vatsa - Essays, Research & Profile (veda.ng)',
     card: 'summary_large_image',
     images: ['https://veda.ng/images/og-homepage.png'],
   },
@@ -73,34 +69,6 @@ const websiteSchema = {
       urlTemplate: 'https://veda.ng/glossary?q={search_term_string}',
     },
     'query-input': 'required name=search_term_string',
-  },
-};
-
-const webPageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Vedang Vatsa - AI & Web3 Thought Leader',
-  url: 'https://veda.ng',
-  description: 'Essays, free courses, and research on AI agents and Web3 by Vedang Vatsa, founder of Hashtag Web3 and Fellow of the Royal Society of Arts (FRSA).',
-  inLanguage: 'en-US',
-  isPartOf: {
-    '@type': 'WebSite',
-    name: 'Vedang Vatsa',
-    url: 'https://veda.ng',
-  },
-  about: {
-    '@type': 'Person',
-    name: 'Vedang Vatsa',
-    url: 'https://veda.ng',
-  },
-  mainEntity: {
-    '@type': 'Person',
-    name: 'Vedang Vatsa',
-    url: 'https://veda.ng',
-  },
-  speakable: {
-    '@type': 'SpeakableSpecification',
-    cssSelector: ['.text-4xl', 'h1'],
   },
 };
 
@@ -191,59 +159,6 @@ const organizationSchema = {
   },
 };
 
-const sdkSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'SoftwareApplication',
-      name: 'vedang-cli',
-      alternateName: ['Veda Python SDK', 'Veda CLI', 'vedang-cli PyPI package'],
-      operatingSystem: 'All',
-      applicationCategory: 'DeveloperApplication',
-      softwareVersion: '1.0.0',
-      description: 'Official Python SDK and CLI package for Veda (veda.ng) research APIs and essays.',
-      url: 'https://pypi.org/project/vedang-cli/',
-      downloadUrl: 'https://pypi.org/project/vedang-cli/',
-      installUrl: 'https://pypi.org/project/vedang-cli/',
-      author: {
-        '@type': 'Person',
-        name: 'Vedang Vatsa',
-        url: 'https://veda.ng/about',
-      },
-    },
-    {
-      '@type': 'SoftwareApplication',
-      name: 'vedang',
-      alternateName: ['Veda NPM Package', 'Veda TypeScript SDK', 'vedang npm package'],
-      operatingSystem: 'All',
-      applicationCategory: 'DeveloperApplication',
-      softwareVersion: '1.0.0',
-      description: 'Official TypeScript and JavaScript SDK package for Veda (veda.ng) developer resources.',
-      url: 'https://www.npmjs.com/package/vedang',
-      downloadUrl: 'https://www.npmjs.com/package/vedang',
-      installUrl: 'https://www.npmjs.com/package/vedang',
-      author: {
-        '@type': 'Person',
-        name: 'Vedang Vatsa',
-        url: 'https://veda.ng/about',
-      },
-    },
-    {
-      '@type': 'WebAPI',
-      name: 'Veda Developer API & MCP Server',
-      alternateName: ['Veda API', 'Veda Developer Resources', 'Veda OpenAPI Specification', 'Veda MCP Server'],
-      url: 'https://veda.ng/developers',
-      documentation: 'https://veda.ng/developers',
-      termsOfService: 'https://veda.ng/privacy',
-      provider: {
-        '@type': 'Organization',
-        name: 'Vedang Vatsa',
-        url: 'https://veda.ng',
-      },
-    },
-  ],
-};
-
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -288,7 +203,6 @@ const personSchema = {
     'https://linkedin.com/in/vedangvatsa',
     'https://github.com/vedangvatsa',
     'https://x.com/vedangvatsa',
-    'https://twitter.com/vedangvatsa',
     'https://www.youtube.com/@vedangvatsa',
     'https://scholar.google.com/citations?user=aW2dd0IAAAAJ&hl=en',
     'https://www.instagram.com/vedangvatsa',
@@ -297,112 +211,8 @@ const personSchema = {
     'https://hashtagweb3.com',
     'https://cvin.bio',
     'https://linkedin.com/company/cvinbio',
-    'https://www.linkedin.com/company/cvinbio',
   ],
   knowsAbout: ['Artificial Intelligence', 'Web3', 'Blockchain', 'Cryptocurrency', 'Community Building'],
-};
-
-const coursesSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Free AI & Web3 Courses by Vedang Vatsa',
-  url: 'https://veda.ng',
-  itemListElement: [
-    {
-      '@type': 'Course',
-      name: 'Vibe Coding 101',
-      description: 'Build real apps with AI using Firebase Studio, Replit, Cursor, and Lovable.',
-      url: 'https://veda.ng/vibecoding',
-      provider: { '@type': 'Organization', name: 'Hashtag Web3' },
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
-    },
-    {
-      '@type': 'Course',
-      name: 'Web3 101',
-      description: 'Blockchain fundamentals, smart contracts, dApps, NFTs, DAOs, and DeFi.',
-      url: 'https://veda.ng/web3',
-      provider: { '@type': 'Organization', name: 'Hashtag Web3' },
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
-    },
-    {
-      '@type': 'Course',
-      name: 'Prompt Engineering 101',
-      description: 'Master prompt engineering fundamentals for LLMs and AI assistants.',
-      url: 'https://veda.ng/prompt',
-      provider: { '@type': 'Organization', name: 'Hashtag Web3' },
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
-    },
-    {
-      '@type': 'Course',
-      name: 'The Agentic Web',
-      description: 'Autonomous AI agents, MCP, A2A protocols, and agentic systems.',
-      url: 'https://veda.ng/agentic',
-      provider: { '@type': 'Organization', name: 'Hashtag Web3' },
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
-    },
-    {
-      '@type': 'Course',
-      name: 'MCP Development 101',
-      description: 'Build MCP servers to connect AI to databases, APIs, and any data source.',
-      url: 'https://veda.ng/mcp',
-      provider: { '@type': 'Organization', name: 'Hashtag Web3' },
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
-    },
-    {
-      '@type': 'Course',
-      name: 'AI Automation 101',
-      description: 'Automate workflows with APIs, MCP servers, AI agents, n8n, and no-code tools.',
-      url: 'https://veda.ng/automation',
-      provider: { '@type': 'Organization', name: 'Hashtag Web3' },
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
-    },
-  ].map((course, i) => ({ ...course, position: i + 1 })),
-};
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What research and content does veda.ng publish?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'veda.ng publishes long-form research essays on AI agents, AI policy, and Web3 infrastructure by Vedang Vatsa, alongside free technical courses, a 100+ term glossary, and indexes of 233,000+ academic papers.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How can AI agents and developers access veda.ng programmatic tools?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'AI agents can query the Model Context Protocol (MCP) server at /.well-known/mcp, access the REST API at /api/reports/search, fetch OpenAPI 3.1 specs at /openapi.json, or request any page with Accept: text/markdown header. No authentication is required.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Who is Vedang Vatsa?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Vedang Vatsa is an AI & Web3 researcher, Fellow of the Royal Society of Arts (FRSA), alumnus of IIT Kanpur, and the founder of Hashtag Web3, a global community of 120,000+ professionals.',
-      },
-    },
-  ],
-};
-
-const serviceSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'veda.ng AI & Web3 Research Hub',
-  provider: {
-    '@type': 'Person',
-    name: 'Vedang Vatsa',
-    url: 'https://veda.ng',
-  },
-  serviceType: 'AI & Web3 Research and Advisory',
-  description: 'Open research publications, AI agent interoperability tools, and executive advisory on autonomous systems and Web3 protocols.',
-  url: 'https://veda.ng',
-  isAccessibleForFree: true,
 };
 
 export default function RootLayout({
@@ -444,26 +254,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(coursesSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(sdkSchema) }}
         />
         <link rel="alternate" type="application/json" href="/deeprank.json" />
         <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/feed.xml" />

@@ -10,9 +10,9 @@ import { JumpNav } from '@/components/ui/jump-nav';
 import { ResourceCard } from '@/components/ui/resource-card';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'Vedang Vatsa Developer Resources, API Documentation & MCP Server | veda.ng',
+  title: 'Developer API Docs & MCP Server | Vedang Vatsa',
   description:
-    'Official developer resources, API documentation, Model Context Protocol (MCP) server, Python SDK (vedang-cli), NPM SDK (vedang), and OpenAPI 3.1 specification for Vedang Vatsa (veda.ng).',
+    'Open REST APIs, MCP server, OpenAPI 3.1 spec, Python SDK (vedang-cli), and NPM SDK (vedang) for veda.ng research data.',
   url: '/developers',
   keywords: [
     'Vedang Vatsa developer resources',

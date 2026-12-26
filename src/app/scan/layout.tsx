@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 import { BreadcrumbSchema } from '@/components/breadcrumb-schema';
 
 export const metadata: Metadata = {
-  title: 'AI & Web Readiness Scanner | Audit SEO, LLM Citations & AI Agents',
+  title: 'AI & Web Readiness Scanner',
   description:
-    'Free live scanner for AI & web readiness: audit technical SEO, structured data, robots.txt AI bot policies, llms.txt, Model Context Protocol (MCP) servers, OpenAPI schemas, and Markdown twins.',
+    'Free scanner auditing technical SEO, structured data, AI bot policies, llms.txt, MCP servers, OpenAPI specs, and Markdown twins.',
   alternates: {
     canonical: 'https://veda.ng/scan',
   },

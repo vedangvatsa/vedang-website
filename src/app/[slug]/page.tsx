@@ -133,7 +133,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const siteUrl = 'https://veda.ng';
   const essayUrl = `${siteUrl}/${slug}`;
   const title = flattenMeta(essay.frontmatter.title);
-  const description = flattenMeta(essay.frontmatter.summary) || title;
+  const description = flattenMeta(essay.frontmatter.description || essay.frontmatter.summary) || title;
   const publishedTime = essay.frontmatter.date ? new Date(essay.frontmatter.date).toISOString() : new Date().toISOString();
   const modifiedTime = essay.frontmatter.updated
     ? new Date(essay.frontmatter.updated).toISOString()
@@ -152,7 +152,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     keywords: essay.frontmatter.keywords,
-    authors: [{ name: essay.frontmatter.author || 'Vedang Vatsa', url: `${siteUrl}/profile` }],
+    authors: [{ name: essay.frontmatter.author || 'Vedang Vatsa', url: `${siteUrl}/about` }],
     creator: 'Vedang Vatsa',
     publisher: 'Vedang Vatsa',
     category: essay.frontmatter.category || 'Technology',
@@ -219,7 +219,7 @@ export default async function EssayPage({ params }: { params: Promise<{ slug: st
     '@context': 'https://schema.org',
     '@type': essay.frontmatter.category === 'News' ? 'NewsArticle' : ['Article', 'TechArticle'],
     headline: essay.frontmatter.title,
-    description: flattenMeta(essay.frontmatter.summary) || essay.frontmatter.title,
+    description: flattenMeta(essay.frontmatter.description || essay.frontmatter.summary) || essay.frontmatter.title,
     inLanguage: 'en-US',
     isAccessibleForFree: true,
     author: {

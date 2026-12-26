@@ -4,7 +4,7 @@ import { BreadcrumbSchema } from '@/components/breadcrumb-schema';
 export const metadata: Metadata = {
   title: 'Blink: Hands-Free Tech Reader',
   description:
-    'Control what you read by blinking. Browse 500 curated tech facts and 287 AI & Web3 glossary diagrams hands-free with local browser eye tracking and zero scrolling.',
+    'Browse 500 tech facts and 287 AI & Web3 diagrams hands-free by blinking, using private local browser eye tracking with zero scrolling.',
   alternates: {
     canonical: 'https://veda.ng/blink',
   },

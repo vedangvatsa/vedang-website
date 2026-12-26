@@ -76,7 +76,6 @@ const aboutPageSchema = {
       'https://linkedin.com/in/vedangvatsa',
       'https://github.com/vedangvatsa',
       'https://x.com/vedangvatsa',
-      'https://twitter.com/vedangvatsa',
       'https://www.youtube.com/@vedangvatsa',
       'https://scholar.google.com/citations?user=aW2dd0IAAAAJ&hl=en',
       'https://www.instagram.com/vedangvatsa',
@@ -85,7 +84,6 @@ const aboutPageSchema = {
       'https://hashtagweb3.com',
       'https://cvin.bio',
       'https://linkedin.com/company/cvinbio',
-      'https://www.linkedin.com/company/cvinbio',
       'https://linkedin.com/company/hashtagweb3',
     ],
     knowsAbout: [
@@ -100,36 +98,12 @@ const aboutPageSchema = {
   },
 };
 
-const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Vedang Vatsa',
-  alternateName: ['veda.ng', 'Vedang Research Hub'],
-  url: 'https://veda.ng',
-  founder: {
-    '@type': 'Person',
-    name: 'Vedang Vatsa',
-    url: 'https://veda.ng/about',
-  },
-  description: 'veda.ng is an open-access AI and Web3 research repository and tool platform indexing 233,000+ academic research papers, 40+ research essays, 100+ glossary terms, and Model Context Protocol (MCP) server tools by Vedang Vatsa.',
-  sameAs: [
-    'https://github.com/vedangvatsa/vedang-website',
-    'https://pypi.org/project/vedang-cli/',
-    'https://hashtagweb3.com',
-    'https://cvin.bio',
-  ],
-};
-
 export default function ProfilePage() {
   return (
     <PageLayout className="about-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
       <BreadcrumbSchema items={[{ name: "About", url: "https://veda.ng/about" }]} />
 

@@ -21,7 +21,11 @@ const datasetSchema = {
   name: `Health Protocols from ${HEALTH_PROTOCOL_CREATORS_LABEL}`,
   description: `Health recommendations from ${HEALTH_PROTOCOL_CREATORS_LABEL} YouTube videos, with links to each timecode.`,
   url: 'https://veda.ng/health',
-  license: 'https://creativecommons.org/licenses/by/4.0/',
+  license: {
+    '@type': 'CreativeWork',
+    name: 'All Rights Reserved - No reproduction or redistribution without prior written permission.',
+    url: 'https://veda.ng/privacy',
+  },
   creator: { '@type': 'Person', name: 'Vedang Vatsa', url: 'https://veda.ng' },
   distribution: {
     '@type': 'DataDownload',

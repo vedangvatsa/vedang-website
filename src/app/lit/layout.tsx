@@ -4,7 +4,7 @@ import { generateMetadata } from '@/lib/metadata';
 export const metadata: Metadata = generateMetadata({
   title: 'English to LinkedIn Translator - Free AI-Powered Parody Tool',
   description:
-    'Free English to LinkedIn translator. Type any honest sentence and watch it transform into over-the-top LinkedIn-speak. "I got fired" becomes "Thrilled to announce I\'m exploring new opportunities." AI-powered, instant results.',
+    'Free English to LinkedIn translator. Turn any honest sentence into over-the-top corporate LinkedIn-speak instantly with AI.',
   url: '/lit',
   ogImage: '/lit/opengraph-image.png',
   ogImageAlt: 'English to LinkedIn Translator on veda.ng',

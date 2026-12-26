@@ -6,7 +6,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'How Swarm Prediction Works',
-  description: 'Architecture and technical details of the swarm intelligence prediction engine. Learn about the five-stage pipeline - document ingestion, knowledge graph extraction, agent generation, multi-round debate simulation, and consensus reporting.',
+  description: 'Architecture of the swarm prediction engine: document ingestion, knowledge graphs, agent generation, multi-round debate, and consensus reports.',
   keywords: [
     'swarm intelligence architecture',
     'multi-agent AI system',

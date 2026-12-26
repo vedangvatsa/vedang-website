@@ -123,7 +123,7 @@ export const pageMetadata = {
     keywords: ['AI Automation', 'n8n', 'MCP Automation', 'AI Agents', 'API Automation', 'Workflow Automation', 'No-Code AI', 'Telegram Bot', 'Vedang Vatsa'],
   },
   healthProtocols: {
-    title: 'Health Protocols (Andrew Huberman, Peter Attia, Bryan Johnson) | Vedang Vatsa',
+    title: 'Health Protocols - Huberman, Attia & Johnson | veda.ng',
     description:
       '2,800+ health recommendations from Andrew Huberman, Peter Attia, and Bryan Johnson YouTube videos, with timecoded links, plus a Blueprint reference on veda.ng.',
     url: '/health',
@@ -151,7 +151,7 @@ export const pageMetadata = {
   web3Reports: {
     title: 'Web3 Reports Library | Vedang Vatsa',
     description:
-      'Browse 100,000+ curated blockchain and Web3 reports on veda.ng.',
+      'Search 100,000+ curated blockchain, DeFi, stablecoin, CBDC, and Web3 reports and academic papers by Vedang Vatsa on veda.ng.',
     url: '/web3lib',
     ogImage: '/web3lib/opengraph-image',
     keywords: ['Web3 Reports', 'Blockchain Research', 'DeFi Reports', 'Crypto Industry Analysis', 'Vedang Vatsa'],
@@ -187,9 +187,9 @@ export const pageMetadata = {
     keywords: ['Privacy Policy', 'Data Protection', 'Google Analytics', 'Microsoft Clarity', 'Cal.com', 'GDPR', 'CCPA', 'Vedang Vatsa'],
   },
   developers: {
-    title: 'Vedang Vatsa Developer Resources, API Docs & MCP Server (veda.ng)',
+    title: 'Developer API Docs & MCP Server | Vedang Vatsa',
     description:
-      'Official developer portal for Vedang Vatsa (veda.ng): open REST APIs, Model Context Protocol (MCP) server, OpenAPI 3.1 spec, Python SDK (vedang-cli), and NPM SDK (vedang).',
+      'Open REST APIs, MCP server, OpenAPI 3.1 spec, Python SDK (vedang-cli), and NPM SDK (vedang) for veda.ng research data.',
     url: '/developers',
     keywords: ['Vedang Vatsa Developer Resources', 'Vedang Vatsa API', 'Vedang Vatsa MCP server', 'Vedang Vatsa developer docs', 'veda.ng API', 'veda.ng MCP server', 'Hashtag Web3 developer resources', 'AI research API', 'OpenAlex search API'],
   },
@@ -253,9 +253,5 @@ export function generateMetadata(params: MetadataParams): Metadata {
     },
     openGraph,
     twitter,
-    other: {
-      'article:modified_time': '2026-09-03T00:00:00.000Z',
-      'dateModified': '2026-09-03',
-    },
   };
 }
