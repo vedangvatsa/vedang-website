@@ -32,11 +32,12 @@ async function buildResults(query: string): Promise<AskResult[]> {
   return results;
 }
 
-function jsonPayload(results: AskResult[]) {
+function jsonPayload(results: AskResult[], queryId: string) {
   return {
     _meta: {
-      response_type: 'search_results',
-      version: '0.1',
+      response_type: 'answer',
+      version: '0.55',
+      query_id: queryId,
       source: 'veda.ng',
       count: results.length,
     },
@@ -65,9 +66,11 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const queryId = `q_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+
   if (!streaming) {
     const results = await buildResults(query);
-    return NextResponse.json(jsonPayload(results), {
+    return NextResponse.json(jsonPayload(results, queryId), {
       headers: { 'Cache-Control': 'public, max-age=600' },
     });
   }
@@ -78,12 +81,12 @@ export async function POST(request: NextRequest) {
       const send = (event: string, data: unknown) => {
         controller.enqueue(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
       };
-      send('start', { _meta: { response_type: 'search_results', version: '0.1' }, query });
+      send('start', { _meta: { response_type: 'answer', version: '0.55', query_id: queryId }, query_id: queryId, query });
       const results = await buildResults(query);
       for (const r of results) {
-        send('result', r);
+        send('result', { ...r, query_id: queryId });
       }
-      send('complete', { _meta: { response_type: 'complete', version: '0.1' }, count: results.length });
+      send('complete', { _meta: { response_type: 'complete', version: '0.55', query_id: queryId }, query_id: queryId, count: results.length });
       controller.close();
     },
   });

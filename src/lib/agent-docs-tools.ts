@@ -15,7 +15,7 @@ function errorText(message: string): ToolOutput {
 export const MCP_DOCS_TOOLS: McpToolDefinition[] = [
   {
     name: 'get_api_documentation',
-    description: 'Fetch complete developer documentation, OpenAPI 3.1 specification, and API endpoints on veda.ng.',
+    description: 'Fetch complete developer documentation, OpenAPI 3.1 specification references, and public REST/MCP endpoint guides on veda.ng. Use when integrating with veda.ng APIs; returns Markdown documentation or a concise summary.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -26,7 +26,7 @@ export const MCP_DOCS_TOOLS: McpToolDefinition[] = [
   },
   {
     name: 'search_documentation',
-    description: 'Search documentation, guide pages, courses, and glossaries on veda.ng by keyword.',
+    description: 'Search veda.ng documentation, guide pages, courses, and glossaries by keyword. Use when you do not know the exact page path; returns matching titles, URLs, and tags as text.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -38,7 +38,7 @@ export const MCP_DOCS_TOOLS: McpToolDefinition[] = [
   },
   {
     name: 'get_course_curriculum',
-    description: 'Fetch full curriculum modules for any course: prompt, web3, vibecoding, mcp, agentic, or automation.',
+    description: 'Fetch the complete module-by-module curriculum for any free course on veda.ng (prompt, web3, vibecoding, mcp, agentic, or automation). Use when answering course syllabus questions; returns Markdown curriculum text.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -54,7 +54,7 @@ export const MCP_DOCS_TOOLS: McpToolDefinition[] = [
   },
   {
     name: 'get_doc_page',
-    description: 'Fetch the full Markdown content for any documentation page, essay, glossary term, or guide by path or slug.',
+    description: 'Fetch the full Markdown content for any veda.ng documentation page, essay, glossary term, or guide by path or slug (e.g. "/developers", "auth.md", "zk-rollup"). Use to read full source text after searching; returns Markdown.',
     inputSchema: {
       type: 'object',
       properties: {
