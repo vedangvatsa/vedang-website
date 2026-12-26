@@ -18,7 +18,7 @@ export function CourseHero({ title, subtitle, youtubeUrl, youtubeMaxWidth = 'max
         <p className="mt-5 text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
           {subtitle}
         </p>
-        <AuthorByline />
+        <AuthorByline socials />
         {youtubeUrl && (
           <div className={`mt-8 aspect-video rounded-lg overflow-hidden shadow-2xl border ${youtubeMaxWidth} mx-auto`}>
             <iframe
