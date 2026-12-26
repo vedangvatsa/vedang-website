@@ -52,6 +52,7 @@ const referenceLinks = [
             { name: 'Google Gemini API', url: 'https://ai.google.dev' },
             { name: 'Groq', url: 'https://console.groq.com' },
             { name: 'OpenRouter', url: 'https://openrouter.ai' },
+            { name: 'OpenAI: Building AI Agents Guide', url: 'https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/' },
         ]
     },
     {

@@ -186,13 +186,30 @@ The operational difference between a script and an agent is adaptability. A scri
             <p>Every agent in your fleet reads this file before producing any output. One file. Total brand consistency across every channel.</p>
         </AccordionContent>
     </AccordionItem>
+    <AccordionItem value="item-orchestration-tiering">
+        <AccordionTrigger>Model Tiering &amp; Orchestration Patterns</AccordionTrigger>
+        <AccordionContent className="space-y-4">
+            <p>Two practical design rules from production agent engineering:</p>
+            <p><strong>1. Start strong, then tier down:</strong></p>
+            <ul>
+                <li>Prototype with the most capable model to establish your accuracy ceiling first.</li>
+                <li>Once the workflow works, use evals to swap faster, cheaper models onto simpler steps (classification, extraction, routing) to cut cost and latency.</li>
+            </ul>
+            <p><strong>2. Single-agent first, multi-agent only when needed:</strong></p>
+            <ul>
+                <li>Begin with a single agent loop with clear tools and instructions before splitting into multiple agents.</li>
+                <li><strong>Manager-worker (hierarchical):</strong> A coordinator agent delegates subtasks to specialists and merges their outputs.</li>
+                <li><strong>Decentralized / handoff:</strong> Agents transfer control to each other based on context (useful for flexible routing paths).</li>
+            </ul>
+        </AccordionContent>
+    </AccordionItem>
 </Accordion>
 
 <ToolCallingFlow />
 
 <KnowledgeCheck
   question="What makes AI agents better than rule-based automation for social media management?"
-  options={["AI agents are always faster than rule-based systems.", "AI agents can handle ambiguity, adapt tone for different platforms, generate original content, and make judgment calls on sentiment and relevance. things rigid rules can't do.", "AI agents are cheaper than all no-code tools.", "AI agents don't need any APIs to function."]}
+  options={["AI agents are always faster than rule-based systems.", "AI agents can handle ambiguity, adapt tone for different platforms, generate original content, and make judgment calls on sentiment and relevance, things rigid rules can't do.", "AI agents are cheaper than all no-code tools.", "AI agents don't need any APIs to function."]}
   correctAnswerIndex={1}
   explanation="Rule-based automation breaks when it encounters unexpected formats, sentiment analysis, or content that needs creative adaptation. AI agents reason about context: they can write a LinkedIn post in professional tone and a tweet in casual tone from the same source, handle edge cases in sentiment, and generate original content."
 />
