@@ -865,6 +865,7 @@ export default function ScanPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
               {result.layers.map(layer => {
                 const isSelected = filterLayer === layer.id && !activeCategory;
+                const displayPct = Math.min(100, Math.max(0, Math.round((layer.score / Math.max(1, layer.maxScore)) * 100)));
                 return (
                   <div
                     key={layer.id}
@@ -900,9 +901,9 @@ export default function ScanPage() {
                       </div>
                     </div>
                     <div className="w-full bg-muted rounded-full h-1 overflow-hidden">
-                      <div className="bg-zinc-900 dark:bg-zinc-100 h-full rounded-full" style={{ width: `${layer.percentage}%` }} />
+                      <div className="bg-zinc-900 dark:bg-zinc-100 h-full rounded-full" style={{ width: `${displayPct}%` }} />
                     </div>
-                    <span className="text-[11px] text-muted-foreground">{layer.percentage}% · {layer.checks.filter(c => c.status === 'pass').length}/{layer.checks.length} passed</span>
+                    <span className="text-[11px] text-muted-foreground">{displayPct}% · {layer.checks.filter(c => c.status === 'pass').length}/{layer.checks.length} passed</span>
                   </div>
                 );
               })}
@@ -943,7 +944,7 @@ export default function ScanPage() {
             {/* Findings */}
             <div id="findings-section" className="space-y-3 pt-2 scroll-mt-20">
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider flex-1">Findings</h3>
+                <h2 className="text-xs font-semibold text-foreground uppercase tracking-wider flex-1">Findings</h2>
                 <div className="flex items-center gap-1.5 text-xs">
                   {[
                     { key: 'all',       label: `All (${allChecks.length})` },
@@ -1037,9 +1038,9 @@ export default function ScanPage() {
 
             {/* API reference */}
             <div className="space-y-2.5 pt-2">
-              <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider">
+              <h2 className="text-xs font-semibold text-foreground uppercase tracking-wider">
                 API
-              </h3>
+              </h2>
               <CodeBlock
                 filename="curl"
                 code={`curl -X POST https://veda.ng/api/v1/scan \\\n  -H "Content-Type: application/json" \\\n  -d '{"url":"${result.domain}"}'`}

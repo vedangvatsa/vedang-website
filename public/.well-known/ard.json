@@ -18,6 +18,7 @@
       "url": "https://pypi.org/project/vedang-cli/",
       "description": "Official Python SDK and CLI tool for veda.ng research APIs and essay search.",
       "trustManifest": {
+        "identity": "https://veda.ng",
         "verified": true,
         "verificationMethod": "direct",
         "attestation": "urn:air:attestation:self-hosted"
@@ -30,6 +31,7 @@
       "url": "https://veda.ng/.well-known/mcp",
       "description": "Product MCP server over Streamable HTTP (JSON-RPC 2.0). Tools: search_essays, get_essay, search_glossary, get_glossary_term, search_reports. Keyless open access.",
       "trustManifest": {
+        "identity": "https://veda.ng",
         "verified": true,
         "verificationMethod": "direct",
         "attestation": "urn:air:attestation:self-hosted"
@@ -42,6 +44,7 @@
       "url": "https://veda.ng/.well-known/mcp/docs",
       "description": "Documentation MCP server over Streamable HTTP (JSON-RPC 2.0). Tools: get_api_documentation, get_openapi_specification, get_auth_guide, search_documentation, get_course_curriculum. Keyless open access.",
       "trustManifest": {
+        "identity": "https://veda.ng",
         "verified": true,
         "verificationMethod": "direct",
         "attestation": "urn:air:attestation:self-hosted"
@@ -54,6 +57,7 @@
       "url": "https://www.npmjs.com/package/vedang",
       "description": "Official TypeScript and JavaScript SDK package for veda.ng developer resources.",
       "trustManifest": {
+        "identity": "https://veda.ng",
         "verified": true,
         "verificationMethod": "direct",
         "attestation": "urn:air:attestation:self-hosted"
@@ -66,6 +70,7 @@
       "url": "https://veda.ng/openapi.json",
       "description": "OpenAPI 3.1 specification for the public research paper search API backed by OpenAlex (233,000+ indexed AI and Web3 papers).",
       "trustManifest": {
+        "identity": "https://veda.ng",
         "verified": true,
         "verificationMethod": "direct",
         "attestation": "urn:air:attestation:self-hosted"

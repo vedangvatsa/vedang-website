@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:sf="http://schemafeeds.org/ns/1.0">
   <url>
     <loc>https://veda.ng/.well-known/ai-catalog.json</loc>
+    <sf:contentType>application/json</sf:contentType>
   </url>
   <url>
     <loc>https://veda.ng/openapi.json</loc>
+    <sf:contentType>application/json</sf:contentType>
   </url>
 </urlset>

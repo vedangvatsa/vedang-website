@@ -6,7 +6,7 @@ export type AgentResolution =
   | { kind: 'passthrough' };
 
 const AGENT_BOT_UA =
-  /GPTBot|ClaudeBot|Claude-Web|anthropic-ai|ChatGPT-User|PerplexityBot|Google-Extended|Applebot-Extended|ora-agent|DeepSeekBot|Bytespider|CCBot|Amazonbot|Meta-ExternalAgent|cohere-ai|Diffbot|YouBot|DuckAssistBot|Timpibot|PetalBot/i;
+  /GPTBot|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|anthropic-ai|ChatGPT-User|PerplexityBot|Perplexity-User|Google-Extended|Applebot-Extended|ora-agent|DeepSeekBot|Bytespider|CCBot|Amazonbot|Meta-ExternalAgent|cohere-ai|Diffbot|YouBot|DuckAssistBot|Timpibot|PetalBot/i;
 
 export function wantsMarkdown(accept: string | null | undefined, userAgent?: string | null): boolean {
   if (userAgent && AGENT_BOT_UA.test(userAgent)) return true;

@@ -1931,7 +1931,14 @@ export async function scanDomain(targetInput: string): Promise<ScanResult> {
   } else if (score >= 75) {
     summary = `${domain} is well-positioned for AI answer engines and search crawlers, with strong metadata fundamentals and modern HTTPS security, but could improve MCP endpoint exposure and markdown content negotiation.`;
   } else if (score >= 50) {
-    summary = `${domain} has baseline SEO and HTTPS in place, but lacks specialized AI agent discovery files (llms.txt, ard.json), MCP servers, and explicit crawler policy directives for top answer engines.`;
+    const missing: string[] = [];
+    if (!activeLlmsRes?.ok || !activeLlmsRes.text || activeLlmsRes.text.length <= 50) missing.push('llms.txt');
+    if (!ardRes?.ok) missing.push('ard.json');
+    if (!mcpOk) missing.push('MCP servers');
+    if (!robotsRes?.ok || /User-agent:\s*GPTBot[\s\S]*?Disallow:\s*\/\s*$/im.test(robotsRes.text)) missing.push('explicit AI crawler policy directives');
+    summary = missing.length > 0
+      ? `${domain} has baseline SEO and HTTPS in place, but is missing ${missing.join(', ')}.`
+      : `${domain} has baseline SEO, HTTPS, and core AI discovery files in place, with room to improve coverage and scoring depth.`;
   } else {
     summary = `${domain} has wide gaps in machine discoverability and agentic standards. It lacks structured AI indexes, robots directives, and machine-readable API specifications.`;
   }
