@@ -1,5 +1,3 @@
-export const dynamic = 'force-dynamic';
-
 import { Metadata } from 'next';
 import { CourseHero } from '@/components/course-hero';
 import { CurriculumSection } from '@/components/curriculum-section';
@@ -27,7 +25,7 @@ export const metadata: Metadata = {
 const curriculumItems = [
   { href: '/automation/module-1-mindset', title: '1. The Automation Mindset', description: 'Identify automation opportunities, think in workflows, and choose the right tool for every job.' },
   { href: '/automation/module-2-apis', title: '2. API Fundamentals', description: 'REST APIs, authentication, webhooks, pagination: the building blocks every automation uses.' },
-  { href: '/automation/module-3-nocode', title: '3. No-Code Automation', description: 'Build powerful workflows with n8n, Make, and Zapier. add AI nodes for intelligent processing.' },
+  { href: '/automation/module-3-nocode', title: '3. No-Code Automation', description: 'Build powerful workflows with n8n, Make, and Zapier, and add AI nodes for intelligent processing.' },
   { href: '/automation/module-4-agents', title: '4. AI Agents as Automators', description: 'Use Claude, Antigravity, and GPT as autonomous workflow executors for social media and beyond.' },
   { href: '/automation/module-5-mcp-automation', title: '5. MCP-Powered Automation', description: 'Connect AI agents to Google Sheets, databases, Slack, and any service via MCP servers.' },
   { href: '/automation/module-6-pipelines', title: '6. Building Custom Pipelines', description: 'Combine APIs + AI + MCP into end-to-end systems: job aggregation, content publishing, data quality.' },
@@ -91,7 +89,7 @@ const referenceLinks = [
 const faqItems = [
   { question: "Do I need coding experience?", answer: "Modules 1-3 are fully no-code. Modules 4-7 include code examples but are designed to be followed with AI assistance, and you can use Vibe Coding techniques to build automations even without deep coding skills." },
   { question: "Is this course just about n8n and Zapier?", answer: "No. This course covers the full automation spectrum: no-code tools (n8n, Make, Zapier), raw API integration, AI agents (Claude, Antigravity, GPT), and MCP-powered automation. The goal is to know when to use each approach." },
-  { question: "What's the difference between this and the MCP Development course?", answer: "MCP Development teaches you to build MCP servers from scratch. This course teaches you to use MCP servers (and other tools) as building blocks for automated workflows. They're complementary. MCP Dev is 'build the tools,' this course is 'use the tools.'" },
+  { question: "What's the difference between this and the MCP Development course?", answer: "MCP Development teaches you to build MCP servers from scratch. This course teaches you to use MCP servers (and other tools) as building blocks for automated workflows. They're complementary: MCP Dev is 'build the tools,' this course is 'use the tools.'" },
   { question: "Can I automate social media posting?", answer: "Yes. Module 4 covers social media automation in detail, including Telegram broadcasting, Twitter/X threads, LinkedIn posts, content repurposing pipelines, and community engagement automation." },
   { question: "How much does it cost to run automations?", answer: "Many automations run for free: GitHub Actions has 2,000 free minutes/month, Supabase and Vercel have generous free tiers, and n8n is free to self-host. AI API costs are typically $1-10/month for moderate usage. Module 7 covers cost optimization in detail." },
   { question: "What real-world examples are included?", answer: "The course includes case studies from actual production systems: job aggregation pipelines that process 300+ listings daily, social media broadcasting to Telegram channels, content publishing workflows, competitor tracking, and data quality automation." },
