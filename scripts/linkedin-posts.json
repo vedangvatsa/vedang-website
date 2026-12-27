@@ -2065,10 +2065,9 @@
     "image": "scripts/post-images/post_168_1.jpg",
     "scheduleDate": "2026-08-02",
     "scheduleTime": "09:00",
-    "posted": false,
-    "postedAt": null,
-    "postId": null,
-    "error": null
+    "posted": true,
+    "postedAt": "2026-12-27T10:42:46.537Z",
+    "postId": "urn:li:share:7542902793515307008"
   },
   {
     "id": "viral-rewrite-79",
