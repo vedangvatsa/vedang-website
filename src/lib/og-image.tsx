@@ -86,11 +86,11 @@ const LEFT_TEXT_WIDTH = 620;
 
 function titleFontSize(line1: string, line2: string) {
   const longest = Math.max(line1.length, line2.length);
-  if (longest > 26) return 64;
-  if (longest > 20) return 76;
-  if (longest > 16) return 88;
-  if (longest > 12) return 100;
-  return 112;
+  if (longest > 26) return 52;
+  if (longest > 20) return 58;
+  if (longest > 16) return 64;
+  if (longest > 12) return 72;
+  return 80;
 }
 
 function maxCharsFor(fontSize: number) {
@@ -98,9 +98,9 @@ function maxCharsFor(fontSize: number) {
 }
 
 function urlFontSize(url: string) {
-  if (url.length > 36) return 30;
-  if (url.length > 26) return 34;
-  return 40;
+  if (url.length > 36) return 26;
+  if (url.length > 26) return 30;
+  return 34;
 }
 
 export interface TerminalLine {
