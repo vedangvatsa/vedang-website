@@ -102,6 +102,9 @@ export function Header() {
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
+                  <Link href="/2027">2027 Outlooks</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <Link href="/health">Health Protocols</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -168,6 +171,7 @@ export function Header() {
                 </MobileNavSection>
 
                 <MobileNavSection title="Libraries">
+                  <MobileNavLink href="/2027" onClose={closeMobile}>2027 Outlooks</MobileNavLink>
                   <MobileNavLink href="/ailib" onClose={closeMobile}>AI Reports</MobileNavLink>
                   <MobileNavLink href="/web3lib" onClose={closeMobile}>Web3 Reports</MobileNavLink>
                   <MobileNavLink href="/health" onClose={closeMobile}>Health Protocols</MobileNavLink>

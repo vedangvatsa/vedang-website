@@ -1,0 +1,2763 @@
+{
+  "updatedAt": "2026-12-28",
+  "institutionCount": 48,
+  "institutions": [
+    {
+      "name": "ABN AMRO",
+      "slug": "abn-amro",
+      "category": "Investment Bank",
+      "region": "Europe",
+      "reportTitle": "Rates Outlook 2027: Steeper roads ahead",
+      "shortUrl": "https://shorturl.fm/S6fST",
+      "url": "https://www.abnamro.com/research/en/our-research/rates-outlook-2027-steeper-roads-ahead",
+      "sourceType": "Full Web",
+      "headlineThesis": "ABN AMRO expects steeper sovereign curves in 2027—led by US 2s10s and German 10s30s—as eventual Fed and ECB rate cuts starting in Q4 2027 pull front-end yields lower while fiscal deficits, heavy refinancing, and Dutch pension reform keep long-end term premia elevated. Within Eurozone government bonds, Spain and the Netherlands are favored over France, Italy, and Belgium.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Neutral",
+        "bonds": "Selective",
+        "ai": "Cautious",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": "Hold Q1-Q3 2027; 75bps cuts from Q4 2027",
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Expect 2Y Schatz yield to drop ~60bps to ~2.4% by end-2027 and Bund 10s30s to steepen to ~70bp (from ~35bp) as ECB pauses after a March 2027 hike and begins easing in Q4 2027.",
+        "Expect US Treasury 2s10s curve steepening as Fed holds through Q1-Q3 2027 before initiating a 75bps rate-cut cycle in Q4 2027 (to 3.5% by Q2 2028), while FY2027 US deficit (~USD 2.2tn) keeps long-end term premia high.",
+        "Favor Spain (10-15Y SPGBs; net issuance +2% in 2027) and the Netherlands (2Y DSLs and ultra-long DSL-Bund tightening) over France (10Y OAT-Bund ~150bp for 9M27, 125bp year-end), Belgium (~100bp OLO-Bund in 1H27), and Italy (net BTP supply +18%).",
+        "Expect EUR IRS 10s30s steepening (~EUR 110mn DV01 repositioning) and 30Y swap-spread widening driven by the 1 January Dutch pension transition."
+      ],
+      "topRisks": [
+        "US debt-ceiling X-date between late winter and mid-summer 2027 and ~30% of GDP in debt maturing within one year, plus potential Fed balance sheet tightening ('Reverse Operation Twist').",
+        "French political and fiscal uncertainty around 2027 elections (OAT-Bund spreads >200bp if euro-area cohesion is challenged) and potential Italian snap elections.",
+        "German net Bund supply rising ~25% YoY (fiscal deficit widening to 4.3% of GDP in 2027) alongside EUR 355bn in Eurosystem APP/PEPP redemptions."
+      ],
+      "themes": [
+        "Rate Cuts Ahead",
+        "Fiscal & Debt",
+        "Higher for Longer",
+        "Energy Shock",
+        "Geopolitics"
+      ],
+      "notableQuote": "Overall, we expect yield declines to be concentrated at the front-end, alongside curve steepening in UST 2s10s, Bund 2s10s/10s30s and EUR IRS 10s30s."
+    },
+    {
+      "name": "Allianz",
+      "slug": "allianz",
+      "category": "Asset Management",
+      "region": "Europe",
+      "reportTitle": "Outlook 2027: Raising the bar",
+      "shortUrl": "https://shorturl.fm/BmHxw",
+      "url": "https://www.allianzgi.com/en/insights/outlook-2027",
+      "sourceType": "Full Web",
+      "headlineThesis": "Allianz Global Investors expects resilient ~3% global GDP growth in 2027 alongside persistent ~3% advanced-economy inflation and a 'race for capital' between AI investment and fiscal deficits that keeps rates higher. While tactically preferring equities over bonds on ~16% US earnings growth, higher starting yields restore fixed income's income appeal and demand greater selectivity across public and private markets.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Overweight",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Neutral",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": "~3%",
+        "usGdp": ">2%",
+        "euroGdp": "1-1.5%",
+        "usInflation": "~3% (advanced economies)",
+        "fedRate": "4.75% by June 2027",
+        "us10y": "4.5%-5%",
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Fed to hike rates to 4.75% by June 2027 (risks skewed higher) and BoJ to 2% by June, while ECB (3%) and BoE (4.25%) stop hiking by March; 10Y UST fair value at 4.5%-5%.",
+        "Tactically favor equities over bonds (~16% US earnings growth expected), preferring emerging markets, Europe (defence, grids, strategic autonomy), and APAC beyond crowded semiconductors.",
+        "Favor high-quality IG credit, floating-rate notes/CLOs, inflation-linked bonds, and selective EM debt over broad duration until policy rates clearly peak.",
+        "AI moves from 'promise to proof': moderate pure AI exposure, favor AI adopters and memory/power/grid bottlenecks while scrutinizing leveraged AI financing.",
+        "Favor supply-constrained oil and copper among commodities; retain gold tactically; moderately positive USD vs. EUR near-term with yen appreciation potential."
+      ],
+      "topRisks": [
+        "Escalation in the Middle East and energy/food price spikes (including El Nino) keeping inflation sticky and forcing further central bank tightening.",
+        "Higher cost of capital exposing overleveraged AI infrastructure projects and spreading credit stress from CCC-rated borrowers into single-B and BB segments.",
+        "US midterm-induced fiscal/debt-ceiling tensions from spring 2027 and French spring presidential election volatility."
+      ],
+      "themes": [
+        "Higher for Longer",
+        "Inflation Persistence",
+        "AI Monetization",
+        "Quality & Dispersion",
+        "Bond Income"
+      ],
+      "notableQuote": "The economic cycle looks set to remain resilient in 2027, with solid growth, stubborn inflation and further central bank rate hikes."
+    },
+    {
+      "name": "Amundi",
+      "slug": "amundi",
+      "category": "Asset Management",
+      "region": "Europe",
+      "reportTitle": "2027 Investment Outlook: The Price of Power",
+      "shortUrl": "https://shorturl.fm/adu1N",
+      "url": "https://research-center.amundi.com/article/2027-investment-outlook",
+      "sourceType": "Full Web",
+      "headlineThesis": "Amundi's 2027 outlook ('The Price of Power') forecasts 3.3% global GDP growth alongside above-target inflation that eases through the year as synchronized monetary tightening peaks in Q1 2027. Investors should complement AI adoption and strategic-autonomy beneficiaries with dividend and value diversification, start with short-dated quality credit and EM debt before adding duration, and use alternatives to manage a 40% probability of alternative macro scenarios.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": "3.3%",
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Forecast 2027 global GDP growth at 3.3% (India >7%) as inflation remains above central bank targets before easing and synchronized tightening peaks in Q1 2027.",
+        "Start 2027 favoring short bond maturities and add duration later; key convictions in investment-grade credit and fundamentally solid emerging market debt.",
+        "Shift equity focus from AI capex to monetization, favoring power equipment, AI-enabling software/services, industrial automation, financials, and dividend/value stocks to cut concentration risk.",
+        "Allocate to strategic autonomy, energy infrastructure, critical minerals, private assets (amid capital constraints), and hedge funds for dispersion and relative value."
+      ],
+      "topRisks": [
+        "Funding squeeze as rising investment needs collide with fiscal constraints and higher financing costs (40% combined probability of alternative scenarios).",
+        "Energy shocks (particularly weighing on Europe), supply disruptions, and geopolitical escalation.",
+        "Market scrutiny on AI returns if capex fails to translate into visible earnings and productivity gains."
+      ],
+      "themes": [
+        "AI Monetization",
+        "Broadening Equities",
+        "Bond Income",
+        "EM & Asia",
+        "Geopolitics"
+      ],
+      "notableQuote": "In 2027, the market will want proof that investment in AI is paying off."
+    },
+    {
+      "name": "Apollo",
+      "slug": "apollo",
+      "category": "Alternatives",
+      "region": "US",
+      "reportTitle": "2027 Macro Outlook: The Year Ahead in 13 Sparks",
+      "shortUrl": "https://shorturl.fm/d8WQh",
+      "url": "https://www.apolloacademy.com/?sdm_process_download=1&download_id=179881",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Apollo Chief Economist Torsten Slok expects interest rates to stay higher for longer across the yield curve in 2027 due to Strait of Hormuz oil disruptions, ~5% US fiscal deficits, and weak long-Treasury demand, while questioning whether AI data center capex will generate adequate end-customer returns. With hyperscaler free cash flow turning negative in 2026-2027 and tech credit spreads widening, Apollo favors shorter-duration floating-rate private credit and energy/infrastructure assets.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Skeptical",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "~2% (consensus baseline)",
+        "euroGdp": null,
+        "usInflation": "~3% (consensus baseline)",
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": "3.3% of GDP (hyperscaler capex, 2027E)"
+      },
+      "keyCalls": [
+        "Expect higher-for-longer rates across the entire US yield curve driven by front-end inflation (Strait of Hormuz oil transit down from 21 to 5 mb/d), belly hyperscaler IG debt supply, and long-end fiscal pressure.",
+        "Favor shorter-duration floating-rate private credit (large-cap direct lending, first-lien and asset-backed strategies) and private energy/infrastructure assets over long-duration bonds and traditional 60/40 allocations.",
+        "Flag cracks in the AI thesis: hyperscaler free cash flow turns negative in 2026-2027, corporate token spend growth slowed to 0.2% in September, and tech's 2028E cash-flow consensus ($2.4tn) conflicts with customer sector forecasts.",
+        "Prefer physical AI infrastructure and energy assets over models and applications (-83% average operating margin) while stressing rigorous underwriting against data center construction delays."
+      ],
+      "topRisks": [
+        "Data center delays (1.5-year delay cuts lifecycle value by 8.9%) or lack of non-tech AI ROI triggering downward tech earnings revisions and hitting GDP and credit markets.",
+        "Further Middle East / Strait of Hormuz oil shocks with US SPR at 1980s lows driving fuel price spikes and renewed inflation.",
+        "US fiscal deficits (~5% of GDP at full employment; public debt heading toward 175% of GDP) and heavy AI-linked IG debt issuance (49% of YTD IG net issuance) crowding out borrowers."
+      ],
+      "themes": [
+        "Higher for Longer",
+        "AI Capex & Power",
+        "Private Markets",
+        "Energy Shock",
+        "Fiscal & Debt"
+      ],
+      "notableQuote": "The bottom line is that the outlook for 2027 hinges on what happens with AI, and we are starting to see some cracks develop in the investment thesis."
+    },
+    {
+      "name": "Aviva Investors",
+      "slug": "aviva-investors",
+      "category": "Asset Management",
+      "region": "UK",
+      "reportTitle": "House View: The themes shaping 2027",
+      "shortUrl": "https://shorturl.fm/3GL0U",
+      "url": "https://www.avivainvestors.com/en-lu/views/house-view/the-themes-shaping-2027/",
+      "sourceType": "Summary Research",
+      "headlineThesis": "Resilient global growth collides with a less forgiving, higher-cost policy regime. Sticky inflation pushes the Fed toward potential further hikes and the ECB to 2.75% before pausing, while AI shifts from narrative into an active economic engine constrained by power and chips.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Cautious",
+        "ai": "Bullish",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "2.3%",
+        "euroGdp": "1.2%",
+        "usInflation": ">4.0% near-term",
+        "fedRate": "Hikes possible",
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "US GDP forecast at 2.3% in 2027 (down slightly from 2.4% in 2026) driven by household consumption, AI capex, and wide fiscal deficits",
+        "Euro area GDP growth improving to 1.2% in 2027 (from 1.0% in 2026) supported by German fiscal expansion and fading energy shocks",
+        "Euro area inflation easing from a 4.1% peak at end-2026 to 2.1% by end-2027; one further ECB hike to 2.75% expected",
+        "Express AI and enabling infrastructure exposure through equities rather than corporate bonds"
+      ],
+      "topRisks": [
+        "Hot US domestic demand and energy-driven inflation pushing the Fed into additional hikes",
+        "Recurring supply shocks sustaining elevated long-dated sovereign term premiums",
+        "High equity index concentration and AI bottlenecks across chips, power, data centers, and financing"
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "Higher for Longer",
+        "Inflation Persistence",
+        "Fiscal & Debt",
+        "Quality & Dispersion"
+      ],
+      "notableQuote": null
+    },
+    {
+      "name": "AXA IM",
+      "slug": "axa-im",
+      "category": "Asset Management",
+      "region": "Europe",
+      "reportTitle": "Global Market Outlook (Source URL points to Sept 2024 PDF — flagged)",
+      "shortUrl": "https://shorturl.fm/sBi6t",
+      "url": "https://select.axa-im.com/document/2027/view",
+      "sourceType": "Source Mismatch",
+      "headlineThesis": "Note on data integrity: AXA IM's linked document (select.axa-im.com/document/2027/view) actually resolves to an archived September 2024 Global Market Outlook (expiring Feb 2025), not a 2027 outlook. No 2027 forecasts were fabricated from that file; see web summary note if updated.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Neutral",
+        "ai": "Cautious",
+        "gold": "Not Stated",
+        "em": "Neutral"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "SOURCE MISMATCH: The provided shorturl.fm/sBi6t resolves to document ID 2027 on AXA IM's portal, which is a September 2024 PDF rather than a 2027 outlook.",
+        "No 2027 numeric forecasts are attributed from that archived file to preserve dataset integrity."
+      ],
+      "topRisks": [
+        "Source URL resolves to an outdated September 2024 outlook document."
+      ],
+      "themes": [
+        "Geopolitics"
+      ],
+      "notableQuote": null
+    },
+    {
+      "name": "Bank of America",
+      "slug": "bank-of-america",
+      "category": "Investment Bank",
+      "region": "US",
+      "reportTitle": "10 Key Macro and Strategy Views ahead of 2027",
+      "shortUrl": "https://shorturl.fm/nuEna",
+      "url": "https://business.bofa.com/content/dam/flagship/global-research/investment-strategies-2027.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Bank of America projects another year of trend-like global GDP growth in 2027, an S&P 500 year-end target of 7,800 on 14% EPS growth, and broadening risk-asset upside after Fed rate hikes conclude around March-April. BofA sees room for the AI cycle to run, targets a 4.75% US 10-year yield with bear flattening, prefers metals and grains over Brent oil ($80/bbl average), and stays constructive on EM while underweighting European equities.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Overweight",
+        "bonds": "Selective",
+        "ai": "Bullish",
+        "gold": "Not Stated",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": "Trend (similar to 2026)",
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": "4.75%",
+        "sp500": 7800,
+        "gold": null,
+        "oil": "$80/bbl (Brent avg)",
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Year-end 2027 S&P 500 target of 7,800 on 14% EPS growth (down from 35% in 2026), with broadening risk-asset upside resuming in March-April once Fed rate hikes finish (EW S&P at 16x).",
+        "US 10-year Treasury yield at 4.75% by year-end 2027 with bear flattening in US rates (upside rate risk in 1H, downside in 2H).",
+        "AI bubble has room to run (core US AI below the 0.8 Bubble Risk Indicator threshold); credit yields support 7-9% returns with EU credit favored over US on rate cuts and AI dispersion.",
+        "Expect Brent crude to average $80/bbl in 2027 (more positive on metals and grains than oil); constructive on EM after a choppy 1Q27 with EM local-currency debt a likely top performer; underweight European equities."
+      ],
+      "topRisks": [
+        "An AI capex slowdown dragging on US domestic demand, widening US credit dispersion, and weighing on European equity risk premia.",
+        "A return to kinetic combat in the Middle East triggering a sharp oil price spike given low inventories.",
+        "Elevated inflation forcing restrictive Fed policy in 1H27 and tight immigration / aging US demographics weighing on longer-term growth."
+      ],
+      "themes": [
+        "Broadening Equities",
+        "AI Capex & Power",
+        "Higher for Longer",
+        "EM & Asia",
+        "Credit Selectivity"
+      ],
+      "notableQuote": "Our year-end ’27 S&P target is 7800. Earnings growth should slow from 35% in 2026 but remain strong at 14%."
+    },
+    {
+      "name": "Barclays Private Bank",
+      "slug": "barclays-private-bank",
+      "category": "Private Bank",
+      "region": "UK",
+      "reportTitle": "Outlook 2027: Until the music stops",
+      "shortUrl": "https://shorturl.fm/PqzVk",
+      "url": "https://privatebank.barclays.com/content/dam/privatebank-barclays-com/en-gb/private-bank/documents/insights/2026/outlook-2027/Barclays_Private_Bank_Outlook_2027.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Barclays Private Bank's central 'Steady Groove' scenario (50% weight) forecasts global GDP slowing modestly to 3.2% in 2027 while sticky core inflation keeps central banks hawkish before a long pause. Neutral on equities and bonds overall, Barclays favors US equities, IG corporate bonds, EM debt, private infrastructure, and hedge funds, while staying overweight the AI theme with heightened focus on AI credit spreads and grid constraints.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Neutral",
+        "bonds": "Neutral",
+        "ai": "Bullish",
+        "gold": "Neutral",
+        "em": "Neutral"
+      },
+      "forecasts": {
+        "globalGdp": "3.2%",
+        "usGdp": "2.1%",
+        "euroGdp": "1.3%",
+        "usInflation": "2.8%",
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": ">$1.5T"
+      },
+      "keyCalls": [
+        "Forecast 2027 GDP growth at 3.2% globally, 2.1% in the US (2.8% CPI), and 1.3% in the Eurozone (3.2% CPI); expect a couple more Fed hikes around year-turn before a long pause and one BoE hike by end-March.",
+        "Keep Equities and Fixed Income Neutral overall, turning Positive on US equities (S&P 500 2027e consensus EPS +16.1%) and Tech/Energy/Healthcare, while Cautious on Eurozone, Japan, Financials, and Real Estate.",
+        "Prefer IG corporate bonds and EM debt over High Yield and DM sovereigns; hold neutral duration (3-5y US, 4-6y EUR/UK) until inflation/growth moderates or fiscal term premia spike.",
+        "Overweight Alternatives (Positive on private markets—especially infrastructure—and hedge funds); favor physical AI power/grid enablers and AI adopters over vulnerable software or lower-quality AI credit."
+      ],
+      "topRisks": [
+        "Middle East escalation keeping oil durably above $100/bbl, compounded by El Nino (>90% chance) and fertiliser prices causing a stagflationary shock (15% scenario weight).",
+        "AI financing stress (tech IG OAS +12bp wide of broad IG; ~$500bn SaaS direct lending exposure) or power/permitting bottlenecks causing a growth/AI shock (15% weight).",
+        "Fiscal shock (10% weight) from >6% US federal deficit, US debt-ceiling standoff, and April 2027 French presidential election volatility."
+      ],
+      "themes": [
+        "Higher for Longer",
+        "AI Capex & Power",
+        "Quality & Dispersion",
+        "Private Markets",
+        "Credit Selectivity"
+      ],
+      "notableQuote": "To get 2027 right on the macro front, investors need to call two things: the price of energy and the price of money."
+    },
+    {
+      "name": "BlackRock",
+      "slug": "blackrock",
+      "category": "Asset Management",
+      "region": "US",
+      "reportTitle": "2027 Global Investment Outlook",
+      "shortUrl": "https://shorturl.fm/71PQG",
+      "url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/outlook",
+      "sourceType": "Full Web",
+      "headlineThesis": "BlackRock expects US GDP growth to cool to ~2% in 2027 as 10-year Treasury yields remain above 5% and slowing AI capex growth trims its GDP impulse, leaving markets oscillating between scarcity and abundance. Moving beyond pure AI builders to AI adopters, BlackRock goes overweight US equities, favors short- and medium-term US Treasuries alongside high-quality public/private credit and local-currency EM debt, and emphasizes dynamic portfolio breadth.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Overweight",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Neutral",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "~2%",
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": ">5%",
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Expect US growth to cool to ~2% in 2027 as 10-year Treasury yields stay above 5% (mortgage rates >7%) and slowing AI investment growth reduces its boost to GDP.",
+        "Overweight US equities on broadening AI adoption, shifting focus from pure AI builders to proven adopters and separating durable cash generators from financing-dependent builders.",
+        "Favor short- and medium-term US Treasuries for yield per unit of duration, alongside selective high-quality public credit, local-currency EM debt, and private credit.",
+        "Maintain dynamic portfolio breadth and hold liquidity in income assets to pivot quickly, noting Treasuries, gold, and bitcoin have failed as all-weather diversifiers."
+      ],
+      "topRisks": [
+        "Slower AI investment or doubts about returns depressing equities, creating household wealth losses that hit low-saving-rate US consumption and hiring.",
+        "Expanding corporate AI debt issuance crowding out other borrowers across IG, HY, and private credit.",
+        "Sustained >5% 10Y Treasury yields, >7% mortgage rates, and potential further Fed tightening weighing on housing, consumption, and business investment."
+      ],
+      "themes": [
+        "AI Monetization",
+        "Higher for Longer",
+        "Bond Income",
+        "Quality & Dispersion",
+        "Credit Selectivity"
+      ],
+      "notableQuote": "We expect U.S. growth to cool to around 2% as AI investment delivers a smaller boost to growth and higher rates weigh on activity."
+    },
+    {
+      "name": "BNP Paribas AM",
+      "slug": "bnp-paribas-am",
+      "category": "Asset Management",
+      "region": "Europe",
+      "reportTitle": "Perspectives d'investissement 2027 : Mise à l'épreuve de la résilience",
+      "shortUrl": "https://shorturl.fm/eUWtt",
+      "url": "https://www.bnpparibas-am.com/fr-fr/perspectives-dinvestissement-2027/",
+      "sourceType": "Full Web",
+      "headlineThesis": "BNP Paribas AM's 2027 outlook ('Testing Resilience') expects the global economy to enter 2027 with stability and renewed momentum—driven by vigorous US growth and fresh European dynamism—even as China's recovery stalls and geopolitical and inflation pressures test resilience. The firm favors US and European corporate credit and inflation-linked bonds over sovereigns, alongside active equity selection amid tech vs. non-tech divergence.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Neutral"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "US growth remains vigorous despite moderating AI tailwinds, Europe enters 2027 with renewed momentum (strategic autonomy), China's recovery slows, and EM growth stays uneven.",
+        "Favor US and European corporate bonds (notably European Investment Grade) and inflation-linked bonds over government bonds pressured by fiscal and inflation concerns.",
+        "Pursue active equity selection amid ongoing tech vs. non-tech divergence and uncertainty over long-term AI winners, supported by positive corporate earnings growth.",
+        "Prioritize selectivity, flexibility, and resilience across portfolios as AI transitions from promise to reality."
+      ],
+      "topRisks": [
+        "Persistent global inflation and fiscal deficits weighing on sovereign bond markets.",
+        "Geopolitical tensions in Iran and upcoming European elections fueling political and market volatility.",
+        "Stalling Chinese recovery, moderating AI tailwinds, and uncertainty over which companies will win the AI race."
+      ],
+      "themes": [
+        "AI Monetization",
+        "Inflation Persistence",
+        "Credit Selectivity",
+        "Europe Revival",
+        "Geopolitics"
+      ],
+      "notableQuote": "La résilience de l’économie mondiale devrait être mise à l’épreuve en 2027. L’Europe aborde l’année sur une nouvelle dynamique."
+    },
+    {
+      "name": "BNY Mellon",
+      "slug": "bny-mellon",
+      "category": "Wealth Management",
+      "region": "US",
+      "reportTitle": "2027 Outlook: Shifting Gears, Same Direction",
+      "shortUrl": "https://shorturl.fm/JZGBI",
+      "url": "https://www.bny.com/assets/wealth/pdf-library/reports/2027-Outlook-Pdf-Report.pdf",
+      "sourceType": "Summary Research",
+      "headlineThesis": "The expansion is shifting gears rather than reversing: US growth moderates toward 2%, inflation stays sticky near 3%, and 10-year yields hold in the 4.5%–5.0% range. Double-digit earnings support selective equities alongside real assets and short-to-intermediate bonds.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Overweight",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "~2.0%",
+        "euroGdp": null,
+        "usInflation": "~3.0%",
+        "fedRate": null,
+        "us10y": "4.5%–5.0%",
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "US GDP moderates toward its ~2% long-term trend rate as AI capex cools to a more measured pace",
+        "Inflation remains stubborn near 3%, keeping the US 10-year Treasury yield anchored at 4.5%–5.0%",
+        "Corporate earnings forecast to deliver double-digit growth, supporting broad, selective equity exposure",
+        "Use real assets (infrastructure, commodities, natural resources) plus private credit and infrastructure debt as inflation hedges"
+      ],
+      "topRisks": [
+        "Data center pushback and regulatory friction slowing the AI capex cycle",
+        "Shifting stock-bond correlations reducing traditional hedging power",
+        "Narrow mega-cap equity leadership and geopolitical shocks"
+      ],
+      "themes": [
+        "Higher for Longer",
+        "Inflation Persistence",
+        "Bond Income",
+        "Gold & Real Assets",
+        "Private Markets"
+      ],
+      "notableQuote": "Shifting gears, rather than changing direction."
+    },
+    {
+      "name": "Charles Schwab",
+      "slug": "charles-schwab",
+      "category": "Wealth Management",
+      "region": "US",
+      "reportTitle": "2027 Outlook: Between Disruption and Equilibrium",
+      "shortUrl": "https://shorturl.fm/xDsPC",
+      "url": "https://www.schwab.com/learn/story/market-outlook",
+      "sourceType": "Full Web",
+      "headlineThesis": "Charles Schwab anticipates a bumpy but continued economic expansion in 2027 as AI capex growth cools without fading, while sticky inflation prompts one more early-year Fed hike and keeps 10Y Treasury yields in a 4.5%-5% range. Schwab recommends trimming AI mega-cap concentration in favor of Health Care, Financials, Industrials, Energy, and international equities, while capturing ~5%+ starting yields in short-to-intermediate quality bonds.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Overweight",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Neutral"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": "4.5%-5%",
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Expect US 10-year Treasury yields in a 4.5%-5% range alongside another early-2027 Fed rate hike as core services inflation stays above the 2% target.",
+        "Favor short- and intermediate-term bonds (Bloomberg Intermediate US Agg yield >5%), IG corporate credit (~5%+ at 2-3Y maturities), preferreds (~7.5% index yield), and TIPS over cash; neutral on HY and bank loans (8.5%-10% yields).",
+        "Reduce AI mega-cap concentration (Tech projected to drive 80% of S&P 500 2027 earnings growth) and broaden into Health Care, Financials, Industrials, Energy, and profitable small caps.",
+        "Broaden geographically to Japan, Europe, and selective EM opportunities (Tech, Health Care, automation) with a high-quality balance-sheet overlay."
+      ],
+      "topRisks": [
+        "Sharp cuts to AI capex plans (amid power constraints, permitting delays, and higher financing costs) widening credit spreads and eroding household wealth.",
+        "Sticky inflation or resurgent wage growth forcing more aggressive Fed tightening, yield-curve inversion, and recession risk.",
+        "Middle East tensions driving sharp oil price spikes and corporate bond supply/demand imbalances pushing credit spreads wider."
+      ],
+      "themes": [
+        "Broadening Equities",
+        "Bond Income",
+        "Higher for Longer",
+        "Quality & Dispersion",
+        "Inflation Persistence"
+      ],
+      "notableQuote": "The defining feature of 2027 won't be the absence of shocks—it will likely be an economy that keeps growing through them."
+    },
+    {
+      "name": "Citi",
+      "slug": "citi",
+      "category": "Investment Bank",
+      "region": "US",
+      "reportTitle": "The World Rewired: Shifts in Global Trade and Foreign Direct Investment",
+      "shortUrl": "https://shorturl.fm/OAwiw",
+      "url": "https://www.citigroup.com/rcs/citigpa/storage/public/GPS_The_World_Rewired.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Global trade and FDI are adapting and diversifying rather than retreating amid tariffs and the Iran conflict, though energy-driven supply-chain pressures and corporate liquidity extraction will extend into 2027.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Neutral",
+        "bonds": "Neutral",
+        "ai": "Bullish",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Supply-chain disruptions from the Iran conflict, damaged Middle East petrochemical/aluminum capacity, and Strait of Hormuz bottlenecks extend into 2027 (Global Supply Chain Pressure Index ~1 SD above pre-pandemic avg).",
+        "72% of global corporates (up from 66% in early 2026) cite releasing trapped liquidity as their top 12-month priority alongside supply-chain capex.",
+        "Technology commercial trade flows surged 50% YoY in H1 2026 (90% Taiwan-to-Singapore), anchored by annualized US AI investment past $450B in H1 2026.",
+        "Global trade is reorienting rather than decoupling: China's auto exports to North America fell from 33% to 13% while Africa climbed above 15%; global FDI rose to $1.62T."
+      ],
+      "topRisks": [
+        "Escalation of the Iran conflict keeping oil persistently above $100/bbl (vs. <=$80/bbl if Strait of Hormuz reopens sustainably).",
+        "Souring sentiment regarding the profitability of AI investments.",
+        "Severe fiscal challenges pushing longer-term yields higher alongside rising input costs (68% of corporates) and restrictive tariffs."
+      ],
+      "themes": [
+        "De-globalization",
+        "Geopolitics",
+        "Energy Shock",
+        "AI Capex & Power",
+        "Inflation Persistence"
+      ],
+      "notableQuote": "The defining shift of this era is not the end of global supply chains. It is their deliberate redesign."
+    },
+    {
+      "name": "Crédit Agricole",
+      "slug": "credit-agricole",
+      "category": "Investment Bank",
+      "region": "Europe",
+      "reportTitle": "World Scenario 2026–2027",
+      "shortUrl": "https://shorturl.fm/UY10D",
+      "url": "https://etudes-economiques.credit-agricole.com/s3-b-dj-prod-drupal-internet/s3fs-public/document/documents-2026-10/Persp26-194-World-scenario-2026-2027-20261002_0.pdf",
+      "sourceType": "Summary Research",
+      "headlineThesis": "A dual-engine world where a resilient US AI investment cycle offsets energy-shock drag in Europe and the UK. Oil is assumed near $95/bbl due to Strait of Hormuz and supply risks, keeping US GDP near 2.0% while France grows just 0.8% and the UK 1.1%.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Neutral",
+        "bonds": "Neutral",
+        "ai": "Bullish",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "2.0%",
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": "~$95/bbl",
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "US GDP holds steady at 2.0% in 2027 (2.1% in 2026) with unemployment near 4% through end-2027",
+        "Oil prices assumed near $95/bbl with tight European LNG/gas markets dragging domestic demand",
+        "UK GDP slows to 1.1% in 2027; inflation peaks near 3.4%–4.0% before cooling toward 2% late in 2027, enabling late-year BoE cuts",
+        "France GDP edges up from 0.6% (2026) to 0.8% (2027) as CPI averages 1.5% in 2027 (down from 1.8% in 2026)"
+      ],
+      "topRisks": [
+        "Strait of Hormuz disruption keeping oil near $95/bbl+ and European gas tight",
+        "Stagflationary drag on energy-importing economies (Eurozone, UK, Italy)",
+        "Fiscal-repair budgets constraining European domestic consumption"
+      ],
+      "themes": [
+        "Energy Shock",
+        "AI Capex & Power",
+        "Geopolitics",
+        "Inflation Persistence"
+      ],
+      "notableQuote": "Normalisation rather than a rebound."
+    },
+    {
+      "name": "Danske Bank",
+      "slug": "danske-bank",
+      "category": "Investment Bank",
+      "region": "Europe",
+      "reportTitle": "Nordic & Global Research Outlook 2027",
+      "shortUrl": "https://shorturl.fm/mNBrR",
+      "url": "https://research.danskebank.com/research/article/9f272ef2-393c-42af-a327-f4e4564702bd/EN",
+      "sourceType": "Summary Research",
+      "headlineThesis": "Resilient but inflation-constrained growth leads to a notably hawkish central bank stance on both sides of the Atlantic. Danske sees the ECB hiking once more to 2.75%–3.00% in March 2027 and the Fed holding restrictive at 4.50%–4.75% through most of 2027.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Neutral",
+        "bonds": "Cautious",
+        "ai": "Bullish",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "1.8%–2.6%",
+        "euroGdp": "1.4%",
+        "usInflation": "2.5% headline / 2.9% core",
+        "fedRate": "4.50%–4.75%",
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Euro area 2027 GDP revised up to 1.4% (from 1.2%) on manufacturing recovery, AI spillovers, and German fiscal spending",
+        "Euro area headline inflation projected at 2.5% in 2027 (down from ~3.0% in 2026); ECB seen hiking 25bp in March 2027",
+        "US headline CPI cools to 2.5% (from 3.5% in 2026), but sticky wage-driven core CPI holds near 2.9%",
+        "Fed funds held restrictive at 4.50%–4.75% through much of 2027, pushing rate cuts out toward late 2028"
+      ],
+      "topRisks": [
+        "Low European natural gas storage causing renewed energy-driven inflation spikes",
+        "Sticky US core inflation keeping policy tighter for longer than markets expect",
+        "Hawkish ECB path driving near-term EUR/USD volatility"
+      ],
+      "themes": [
+        "Higher for Longer",
+        "Inflation Persistence",
+        "Energy Shock",
+        "Europe Revival",
+        "USD & FX"
+      ],
+      "notableQuote": null
+    },
+    {
+      "name": "DBS Group",
+      "slug": "dbs-group",
+      "category": "Wealth Management",
+      "region": "Asia-Pacific",
+      "reportTitle": "2027 Annual Outlook: Core Strength — Macro Resilience in a World of Disruptions",
+      "shortUrl": "https://shorturl.fm/mLmoV",
+      "url": "https://www.dbs.com/insightsdirect/api/s3/dbs-buffer/article_attachment/20261201/08-21-52_261201_insights_annual_outlook.pdf",
+      "sourceType": "Summary Research",
+      "headlineThesis": "Global GDP holds above 3% despite fragmentation, with Asia stepping into 2027 from a position of lower debt, manageable inflation, and semiconductor supply-chain strength. DBS favors barbell portfolios balancing moderated AI growth with defensive stabilizers.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Neutral",
+        "ai": "Selective",
+        "gold": "Bullish",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": ">3.0%",
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Global real GDP holds above 3% in 2027 despite supply-chain fragmentation and trade friction",
+        "Asia outperforms on cleaner balance sheets, manageable inflation, and semiconductor/electronics export demand",
+        "Singapore GDP normalizes to a healthy 3.5% driven by wealth management, tech, and regional connectivity",
+        "Use a barbell portfolio across growth/AI beneficiaries and defensive diversifiers including gold as a geopolitical stabilizer"
+      ],
+      "topRisks": [
+        "Scrutiny over AI capex vs. near-term ROI sparking equity volatility",
+        "Hawkish US Federal Reserve creating headwinds for duration and gold near term",
+        "Trade friction and geopolitical fragmentation"
+      ],
+      "themes": [
+        "EM & Asia",
+        "AI Monetization",
+        "Higher for Longer",
+        "Gold & Real Assets",
+        "Geopolitics"
+      ],
+      "notableQuote": "Core Strength: Macro resilience in a world of disruptions."
+    },
+    {
+      "name": "Deutsche Bank",
+      "slug": "deutsche-bank",
+      "category": "Investment Bank",
+      "region": "Europe",
+      "reportTitle": "PERSPECTIVES 2027: Annual Outlook — Resilient portfolios in challenging times",
+      "shortUrl": "https://shorturl.fm/XfiM5",
+      "url": "https://wealth.db.com/dam/deutschewealth/insights/investing-insights/economic-and-market-outlook/2027/perspectives-annual-outlook-2027.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Moderate but acceptable global growth (3.4%), sticky above-target inflation, and ongoing AI capex support further equity gains and attractive bond yields in 2027, provided investors build resilient, diversified portfolios.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Overweight",
+        "bonds": "Selective",
+        "ai": "Bullish",
+        "gold": "Bullish",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": "3.4%",
+        "usGdp": "2.1%",
+        "euroGdp": "1.3%",
+        "usInflation": "2.9%",
+        "fedRate": "4.25%-4.50%",
+        "us10y": "4.70%",
+        "sp500": 8200,
+        "gold": "$4,500/oz",
+        "oil": "$79/bbl (Brent)",
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "End-2027 equity targets: S&P 500 8,200, STOXX Europe 600 700, DAX 28,800, MSCI EM 1,590 on ~18% consensus S&P 500 earnings growth and broadening into industrials, healthcare, and financials.",
+        "US GDP grows 2.1% ahead of Eurozone (1.3%) and Japan (1.0%), China slows to 4.3%; US CPI 2.9%, Eurozone 2.8%; Fed 4.25%-4.50%, ECB 3.00%, BoJ 2.00%.",
+        "10Y US Treasury at 4.70% and German Bund at 3.30% end-2027; favor quality IG credit (especially financials) over tight US HY spreads (~3.5 ppt).",
+        "Gold rises to $4,500/oz by end-2027 on central bank buying and fiscal hedging; Brent oil eases to $79/bbl, copper hits $14,500/t, EUR/USD 1.12, USD/JPY 156."
+      ],
+      "topRisks": [
+        "Persistent geopolitical rivalries and vulnerable Middle East energy infrastructure causing renewed supply/inflation shocks.",
+        "Market reassessment of AI return expectations alongside electricity and grid bottlenecks for data centers.",
+        "Rising government deficits colliding with AI capital needs triggering bond volatility (France's April 2027 elections)."
+      ],
+      "themes": [
+        "Higher for Longer",
+        "AI Capex & Power",
+        "Broadening Equities",
+        "Gold & Real Assets",
+        "Geopolitics"
+      ],
+      "notableQuote": "We do not have a negative view on 2027: the spread and evolution of multiple technologies will create many investment opportunities."
+    },
+    {
+      "name": "Fidelity International",
+      "slug": "fidelity-international",
+      "category": "Asset Management",
+      "region": "UK",
+      "reportTitle": "Outlook 2027: A Way Through",
+      "shortUrl": "https://shorturl.fm/kY0sO",
+      "url": "https://www.fidelityinternational.com/static/master/media/pdf/outlook/fidelity-outlook-2027.pdf",
+      "sourceType": "Summary Research",
+      "headlineThesis": "Recession risk stays low as major economies remain in expansion, though GDP and profit growth moderate from 2026 peaks. Fidelity emphasizes 'getting paid to be patient' via high-quality bond carry, active equity rotation, and Asian AI supply-chain picks-and-shovels.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Overweight",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Most major economies stay in expansion with low recession risk, though headline GDP moderates from 2026 AI-fueled highs",
+        "Elevated yields make fixed income attractive for inflation-adjusted carry ('get paid to be patient')",
+        "Corporate earnings broaden beyond mega-cap tech; 2027 tests ROI on heavy hyperscaler capital spending",
+        "Asia's capex race for AI infrastructure and economic security offers compelling 'picks and shovels' opportunities"
+      ],
+      "topRisks": [
+        "AI jitters if heavy hyperscaler capex fails to translate into sustainable cash flows",
+        "Persistent inflation eroding purchasing power and keeping bond yields elevated",
+        "Global fragmentation and benchmark concentration"
+      ],
+      "themes": [
+        "Bond Income",
+        "AI Monetization",
+        "Broadening Equities",
+        "EM & Asia",
+        "Quality & Dispersion"
+      ],
+      "notableQuote": "Get paid to be patient."
+    },
+    {
+      "name": "Goldman Sachs AM",
+      "slug": "goldman-sachs-am",
+      "category": "Asset Management",
+      "region": "US",
+      "reportTitle": "Investment Outlook 2027: Up and Over",
+      "shortUrl": "https://shorturl.fm/aEFHa",
+      "url": "https://am.gs.com/en-fr/institutions/insights/article/investment-outlook",
+      "sourceType": "Full Web",
+      "headlineThesis": "With cash and government bonds offering real returns, the bar for risk-taking is higher in 2027; investors should stay dynamic on duration, target physical AI bottlenecks and contracted credit, and diversify into secondaries, EM, and uncorrelated alpha.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "US leads divergent global growth while inflation eases yet stays above the last cycle; dynamic duration management is essential.",
+        "AI enters its credit era: own physical bottlenecks (power, grid equipment, optical networking, skilled labor) and proven adopters, lending against binding contracts and hard assets.",
+        "Capture private secondaries liquidity opportunities as AI firms stay private longer and data center platforms outlast fund lives.",
+        "Source durable income from public/private credit and asset-backed finance, structural growth from EM equities/debt and essential infrastructure (water, waste, defense, power grids).",
+        "Pursue uncorrelated alpha via non-crowded hedge funds (quant strategies) and capital-efficient life sciences."
+      ],
+      "topRisks": [
+        "AI disappointment or crowded AI trades failing to clear higher real-rate hurdle rates.",
+        "Energy-driven inflation shocks, fiscal shocks, and growth shocks.",
+        "Wide range of interest rate outcomes keeping volatility elevated."
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "Higher for Longer",
+        "Private Markets",
+        "Credit Selectivity",
+        "EM & Asia"
+      ],
+      "notableQuote": "Strong downside defense is what allows us to move fast on potential upside opportunities. We enter 2027 constructive, demanding, and prepared to clear the bar."
+    },
+    {
+      "name": "HSBC Asset Management",
+      "slug": "hsbc-asset-management",
+      "category": "Asset Management",
+      "region": "UK",
+      "reportTitle": "Global Investment Outlook 2027: Tipping Points",
+      "shortUrl": "https://shorturl.fm/EPcze",
+      "url": "https://www.assetmanagement.hsbc.co.uk/en/institutional-investor/global-investment-outlook-2027",
+      "sourceType": "Full Web",
+      "headlineThesis": "Post-pandemic buffers and capex shock absorbers that sustained expansion in 2026 are wearing thin, as higher-for-longer rates and moderating tech earnings reach tipping points that rotate market leadership in 2027.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Cautious",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "2026 shock absorbers and leftover post-pandemic buffers are fading as higher-for-longer rates and moderating tech earnings overturn the past 15 years' playbook.",
+        "Shifting megatrends create tipping points rotating market leadership, calling for a discriminating active equity approach.",
+        "Higher yields restore bonds' hedging power, supplemented by Alternatives for enduring portfolio resilience."
+      ],
+      "topRisks": [
+        "Eroding economic shock absorbers colliding with global macro shocks.",
+        "Higher-for-longer interest rates and moderating tech earnings disrupting concentrated leadership.",
+        "Geopolitical, trade tariff, and energy-supply disruptions following 2026 Strait of Hormuz shocks."
+      ],
+      "themes": [
+        "Higher for Longer",
+        "Broadening Equities",
+        "Bond Income",
+        "Quality & Dispersion",
+        "Private Markets"
+      ],
+      "notableQuote": "Shifting megatrends overturn old norms and rotate market leadership."
+    },
+    {
+      "name": "ING",
+      "slug": "ing",
+      "category": "Investment Bank",
+      "region": "Europe",
+      "reportTitle": "ING Global Outlook 2027: Power play",
+      "shortUrl": "https://shorturl.fm/i89jC",
+      "url": "https://think.ing.com/uploads/pdf-replacements/Global_Macro_Outlook_2027.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Beneath intense geopolitical, political, and energy-price power plays, 2027 could prove surprisingly benign as energy costs ease, inflation cools from Q2 onward, and central banks pause before modest late-year rate cuts.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Neutral",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "2.3%",
+        "euroGdp": "1.2%",
+        "usInflation": "2.4% avg (1.8% Q4)",
+        "fedRate": "4.00%",
+        "us10y": "4.75%",
+        "sp500": null,
+        "gold": null,
+        "oil": "$77/bbl (Brent avg)",
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "US GDP grows 2.3% and Eurozone 1.2%; US CPI cools from 3.4% in 1Q27 to 1.8% in 4Q27 (2.4% avg), allowing a 25bp Fed cut to 4.00% in 4Q27.",
+        "US 10Y yields peak near 5.25%-5.50% early in 2027 before easing to 4.75% year-end; ECB cuts to 2.50% in 4Q27, BoJ hikes to 1.75%, BoE hikes to 4.25% in Feb then cuts to 4.00% in Nov.",
+        "Brent crude averages $77/bbl ($85 1Q → $70 4Q); Dutch TTF gas averages EUR 48/MWh.",
+        "EUR/USD trades 1.10-1.15 ahead of April French elections before rebounding to 1.18 year-end; China stabilizes at 4.5%."
+      ],
+      "topRisks": [
+        "A 30% US tech/AI stock crash wiping out $24.5tn of household wealth.",
+        "Middle East escalation driving oil to $130/bbl+, forcing Fed hikes >5% and 10Y yields toward 6%.",
+        "European political fragmentation blowing out French OAT spreads >200bps, plus EU-China trade war."
+      ],
+      "themes": [
+        "Disinflation",
+        "Rate Cuts Ahead",
+        "Geopolitics",
+        "Energy Shock",
+        "Fiscal & Debt"
+      ],
+      "notableQuote": "Underneath a thick layer of risk and fear, 2027 could turn out to be a surprisingly benign year for the global economy."
+    },
+    {
+      "name": "Invesco",
+      "slug": "invesco",
+      "category": "Asset Management",
+      "region": "US",
+      "reportTitle": "2027 Annual Investment Outlook: Beyond Concentration",
+      "shortUrl": "https://shorturl.fm/PP4ia",
+      "url": "https://www.invesco.com/content/dam/invesco/emea/en/pdf/2027-io-en.pdf",
+      "sourceType": "Summary Research",
+      "headlineThesis": "Note: direct PDF link shows a regional compliance gate; per Invesco's published 2027 outlook ('Beyond Concentration'), stabilizing oil prices and interest rates alongside low private-sector leverage set up a broadening trade beyond mega-cap tech into value, cyclicals, ex-US equities, and quality fixed income.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Overweight",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Key macro surprise: stabilization of oil prices and interest rates as central banks step back from tightening.",
+        "Equity participation broadens beyond mega-cap tech into non-AI sectors, value, late cyclicals, and ex-US / EM markets.",
+        "AI shifts from infrastructure capex buildout to monetization, favoring software, data processors, and proven profit generators.",
+        "Elevated bond yields restore fixed income's defensive appeal; favors selective IG, Asia HY, and asset-backed private credit."
+      ],
+      "topRisks": [
+        "Higher-for-longer borrowing costs pressuring weaker corporate balance sheets.",
+        "Slowing growth rate in hyperscaler AI capital expenditure.",
+        "Oil or geopolitical volatility disrupting easing inflation pressures."
+      ],
+      "themes": [
+        "Broadening Equities",
+        "AI Monetization",
+        "Bond Income",
+        "EM & Asia",
+        "Private Markets"
+      ],
+      "notableQuote": "Investors are finally getting paid to hold bonds again."
+    },
+    {
+      "name": "J.P. Morgan AM",
+      "slug": "j-p-morgan-am",
+      "category": "Asset Management",
+      "region": "US",
+      "reportTitle": "Market Outlook 2027: A year to stay BID",
+      "shortUrl": "https://shorturl.fm/f1FSU",
+      "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/asiapacific/regional/en/insights/market-insights/market-outlook-2027/MI-Market%20Outlook%202027.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Resilient growth, AI capex, and expanding earnings support risk assets in 2027, but narrow leadership, sticky inflation, and fiscal constraints call for investors to stay BID: Broaden, Income, and Diversify.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Bullish",
+        "em": "Neutral"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "~2%",
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": "Extended pause",
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": "$1.1T (hyperscalers)"
+      },
+      "keyCalls": [
+        "Broaden beyond mega-cap tech (48.6% of S&P 500 is AI-related) into US industrials/materials, European capital goods, Japanese exporters, and selected Chinese tech (14% global EPS growth).",
+        "US GDP moderates to ~2% as fiscal tailwinds fade, with an extended Fed pause likely throughout 2027.",
+        "Cloud capex hits $1.1T in 2027 ($5.5T cumulative 2026-2030, $4.1T debt-funded); favor cash-generative firms and power chokepoints over leveraged compute borrowers.",
+        "Deploy high-quality bonds over cash to lock in yields, complemented by infrastructure, disciplined private credit, hedge funds, and gold."
+      ],
+      "topRisks": [
+        "Sustained energy price surge (Strait of Hormuz disruption) sparking stagflation.",
+        "Abrupt halt in AI investment or higher debt costs stressing leveraged neocloud/off-balance-sheet borrowers.",
+        "Sovereign debt stress as global public debt heads toward 100% of GDP by 2029 (IMF)."
+      ],
+      "themes": [
+        "Broadening Equities",
+        "AI Monetization",
+        "Bond Income",
+        "Fiscal & Debt",
+        "Credit Selectivity"
+      ],
+      "notableQuote": "The 2027 investment outlook calls for investors to stay BID: Broaden, Income and Diversification."
+    },
+    {
+      "name": "J.P. Morgan Wealth Management",
+      "slug": "j-p-morgan-wealth-management",
+      "category": "Wealth Management",
+      "region": "US",
+      "reportTitle": "OUTLOOK 2027: THE PRICE OF PROGRESS",
+      "shortUrl": "https://shorturl.fm/c1rkw",
+      "url": "https://www.jpmorgan.com/content/dam/jpmorgan/documents/wealth-management/outlook-2027.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Enormous capital demand from AI, national security, and government deficits has restored a real cost of capital—making investment-grade/municipal bonds, hyperscalers, security beneficiaries, and real assets compelling in 2027.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Overweight",
+        "ai": "Selective",
+        "gold": "Bullish",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Attractive fixed income compensation: US IG >6%, long-dated munis ~5% (~8% tax-equiv), bank preferreds ~7%, senior direct lending ~7.5% loss-adjusted.",
+        "Be selective in AI: lend via IG hyperscaler debt and own hyperscalers/AI-native startups, cautious on pure compute/semis and leveraged neoclouds.",
+        "Fragmentation winners: defense, European grid upgrades ($1.3T), US utilities (~$1.5T 5Y capex), critical minerals (25% copper & 40% lithium shortfalls by 2035), Mexico nearshoring, Korea/Taiwan semis.",
+        "Add gold, commodities, and macro hedge funds to offset positive stock-bond correlations and top-10 S&P 500 concentration (~40%)."
+      ],
+      "topRisks": [
+        "Aggressive Fed hiking cycle from wages > productivity, 5y5y breakevens >3%, or $10/gal diesel.",
+        "AI adoption stalling (80% of AI spend from 1% of businesses) or data-center political pushback (50 of 51 ballot initiatives restricted development).",
+        "Off-balance-sheet AI financing ($165B Nvidia commitments) and ~15% shadow default rate in leveraged neocloud/BDC credit."
+      ],
+      "themes": [
+        "Higher for Longer",
+        "AI Capex & Power",
+        "Bond Income",
+        "De-globalization",
+        "Gold & Real Assets"
+      ],
+      "notableQuote": "Capital is the bridge to a world that is more secure and productive. Your capital sets the price of progress. Place it wisely."
+    },
+    {
+      "name": "Janus Henderson",
+      "slug": "janus-henderson",
+      "category": "Asset Management",
+      "region": "UK",
+      "reportTitle": "Market GPS: Investment outlook 2027",
+      "shortUrl": "https://shorturl.fm/gP5b8",
+      "url": "https://www.janushenderson.com/en-us/advisor/insights/investment-outlook/",
+      "sourceType": "Summary Web",
+      "headlineThesis": "Navigating higher rates, warmer inflation, and the AI buildout will create an unusually broad 2027 opportunity set, rewarding active diversification, fundamentals, ex-US equities, and flexible fixed income beyond concentrated indexes.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Step away from concentrated market-cap indexes and return to fundamentals for an unusually broad global opportunity set.",
+        "Position for deglobalization and a warmer inflation regime while shifting US large-cap focus from AI spending to AI monetization.",
+        "Expand into ex-US equities supported by attractive valuations and broadening earnings growth.",
+        "Stay flexible in fixed income ('Income renaissance') and consider shorter-duration global bonds as diversifiers."
+      ],
+      "topRisks": [
+        "Elevated equity market and portfolio concentration in crowded leaders.",
+        "Persistent warmer inflation, deglobalization pressures, and higher rates.",
+        "AI capex risks if productivity gains and monetization fail to broaden."
+      ],
+      "themes": [
+        "De-globalization",
+        "Inflation Persistence",
+        "Higher for Longer",
+        "Broadening Equities",
+        "AI Monetization"
+      ],
+      "notableQuote": "We think 2027 could present an unusually broad opportunity set across global markets."
+    },
+    {
+      "name": "Lazard",
+      "slug": "lazard",
+      "category": "Asset Management",
+      "region": "US",
+      "reportTitle": "Global Outlook 2027",
+      "shortUrl": "https://shorturl.fm/NDk0y",
+      "url": "https://www.lazardassetmanagement.com/docs/280074/Global2027Chartbook.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "While US growth remains above 2%, rising AI capex skepticism, continued Fed tightening, and unsustainable fiscal deficits point to downside-skewed volatility in 2027—favoring a weaker USD and non-US equities, especially EM and Japan.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Skeptical",
+        "gold": "Not Stated",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": ">2%",
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "US real GDP grows >2%, but continued Fed tightening and 6%-8% of GDP federal deficits through 2036 raise downside volatility.",
+        "Expect growing investor skepticism on AI return-on-capital math and data-center regulatory pushback.",
+        "USD weakening resumes in 2027 as foreign investors raise FX hedges on US portfolios.",
+        "Most bullish on EM and Japanese equities (CPI up ~15% since 2021 driving household deposits into equities) with lower multiples cushioning AI risk."
+      ],
+      "topRisks": [
+        "Recalibration of AI capex plans and data-center regulations hitting US GDP and concentrated equities.",
+        "Unsustainable US deficits (>$40.5tn federal debt) and French OAT spreads at 2011 levels ahead of 2027 elections.",
+        "Iran war energy shock (record diesel prices), China housing slump (auto sales -15.5% YTD), and EU-China trade conflict."
+      ],
+      "themes": [
+        "Higher for Longer",
+        "Fiscal & Debt",
+        "USD & FX",
+        "EM & Asia",
+        "Geopolitics"
+      ],
+      "notableQuote": "I expect volatility in 2027 with risk to the downside."
+    },
+    {
+      "name": "Legal & General IM (LGIM)",
+      "slug": "legal-general-im-lgim",
+      "category": "Asset Management",
+      "region": "UK",
+      "reportTitle": "Podcast: 2027 global outlook: AI’s next chapter",
+      "shortUrl": "https://shorturl.fm/xtO36",
+      "url": "https://blog.landg.com/categories/markets-and-economics/2027-global-outlook-ais-next-chapter2/?ite=24916&ito=592&itq=29335aa6-959d-456d-a3e2-ff4a658f950c&itx%5Bidio%5D=5532645",
+      "sourceType": "Summary Web",
+      "headlineThesis": "L&G's Asset Management business frames its 2027 global outlook around higher rates, persistent inflation, geopolitics, and the next phase of AI. The AI buildout is reshaping demand for infrastructure, energy, and credit while higher rates define income opportunities across public, private, and real assets.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Higher rates and persistent inflation continue to influence income opportunities across public and private markets in 2027.",
+        "The AI buildout is reshaping demand for infrastructure, energy, and credit, altering portfolio diversification dynamics.",
+        "Opportunities are emerging across equities, fixed income, private markets, real assets, energy security, and decarbonisation pathways."
+      ],
+      "topRisks": [
+        "Persistent inflation and higher-for-longer interest rates.",
+        "Geopolitical risks shaping the 2027 economic and market outlook."
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "Higher for Longer",
+        "Inflation Persistence",
+        "Private Markets",
+        "Geopolitics"
+      ],
+      "notableQuote": "In this episode of L&G Talks, we discuss the 2027 global outlook and what higher rates, persistent inflation and the next phase of AI could mean for investors."
+    },
+    {
+      "name": "LGT Wealth Management",
+      "slug": "lgt-wealth-management",
+      "category": "Wealth Management",
+      "region": "Asia-Pacific",
+      "reportTitle": "Outlook 2027: Leaning into risk",
+      "shortUrl": "https://shorturl.fm/wA70x",
+      "url": "https://www.lgtwm.com/au-en/clientinsights/outlook-2027-389368",
+      "sourceType": "Full Web",
+      "headlineThesis": "LGT Wealth Management sees H2 2026 liquidity withdrawal nearing an end as tighter financial conditions and retreating energy prices help inflation moderate in H1 2027 and allow central banks to pause after one or two final hikes. Viewing the macro cycle as mid-cycle with a moderating but ongoing AI capex cycle, LGT raises its equity overweight to +3 while retaining a modest overweight in government bonds.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Overweight",
+        "bonds": "Overweight",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Lifted global equity overweight from +2 to +3 (concentrated in developed markets outside Australia), raising risk budget utilisation from under 20% to nearly 50%.",
+        "Maintained a modest overweight in domestic and global government bonds as inflation and central bank tightening approach a Q1 2027 peak.",
+        "Cites consensus global EPS growth of 13% in CY27 (and CY28) after an ~25% MSCI ACWI P/E de-rating in 2026, supporting expectations for high-single-digit equity total returns.",
+        "In private debt, new lending gross asset yield expectations rose from ~8.5% to ~10%, with preference for non-real-estate asset-based finance and debt secondaries.",
+        "Broadened hedge fund allocations (macro, relative-value, market-neutral) and leaned into infrastructure and infrastructure secondaries for inflation-linked resilience."
+      ],
+      "topRisks": [
+        "Resurgent energy prices, geopolitical conflict (including US-Iran hostilities), or persistent inflation delaying central bank pauses and keeping yields volatile.",
+        "AI capex growth peaking in H1 2027 without tangible enterprise ROI or productivity gains, alongside heavy AI debt and equity issuance.",
+        "European political and fiscal uncertainty, including France's H1 2027 presidential election, pressuring sovereign yields and credit spreads."
+      ],
+      "themes": [
+        "AI Monetization",
+        "Disinflation",
+        "Bond Income",
+        "Private Markets",
+        "Broadening Equities"
+      ],
+      "notableQuote": "With the macro cycle more 'mid' than 'late' and AI capex moderating but still running, we look through recent jitters and lean into risk"
+    },
+    {
+      "name": "M&G plc",
+      "slug": "m-g-plc",
+      "category": "Asset Management",
+      "region": "UK",
+      "reportTitle": "2027 outlook: shifting gears",
+      "shortUrl": "https://shorturl.fm/D0A7G",
+      "url": "https://www.mandg.com/adviser/about/expertise/lighthouse/2027-outlook",
+      "sourceType": "Full Web",
+      "headlineThesis": "M&G's central case for 2027 is positive, backed by resilient global growth, double-digit consensus corporate earnings growth, and ongoing AI and defense capital expenditure. However, reaccelerating inflation toward a mid-2027 peak, 30-year-high long-dated bond yields, fiscal pressures, and tech concentration require diversified, shock-robust multi-asset portfolios.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Expects resilient economic growth and some reacceleration in household consumption over the next 12 months if energy prices drift lower along futures curves.",
+        "Notes consensus 2027 earnings estimates still point to double-digit growth across major regions, leaving forward-earnings-based expected equity returns above long-term assumptions.",
+        "Finds prospective fixed income returns much improved as yields reach 30-year highs and term/credit risk premia improve, while staying cautious on duration and fiscal-exposed sovereigns.",
+        "Uses alternative-weighted equity indexes in US and UK allocations to capture broadening AI adoption while mitigating three-layer tech concentration risk.",
+        "Sees attractive repriced valuations and inflation-mitigating cash flows in real estate, private markets, cross-asset momentum, and volatility risk premium strategies."
+      ],
+      "topRisks": [
+        "Energy price shocks or second-round core inflation effects pushing policy rates higher as inflation peaks around mid-2027.",
+        "AI concentration risk, supplier-customer vendor financing loops, or a sharp pullback in technology capital spending.",
+        "Full-blown sovereign fiscal crisis triggered by higher structural yields and heavy government borrowing."
+      ],
+      "themes": [
+        "AI Monetization",
+        "Broadening Equities",
+        "Fiscal & Debt",
+        "Inflation Persistence",
+        "Private Markets"
+      ],
+      "notableQuote": "The central case for 2027 is positive, but uncertainty persists and further bouts of volatility can be expected"
+    },
+    {
+      "name": "Macquarie",
+      "slug": "macquarie",
+      "category": "Investment Bank",
+      "region": "Asia-Pacific",
+      "reportTitle": "2027 Global Economic and Market Outlook",
+      "shortUrl": "https://shorturl.fm/pKw68",
+      "url": "https://www.macquarie.com.au/assets/bfs/documents/adviser/2027-outlook-report.pdf",
+      "sourceType": "Summary Research",
+      "headlineThesis": "Global growth holds near its long-run average with the structural upward repricing of neutral bond yields mostly complete. Macquarie sees the bulk of the tech/AI valuation correction already done and favors risk assets paired with government bonds as shock absorbers.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Overweight",
+        "bonds": "Overweight",
+        "ai": "Bullish",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": "Near long-run avg",
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Global growth stays near long-run trend, aided by easing oil prices (if Middle East tensions stay contained) and AI capex",
+        "Bulk of the tech/AI equity valuation reset is already complete, leaving the sector better positioned to absorb surprises",
+        "Government bonds enter 2027 at multi-decade high yields and regain shock-absorber utility alongside defensive barbells",
+        "Reserve Bank of Australia seen gaining room to cut interest rates around mid-2027; infrastructure returns led by earnings/income"
+      ],
+      "topRisks": [
+        "Renewed Middle East oil or commodity supply shocks reigniting inflation",
+        "Power grid capacity and permitting bottlenecks slowing data-center execution",
+        "Bumpy ride for risk assets requiring defensive barbell hedging"
+      ],
+      "themes": [
+        "Bond Income",
+        "AI Capex & Power",
+        "Rate Cuts Ahead",
+        "Private Markets",
+        "Broadening Equities"
+      ],
+      "notableQuote": "The bulk of the tech equity price correction is already behind us."
+    },
+    {
+      "name": "Man Group",
+      "slug": "man-group",
+      "category": "Alternatives",
+      "region": "UK",
+      "reportTitle": "Global Outlook 2027: Walking a Tightrope",
+      "shortUrl": "https://shorturl.fm/vyYEn",
+      "url": "https://www.man.com/global-outlook",
+      "sourceType": "Summary Web",
+      "headlineThesis": "Man Group warns that slower growth, stubborn inflation, and mounting sovereign debt leave little margin for error as markets walk a tightrope in 2027. Amid 'frictional populism,' widening wealth inequality, and a high likelihood of an AI capex slowdown, active management and physical commodity fundamentals will be crucial.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Cautious",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Sees a high likelihood of a slowdown in AI capex due to rising borrowing costs, discerning investors and lenders, data-center community opposition, and potential regulation.",
+        "Highlights 'frictional populism'—state intervention, protectionism, tariffs, and industrial policy—as an ongoing negative drag across markets.",
+        "Expects a more sober equity market to demand proof that big tech's AI spending spree will pay off, favoring active portfolio management.",
+        "Identifies a 'P-shaped economy' where the top 10% of households control the bulk of wealth, posing macroeconomic and political stability risks.",
+        "Sees potential for 'the middles' (EU, Canada, and developed democracies) to build diversified critical-mineral and rare-earth supply chains, while focusing on physical fundamentals in commodities."
+      ],
+      "topRisks": [
+        "Fiscal 'debt overload' as widening deficits and rising debt-servicing costs constrain policymakers' ability to respond to shocks.",
+        "An abrupt slowdown in AI capital spending if financing tightens or profitability disappoints.",
+        "Stubborn inflation, protectionist tariffs, and geopolitical fragmentation."
+      ],
+      "themes": [
+        "Fiscal & Debt",
+        "Inflation Persistence",
+        "AI Capex & Power",
+        "De-globalization",
+        "Geopolitics"
+      ],
+      "notableQuote": "Slower growth, stubborn inflation and mounting debt may leave less room for error in 2027. How will markets navigate this balancing act?"
+    },
+    {
+      "name": "Merrill Lynch",
+      "slug": "merrill-lynch",
+      "category": "Wealth Management",
+      "region": "US",
+      "reportTitle": "Capital Market Outlook: Setting the Stage for 2027",
+      "shortUrl": "https://shorturl.fm/0vHm7",
+      "url": "https://mlaem.fs.ml.com/content/dam/ML/ecomm/pdf/CMO_Merrill_11-09-2026_ada.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Merrill Lynch's CIO expects continued U.S. economic expansion and an ongoing, more tempered equity bull market in 2027 as midterm fiscal stimulus fades and earnings growth decelerates into midcycle cruise control. Backed by >$1.4 trillion in data-center capex and 3.4% global GDP growth, Merrill remains overweight equities (including U.S. and EM) and underweight fixed income and cash.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Overweight",
+        "bonds": "Underweight",
+        "ai": "Bullish",
+        "gold": "Not Stated",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": "3.4%",
+        "usGdp": "2.3%",
+        "euroGdp": null,
+        "usInflation": "2.5% CPI (2.7% Core CPI)",
+        "fedRate": "4.38% (end-2027)",
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": ">$1.4T (15 largest data center developers)"
+      },
+      "keyCalls": [
+        "BofA Global Research forecasts 2027E real global GDP of 3.4%, real U.S. GDP of 2.3%, U.S. CPI of 2.5% (2.7% core), unemployment at 4.1%, and end-2027 Fed funds rate at 4.38%.",
+        "Overweight Global Equities (all U.S. Large/Small Growth & Value sleeves plus Emerging Markets) and Underweight International Developed equities, Global Fixed Income, and Cash.",
+        "Projects capex by the 15 largest data center developers to top $1.4 trillion in 2027 (3.5%–4% of U.S. GDP), viewing weakness in high-quality AI names as buying opportunities.",
+        "Favors extending duration out of cash and the front end of the curve to lock in 10-year Treasury yields near 5% and real yields above 2.5%.",
+        "Overweight Industrials, Financials, and Healthcare sectors; Underweight Consumer Staples, Utilities, Communication Services, and Real Estate."
+      ],
+      "topRisks": [
+        "Sticky inflation forcing an aggressive Fed tightening cycle rather than gradual nudges, which historically triggers equity declines.",
+        "Financing constraints and widening credit spreads for weaker borrowers and AI infrastructure builders (top data-center bond yields having risen from <5% to ~7%).",
+        "Post-midterm policy uncertainty around data-center buildouts, deficits, oil, and state-led industrial competition from China."
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "Higher for Longer",
+        "Quality & Dispersion",
+        "De-globalization",
+        "Credit Selectivity"
+      ],
+      "notableQuote": "Equities should continue to outperform bonds in 2027 in our view, but performance is likely to shift in favor of higher-quality, less leveraged segments of the market"
+    },
+    {
+      "name": "Moody’s",
+      "slug": "moody-s",
+      "category": "Macro & Credit",
+      "region": "US",
+      "reportTitle": "2027-28 Global Macro: Steady expansion in a high-risk environment",
+      "shortUrl": "https://shorturl.fm/Rt942",
+      "url": "https://www.moodys.com/web/en/us/insights/credit-risk/outlooks/2027-28-global-macro-steady-expansion-in-a-high-risk-environment.html",
+      "sourceType": "Summary Web",
+      "headlineThesis": "Moody's expects global growth to stabilize and expand steadily but unevenly through 2027–28, with U.S. growth returning to around 2%, India strengthening to ~7%, and China slowing further. Elevated early-2027 oil prices ($90–$110/bbl), slowing U.S. hyperscaler capex growth, and higher refinancing costs leave economies and leveraged issuers with less room for error.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Cautious",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "~2%",
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": "$90-$110/bbl (early 2027 baseline)",
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Global growth stabilizes after slowing to 2.6% in 2026, with U.S. growth returning to around 2%, India accelerating to around 7%, and China's slowdown continuing.",
+        "U.S. hyperscaler capex growth slows from ~100% to 25%, though AI, digital infrastructure, defense, and energy-security spending continues supporting activity.",
+        "Baseline assumes a contested Strait of Hormuz keeping oil around $90–$110/bbl in early 2027, leaving GCC sovereigns more exposed.",
+        "Volatile 2027 inflation moderates later in the year, allowing central banks to pivot from limited hikes to easing in H2 2027 while long-term bond yields stay elevated."
+      ],
+      "topRisks": [
+        "Middle East conflict and Strait of Hormuz disruption sustaining oil prices at $90–$110/bbl or higher.",
+        "Refinancing at elevated interest rates weighing on leveraged corporates and sovereign borrowers.",
+        "Sharp deceleration in U.S. hyperscaler capex growth (from ~100% to 25%) dampening investment."
+      ],
+      "themes": [
+        "Energy Shock",
+        "Geopolitics",
+        "AI Capex & Power",
+        "Rate Cuts Ahead",
+        "Credit Selectivity"
+      ],
+      "notableQuote": "Growth will hold, but with less room for error, so balance sheet strength, refinancing exposure and energy dependence will separate resilient economies from vulnerable ones."
+    },
+    {
+      "name": "Morgan Stanley",
+      "slug": "morgan-stanley",
+      "category": "Investment Bank",
+      "region": "US",
+      "reportTitle": "2027 Global Investment Outlook: The Year to Embrace Risk",
+      "shortUrl": "https://shorturl.fm/j3I7V",
+      "url": "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027",
+      "sourceType": "Full Web",
+      "headlineThesis": "Morgan Stanley calls 2027 'the year to embrace risk' with a maximum overweight to global equities and an S&P 500 target of 8,700 (~15% upside), driven by resilient growth, >10% EPS growth, and $1.7 trillion in AI capex. Strategists favor quality balance sheets, stay neutral on core fixed income and corporate credit, and pick gold as their top commodity.",
+      "stance": {
+        "macro": "Bullish",
+        "equities": "Overweight",
+        "bonds": "Neutral",
+        "ai": "Bullish",
+        "gold": "Bullish",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": 8700,
+        "gold": null,
+        "oil": "~$75/bbl (by Q4 2027)",
+        "aiCapex": "$1.7T (hyperscaler & related)"
+      },
+      "keyCalls": [
+        "Maximum overweight to global equities with a year-end 2027 S&P 500 base-case target of 8,700 (~15% above mid-November 2026 levels) and >10% EPS growth in the U.S., Japan, and EM.",
+        "Maintains forecast for $1.7 trillion in total AI hyperscaler and related capex in 2027 ($1.8 trillion in 2028), favoring quality companies with strong balance sheets and cash generation.",
+        "Neutral on core fixed income, U.S. Treasuries, and corporate credit; favors investment-grade over below-IG debt, U.S. loans over high yield, and UK and German government bonds.",
+        "Underweight commodities overall and cash, but names gold its top commodity pick (backed by ETF and central-bank demand) while projecting oil to ease toward $75/bbl by Q4 2027.",
+        "Expects modest U.S. dollar gains while the euro underperforms ahead of France's April/May 2027 presidential election."
+      ],
+      "topRisks": [
+        "Developed-market central banks raising interest rates further than expected if strong growth and sticky inflation persist (rate cuts not seen until 2028).",
+        "Middle East and Ukraine conflicts prolonging energy-market volatility and delaying oil price normalization.",
+        "A wave of 2027 European elections alongside persistent tariff impacts and high refinancing costs for heavily indebted borrowers."
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "Quality & Dispersion",
+        "Higher for Longer",
+        "Gold & Real Assets",
+        "EM & Asia"
+      ],
+      "notableQuote": "After a year of energy shocks, sticky inflation and big swings in AI-related stocks, we see 2027 as a year to embrace risk."
+    },
+    {
+      "name": "MUFG Bank",
+      "slug": "mufg-bank",
+      "category": "Investment Bank",
+      "region": "Asia-Pacific",
+      "reportTitle": "2027 Outlook: Beyond the peak?",
+      "shortUrl": "https://shorturl.fm/JliQs",
+      "url": "https://www.mufgresearch.com/rates/us-macro-strategy-2027-outlook-22-december-2026/#",
+      "sourceType": "Summary Web",
+      "headlineThesis": "MUFG expects 2027 to mark a shift past peak AI investment, fiscal stimulus, and liquidity support, slowing U.S. GDP growth to 2% or below as tighter financial conditions take hold. Adopting a 'Bonds Over Beta' stance, MUFG favors high-quality U.S. Treasuries and MBS over equities and credit, expecting a Q1 Fed hike to potentially force rate cuts later in 2027.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Underweight",
+        "bonds": "Overweight",
+        "ai": "Cautious",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "<=2%",
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Forecasts U.S. GDP growth slowing to 2% or below in 2027 as fiscal support fades and the rate of change in AI investment moderates from 2026 levels.",
+        "Recommends 'Bonds Over Beta,' favoring high-quality, liquid U.S. Treasuries and MBS over broad equities and credit products for attractive coupon carry.",
+        "Expects at least one Q1 2027 Fed rate hike, followed by potential rate cuts later in 2027 if slowing growth and restrictive policy persist.",
+        "Warns that elevated equity valuations remain vulnerable to tighter financial conditions, risking a negative wealth effect on consumption."
+      ],
+      "topRisks": [
+        "AI investment facing financing constraints, profitability pressures, and political opposition before lasting productivity gains materialize.",
+        "Fed tightening, USD strength, and higher yields disrupting the feedback loop between AI capex, asset prices, and consumer spending.",
+        "Fading fiscal stimulus, political gridlock, and rising federal interest costs crowding out the private sector."
+      ],
+      "themes": [
+        "Bond Income",
+        "Rate Cuts Ahead",
+        "Fiscal & Debt",
+        "AI Capex & Power",
+        "Recession Risk"
+      ],
+      "notableQuote": "2027 may transition from unconstrained growth to an economy and markets increasingly shaped by financial, political, and structural limitations favoring bonds over beta."
+    },
+    {
+      "name": "Natixis IM",
+      "slug": "natixis-im",
+      "category": "Asset Management",
+      "region": "Europe",
+      "reportTitle": "2027 Institutional Outlook: Welcome to the machine",
+      "shortUrl": "https://shorturl.fm/59dYV",
+      "url": "https://www.im.natixis.com/en-ch/insights/investor-sentiment/2026/institutional-outlook-2027#macro-outlook",
+      "sourceType": "Full Web",
+      "headlineThesis": "Natixis IM's survey of 515 global institutional investors reveals selective optimism for 2027: 73% are bullish on stocks and 67% see AI driving markets for 20 years, yet 71% fear an AI capex slowdown could derail growth. Institutions are rotating equities outside the U.S. into APAC, EM, and Europe, favoring IG bonds and long duration, and increasing allocations to infrastructure and private debt.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "73% of institutions are bullish on stocks (77% on defense stocks), though 66% expect higher equity volatility and 59% expect large caps to beat small caps.",
+        "Broad geographic rotation: 48% plan to add Asia-Pacific equities, 47% EM equities, and 41% European equities, compared with 33% adding U.S. equities.",
+        "54% are bullish on bonds despite higher-for-longer rates; 58% expect long duration to beat short duration and 44% plan to add IG corporate debt and green bonds.",
+        "Alternatives expansion led by infrastructure (56% increasing), private debt (51%), and private equity/VC (49%); 71% expect 2027 conditions to favor active management.",
+        "63% view U.S. dollar weakness as creating the best EM opportunity in years; 54% expect only 1–2 local rate cuts in 2027 while 23% expect none."
+      ],
+      "topRisks": [
+        "An AI capex slowdown upending 2027 economic growth (cited by 71% of surveyed institutions).",
+        "Government debt and potential fiscal crisis (45%), alongside geopolitical shocks and fragmentation (37% each).",
+        "Persistent inflation (40% expect rising inflation), higher energy prices (nearly 50%), and rising corporate defaults (51%)."
+      ],
+      "themes": [
+        "Private Markets",
+        "Broadening Equities",
+        "EM & Asia",
+        "Fiscal & Debt",
+        "Quality & Dispersion"
+      ],
+      "notableQuote": "For 2027, conviction hasn’t disappeared. It’s become more selective, more diversified, and increasingly private."
+    },
+    {
+      "name": "NatWest",
+      "slug": "natwest",
+      "category": "Wealth Management",
+      "region": "UK",
+      "reportTitle": "Investment Outlook: What we expect in 2027",
+      "shortUrl": "https://shorturl.fm/LWJMq",
+      "url": "https://www.natwest.com/investments/our-insights/investment-outlook-2027.html",
+      "sourceType": "Full Web",
+      "headlineThesis": "NatWest (via Coutts) is cautiously optimistic on 2027, expecting resilient global growth and rising corporate profits to favor equities over government bonds. With Middle East tensions keeping UK inflation above target and interest rates higher for longer, Coutts favors shares over bonds, emerging-market equities (especially Asian chipmakers), and sterling over the U.S. dollar.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Overweight",
+        "bonds": "Underweight",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": ">$1T (S&P Global estimate for next year)"
+      },
+      "keyCalls": [
+        "Favors global shares over government bonds on resilient economic growth and continuing corporate profit growth.",
+        "Overweight emerging-market equities on attractive valuations and Asian semiconductor demand linked to >$1T in AI infrastructure spending.",
+        "Overweight sterling (GBP) vs. U.S. dollar, viewing the pound as undervalued against USD.",
+        "Expects UK and global interest rates to stay higher for longer in 2027, noting the Bank of England hiked to 4% in November and projected ~5% UK inflation by mid-2027."
+      ],
+      "topRisks": [
+        "Middle East conflict pushing oil and energy prices higher and keeping inflation elevated.",
+        "Uncertainty over whether massive AI capital spending will translate into higher productivity and corporate profits.",
+        "Rising government borrowing and inflation uncertainty causing volatility in government bond prices."
+      ],
+      "themes": [
+        "Higher for Longer",
+        "EM & Asia",
+        "AI Monetization",
+        "USD & FX",
+        "Inflation Persistence"
+      ],
+      "notableQuote": "A key challenge for investors will be identifying those businesses that can genuinely turn the technology into stronger profits."
+    },
+    {
+      "name": "Pictet AM",
+      "slug": "pictet-am",
+      "category": "Asset Management",
+      "region": "Europe",
+      "reportTitle": "Perspectives d’investissement en 2027 actions et obligations",
+      "shortUrl": "https://shorturl.fm/ceRFM",
+      "url": "https://am.pictet.com/fr/fr/perspectives-investissement/multi-actifs/2027/perspectives-annuelles-pour-2027#apercu-l-ia-et-la-baisse-de-l-inflation-soutiennent-les-actifs-risques-retour-en-grace-des-obligatio",
+      "sourceType": "Full Web",
+      "headlineThesis": "Global equities are forecast to return 12% in 2027 (S&P 500 reaching 8,350) as global earnings rise 17% and US AI investment climbs 20% to $1.7 trillion, while moderating inflation enables central banks to end tightening early and drives a ~10% return in developed-market corporate bonds.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Overweight",
+        "bonds": "Selective",
+        "ai": "Bullish",
+        "gold": "Bullish",
+        "em": "Neutral"
+      },
+      "forecasts": {
+        "globalGdp": "2.7%",
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": "Falling from 3.9% → 2%",
+        "fedRate": "1-2 hikes",
+        "us10y": "4.5% (may spike to 5.5%)",
+        "sp500": 8350,
+        "gold": "~$4,500/oz",
+        "oil": null,
+        "aiCapex": "$1.7T (US, +20% YoY)"
+      },
+      "keyCalls": [
+        "S&P 500 reaches 8,350 by year-end 2027 and global equities return 12% (+17% global EPS; ~25% AI-related EPS).",
+        "Overweight US and tech equities as US AI capex climbs 20% to $1.7T; eventual rotation toward cyclicals.",
+        "DM corporate bonds expected to return ~10% in 2027 (beating equities risk-adjusted); favor UK gilts (10Y 5.3% → 4.7%) and TIPS.",
+        "10Y UST may briefly touch 5.5% before falling to 4.5% year-end; strengthen gold (~$4,500/oz), CHF, and JPY vs. USD."
+      ],
+      "topRisks": [
+        "Middle East/Ukraine escalation pushing oil to $150/bbl and triggering a macro shock.",
+        "AI overinvestment and speculative debt financing (hyperscaler debt + off-balance-sheet >$4T).",
+        "French sovereign stress (OAT-Bund spread >300 bps) and US interest payments near 19% of revenue."
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "Disinflation",
+        "Fiscal & Debt",
+        "Gold & Real Assets",
+        "USD & FX"
+      ],
+      "notableQuote": "Les excès financiers constituent le plus grand risque, pas l’échec de la technologie."
+    },
+    {
+      "name": "PIMCO",
+      "slug": "pimco",
+      "category": "Asset Management",
+      "region": "US",
+      "reportTitle": "Charting the Year Ahead: Investment Ideas for 2027",
+      "shortUrl": "https://shorturl.fm/yq627",
+      "url": "https://www.pimco.com/gbl/en/insights/charting-the-year-ahead-investment-ideas-for-2027",
+      "sourceType": "Summary Research",
+      "headlineThesis": "Slower growth and easing inflation create an ideal backdrop for high-quality fixed income, while investors must unwind hidden AI concentration spanning both equities and investment-grade/private credit. Favor active management, high-quality duration, and asset-based finance.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Selective",
+        "bonds": "Overweight",
+        "ai": "Cautious",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Moderate growth and disinflation favor locking in multi-decade high yields across high-quality fixed income",
+        "Audit portfolios at a total-portfolio level for hidden cross-asset AI concentration (equities, IG bonds, utilities, private credit)",
+        "AI-related hyperscaler debt accounts for a major share of new investment-grade issuance, demanding unit-economics scrutiny",
+        "Lean into active management, asset-based finance, and resilient corporate balance sheets over passive benchmarks"
+      ],
+      "topRisks": [
+        "Correlated equity-and-credit drawdown if hyperscaler AI capex outpaces cash flows",
+        "Geopolitical fragmentation widening market dispersion",
+        "Late-cycle macro softening under elevated borrowing costs"
+      ],
+      "themes": [
+        "Bond Income",
+        "Credit Selectivity",
+        "AI Monetization",
+        "Disinflation",
+        "Private Markets",
+        "Quality & Dispersion"
+      ],
+      "notableQuote": null
+    },
+    {
+      "name": "RBC Capital Markets",
+      "slug": "rbc-capital-markets",
+      "category": "Investment Bank",
+      "region": "Canada",
+      "reportTitle": "2027 Outlook: Where will capital and opportunity converge?",
+      "shortUrl": "https://shorturl.fm/4xnEq",
+      "url": "https://www.rbccm.com/assets/rbccm/docs/insights/2026/rbc-2027-outlook.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "US and global economic resilience should hold through 2027 on AI data-center equipment spending, high-wealth consumers, and an energy/defense/infrastructure supercycle, though US core inflation staying above 2.5% and higher rates will compress equity P/E multiples and heighten scrutiny on AI monetization.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": ">2.5% core",
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": "$70 / $80 / $100+ Brent scenarios",
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "US core inflation stays >2.5% for most of 2027, driving P/E compression cushioned by ~20% 2027 earnings growth.",
+        "Brent oil scenarios: ~$70 (peace/Hormuz reopen), $80 (H2 2027 settlement), or $100+ (continued/escalating conflict).",
+        "AI infrastructure faces 5-7 year gas turbine wait times and behind-the-meter power reliance.",
+        "Surging global defense spending (~$3T global, €450B Europe), US energy M&A wave, and Canada emerging as a AAA growth-capital hub (~$500B commitments)."
+      ],
+      "topRisks": [
+        "Prolonged US-Iran conflict keeping Brent >$100/bbl and feeding >30% YoY freight inflation.",
+        "Fed hiking cycle extending beyond a couple of moves (e.g., 50bp hikes).",
+        "Taiwan geopolitical vulnerability while US assets are tied up in the Middle East."
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "AI Monetization",
+        "Inflation Persistence",
+        "Energy Shock",
+        "Geopolitics"
+      ],
+      "notableQuote": "The U.S. has an inflation problem: we see core inflation remaining above 2.5% for most of 2027."
+    },
+    {
+      "name": "RBC Wealth Management",
+      "slug": "rbc-wealth-management",
+      "category": "Wealth Management",
+      "region": "Canada",
+      "reportTitle": "Global Insight Outlook: Key themes for 2027",
+      "shortUrl": "https://shorturl.fm/vjSZX",
+      "url": "https://www.rbcwealthmanagement.com/en-asia/insights/global-insight-outlook-key-themes-for-2027",
+      "sourceType": "Full Web",
+      "headlineThesis": "Emerging innovation themes—deepening enterprise AI adoption, industrial and humanoid robotics, the space economy, and critical minerals—anchor 2027 equity opportunities, though investors must exercise selectivity as AI shifts from buildout to proving profit margins amid rising AI-linked credit insurance costs.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Neutral",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "2027 tests whether AI adopters generate sustainable margins (only 37% in McKinsey's survey saw AI profit contribution).",
+        "Monitor AI signposts: DDR5 DRAM (~$53 vs $16/chip YoY), GPU rental pricing, hyperscaler FCF, and quadrupling CDS costs on cloud/software debt.",
+        "Multi-year winners: robotics (603,000 industrial robots installed in 2025; China 59% share) and space economy ($415B → $1.8T by 2035).",
+        "Critical minerals: copper mine growth slowed to 1.5%/yr; nuclear capacity projected 400 GW (2025) → 720 GW (2040)."
+      ],
+      "topRisks": [
+        "AI-linked corporate debt weakening faster than broad credit markets as Fed hikes bite.",
+        "Cooling AI chip demand or aggressive capacity additions triggering cyclical downturns.",
+        "Margin erosion for firms bolting on commodity AI without proprietary data."
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "AI Monetization",
+        "Quality & Dispersion",
+        "Gold & Real Assets",
+        "Higher for Longer"
+      ],
+      "notableQuote": "After a period dominated by the AI infrastructure buildout, the question for 2027 will be what sustainable gains businesses that adopt AI will be able to generate."
+    },
+    {
+      "name": "Schroders",
+      "slug": "schroders",
+      "category": "Asset Management",
+      "region": "UK",
+      "reportTitle": "Private Equity Outlook 2027: Selectivity in a volatile world",
+      "shortUrl": "https://shorturl.fm/LT3ED",
+      "url": "https://mybrand.schroders.com/asset/ed87cbf5-717f-4adc-bdb3-735c04327f63/Private-equity-outlook-2027-pdf.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "In a volatile 2027 environment shaped by AI market concentration, elevated rates, and geopolitical conflict, private equity selectivity is paramount—favoring small and mid-sized buyouts, GP-led continuation funds, and diversified early-stage venture capital over crowded large buyouts and late-stage AI mega-rounds.",
+      "stance": {
+        "macro": "Cautious",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Favor small/mid buyouts (EV <=$1B): 11.2x EBITDA vs 14.4x large buyouts, and lower software exposure (13-14% vs 47% peak).",
+        "Allocate to GP-led continuation funds (~$109B 2025 → >$330B by 2035), especially lower mid-market (<$750M EV).",
+        "Avoid crowded late-stage foundation-model VC mega-rounds; target early-stage AI apps/tooling and biotech.",
+        "Diversify into India (domestic growth & digital infra) plus Japan, Australia, and South Korea small/mid buyouts."
+      ],
+      "topRisks": [
+        "Debt-financed AI data-center buildouts facing correction if demand disappoints.",
+        "Middle East and Ukraine conflicts keeping energy and inflation elevated.",
+        "Subdued PE distributions and leverage overhang in 2021-22 large US buyouts."
+      ],
+      "themes": [
+        "Private Markets",
+        "Quality & Dispersion",
+        "AI Capex & Power",
+        "Geopolitics",
+        "Energy Shock"
+      ],
+      "notableQuote": "Capital remains disproportionately concentrated in larger transactions, which leaves a more favourable balance of supply and demand at the smaller end of the market."
+    },
+    {
+      "name": "Standard Chartered",
+      "slug": "standard-chartered",
+      "category": "Wealth Management",
+      "region": "UK",
+      "reportTitle": "Outlook 2027: Rebalancing for mid-cycle",
+      "shortUrl": "https://shorturl.fm/g8teu",
+      "url": "https://www.sc.com/en/uploads/sites/66/content/docs/wm-outlook-2027-rebalancing-for-mid-cycle-11-december-2026.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Financial markets are transitioning to a mid-cycle regime in 2027 with moderate equity gains (S&P 500 12m target 8,400) as easing oil prices drive disinflation; Standard Chartered is Overweight global equities (US and Asia ex-Japan) and upgrades bonds to Overweight via DM corporate and EM USD debt while limiting duration to 3-7 years.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Overweight",
+        "bonds": "Overweight",
+        "ai": "Selective",
+        "gold": "Neutral",
+        "em": "Overweight"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "~2%",
+        "euroGdp": "~1%",
+        "usInflation": "2.0%-2.5% core (Q4)",
+        "fedRate": "4.25% (peaks 4.50% Q1)",
+        "us10y": "4.75%-5.00%",
+        "sp500": 8400,
+        "gold": "$4,300/oz",
+        "oil": "WTI $70/bbl (12m)",
+        "aiCapex": "$1.2T (global)"
+      },
+      "keyCalls": [
+        "12m equity targets: S&P 500 8,400, Nasdaq 100 32,400, Nifty 50 29,000, Nikkei 225 65,500 (+17% global EPS); OW US & Asia ex-Japan (Taiwan, India).",
+        "Upgrade bonds to Overweight: DM IG (>6%), HY (>8%), EM USD sovereigns (~6.9%), 3-7Y USD duration.",
+        "Fed hikes once in Mar 2027 to 4.50%, then cuts 25bp in Q4 to 4.25%; DXY eases to 99.50 (USD/JPY 151).",
+        "Global AI capex $1.2T (debt share rising 25% → 40%); neutral gold ($4,300/oz 12m target)."
+      ],
+      "topRisks": [
+        "Higher inflation forcing Fed hikes beyond March 2027.",
+        "Profit-margin bubble squeeze (S&P net margin 16.8% → 14.8%) or leveraged neocloud stress.",
+        "Major cyberattack, credit event, renewed Middle East oil shock, or French 2027 fiscal crisis."
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "Bond Income",
+        "Credit Selectivity",
+        "Disinflation",
+        "EM & Asia"
+      ],
+      "notableQuote": "Our estimates suggest debt financing could account for around 40% of AI capex in 2027, up from 25% in 2026."
+    },
+    {
+      "name": "State Street Global Advisors",
+      "slug": "state-street-global-advisors",
+      "category": "Asset Management",
+      "region": "US",
+      "reportTitle": "Global Market Outlook 2027: Uneven terrain, fresh horizons",
+      "shortUrl": "https://shorturl.fm/dADgV",
+      "url": "https://www.ssga.com/library-content/assets/pdf/global/global-market-outlook/2027/global-market-outlook-2027.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Global GDP growth is forecast to hold steady at 3.0% in 2027 with AI investment (>$1.1 trillion) acting as both the main growth engine and largest concentration risk; State Street favors US large-cap equities, Japan, and select emerging markets over Europe and China, while viewing ~5% sovereign yields as a return to normal that restores fixed income income and diversification.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Bullish",
+        "em": "Neutral"
+      },
+      "forecasts": {
+        "globalGdp": "3.0%",
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": "1 more hike",
+        "us10y": "~5% norm",
+        "sp500": null,
+        "gold": "~$4,000/oz (+20-25% bias)",
+        "oil": null,
+        "aiCapex": ">$1.1T"
+      },
+      "keyCalls": [
+        "Global GDP steady at 3.0%; AI capex >$1.1T; Fed delivers only one more rate hike.",
+        "Favor US large-caps (16.9% NTM net margins), Japan (¥14T+ buybacks), and India (~7% growth) over China (4%) and Europe.",
+        "Favor AI infrastructure layer (semis, power, cooling) converting capex directly to revenue and FCF.",
+        "Gold stabilizing ~$4,000/oz with +20-25% (+$1,000/oz) upside bias; pair with TIPS, ABS/RMBS, PE secondaries, and managed futures."
+      ],
+      "topRisks": [
+        "Single-engine AI reliance if >$1.1T capex fails to hit revenue targets.",
+        "Energy-driven inflation from US-Iran and Ukraine conflicts into early 2027.",
+        "Sovereign fiscal stress with France flagged as Europe's weakest link."
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "Higher for Longer",
+        "Fiscal & Debt",
+        "Gold & Real Assets",
+        "Quality & Dispersion"
+      ],
+      "notableQuote": "In the span of a year, a micro factor (AI) has emerged as a defining macro force."
+    },
+    {
+      "name": "UBS",
+      "slug": "ubs",
+      "category": "Wealth Management",
+      "region": "Europe",
+      "reportTitle": "Year Ahead 2027: Sustaining Resilience",
+      "shortUrl": "https://shorturl.fm/aqI4b",
+      "url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/house-view/daily/2026/latest-20112026/",
+      "sourceType": "Summary Research",
+      "headlineThesis": "Global growth stays resilient near trend, supporting an S&P 500 base-case target of 8,200 (+15% earnings growth) and $5,000/oz gold. Yet stretched US valuations and $1.4T in AI capex prompt a neutral US equity call in favor of Eurozone, industrials, and healthcare.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Neutral",
+        "bonds": "Neutral",
+        "ai": "Selective",
+        "gold": "Bullish",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": "~3.3% (2026 base)",
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": "4.50% (range 4.00%–5.25%)",
+        "us10y": "4.75%",
+        "sp500": 8200,
+        "gold": "$5,000/oz",
+        "oil": null,
+        "aiCapex": "$1.4T"
+      },
+      "keyCalls": [
+        "S&P 500 base-case target of 8,200 by December 2027 backed by 15% S&P 500 earnings growth",
+        "Fed policy rate seen at 4.50% base case (4.00% upside, 5.25% downside) with 10Y US Treasury at 4.75%",
+        "Gold forecast at $5,000/oz as a structural diversifier against sovereign debt and geopolitical volatility",
+        "Global AI investment climbs from $1.0T (2026) to $1.4T (2027), heading to $1.5T in 2028; neutral US equities vs. Eurozone preference"
+      ],
+      "topRisks": [
+        "AI monetization shortfalls, business cannibalization, or compute capacity outpacing demand",
+        "Stretched US valuations and extreme top-company index concentration",
+        "Sovereign debt burdens and geopolitical flare-ups"
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "Gold & Real Assets",
+        "Europe Revival",
+        "Higher for Longer",
+        "Quality & Dispersion"
+      ],
+      "notableQuote": "Sustaining resilience."
+    },
+    {
+      "name": "Vanguard",
+      "slug": "vanguard",
+      "category": "Asset Management",
+      "region": "US",
+      "reportTitle": "Vanguard economic and market outlook for 2027: The AI boom’s critical next phase",
+      "shortUrl": "https://shorturl.fm/UShJv",
+      "url": "https://advisors.vanguard.com/content/dam/fas/pdfs/ISGVEMO.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "AI capital spending underpins Vanguard's above-consensus 3.0% US growth forecast for 2027 alongside structurally higher rates (Fed funds 4.4% year-end), but rising transition risks from buildout to broad diffusion argue for broadening equity exposure toward US value and non-US developed markets and overweighting high-quality Treasuries over tight corporate credit.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Neutral",
+        "bonds": "Overweight",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Underweight"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": "3.0% (Q4/Q4)",
+        "euroGdp": "1.0%",
+        "usInflation": "2.5% core PCE",
+        "fedRate": "4.25%-4.50% (4.4% YE)",
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": "US +28.4% YoY; $170B CN, $90B EU"
+      },
+      "keyCalls": [
+        "Above-consensus 3.0% US GDP (Q4/Q4), 2.5% core PCE, Fed 4.25%-4.50%; Eurozone 1.0% (ECB 3.0%), Japan 1.2% (BoJ 2.0%), China ~4.8%.",
+        "Overweight US value vs growth and DM ex-US vs EM (Europe ~10% EPS, >5% FCF yield); expect 5%-8% medium-term US equity returns.",
+        "Overweight high-quality Treasuries over tight corporate credit spreads despite >6% IG yields.",
+        "Cautious on PE buyouts (software disruption, exit backlog) and selective on private credit (spread premium halved to ~200bps)."
+      ],
+      "topRisks": [
+        "Turbulent transition from AI buildout to diffusion across the ~50% AI-complex share of US equities.",
+        "Energy/food shocks (Middle East, Ukraine, El Niño) forcing tightening beyond neutral.",
+        "French/Italian elections and heavy hyperscaler bond issuance tightening financial conditions."
+      ],
+      "themes": [
+        "AI Capex & Power",
+        "Broadening Equities",
+        "Higher for Longer",
+        "Bond Income",
+        "Credit Selectivity"
+      ],
+      "notableQuote": "The objective is not to time the transition. It is to stay invested in today’s AI buildout while broadening toward the opportunities that come next."
+    },
+    {
+      "name": "Wellington Management",
+      "slug": "wellington-management",
+      "category": "Asset Management",
+      "region": "US",
+      "reportTitle": "2027 Global Investment Outlook: Diverging markets, deliberate choices",
+      "shortUrl": "https://shorturl.fm/6n08b",
+      "url": "https://www.wellington.com/en/insights/investment-outlook",
+      "sourceType": "Summary Web",
+      "headlineThesis": "Global economic growth may moderate while remaining above trend in 2027, creating heightened policy, regional, and credit market divergence that rewards active stock selection, bond selectivity, and public-private portfolio integration amid greater scrutiny of AI returns.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Not Stated",
+        "em": "Not Stated"
+      },
+      "forecasts": {
+        "globalGdp": null,
+        "usGdp": null,
+        "euroGdp": null,
+        "usInflation": null,
+        "fedRate": null,
+        "us10y": null,
+        "sp500": null,
+        "gold": null,
+        "oil": null,
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "Growth slows yet remains above trend, creating a critical policy and nominal-growth inflection point.",
+        "Equities face shifting leadership and sharp scrutiny of AI returns, favoring active selection.",
+        "Higher starting bond yields restore income; divergence favors selective fixed income and public-private integration."
+      ],
+      "topRisks": [
+        "Disappointment under heightened scrutiny of AI capital returns.",
+        "Geopolitical fragmentation, inflation/policy divergence, and rising long-term yields."
+      ],
+      "themes": [
+        "AI Monetization",
+        "Quality & Dispersion",
+        "Bond Income",
+        "Credit Selectivity",
+        "Private Markets"
+      ],
+      "notableQuote": "Slower growth, shifting leadership, and greater scrutiny of AI returns could make careful stock selection and diversification essential for equity investors in 2027."
+    },
+    {
+      "name": "Wells Fargo",
+      "slug": "wells-fargo",
+      "category": "Wealth Management",
+      "region": "US",
+      "reportTitle": "2027 Outlook: A market that makes you earn it",
+      "shortUrl": "https://shorturl.fm/i2MlF",
+      "url": "https://www.wellsfargomedia.com/im/ps/research/wfii/wfii_reports/investment_strategy/outlook_report.pdf",
+      "sourceType": "Full PDF",
+      "headlineThesis": "Entering year five of the bull market, 2027 is a 'show-me' market requiring tangible earnings execution ($400 S&P 500 EPS; 8,200-8,400 target) as three more Fed rate hikes lift the policy rate to 4.75%-5.00% amid 3.0% US inflation and 5.00%-5.50% 10-year Treasury yields.",
+      "stance": {
+        "macro": "Constructive",
+        "equities": "Selective",
+        "bonds": "Selective",
+        "ai": "Selective",
+        "gold": "Bullish",
+        "em": "Neutral"
+      },
+      "forecasts": {
+        "globalGdp": "3.0%",
+        "usGdp": "2.2%",
+        "euroGdp": "1.2%",
+        "usInflation": "3.0% (Dec CPI)",
+        "fedRate": "4.75%-5.00% (3 hikes)",
+        "us10y": "5.00%-5.50%",
+        "sp500": "8,200-8,400",
+        "gold": "$4,300-$4,500/oz",
+        "oil": "WTI $75-$85 / Brent $80-$90",
+        "aiCapex": null
+      },
+      "keyCalls": [
+        "S&P 500 year-end 2027 target 8,200-8,400 ($400 EPS); favor US Large Caps (Comm Services, Industrials), unfavorable US Small Caps.",
+        "Three Fed hikes in 2027 to 4.75%-5.00%; 10Y UST 5.00%-5.50%, US GDP 2.2%, US CPI 3.0%; favor short-term IG, RMBS/ABS, and munis.",
+        "Overweight commodities (BCOM 365-385) and precious metals (gold $4,300-$4,500/oz); Brent $80-$90/bbl.",
+        "Firm USD (DXY 100-104; EUR/USD 1.10-1.14; USD/JPY 160-164); favor private infrastructure, small/mid buyouts, secondaries, and macro hedge funds."
+      ],
+      "topRisks": [
+        "AI monetization lag or hyperscalers cutting capex to protect FCF; ~40% top-10 S&P 500 concentration.",
+        "Three Fed hikes straining leveraged households, small caps, and floating-rate private debt.",
+        "Middle East shipping/refining disruptions and sovereign debt stress in France and Japan."
+      ],
+      "themes": [
+        "AI Monetization",
+        "Higher for Longer",
+        "Quality & Dispersion",
+        "Gold & Real Assets",
+        "Credit Selectivity"
+      ],
+      "notableQuote": "The easiest returns are often earned when investors imagine a new future. The harder returns come when that future must be delivered."
+    }
+  ],
+  "xPredictions": {
+    "sourceUrl": "https://2027-predictions-from-x-wvdd.pages.grok.bot",
+    "sourceTitle": "2027 predictions from VCs and founders on X (Next Play / Grok Bot)",
+    "totalPredictionsIndexed": 163,
+    "totalPeopleIndexed": 75,
+    "note": "The source site embeds pages 2–14 inside a sandboxed cross-origin iframe, so this view combines the complete theme breakdown (all 163 predictions), all 5 consensus pillars, all 4 split debates, the 12 Page-1 extracted posts, and publicly published 2027 outlook memos from featured authors.",
+    "themeBreakdown": [
+      {
+        "theme": "Science, bio, robotics, and hardware",
+        "predictions": 34,
+        "people": 22
+      },
+      {
+        "theme": "Consumer, media, and commerce",
+        "predictions": 31,
+        "people": 20
+      },
+      {
+        "theme": "Agents and the future of work",
+        "predictions": 27,
+        "people": 23
+      },
+      {
+        "theme": "AI models and labs",
+        "predictions": 17,
+        "people": 11
+      },
+      {
+        "theme": "Startups, software, and venture",
+        "predictions": 17,
+        "people": 15
+      },
+      {
+        "theme": "Security and cyber",
+        "predictions": 15,
+        "people": 13
+      },
+      {
+        "theme": "Policy, society, and geopolitics",
+        "predictions": 10,
+        "people": 5
+      },
+      {
+        "theme": "Markets, public companies, and crypto",
+        "predictions": 7,
+        "people": 4
+      },
+      {
+        "theme": "Compute, chips, and data centers",
+        "predictions": 5,
+        "people": 3
+      }
+    ],
+    "consensus": [
+      {
+        "title": "Security worsens and becomes the top AI budget line",
+        "summary": "Multiple investors expect accelerating AI-driven cyberattacks, a major breach or utility outage, defensive agent swarms rebuilding cyber stacks, and security spend passing coding-agent spend by Q4.",
+        "voices": [
+          "Elad Gil",
+          "Dan Robinson",
+          "Andrew Pignanelli",
+          "Gene Munster",
+          "Tomasz Tunguz",
+          "Ed Sim",
+          "Stephenie Zhang"
+        ]
+      },
+      {
+        "title": "Agents graduate into teams and AI employees",
+        "summary": "Consensus shifts from single chat windows to coordinated agent swarms, multiplayer enterprise agents, personal agents by year-end, and self-sustaining agents buying their own compute.",
+        "voices": [
+          "Elad Gil",
+          "Michael Truell",
+          "Guillermo Rauch",
+          "Gene Munster",
+          "Raoul Pal",
+          "Mustafa Suleyman",
+          "Menlo Ventures"
+        ]
+      },
+      {
+        "title": "Scientific discovery accelerates sharply",
+        "summary": "VCs and researchers anticipate major breakthroughs in math, biology, physics, and autonomous R&D workflows driven by frontier models.",
+        "voices": [
+          "Elad Gil",
+          "Dan Robinson",
+          "Andrew Pignanelli",
+          "David Shapiro",
+          "Andrew Curran",
+          "Lisha Li"
+        ]
+      },
+      {
+        "title": "Open-weight models have a breakout year",
+        "summary": "Expectations center on local AI, multi-vendor strategies, open models catching up fast in H2, and US open-source models passing Chinese open-source leaders by December.",
+        "voices": [
+          "Georgios Konstantopoulos",
+          "Matt Turck",
+          "Tomasz Tunguz"
+        ]
+      },
+      {
+        "title": "Corporate AI sovereignty becomes mandatory",
+        "summary": "IP-leakage fears push enterprises past 'zero data retention' promises toward owning weights, prompts, context layers, and local/encrypted inference.",
+        "voices": [
+          "Angela Strange",
+          "James da Costa",
+          "Tomasz Tunguz"
+        ]
+      }
+    ],
+    "splits": [
+      {
+        "topic": "AI in Medicine",
+        "bullSide": "Gene Munster expects AI to cure a disease; Andrew Pignanelli expects an Anthropic cancer treatment to enter Phase 1 trials.",
+        "cautiousSide": "Dan Robinson argues biology stays jagged, with limited real-world medical impact so far in 2027."
+      },
+      {
+        "topic": "Robotics & Humanoids",
+        "bullSide": "Chubby calls 2027 the year of robotics; Andrew Pignanelli expects humanoids in SF/Austin; Talia Goldberg sees H2 deployments moving bottlenecks to supply chains.",
+        "cautiousSide": "Dan Robinson expects robot brains solved by Q4 but hardware too scarce for big 2027 impact; Menlo Ventures forecasts $500M AI-robot sales with humanoids lagging."
+      },
+      {
+        "topic": "Jobs & White-Collar Work",
+        "bullSide": "Talia Goldberg expects back-office replacement alongside surging demand for front-office human labor.",
+        "cautiousSide": "Dan Robinson sees superhuman white-collar models by Q3; Andrew Pignanelli expects late-year losses in SWE/design/finance/legal; Jason Calacanis flags driver/courier losses."
+      },
+      {
+        "topic": "Government & Frontier Labs",
+        "bullSide": "Dan Robinson expects regulatory reviews slowing RSI without government takeovers.",
+        "cautiousSide": "Andrew Pignanelli expects US soft-nationalization/ownership stakes in labs; Elad Gil flags regulatory risks on open-source models and data centers."
+      }
+    ],
+    "predictions": [
+      {
+        "author": "Elad Gil",
+        "handle": "@eladgil",
+        "role": "Investor & entrepreneur",
+        "theme": "AI models and labs",
+        "likes": 81394,
+        "date": "Dec 17, 2026",
+        "origin": "X / Grok Bot Page 1",
+        "text": "Progress 10Xs in 2027 as capabilities and weak recursive self-improvement accelerate—making 2027 feel like three years compressed into one."
+      },
+      {
+        "author": "Elon Musk",
+        "handle": "@elonmusk",
+        "role": "CEO, Tesla & SpaceX",
+        "theme": "AI models and labs",
+        "likes": 44437,
+        "date": "Dec 2026",
+        "origin": "X / Grok Bot Page 1",
+        "text": "Digital superintelligence will exceed almost all, maybe all, humans at everything in 2027."
+      },
+      {
+        "author": "roon",
+        "handle": "@tszzl",
+        "role": "AI researcher & commentator",
+        "theme": "AI models and labs",
+        "likes": 3831,
+        "date": "Dec 2026",
+        "origin": "X / Grok Bot Page 1",
+        "text": "2027 sees autonomous research in the way that matters—model-driven deep learning breakthroughs and something many will defensibly call superintelligence."
+      },
+      {
+        "author": "Lisan al Gaib",
+        "handle": "@scaling01",
+        "role": "Researcher, Epoch AI",
+        "theme": "AI models and labs",
+        "likes": 1749,
+        "date": "Dec 2026",
+        "origin": "X / Grok Bot Page 1",
+        "text": "Anthropic is likely to reach above 200 AECI before the end of April 2027 with its next frontier model."
+      },
+      {
+        "author": "Dan Robinson",
+        "handle": "@danrobinson",
+        "role": "Research, Paradigm",
+        "theme": "AI models and labs",
+        "likes": 1297,
+        "date": "Nov 25, 2026",
+        "origin": "X / Grok Bot Page 1",
+        "text": "Q1 brings better taste and judgment; Q2 hits an Opus 4.5 moment in research (20% to >80% of a researcher's job, kept internal); Q3 delivers a spark of RSI (~2 years of progress in 3 months) before diminishing returns and regulation slow it."
+      },
+      {
+        "author": "Dan Robinson",
+        "handle": "@danrobinson",
+        "role": "Research, Paradigm",
+        "theme": "AI models and labs",
+        "likes": 1297,
+        "date": "Nov 25, 2026",
+        "origin": "X / Grok Bot Page 1",
+        "text": "Open-source models lag in Q1 with no RSI spark, then advance faster than the frontier by Q4 via catch-up effects."
+      },
+      {
+        "author": "Chubby",
+        "handle": "@kimmonismus",
+        "role": "Editor-in-chief, Superintel",
+        "theme": "AI models and labs",
+        "likes": 1148,
+        "date": "Dec 2026",
+        "origin": "X / Grok Bot Page 1",
+        "text": "If extrapolations hold, 2027 alone matches the four years of progress from GPT-3.5 to Opus 5.5 and Gemini 4 Neon."
+      },
+      {
+        "author": "Talia Goldberg",
+        "handle": "@TaliaGold",
+        "role": "Partner, Bessemer Venture Partners",
+        "theme": "AI models and labs",
+        "likes": 679,
+        "date": "Dec 22, 2026",
+        "origin": "X / Grok Bot Page 1",
+        "text": "The best vertical frontier models of 2027 won't be for sale: labs will keep them proprietary for internal bets, like bio models discovering their own drugs."
+      },
+      {
+        "author": "Talia Goldberg",
+        "handle": "@TaliaGold",
+        "role": "Partner, Bessemer Venture Partners",
+        "theme": "AI models and labs",
+        "likes": 679,
+        "date": "Dec 22, 2026",
+        "origin": "X / Grok Bot Page 1",
+        "text": "Post-training hype becomes widely viewed as overrated for raw price-adjusted performance, though still valuable for sovereignty and control."
+      },
+      {
+        "author": "Raoul Pal",
+        "handle": "@RaoulGMI",
+        "role": "Founder, Real Vision / GMI",
+        "theme": "AI models and labs",
+        "likes": 556,
+        "date": "Dec 2026",
+        "origin": "X / Grok Bot Page 1",
+        "text": "The defining feature of 2027 will be the explosion of intelligence, with personal agents becoming normal by year-end."
+      },
+      {
+        "author": "Gene Munster",
+        "handle": "@munster_gene",
+        "role": "Managing Partner, Deepwater",
+        "theme": "Markets, public companies, and crypto",
+        "likes": null,
+        "date": "Dec 23, 2026",
+        "origin": "Deepwater 2027 Predictions",
+        "text": "Nvidia is the #1 stock pick among the 'Mag 9' in H1 2027 with calendar 2027 revenue growth exceeding 75% (beating 55%–65% whisper numbers)."
+      },
+      {
+        "author": "Gene Munster",
+        "handle": "@munster_gene",
+        "role": "Managing Partner, Deepwater",
+        "theme": "Science, bio, robotics, and hardware",
+        "likes": null,
+        "date": "Dec 23, 2026",
+        "origin": "Deepwater 2027 Predictions",
+        "text": "A SpaceX and Tesla merger is announced in 2027, and Tesla Robotaxi operates in 20 cities by year-end."
+      },
+      {
+        "author": "Tomasz Tunguz",
+        "handle": "@ttunguz",
+        "role": "GP, Theory Ventures",
+        "theme": "Security and cyber",
+        "likes": null,
+        "date": "Dec 2026",
+        "origin": "Theory Ventures 2027 Outlook",
+        "text": "Enterprise spending on security tokens overtakes coding-agent tokens by Q4 2027—making security the single largest AI budget line item."
+      },
+      {
+        "author": "Tomasz Tunguz",
+        "handle": "@ttunguz",
+        "role": "GP, Theory Ventures",
+        "theme": "AI models and labs",
+        "likes": null,
+        "date": "Dec 2026",
+        "origin": "Theory Ventures 2027 Outlook",
+        "text": "Corporate AI sovereignty becomes the top enterprise trend (local/encrypted inference), and US open-source models surpass Chinese open-source leaders by December 2027."
+      },
+      {
+        "author": "Menlo Ventures",
+        "handle": "@MenloVentures",
+        "role": "Venture Capital Firm",
+        "theme": "Consumer, media, and commerce",
+        "likes": null,
+        "date": "Dec 2026",
+        "origin": "Menlo Consumer AI Outlook",
+        "text": "Agentic purchases drive $100B in online sales in 2027, while AI-powered robot sales hit $500M (with humanoids lagging specialized form factors)."
+      },
+      {
+        "author": "Michael Truell",
+        "handle": "@mntruell",
+        "role": "CEO, Cursor (Anysphere)",
+        "theme": "Agents and the future of work",
+        "likes": null,
+        "date": "Dec 22, 2026",
+        "origin": "Public 2027 Forecast",
+        "text": "2027 is 'the year of the AI employee'—coding agents graduate from autocomplete and snippets to executing full end-to-end engineering workflows under human direction."
+      },
+      {
+        "author": "Guillermo Rauch",
+        "handle": "@rauchg",
+        "role": "CEO, Vercel",
+        "theme": "Agents and the future of work",
+        "likes": null,
+        "date": "Dec 23, 2026",
+        "origin": "Public 2027 Forecast",
+        "text": "Software shifts beyond single chat windows ('mainframe era' of AI) into agentic organizations—coordinated swarms that recover failures and act autonomously."
+      },
+      {
+        "author": "Aaron Levie",
+        "handle": "@levie",
+        "role": "CEO, Box",
+        "theme": "Startups, software, and venture",
+        "likes": null,
+        "date": "Dec 26, 2026",
+        "origin": "Public 2027 Forecast",
+        "text": "The next generation of enterprise software is built agent-first rather than human-first, elevating 'context engineering' into a mission-critical corporate asset."
+      },
+      {
+        "author": "Sarah Guo",
+        "handle": "@saranormous",
+        "role": "Founder, Conviction",
+        "theme": "Security and cyber",
+        "likes": null,
+        "date": "Dec 19, 2026",
+        "origin": "No Priors 2027 Outlook",
+        "text": "A sharp 1% vs. 99% adoption divide opens up as agent swarms take off—alongside a looming cyber 'vulnpocalypse' supercharging both offense and defense."
+      },
+      {
+        "author": "Matt Turck",
+        "handle": "@mattturck",
+        "role": "Partner, FirstMark",
+        "theme": "AI models and labs",
+        "likes": null,
+        "date": "Dec 23, 2026",
+        "origin": "FirstMark MAD Outlook",
+        "text": "2027 needs to be a breakout year for open weights, local AI, and multi-vendor strategies as reasoning+RL paradigms push closer to knowledge-work AGI."
+      }
+    ]
+  },
+  "faultLines": [
+    {
+      "title": "AI in 2027: Bubble Test vs. 10x Discontinuity",
+      "wallStreet": "28/48 institutions are 'Selective' and 9 are 'Cautious/Skeptical' on AI. Flagship calls ($1.1T–$1.7T capex) focus on ROI proof, negative hyperscaler FCF (Apollo), debt financing rising 25% → 40% (Standard Chartered), and 5–7 yr gas turbine waits (RBC).",
+      "siliconValley": "VCs and builders frame 2027 as an exponential jump: '10X progress' (Elad Gil), 'year of the AI employee' (Michael Truell), Q2 research automation + Q3 RSI spark (Dan Robinson), and $100B agentic online sales (Menlo Ventures).",
+      "signal": "Watch enterprise AI ROI & hyperscaler credit spreads vs. autonomous agent deployment speed."
+    },
+    {
+      "title": "Rates: More Hikes vs. Late-2027 Cuts",
+      "wallStreet": "Deep split inside the 48 banks: Wells Fargo sees 3 hikes to 4.75%–5.00% (10Y 5.00%–5.50%), Allianz sees Fed at 4.75% by June, and Danske sees an ECB hike in March. Meanwhile ABN AMRO sees 75bp of cuts from Q4, ING sees Fed at 4.00%, and Standard Chartered sees a Q4 cut to 4.25%.",
+      "siliconValley": "Assumes abundant capital for frontier compute and security budgets, with less focus on sovereign curve steepening or municipal/IG spreads.",
+      "signal": "Follow US core inflation (2.4% ING vs. 3.0% Wells Fargo) and oil normalization ($70–$110/bbl)."
+    },
+    {
+      "title": "Biggest Tail Risk: Energy & Sovereign Debt vs. Cyber Breach",
+      "wallStreet": "Flags Strait of Hormuz oil disruption ($90–$110/bbl baseline at Moody's/Crédit Agricole), French April 2027 presidential election OAT spreads, and 5%–8% US fiscal deficits.",
+      "siliconValley": "Flags automated cyberattacks: a major bank hack (Pignanelli), multi-day US utility outage (Munster), 'vulnpocalypse' (Guo), and security tokens overtaking coding tokens by Q4 (Tunguz).",
+      "signal": "Both camps agree physical infrastructure (power grids & cyber defense) sits on the critical path."
+    },
+    {
+      "title": "Real Economy & Labor: ~2% Moderation vs. Post-Labor Shift",
+      "wallStreet": "Consensus pins US GDP around 2.0%–2.3% (Vanguard outlier at 3.0%), global GDP ~3.0%–3.4%, and 'K-shaped' or 'P-shaped' wealth concentration supporting spending (Man Group).",
+      "siliconValley": "Debates rapid white-collar disruption: superhuman models by Q3 (Robinson), back-office replacement (Goldberg), and late-2027 SWE/legal/finance layoffs (Pignanelli).",
+      "signal": "Track whether corporate EPS growth (+13%–18% consensus) comes from margin expansion via fewer hires."
+    }
+  ]
+}
