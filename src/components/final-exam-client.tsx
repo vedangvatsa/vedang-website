@@ -37,10 +37,13 @@ export function FinalExamClient({ courseId, questions }: FinalExamClientProps) {
   const [showCertificate, setShowCertificate] = useState(false);
   const [nameError, setNameError] = useState('');
 
-  // Select EXAM_SIZE random questions from the full bank, then shuffle
-  const shuffledQuestions = useMemo(() => {
+  const [shuffledQuestions, setShuffledQuestions] = useState(() =>
+    questions.slice(0, EXAM_SIZE).map((q, originalIdx) => ({ ...q, originalIdx }))
+  );
+
+  useEffect(() => {
     const pool = shuffleArray(questions.map((q, originalIdx) => ({ ...q, originalIdx })));
-    return pool.slice(0, EXAM_SIZE);
+    setShuffledQuestions(pool.slice(0, EXAM_SIZE));
   }, [questions]);
 
   const [selectedAnswers, setSelectedAnswers] = useState<(number | null)[]>(

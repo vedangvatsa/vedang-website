@@ -6,31 +6,30 @@ import { PageHero } from '@/components/page-hero';
 import { Outlooks2027Hub, Outlooks2027Dataset } from '@/components/outlooks-2027-hub';
 import dataset from '@/data/outlooks-2027.json';
 
+const instCount = dataset.institutions.length;
+const primaryCount = dataset.xPredictions.predictions.length;
+
 export const metadata: Metadata = generateMetadata({
-  title: '2027 Outlooks: 48 Institutions vs. 75 VCs & Founders',
-  description:
-    'Interactive index of 48 global bank & asset-manager 2027 outlooks alongside 163 predictions from 75 VCs and founders on X: S&P 500, Gold, Fed rates, GDP, and AI capex.',
+  title: `2027 Outlooks: ${instCount} Institutions, Investors, Founders, and Analysts`,
+  description: `Comparison of ${instCount} institutional, central bank, multilateral, and research 2027 outlooks alongside ${primaryCount} essays, posts, and memos from investors, founders, and analysts.`,
   url: '/2027',
   ogImage: '/2027/opengraph-image',
-  ogImageAlt: '2027 Outlooks: 48 Global Institutions vs. 75 VCs and Founders on veda.ng',
+  ogImageAlt: '2027 Outlooks on veda.ng',
   keywords: [
     '2027 investment outlook',
     '2027 macro outlook',
     '2027 S&P 500 targets',
     '2027 gold forecast',
     '2027 AI capex',
-    'Wall Street 2027 outlook',
-    '2027 VC predictions',
-    'Goldman Sachs Morgan Stanley UBS JPMorgan BlackRock 2027 outlook',
+    '2027 venture capital predictions',
   ],
 });
 
 const datasetSchema = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: '2027 Outlooks: 48 Global Financial Institutions vs. 75 VCs & Founders',
-  description:
-    'Structured comparison of 48 institutional 2027 outlook reports and 163 indexed VC/founder predictions from X covering GDP, inflation, rates, S&P 500, gold, oil, and AI capex.',
+  name: `2027 Outlooks: ${instCount} Institutional Reports and ${primaryCount} Investor, Founder, and Analyst Memos`,
+  description: `Structured comparison of ${instCount} institutional, central bank, multilateral, and research 2027 reports alongside ${primaryCount} essays, posts, and memos from investors, founders, and analysts.`,
   url: 'https://veda.ng/2027',
   license: {
     '@type': 'CreativeWork',
@@ -38,12 +37,12 @@ const datasetSchema = {
     url: 'https://veda.ng/privacy',
   },
   creator: { '@type': 'Person', name: 'Vedang Vatsa', url: 'https://veda.ng' },
-  keywords: ['2027 outlook', 'macroeconomics', 'S&P 500', 'gold', 'AI capex', 'interest rates', 'VC predictions'],
+  keywords: ['2027 outlook', 'macroeconomics', 'S&P 500', 'gold', 'AI capex', 'interest rates'],
 };
 
 export default function Outlooks2027Page() {
   return (
-    <div className="w-full space-y-6 pb-14">
+    <div className="w-full space-y-4 pb-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetSchema) }}
@@ -53,28 +52,22 @@ export default function Outlooks2027Page() {
       <div>
         <PageHero
           title="2027 Outlooks"
-          subtitle={
-            <>
-              48 global financial institutions vs. 75 VCs and founders on X: every 2027 macro forecast, asset-class
-              stance, AI thesis, and fault line in one interactive index.
-            </>
-          }
+          subtitle={`${instCount} institutional and research outlooks. ${primaryCount} investor, founder, and analyst memos.`}
         />
-        <div className="-mt-3">
+        <div className="-mt-5">
           <AuthorByline socials />
         </div>
       </div>
 
-      <section aria-label="2027 Outlooks interactive explorer" className="w-full">
+      <p className="text-[16px] leading-[1.8] text-[#37352f]">
+        Most institutional forecasts put US growth at 2.0% to 2.5% and Fed funds between 4.00% and 5.00%, with credit
+        and macro desks flagging debt-funded AI spending. Most investors, founders, and analysts focus on agent teams,
+        faster research, and cyber defense.
+      </p>
+
+      <section aria-label="2027 Outlooks data and diagrams" className="w-full">
         <Outlooks2027Hub data={dataset as Outlooks2027Dataset} />
       </section>
-
-      <footer className="border-t border-border/30 pt-5 text-center space-y-1">
-        <p className="mx-auto max-w-3xl text-xs leading-relaxed text-muted-foreground/70">
-          Research synthesis only, not investment advice. Every forecast links directly to its originating institution
-          report; blanks denote figures not explicitly published in the retrieved source.
-        </p>
-      </footer>
     </div>
   );
 }

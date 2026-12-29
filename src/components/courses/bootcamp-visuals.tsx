@@ -3,8 +3,8 @@
 /* ─── Day 1: AI Tools Overview ─── */
 export function AIToolsOverview() {
   const categories = [
-    { name: 'Chatbots', desc: 'Talk to AI, get answers', tools: 'ChatGPT, Claude, Gemini', icon: '💬', color: '#3b82f6' },
-    { name: 'Generators', desc: 'Create images, video, music', tools: 'Midjourney, Flux, Suno', icon: '🎨', color: '#8b5cf6' },
+    { name: 'Chatbots', desc: 'Talk to AI, get answers', tools: 'ChatGPT, Claude, Gemini', icon: '💬', color: '#2563eb' },
+    { name: 'Generators', desc: 'Create images, video, music', tools: 'Midjourney, Flux, Suno', icon: '🎨', color: '#2563eb' },
     { name: 'Agents', desc: 'AI that takes actions for you', tools: 'Claude Code, Cursor, Devin', icon: '🤖', color: '#10b981' },
   ];
   return (
@@ -14,7 +14,7 @@ export function AIToolsOverview() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Know what each one does before picking</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {categories.map(c => (
-            <div key={c.name} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderTopWidth: '3px', borderTopColor: c.color }}>
+            <div key={c.name} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="p-4">
                 <div className="text-2xl mb-2">{c.icon}</div>
                 <div className="text-xs font-bold" style={{ color: c.color }}>{c.name}</div>
@@ -32,13 +32,13 @@ export function AIToolsOverview() {
 /* ─── Day 1: The 7 AI Categories ─── */
 export function AICategoryMap() {
   const cats = [
-    { num: '1', name: 'Content + Communication', example: 'Auto-generate newsletters, social posts, internal docs', color: '#3b82f6' },
-    { num: '2', name: 'Customer Experience', example: 'AI chatbots, personalized onboarding, ticket routing', color: '#8b5cf6' },
+    { num: '1', name: 'Content + Communication', example: 'Auto-generate newsletters, social posts, internal docs', color: '#2563eb' },
+    { num: '2', name: 'Customer Experience', example: 'AI chatbots, personalized onboarding, ticket routing', color: '#2563eb' },
     { num: '3', name: 'Data + Analytics', example: 'Natural language queries on dashboards, anomaly detection', color: '#10b981' },
     { num: '4', name: 'Operations + Workflows', example: 'Invoice processing, scheduling, inventory forecasting', color: '#f59e0b' },
     { num: '5', name: 'Knowledge Management', example: 'Search across docs, auto-summarize meetings, onboarding bots', color: '#ef4444' },
-    { num: '6', name: 'Creative + Design', example: 'Product mockups, ad variations, brand asset generation', color: '#ec4899' },
-    { num: '7', name: 'Decision Support', example: 'Risk scoring, pricing optimization, demand prediction', color: '#06b6d4' },
+    { num: '6', name: 'Creative + Design', example: 'Product mockups, ad variations, brand asset generation', color: '#37352f' },
+    { num: '7', name: 'Decision Support', example: 'Risk scoring, pricing optimization, demand prediction', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -47,7 +47,7 @@ export function AICategoryMap() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Where AI creates real value for organizations</p>
         <div className="space-y-1.5">
           {cats.map(c => (
-            <div key={c.num} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5 flex flex-col md:flex-row md:items-center gap-1 md:gap-3" style={{ borderLeftWidth: '3px', borderLeftColor: c.color }}>
+            <div key={c.num} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5 flex flex-col md:flex-row md:items-center gap-1 md:gap-3">
               <span className="text-xs font-bold min-w-[200px]" style={{ color: c.color }}>{c.name}</span>
               <span className="text-[10px] text-muted-foreground">{c.example}</span>
             </div>
@@ -141,7 +141,7 @@ export function SecurityHoles() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Know these before you write a single line of code</p>
         <div className="space-y-1.5">
           {holes.map(h => (
-            <div key={h.num} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: h.color }}>
+            <div key={h.num} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="px-4 py-2.5">
                 <div className="flex items-start gap-3">
                   <div className="text-xs font-bold min-w-[180px]" style={{ color: h.color }}>{h.hole}</div>
@@ -162,8 +162,8 @@ export function SecurityHoles() {
 /* ─── Day 3: Tool Decision Tree ─── */
 export function ToolDecisionTree() {
   const paths = [
-    { question: 'Have you coded before?', no: 'Lovable - full apps from English descriptions', yes: 'Next question ↓', color: '#3b82f6' },
-    { question: 'Do you want full control?', no: 'Bolt.new - fast prototyping, less config', yes: 'Next question ↓', color: '#8b5cf6' },
+    { question: 'Have you coded before?', no: 'Lovable - full apps from English descriptions', yes: 'Next question ↓', color: '#2563eb' },
+    { question: 'Do you want full control?', no: 'Bolt.new - fast prototyping, less config', yes: 'Next question ↓', color: '#2563eb' },
     { question: 'Terminal or IDE?', no: 'Cursor - VS Code with AI built in', yes: 'Claude Code - terminal-based, autonomous', color: '#10b981' },
   ];
   return (
@@ -201,11 +201,11 @@ export function ToolDecisionTree() {
 /* ─── Day 4: Multi-Modal AI Stack ─── */
 export function MultiModalStack() {
   const modalities = [
-    { mode: 'Text', tools: 'Claude, GPT-4, Gemini', cost: '~$3/M input tokens', best: 'Reasoning, analysis, writing', color: '#3b82f6' },
-    { mode: 'Image', tools: 'Flux, DALL-E 3', cost: '~$0.04/image', best: 'Product mockups, illustrations', color: '#8b5cf6' },
+    { mode: 'Text', tools: 'Claude, GPT-4, Gemini', cost: '~$3/M input tokens', best: 'Reasoning, analysis, writing', color: '#2563eb' },
+    { mode: 'Image', tools: 'Flux, DALL-E 3', cost: '~$0.04/image', best: 'Product mockups, illustrations', color: '#2563eb' },
     { mode: 'Voice', tools: 'ElevenLabs, Whisper', cost: '~$0.18/1K chars', best: 'Narration, transcription', color: '#10b981' },
     { mode: 'Video', tools: 'Luma, Pika, Runway', cost: '~$0.50/5s clip', best: 'Demos, ads, tutorials', color: '#f59e0b' },
-    { mode: 'Music', tools: 'Suno, Udio', cost: '~$0.05/song', best: 'Background music, jingles', color: '#ec4899' },
+    { mode: 'Music', tools: 'Suno, Udio', cost: '~$0.05/song', best: 'Background music, jingles', color: '#37352f' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -242,8 +242,8 @@ export function MultiModalStack() {
 /* ─── Day 4: Design Checklist ─── */
 export function DesignChecklist() {
   const rules = [
-    { rule: 'Use a real font', bad: 'System default (Times, Arial)', good: 'Inter, Outfit, or Instrument Sans', color: '#3b82f6' },
-    { rule: 'Pick 2 colors max', bad: 'Rainbow of 7 colors', good: 'One primary + one neutral gray', color: '#8b5cf6' },
+    { rule: 'Use a real font', bad: 'System default (Times, Arial)', good: 'Inter, Outfit, or Instrument Sans', color: '#2563eb' },
+    { rule: 'Pick 2 colors max', bad: 'Rainbow of 7 colors', good: 'One primary + one neutral gray', color: '#2563eb' },
     { rule: 'Add whitespace', bad: 'Everything crammed together', good: '16-24px padding, 32-48px section gaps', color: '#10b981' },
     { rule: 'Round your corners', bad: 'Sharp 90-degree boxes', good: 'border-radius: 8-12px on cards', color: '#f59e0b' },
     { rule: 'Mobile first', bad: 'Desktop-only layout', good: 'Design for phone, scale up to desktop', color: '#ef4444' },
@@ -272,12 +272,12 @@ export function DesignChecklist() {
 /* ─── Day 5: Deploy Stack ─── */
 export function ShipStack() {
   const layers = [
-    { layer: 'Auth', tool: 'Supabase', what: 'Magic links, OAuth, 50K free MAU', color: '#3b82f6' },
-    { layer: 'Database', tool: 'Supabase PostgreSQL', what: 'Real-time, row-level security, free 500MB', color: '#8b5cf6' },
+    { layer: 'Auth', tool: 'Supabase', what: 'Magic links, OAuth, 50K free MAU', color: '#2563eb' },
+    { layer: 'Database', tool: 'Supabase PostgreSQL', what: 'Real-time, row-level security, free 500MB', color: '#2563eb' },
     { layer: 'Payments', tool: 'Stripe Checkout', what: '3 lines of code to accept money', color: '#10b981' },
     { layer: 'Hosting', tool: 'Vercel', what: 'Push to GitHub, auto-deploy, free tier', color: '#f59e0b' },
     { layer: 'Domain', tool: 'Cloudflare / Namecheap', what: '$10/year, point DNS at Vercel', color: '#ef4444' },
-    { layer: 'Analytics', tool: 'PostHog / Plausible', what: 'Privacy-friendly, see what users do', color: '#ec4899' },
+    { layer: 'Analytics', tool: 'PostHog / Plausible', what: 'Privacy-friendly, see what users do', color: '#37352f' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -286,7 +286,7 @@ export function ShipStack() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Everything you need to go from localhost to production</p>
         <div className="space-y-1.5">
           {layers.map(l => (
-            <div key={l.layer} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: l.color }}>
+            <div key={l.layer} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="px-4 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-1">
                 <div>
                   <span className="text-xs font-bold" style={{ color: l.color }}>{l.layer}</span>
@@ -307,9 +307,9 @@ export function GrowthChannels() {
   const channels = [
     { channel: 'Reddit', effort: '30 min', reach: 'High', tip: 'Add value first. Answer questions in your niche for a week, then share your tool.', color: '#ef4444' },
     { channel: 'Product Hunt', effort: '2 hours', reach: 'Medium', tip: 'Even a soft launch gets 100+ views. Use a clear tagline and 3 screenshots.', color: '#f59e0b' },
-    { channel: 'Cold DMs', effort: '1 hour', reach: 'Low but targeted', tip: 'Personalize every message. Mention something specific about them.', color: '#3b82f6' },
+    { channel: 'Cold DMs', effort: '1 hour', reach: 'Low but targeted', tip: 'Personalize every message. Mention something specific about them.', color: '#2563eb' },
     { channel: 'Build in Public', effort: '15 min/day', reach: 'Compounds', tip: 'Post what you shipped + screenshot + what you learned. Daily.', color: '#10b981' },
-    { channel: 'Word of Mouth', effort: '0 min', reach: 'Highest quality', tip: 'Ask every tester to invite one friend. That is it.', color: '#8b5cf6' },
+    { channel: 'Word of Mouth', effort: '0 min', reach: 'Highest quality', tip: 'Ask every tester to invite one friend. That is it.', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -318,7 +318,7 @@ export function GrowthChannels() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Ranked by effort vs reach for solo founders</p>
         <div className="space-y-1.5">
           {channels.map(c => (
-            <div key={c.channel} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5" style={{ borderLeftWidth: '3px', borderLeftColor: c.color }}>
+            <div key={c.channel} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5">
               <div className="flex items-center gap-3 mb-1">
                 <span className="text-xs font-bold min-w-[110px]" style={{ color: c.color }}>{c.channel}</span>
                 <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#f7f6f3] text-muted-foreground">{c.effort}</span>
@@ -336,8 +336,8 @@ export function GrowthChannels() {
 /* ─── Day 7: Pricing Models ─── */
 export function PricingModels() {
   const models = [
-    { model: 'Subscription', example: '$19/month', when: 'Used daily, predictable value', pros: 'Stable revenue, easy to forecast', cons: 'Higher churn if not sticky', color: '#3b82f6' },
-    { model: 'Usage-based', example: '$0.10/doc', when: 'High API costs, variable use', pros: 'Fair, scales with value', cons: 'Unpredictable revenue', color: '#8b5cf6' },
+    { model: 'Subscription', example: '$19/month', when: 'Used daily, predictable value', pros: 'Stable revenue, easy to forecast', cons: 'Higher churn if not sticky', color: '#2563eb' },
+    { model: 'Usage-based', example: '$0.10/doc', when: 'High API costs, variable use', pros: 'Fair, scales with value', cons: 'Unpredictable revenue', color: '#2563eb' },
     { model: 'Freemium', example: '10 free/mo, $9 unlimited', when: 'Need growth, viral product', pros: 'Low barrier, word of mouth', cons: 'Hard to convert free users', color: '#10b981' },
     { model: 'One-time', example: '$49 lifetime', when: 'Simple tool, clear scope', pros: 'Easy sell, no churn', cons: 'No recurring revenue', color: '#f59e0b' },
   ];
@@ -348,7 +348,7 @@ export function PricingModels() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Pick one. You can change it later.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {models.map(m => (
-            <div key={m.model} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderTopWidth: '3px', borderTopColor: m.color }}>
+            <div key={m.model} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="p-3">
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold" style={{ color: m.color }}>{m.model}</span>
@@ -405,13 +405,13 @@ export function PitchDeckStructure() {
   const slides = [
     { num: '01', slide: 'Title', tip: 'Name, tagline, your name. 10 words max.', time: '10s', color: '#6b7280' },
     { num: '02', slide: 'Problem', tip: 'Make them feel the pain. One specific story.', time: '60s', color: '#ef4444' },
-    { num: '03', slide: 'Solution', tip: 'Your product. One screenshot. One sentence.', time: '30s', color: '#3b82f6' },
-    { num: '04', slide: 'Why Now', tip: 'What changed? New tech, new regulation, new behavior.', time: '20s', color: '#8b5cf6' },
+    { num: '03', slide: 'Solution', tip: 'Your product. One screenshot. One sentence.', time: '30s', color: '#2563eb' },
+    { num: '04', slide: 'Why Now', tip: 'What changed? New tech, new regulation, new behavior.', time: '20s', color: '#2563eb' },
     { num: '05', slide: 'Market', tip: 'TAM/SAM/SOM. Be honest about your starting wedge.', time: '20s', color: '#10b981' },
     { num: '06', slide: 'Demo', tip: 'Live demo or 30-second video. Show, don\'t tell.', time: '60s', color: '#f59e0b' },
-    { num: '07', slide: 'Business Model', tip: 'How you make money. Pricing + unit economics.', time: '20s', color: '#06b6d4' },
+    { num: '07', slide: 'Business Model', tip: 'How you make money. Pricing + unit economics.', time: '20s', color: '#2563eb' },
     { num: '08', slide: 'Traction', tip: 'Real numbers. Even small ones. 47 users > 0 users.', time: '30s', color: '#10b981' },
-    { num: '09', slide: 'Team', tip: 'Why you? What have you built before?', time: '15s', color: '#ec4899' },
+    { num: '09', slide: 'Team', tip: 'Why you? What have you built before?', time: '15s', color: '#37352f' },
     { num: '10', slide: 'Ask', tip: 'How much. What for. Be specific.', time: '15s', color: '#ef4444' },
   ];
   return (

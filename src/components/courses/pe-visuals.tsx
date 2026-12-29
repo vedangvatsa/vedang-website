@@ -28,8 +28,8 @@ export function PredictionEngine() {
 /* ─── Module 2: Core Techniques ─── */
 export function CoreTechniques() {
   const techniques = [
-    { title: 'Zero-Shot', desc: 'Direct instruction with no examples. Works for simple, well-defined tasks.', example: '"Translate this to French: Hello, how are you?"', color: '#3b82f6' },
-    { title: 'Few-Shot', desc: 'Provide 2-3 examples of the desired output format before your request.', example: 'Show input→output pairs, then give the new input', color: '#8b5cf6' },
+    { title: 'Zero-Shot', desc: 'Direct instruction with no examples. Works for simple, well-defined tasks.', example: '"Translate this to French: Hello, how are you?"', color: '#2563eb' },
+    { title: 'Few-Shot', desc: 'Provide 2-3 examples of the desired output format before your request.', example: 'Show input→output pairs, then give the new input', color: '#2563eb' },
     { title: 'Role / Persona', desc: 'Assign the AI an expert identity to shift tone and depth of response.', example: '"You are a senior data scientist..."', color: '#f59e0b' },
   ];
   return (
@@ -40,7 +40,7 @@ export function CoreTechniques() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {techniques.map((t) => (
-            <div key={t.title} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderTopWidth: '3px', borderTopColor: t.color }}>
+            <div key={t.title} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="p-3">
                 <span className="text-xs font-bold" style={{ color: t.color }}>{t.title}</span>
                 <p className="text-[10px] text-muted-foreground mt-1 mb-2">{t.desc}</p>
@@ -57,9 +57,9 @@ export function CoreTechniques() {
 /* ─── Module 3: Advanced Reasoning ─── */
 export function AdvancedReasoning() {
   const methods = [
-    { title: 'Chain of Thought', desc: 'Ask AI to think step-by-step. Forces planning before answering, reducing logic errors.', trigger: '"Think step by step before answering"', color: '#3b82f6' },
-    { title: 'Self-Consistency', desc: 'Generate multiple answers and pick the most common. Reduces hallucination on factual tasks.', trigger: 'Generate 3 answers, then pick consensus', color: '#8b5cf6' },
-    { title: 'Tree of Thought', desc: 'AI explores multiple reasoning branches in parallel, evaluates each, and picks the best path.', trigger: '"Consider 3 approaches, evaluate, choose best"', color: '#10b981' },
+    { title: 'Chain of Thought', desc: 'Ask AI to think step-by-step. Forces planning before answering, reducing logic errors.', trigger: '"Think step by step before answering"', color: '#2563eb' },
+    { title: 'Self-Consistency', desc: 'Generate multiple answers and pick the most common. Reduces hallucination on factual tasks.', trigger: 'Generate 3 answers, then pick consensus', color: '#2563eb' },
+    { title: 'Tree of Thought', desc: 'AI generates multiple reasoning branches in parallel, evaluates each, and picks the best path.', trigger: '"Consider 3 approaches, evaluate, choose best"', color: '#10b981' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -69,7 +69,7 @@ export function AdvancedReasoning() {
 
         <div className="space-y-2">
           {methods.map((m) => (
-            <div key={m.title} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: m.color }}>
+            <div key={m.title} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="px-4 py-2.5">
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-bold" style={{ color: m.color }}>{m.title}</span>
@@ -90,7 +90,7 @@ export function CodePrompting() {
   const patterns = [
     { title: "Describe, Don't Dictate", desc: 'Tell the AI what you need, not how to code it. Let it choose the implementation.', example: '"Build a function that validates email addresses" not "Write a regex for..."', color: '#10b981' },
     { title: 'Error-Paste Debugging', desc: 'Copy the full error trace into chat. Don\'t interpret it yourself.', example: '"Fix this error: [paste full stack trace]"', color: '#f59e0b' },
-    { title: 'Refactor by Intent', desc: 'Give the AI the outcome you want, not the mechanics.', example: '"Make this function more readable" or "Split into smaller functions"', color: '#8b5cf6' },
+    { title: 'Refactor by Intent', desc: 'Give the AI the outcome you want, not the mechanics.', example: '"Make this function more readable" or "Split into smaller functions"', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -100,7 +100,7 @@ export function CodePrompting() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {patterns.map((p) => (
-            <div key={p.title} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderTopWidth: '3px', borderTopColor: p.color }}>
+            <div key={p.title} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="p-3">
                 <span className="text-xs font-bold" style={{ color: p.color }}>{p.title}</span>
                 <p className="text-[10px] text-muted-foreground mt-1 mb-2">{p.desc}</p>
@@ -145,8 +145,8 @@ export function BestPractices() {
 /* ─── Module 6: RAG Pipeline ─── */
 export function RAGPipeline() {
   const stages = [
-    { num: '1', label: 'User Query', desc: 'The natural language question or request', color: '#3b82f6' },
-    { num: '2', label: 'Embed', desc: 'Convert query to a vector embedding using an embedding model', color: '#8b5cf6' },
+    { num: '1', label: 'User Query', desc: 'The natural language question or request', color: '#2563eb' },
+    { num: '2', label: 'Embed', desc: 'Convert query to a vector embedding using an embedding model', color: '#2563eb' },
     { num: '3', label: 'Retrieve', desc: 'Search vector database for the most similar document chunks', color: '#10b981' },
     { num: '4', label: 'Augment', desc: 'Insert retrieved context into the prompt alongside the query', color: '#f59e0b' },
     { num: '5', label: 'Generate', desc: 'LLM generates answer grounded in the retrieved context', color: '#ef4444' },
@@ -181,9 +181,9 @@ export function RAGPipeline() {
 /* ─── Module 7: Prompt Chaining ─── */
 export function PromptChaining() {
   const chain = [
-    { type: 'step', label: 'Step 1: Research', desc: 'Gather information, summarize sources, extract key facts', color: '#3b82f6' },
+    { type: 'step', label: 'Step 1: Research', desc: 'Gather information, summarize sources, extract key facts', color: '#2563eb' },
     { type: 'gate', label: 'Validate', desc: 'Check: are facts accurate? Is anything missing?', color: '#f59e0b' },
-    { type: 'step', label: 'Step 2: Draft', desc: 'Write first draft using research output as context', color: '#8b5cf6' },
+    { type: 'step', label: 'Step 2: Draft', desc: 'Write first draft using research output as context', color: '#2563eb' },
     { type: 'gate', label: 'Review', desc: 'Check: does it match requirements? Tone? Length?', color: '#f59e0b' },
     { type: 'step', label: 'Step 3: Polish', desc: 'Refine language, add formatting, finalize output', color: '#10b981' },
   ];
@@ -218,9 +218,9 @@ export function PromptChaining() {
 /* ─── Module 1 (B): Model Comparison ─── */
 export function ModelComparison() {
   const models = [
-    { name: 'Claude Sonnet 4', context: '200K', strengths: 'Coding, instruction following, safety', cost: '$3/$15 per M tokens', color: '#8b5cf6' },
+    { name: 'Claude Sonnet 4', context: '200K', strengths: 'Coding, instruction following, safety', cost: '$3/$15 per M tokens', color: '#2563eb' },
     { name: 'GPT-4o', context: '128K', strengths: 'Multimodal, speed, tool calling', cost: '$2.50/$10 per M tokens', color: '#10b981' },
-    { name: 'Gemini 2.5 Pro', context: '1M', strengths: 'Long context, multilingual', cost: '$1.25/$10 per M tokens', color: '#3b82f6' },
+    { name: 'Gemini 2.5 Pro', context: '1M', strengths: 'Long context, multilingual', cost: '$1.25/$10 per M tokens', color: '#2563eb' },
     { name: 'Llama 3.3 70B', context: '128K', strengths: 'Open source, self-hosted, free', cost: 'Free (local compute)', color: '#f59e0b' },
   ];
   return (
@@ -255,8 +255,8 @@ export function ModelComparison() {
 /* ─── Module 2 (B): Prompt Anatomy ─── */
 export function PromptAnatomy() {
   const parts = [
-    { name: 'System Prompt', desc: 'Defines role, constraints, and personality', example: '"You are a senior TypeScript engineer..."', color: '#8b5cf6' },
-    { name: 'Context', desc: 'Background information the model needs', example: 'Codebase files, documentation, data', color: '#3b82f6' },
+    { name: 'System Prompt', desc: 'Defines role, constraints, and personality', example: '"You are a senior TypeScript engineer..."', color: '#2563eb' },
+    { name: 'Context', desc: 'Background information the model needs', example: 'Codebase files, documentation, data', color: '#2563eb' },
     { name: 'Task', desc: 'The specific action to perform', example: '"Refactor this function to use async/await"', color: '#10b981' },
     { name: 'Output Format', desc: 'How the response should be structured', example: '"Return JSON with keys: title, summary, tags"', color: '#f59e0b' },
     { name: 'Constraints', desc: 'Boundaries and restrictions', example: '"Do not modify the public API surface"', color: '#ef4444' },
@@ -268,7 +268,7 @@ export function PromptAnatomy() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Five components that separate effective prompts from vague instructions</p>
         <div className="space-y-1.5">
           {parts.map(p => (
-            <div key={p.name} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5 flex flex-col md:flex-row md:items-center gap-1 md:gap-3" style={{ borderLeftWidth: '3px', borderLeftColor: p.color }}>
+            <div key={p.name} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5 flex flex-col md:flex-row md:items-center gap-1 md:gap-3">
               <span className="text-xs font-bold min-w-[110px]" style={{ color: p.color }}>{p.name}</span>
               <span className="text-[10px] text-muted-foreground flex-1">{p.desc}</span>
               <span className="text-[10px] font-mono text-muted-foreground/60 hidden md:block">{p.example}</span>
@@ -283,9 +283,9 @@ export function PromptAnatomy() {
 /* ─── Module 3 (B): Reasoning Strategies ─── */
 export function ReasoningStrategies() {
   const strategies = [
-    { name: 'Chain-of-Thought', when: 'Math, logic, multi-step problems', trigger: '"Think step by step"', quality: 'High', color: '#8b5cf6' },
-    { name: 'Few-Shot', when: 'Pattern matching, formatting', trigger: 'Provide 2-3 examples', quality: 'High', color: '#3b82f6' },
-    { name: 'Tree-of-Thought', when: 'Complex decisions, exploration', trigger: '"Consider multiple approaches"', quality: 'Very High', color: '#10b981' },
+    { name: 'Chain-of-Thought', when: 'Math, logic, multi-step problems', trigger: '"Think step by step"', quality: 'High', color: '#2563eb' },
+    { name: 'Few-Shot', when: 'Pattern matching, formatting', trigger: 'Provide 2-3 examples', quality: 'High', color: '#2563eb' },
+    { name: 'Tree-of-Thought', when: 'Complex decisions, branching', trigger: '"Consider multiple approaches"', quality: 'Very High', color: '#10b981' },
     { name: 'Self-Reflection', when: 'Error correction, quality assurance', trigger: '"Review your answer and fix errors"', quality: 'High', color: '#f59e0b' },
   ];
   return (
@@ -320,11 +320,11 @@ export function ReasoningStrategies() {
 /* ─── Module 4 (B): Code Prompt Patterns ─── */
 export function CodePromptPatterns() {
   const patterns = [
-    { pattern: 'Generate', example: '"Write a Node.js function that..."', output: 'New code from spec', color: '#3b82f6' },
+    { pattern: 'Generate', example: '"Write a Node.js function that..."', output: 'New code from spec', color: '#2563eb' },
     { pattern: 'Refactor', example: '"Refactor to use async/await"', output: 'Improved existing code', color: '#10b981' },
     { pattern: 'Debug', example: '"This throws TypeError, fix it"', output: 'Bug fix + explanation', color: '#ef4444' },
     { pattern: 'Test', example: '"Write Jest tests for this module"', output: 'Test suite', color: '#f59e0b' },
-    { pattern: 'Document', example: '"Add JSDoc to every function"', output: 'Inline documentation', color: '#8b5cf6' },
+    { pattern: 'Document', example: '"Add JSDoc to every function"', output: 'Inline documentation', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -333,7 +333,7 @@ export function CodePromptPatterns() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Five patterns for effective code generation and manipulation</p>
         <div className="space-y-1.5">
           {patterns.map(p => (
-            <div key={p.pattern} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5 flex items-center gap-3" style={{ borderLeftWidth: '3px', borderLeftColor: p.color }}>
+            <div key={p.pattern} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5 flex items-center gap-3">
               <span className="text-xs font-bold min-w-[80px]" style={{ color: p.color }}>{p.pattern}</span>
               <span className="text-[10px] font-mono text-muted-foreground flex-1">{p.example}</span>
               <span className="text-[10px] text-muted-foreground/60">{p.output}</span>
@@ -350,8 +350,8 @@ export function PromptAntiPatterns() {
   const antipatterns = [
     { bad: 'Vague instructions', example: '"Make it better"', fix: '"Reduce function length to under 20 lines and add error handling"', color: '#ef4444' },
     { bad: 'No output format', example: '"Summarize this"', fix: '"Summarize in 3 bullet points, each under 15 words"', color: '#f59e0b' },
-    { bad: 'Context dump', example: 'Pasting 10,000 lines of code', fix: 'Include only the relevant function + its interface', color: '#3b82f6' },
-    { bad: 'Multi-task prompt', example: '"Fix the bug, add tests, and refactor"', fix: 'Split into 3 separate prompts, chain the results', color: '#8b5cf6' },
+    { bad: 'Context dump', example: 'Pasting 10,000 lines of code', fix: 'Include only the relevant function + its interface', color: '#2563eb' },
+    { bad: 'Multi-task prompt', example: '"Fix the bug, add tests, and refactor"', fix: 'Split into 3 separate prompts, chain the results', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -379,8 +379,8 @@ export function PromptAntiPatterns() {
 /* ─── Module 6 (B): RAG Architecture ─── */
 export function RAGArchitecture() {
   const steps = [
-    { step: 'Ingest', desc: 'Split documents into chunks (500-1000 tokens each)', color: '#3b82f6' },
-    { step: 'Embed', desc: 'Convert chunks to vectors using an embedding model', color: '#8b5cf6' },
+    { step: 'Ingest', desc: 'Split documents into chunks (500-1000 tokens each)', color: '#2563eb' },
+    { step: 'Embed', desc: 'Convert chunks to vectors using an embedding model', color: '#2563eb' },
     { step: 'Store', desc: 'Index vectors in a vector database (Pinecone, Weaviate)', color: '#10b981' },
     { step: 'Query', desc: 'Embed the user query, find nearest neighbors', color: '#f59e0b' },
     { step: 'Generate', desc: 'Pass retrieved chunks as context to the LLM', color: '#ef4444' },
@@ -415,9 +415,9 @@ export function RAGArchitecture() {
 export function ChainTypes() {
   const chains = [
     { name: 'Sequential', desc: 'Output of prompt A feeds into prompt B', example: 'Draft email -> Review tone -> Format', complexity: 'Low', color: '#10b981' },
-    { name: 'Parallel', desc: 'Run multiple prompts simultaneously, merge results', example: 'Analyze from 3 perspectives, combine', complexity: 'Medium', color: '#3b82f6' },
+    { name: 'Parallel', desc: 'Run multiple prompts simultaneously, merge results', example: 'Analyze from 3 perspectives, combine', complexity: 'Medium', color: '#2563eb' },
     { name: 'Conditional', desc: 'Route to different prompts based on classification', example: 'Classify intent -> route to specialist', complexity: 'Medium', color: '#f59e0b' },
-    { name: 'Recursive', desc: 'Output triggers re-evaluation until quality threshold met', example: 'Write -> review -> rewrite loop', complexity: 'High', color: '#8b5cf6' },
+    { name: 'Recursive', desc: 'Output triggers re-evaluation until quality threshold met', example: 'Write -> review -> rewrite loop', complexity: 'High', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -426,7 +426,7 @@ export function ChainTypes() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Four patterns for chaining multiple LLM calls together</p>
         <div className="space-y-1.5">
           {chains.map(c => (
-            <div key={c.name} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5 flex flex-col md:flex-row md:items-center gap-1 md:gap-3" style={{ borderLeftWidth: '3px', borderLeftColor: c.color }}>
+            <div key={c.name} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5 flex flex-col md:flex-row md:items-center gap-1 md:gap-3">
               <span className="text-xs font-bold min-w-[90px]" style={{ color: c.color }}>{c.name}</span>
               <span className="text-[10px] text-muted-foreground flex-1">{c.desc}</span>
               <span className="text-[9px] font-mono text-muted-foreground/60 hidden md:block">{c.example}</span>

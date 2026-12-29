@@ -3,8 +3,8 @@
 /* ─── Module 1: MCP Architecture Overview ─── */
 export function MCPArchitecture() {
   const layers = [
-    { component: 'MCP Host', desc: 'The AI application the user interacts with', examples: 'Claude Desktop, Cursor, VS Code, Antigravity, Windsurf', color: '#3b82f6' },
-    { component: 'MCP Client', desc: 'Lightweight connector inside the host, 1:1 with each server', examples: 'JSON-RPC transport, tool discovery, schema validation', color: '#8b5cf6' },
+    { component: 'MCP Host', desc: 'The AI application the user interacts with', examples: 'Claude Desktop, Cursor, VS Code, Antigravity, Windsurf', color: '#2563eb' },
+    { component: 'MCP Client', desc: 'Lightweight connector inside the host, 1:1 with each server', examples: 'JSON-RPC transport, tool discovery, schema validation', color: '#2563eb' },
     { component: 'MCP Server', desc: 'Exposes tools, resources, and prompts via the protocol', examples: 'Your custom server, community servers, npm packages', color: '#10b981' },
     { component: 'Data Source', desc: 'The real-world system being connected', examples: 'PostgreSQL, Google Sheets, Slack, GitHub, REST APIs', color: '#f59e0b' },
   ];
@@ -27,7 +27,7 @@ export function MCPArchitecture() {
 
         <div className="space-y-1.5">
           {layers.map((l, i) => (
-            <div key={l.component} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: l.color }}>
+            <div key={l.component} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="px-4 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-1">
                 <div>
                   <span className="text-xs font-bold" style={{ color: l.color }}>{l.component}</span>
@@ -51,14 +51,14 @@ export function TransportDiagram() {
       how: 'Host spawns server as child process. Messages via stdin/stdout.',
       best: 'Local development, CLI tools, Claude Desktop',
       limitation: 'Same machine only, no network',
-      color: '#3b82f6',
+      color: '#2563eb',
     },
     {
       name: 'SSE', desc: 'Server-Sent Events over HTTP',
       how: 'Client POSTs to /messages, server streams via /sse endpoint.',
       best: 'Remote servers, multi-user, cloud hosting',
       limitation: 'Requires persistent connection, two endpoints',
-      color: '#8b5cf6',
+      color: '#2563eb',
     },
     {
       name: 'Streamable HTTP', desc: 'Single HTTP endpoint (newest)',
@@ -97,8 +97,8 @@ export function TransportDiagram() {
 /* ─── Module 3: Server Skeleton ─── */
 export function ServerSkeleton() {
   const steps = [
-    { num: '1', label: 'Project Setup', desc: 'npm init, install @modelcontextprotocol/sdk, zod, tsx', time: '2 min', color: '#3b82f6' },
-    { num: '2', label: 'Create Server', desc: 'Instantiate McpServer with name and version', time: '1 min', color: '#8b5cf6' },
+    { num: '1', label: 'Project Setup', desc: 'npm init, install @modelcontextprotocol/sdk, zod, tsx', time: '2 min', color: '#2563eb' },
+    { num: '2', label: 'Create Server', desc: 'Instantiate McpServer with name and version', time: '1 min', color: '#2563eb' },
     { num: '3', label: 'Register Tools', desc: 'Define tool name, description, Zod schema, async handler', time: '10 min', color: '#f59e0b' },
     { num: '4', label: 'Connect Transport', desc: 'StdioServerTransport for local, SSE/HTTP for remote', time: '1 min', color: '#10b981' },
     { num: '5', label: 'Test', desc: 'MCP Inspector for debugging, then connect to Claude Desktop', time: '5 min', color: '#ef4444' },
@@ -139,7 +139,7 @@ export function MCPPrimitives() {
     {
       name: 'Tools', controlled: 'Model-controlled', desc: 'Functions the LLM decides when to call',
       when: ['Actions that modify state (create, update, delete)', 'Computations or transformations', 'External API calls', 'Anything the AI invokes based on user intent'],
-      color: '#3b82f6',
+      color: '#2563eb',
     },
     {
       name: 'Resources', controlled: 'App-controlled', desc: 'Data the host application loads for context',
@@ -183,12 +183,12 @@ export function MCPPrimitives() {
 /* ─── Module 5: Client Ecosystem ─── */
 export function ClientEcosystem() {
   const clients = [
-    { name: 'Claude Desktop', type: 'Chat UI', config: 'claude_desktop_config.json', support: 'Full (reference client)', color: '#8b5cf6' },
-    { name: 'Cursor', type: 'Code Editor', config: '.cursor/mcp.json', support: 'Full (per-project)', color: '#3b82f6' },
+    { name: 'Claude Desktop', type: 'Chat UI', config: 'claude_desktop_config.json', support: 'Full (reference client)', color: '#2563eb' },
+    { name: 'Cursor', type: 'Code Editor', config: '.cursor/mcp.json', support: 'Full (per-project)', color: '#2563eb' },
     { name: 'Antigravity', type: 'AI Agent', config: 'Settings UI', support: 'Full', color: '#f59e0b' },
     { name: 'VS Code + Copilot', type: 'Code Editor', config: '.vscode/mcp.json', support: 'Growing', color: '#10b981' },
     { name: 'Windsurf', type: 'Code Editor', config: 'Settings UI', support: 'Full', color: '#ef4444' },
-    { name: 'Custom App', type: 'Your own', config: 'SDK Client class', support: 'Build with SDK', color: '#6366f1' },
+    { name: 'Custom App', type: 'Your own', config: 'SDK Client class', support: 'Build with SDK', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -231,7 +231,7 @@ export function DatabaseServerDiagram() {
       tools: ['query_database (read-only SQL)', 'get_schema (table structure)'],
       resources: ['db://schema (auto-loaded context)'],
       tips: 'Start read-only. Expose schema as resource. Block DROP/DELETE.',
-      color: '#3b82f6',
+      color: '#2563eb',
     },
     {
       name: 'API Wrapper', desc: 'Wrap any REST API as an MCP server',
@@ -256,7 +256,7 @@ export function DatabaseServerDiagram() {
 
         <div className="space-y-3">
           {patterns.map((p) => (
-            <div key={p.name} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: p.color }}>
+            <div key={p.name} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="px-4 py-2 flex items-center justify-between" style={{ backgroundColor: p.color + '08' }}>
                 <span className="text-xs font-bold" style={{ color: p.color }}>{p.name}</span>
                 <span className="text-[10px] text-muted-foreground">{p.desc}</span>
@@ -291,7 +291,7 @@ export function ProductionChecklist() {
       items: ['Input validation (Zod + manual checks)', 'Secrets in env variables only', 'Principle of least privilege', 'Never expose internals in errors'],
     },
     {
-      name: 'Reliability', color: '#3b82f6',
+      name: 'Reliability', color: '#2563eb',
       items: ['Structured error handling (McpError vs isError)', 'Rate limiting on all tools', 'Graceful shutdown handling', 'Timeout on external calls'],
     },
     {
@@ -299,7 +299,7 @@ export function ProductionChecklist() {
       items: ['Structured logging to stderr', 'Tool invocation metrics', 'Response time tracking', 'Error rate monitoring'],
     },
     {
-      name: 'Distribution', color: '#8b5cf6',
+      name: 'Distribution', color: '#2563eb',
       items: ['npm package with bin field', 'Shebang in entry file', 'Published to mcp.run / smithery.ai', 'README with usage examples'],
     },
   ];
@@ -334,8 +334,8 @@ export function ProductionChecklist() {
 /* ─── Module 1 (B): MCP Ecosystem Map ─── */
 export function MCPEcosystemMap() {
   const layers = [
-    { name: 'Hosts', items: ['Claude Desktop', 'Cursor', 'Antigravity', 'Continue'], desc: 'Applications that connect to MCP servers', color: '#8b5cf6' },
-    { name: 'Servers', items: ['Google Sheets', 'PostgreSQL', 'GitHub', 'Slack'], desc: 'Services that expose tools via MCP protocol', color: '#3b82f6' },
+    { name: 'Hosts', items: ['Claude Desktop', 'Cursor', 'Antigravity', 'Continue'], desc: 'Applications that connect to MCP servers', color: '#2563eb' },
+    { name: 'Servers', items: ['Google Sheets', 'PostgreSQL', 'GitHub', 'Slack'], desc: 'Services that expose tools via MCP protocol', color: '#2563eb' },
     { name: 'Transports', items: ['stdio', 'HTTP/SSE', 'Streamable HTTP'], desc: 'Communication channels between hosts and servers', color: '#10b981' },
   ];
   return (
@@ -345,7 +345,7 @@ export function MCPEcosystemMap() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Three layers that make up the MCP architecture</p>
         <div className="space-y-2">
           {layers.map(l => (
-            <div key={l.name} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: l.color }}>
+            <div key={l.name} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="px-4 py-2.5">
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-xs font-bold" style={{ color: l.color }}>{l.name}</span>
@@ -369,8 +369,8 @@ export function MCPEcosystemMap() {
 export function TransportComparison() {
   const transports = [
     { name: 'stdio', latency: '<1ms', setup: 'Zero config', security: 'Process isolation', best: 'Local development, CLI tools', color: '#10b981' },
-    { name: 'HTTP/SSE', latency: '~50ms', setup: 'Server + URL', security: 'Auth headers, TLS', best: 'Remote servers, cloud deployment', color: '#3b82f6' },
-    { name: 'Streamable HTTP', latency: '~50ms', setup: 'Server + URL', security: 'Auth + streaming', best: 'Long-running operations, file transfers', color: '#8b5cf6' },
+    { name: 'HTTP/SSE', latency: '~50ms', setup: 'Server + URL', security: 'Auth headers, TLS', best: 'Remote servers, cloud deployment', color: '#2563eb' },
+    { name: 'Streamable HTTP', latency: '~50ms', setup: 'Server + URL', security: 'Auth + streaming', best: 'Long-running operations, file transfers', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -405,7 +405,7 @@ export function TransportComparison() {
 /* ─── Module 3 (B): Server Boilerplate ─── */
 export function ServerBoilerplate() {
   const files = [
-    { file: 'index.ts', purpose: 'Entry point: creates server, registers tools, starts transport', lines: '~40', color: '#3b82f6' },
+    { file: 'index.ts', purpose: 'Entry point: creates server, registers tools, starts transport', lines: '~40', color: '#2563eb' },
     { file: 'package.json', purpose: 'Dependencies: @modelcontextprotocol/sdk, zod for validation', lines: '~15', color: '#10b981' },
     { file: 'tsconfig.json', purpose: 'TypeScript config: strict mode, ES2022 target', lines: '~10', color: '#f59e0b' },
   ];
@@ -416,7 +416,7 @@ export function ServerBoilerplate() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Three files to go from zero to a working server</p>
         <div className="space-y-1.5">
           {files.map(f => (
-            <div key={f.file} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5 flex items-center gap-3" style={{ borderLeftWidth: '3px', borderLeftColor: f.color }}>
+            <div key={f.file} className="rounded-[3px] border border-[#e3e3e0] px-4 py-2.5 flex items-center gap-3">
               <span className="text-xs font-mono font-bold min-w-[120px]" style={{ color: f.color }}>{f.file}</span>
               <span className="text-[10px] text-muted-foreground flex-1">{f.purpose}</span>
               <span className="text-[9px] text-muted-foreground/60">{f.lines} lines</span>
@@ -434,9 +434,9 @@ export function ServerBoilerplate() {
 /* ─── Module 4 (B): Primitive Matrix ─── */
 export function PrimitiveMatrix() {
   const primitives = [
-    { name: 'Tools', direction: 'Server → Client', invocation: 'Client calls server', example: 'query_database, send_email', color: '#3b82f6' },
+    { name: 'Tools', direction: 'Server → Client', invocation: 'Client calls server', example: 'query_database, send_email', color: '#2563eb' },
     { name: 'Resources', direction: 'Server → Client', invocation: 'Client reads data', example: 'file contents, DB schemas', color: '#10b981' },
-    { name: 'Prompts', direction: 'Server → Client', invocation: 'User selects template', example: 'Summarize this PR, Debug this error', color: '#8b5cf6' },
+    { name: 'Prompts', direction: 'Server → Client', invocation: 'User selects template', example: 'Summarize this PR, Debug this error', color: '#2563eb' },
     { name: 'Sampling', direction: 'Client → Server', invocation: 'Server requests LLM', example: 'Server asks host to generate text', color: '#f59e0b' },
   ];
   return (
@@ -471,8 +471,8 @@ export function PrimitiveMatrix() {
 /* ─── Module 5 (B): Client Capabilities ─── */
 export function ClientCapabilities() {
   const clients = [
-    { name: 'Claude Desktop', tools: true, resources: true, prompts: true, sampling: false, color: '#8b5cf6' },
-    { name: 'Cursor', tools: true, resources: false, prompts: false, sampling: false, color: '#3b82f6' },
+    { name: 'Claude Desktop', tools: true, resources: true, prompts: true, sampling: false, color: '#2563eb' },
+    { name: 'Cursor', tools: true, resources: false, prompts: false, sampling: false, color: '#2563eb' },
     { name: 'Antigravity', tools: true, resources: true, prompts: false, sampling: false, color: '#10b981' },
     { name: 'Continue', tools: true, resources: true, prompts: true, sampling: false, color: '#f59e0b' },
   ];
@@ -510,8 +510,8 @@ export function IntegrationPatterns() {
   const patterns = [
     { pattern: 'Read-Only Query', desc: 'Agent reads from a data source without modification', example: 'Query database, read file, fetch API', risk: 'Low', color: '#10b981' },
     { pattern: 'Read-Write', desc: 'Agent reads and modifies external state', example: 'Update spreadsheet, create GitHub issue', risk: 'Medium', color: '#f59e0b' },
-    { pattern: 'Multi-Server Chain', desc: 'Agent chains calls across multiple MCP servers', example: 'DB → process → Sheets → Slack', risk: 'Medium', color: '#3b82f6' },
-    { pattern: 'Human-in-the-Loop', desc: 'Agent prepares action, waits for human approval', example: 'Draft email → review → send', risk: 'Low', color: '#8b5cf6' },
+    { pattern: 'Multi-Server Chain', desc: 'Agent chains calls across multiple MCP servers', example: 'DB → process → Sheets → Slack', risk: 'Medium', color: '#2563eb' },
+    { pattern: 'Human-in-the-Loop', desc: 'Agent prepares action, waits for human approval', example: 'Draft email → review → send', risk: 'Low', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -538,7 +538,7 @@ export function ProductionReadiness() {
   const checks = [
     { category: 'Security', items: ['Input validation on all tool parameters', 'Least-privilege database access', 'Auth token rotation schedule'], color: '#ef4444' },
     { category: 'Reliability', items: ['Error handling with typed error codes', 'Graceful shutdown on SIGTERM', 'Retry logic for transient failures'], color: '#f59e0b' },
-    { category: 'Observability', items: ['Structured logging (JSON format)', 'Tool call latency tracking', 'Error rate monitoring and alerting'], color: '#3b82f6' },
+    { category: 'Observability', items: ['Structured logging (JSON format)', 'Tool call latency tracking', 'Error rate monitoring and alerting'], color: '#2563eb' },
     { category: 'Distribution', items: ['npm package with bin entry', 'Docker image for remote deployment', 'README with connection instructions'], color: '#10b981' },
   ];
   return (

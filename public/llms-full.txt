@@ -2811,7 +2811,7 @@ These commercial agreements create established market pricing for authenticated,
 
 ## Intelligence is a Commodity
 URL: https://veda.ng/intelligence
-Summary: 
+Summary: You can now buy intelligence at a monthly price. Higher list prices buy longer reasoning. Access is cheaper. Expertise is not the same as a list price.
 
 You can now buy intelligence at a monthly price. The old gatekeepers were credentials, departments, and long apprenticeships. Now you enter your card, choose a tier, and a model reasons for you. The cheapest plans answer simple questions. The expensive ones think longer, draw finer distinctions, and catch what you miss. Intelligence used to sit inside people and institutions. Now it sits on a shelf next to software, metered by the month and graded by the model.
 
@@ -3312,7 +3312,7 @@ China is 13.5% of that file and India is 13.3%. [MiCA](https://eur-lex.europa.eu
 
 ## The Agent Infrastructure Stack
 URL: https://veda.ng/agentstack
-Summary: 
+Summary: Over $5 billion in venture capital has been deployed into the eight layers of infrastructure that AI agents need to function.
 
 In 2024 I built agents by gluing fifteen vendors together by hand: a model API, a headless browser, a scraper, a workflow engine, a vector store, evals, secrets, a sandbox. Each one wanted its own account and its own invoice. By mid-2026 you can pull most of that from one marketplace page with one bill. Vercel added an "Agents" category in 2025. Sixteen integrations now. Cloudflare hosts 78 models at the edge with function calling. HuggingFace Spaces is an app directory for ML. The picks-and-shovels shops behind that consolidation have raised more than $5 billion together.
 
@@ -3717,13 +3717,11 @@ In a highly volatile, highly selective capital market, General Partners must use
 > 
 The market's Gini is 0.916. Underwrite 8x to 12x ARR and a 30- to 36-month runway, and hold 60 to 70% of the fund for follow-ons. Do not price the seed as if the next growth check is guaranteed.
 
-*The underlying empirical transaction dataset and cohort models are available in the [Global Venture Strategy Library](/venture-reports).*
-
 ---
 
 ## The AI Implementation Playbook
 URL: https://veda.ng/playbook
-Summary: 
+Summary: A complete, step-by-step framework for implementing AI agents across every function of a startup. From brand consistency to automated outreach to SEO that runs itself.
 
 Most companies adopt AI backwards. They start with chatbots and copilots. They should start with agents that replace entire workflows. Each section below links to open-source tools you can deploy.
 
@@ -4097,7 +4095,7 @@ Put ingestion, generation, and execution in one pipeline. Separate tools still l
 
 ## The Post-Interface Internet
 URL: https://veda.ng/postinterface
-Summary: 
+Summary: The GUI was a 40-year hack for human-computer impedance matching.
 
 Bots took more than half the web in 2024. [Imperva's 2025 Bad Bot Report](https://www.imperva.com/blog/2025-imperva-bad-bot-report-how-ai-is-supercharging-the-bot-threat/) put automated traffic at 51%, and that is the first time in a decade people lost the majority. We have talked to computers through a GUI since the Xerox Alto in 1973. That job is slipping. [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) says 33% of enterprise apps will include agentic AI by 2028, up from under 1% in 2024. Their IT Symposium/Xpo 2025 figure, via [Digital Commerce 360](https://www.digitalcommerce360.com/2025/11/28/gartner-ai-agents-15-trillion-in-b2b-purchases-by-2028/), is more than $15 trillion in B2B spend going through agents by 2028. Treat that as a forecast. Nobody has counted the money yet. What I can see is the medium: fewer pages built for eyes, more feeds built so a machine can actually use them.
 
@@ -4356,7 +4354,7 @@ Once a person states the request and an agent calls the API, the screen stops be
 
 ## Agents Eating SaaS
 URL: https://veda.ng/agentsaas
-Summary: 
+Summary: The $400 billion SaaS industry was built on per-seat pricing. AI agents do not sit in seats.
 
 SaaS companies sell seats. AI agents do not need seats. When agents do the work those seats were priced for, the per-seat invoice has nothing to count. The $400 billion market was built for a person at a screen.
 
@@ -4602,7 +4600,7 @@ Copy the stack that already runs: a data exchange like X-Road that does not pool
 
 ## The Text Field is the New Dashboard
 URL: https://veda.ng/textui
-Summary: 
+Summary: When a text field backed by an LLM can answer any question by calling internal APIs directly, the dashboard becomes redundant.
 
 A GUI makes people learn the software. An LLM text field makes the software parse the request. Wire that field to APIs through [MCP](https://modelcontextprotocol.io/) and the menu is optional. You type the question. The tool call hits the same endpoints the dashboard used.
 
@@ -4842,7 +4840,7 @@ Shopify, Figma, and Asana already expose MCP servers. Buyers will grade the tool
 
 ## The Stepwise Approach to Enterprise AI
 URL: https://veda.ng/stepwise
-Summary: 
+Summary: Most enterprises fail at AI by deploying it everywhere at once. Evidence shows that starting with narrow, high-frequency tasks produces measurable ROI.
 
 [Gartner](https://www.gartner.com/en/newsroom/press-releases) put more than 40% of agentic AI projects at risk of cancellation by 2027 if they cannot show ROI, governance, and monitoring. Vendors sell a full autonomous stack. Engineering teams still have dirty data and no eval. The projects that last start on one high-frequency task and keep a human on the output.
 
@@ -4970,7 +4968,7 @@ Start with a task the team does more than five times a week, that an API can rea
 
 ## The YC Portfolio, Decoded
 URL: https://veda.ng/yc
-Summary: 
+Summary: An analysis of Y Combinator's 5,818 companies reveals five structural shifts: B2B dominance at 51%, the rise of the AI employee, defense tech at scale,...
 
 [Y Combinator's public directory](https://www.ycombinator.com/companies) of 5,818 portfolio companies is a leading indicator for where the industry is heading. Five shifts show up in the data: B2B is 51% of the portfolio and near 70% in recent batches. The pitch moved from "AI-powered X" to "AI agent/employee for X." Defense and hard-tech appear at a scale this directory has not shown before. San Francisco's pull intensified despite remote work. Consumer internet, once YC's heartland, is under 15%.
 
@@ -5113,7 +5111,7 @@ Y Combinator's 5,818-company portfolio shows a clear shift from the "AI-powered 
 
 ## Post-Scarcity Technology
 URL: https://veda.ng/postscarcity
-Summary: 
+Summary: When the marginal cost of intelligence, energy, and digital goods trends toward zero, the economic frameworks built on scarcity face structural pressure.
 
 A second copy of a PDF costs nothing to make. A second hour of a human lawyer does not. Jeremy Rifkin called the cheap-copy case the "zero marginal cost society" in 2014. AI now puts a similar squeeze on some cognitive work. Energy and housing still have a bill.
 
@@ -5438,7 +5436,7 @@ Spending caps, digital signatures, and merchant receipts all answer technical qu
 
 ## Towards the Agentic Web
 URL: https://veda.ng/agenticweb
-Summary: 
+Summary: How the internet is shifting from a place where humans find information to a platform where autonomous AI agents get things done on your behalf.
 
 The web used to be for looking things up. Then it was for posting. Now people send ChatGPT, Perplexity, or a company agent to book, research, or buy, and they read the report. MCP and A2A are how those agents call tools instead of clicking a page.
 
@@ -5611,7 +5609,7 @@ Whoever owns the coordination layer is the new ISP. Contract for portability now
 
 ## The Infinity Economy
 URL: https://veda.ng/infinity
-Summary: 
+Summary: Can AI and decentralized systems make scarcity obsolete, or does the physical world have something to say about that?
 
 Economics textbooks still open with scarcity: limited stuff, unlimited wants. Smith, Ricardo, and Marx all kept that gap even when they fought about who owns it. [Keynes](https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Keynesian-Economics) and [Hayek](https://www.econlib.org/library/Enc/bios/Hayek.html) kept it too.
 
@@ -5738,7 +5736,7 @@ If your plan assumes AI makes everything abundant, start the spreadsheet with ne
 
 ## The AI Economy
 URL: https://veda.ng/aieconomy
-Summary: 
+Summary: Job displacement, market concentration, and what a balanced AI transition actually requires.
 
 AI already changes work. The live question is how the gains and losses distribute, and whether societies can form that distribution or only react after the fact.
 
@@ -5855,7 +5853,7 @@ A 23-year-old locked out of the first two years of a craft does not show up in t
 
 ## Lessons from Singapore's Arc
 URL: https://veda.ng/singapore
-Summary: 
+Summary: How a fishing village became one of the richest countries on earth, and what the development economics literature says about why.
 
 In August 1965 Malaysia expelled Singapore. Per capita GDP was about $500 in today's dollars. Lee Kuan Yew announced the split on television and cried. The island imported food, water, and fuel. The population was about 2 million, Chinese, Malay, Indian, and others, with no shared national story yet.
 
@@ -5978,7 +5976,7 @@ Pay officials enough that corruption is a bad trade. Sell public housing so citi
 
 ## From Cheap to Competitive
 URL: https://veda.ng/competitive
-Summary: 
+Summary: How national product quality perception follows income growth with a predictable lag, and where India sits on that arc today.
 
 Walk into any American store in 1965 and pick up a product labeled "Made in Japan." The customer next to you would likely make a face. Japan at that point carried a stubborn reputation for cheap toys, imitation goods, and flimsy electronics. By 1985, those same American consumers were lining up to buy Japanese cars for their reliability. By 2000, "Made in Japan" had become one of the most powerful quality signals in global consumer markets ([Nagashima, 1970](https://doi.org/10.2307/1250298)). That rehabilitation did not happen through advertising. It followed, with a lag of roughly fifteen to twenty years, a genuine improvement in Japanese industrial capacity and per capita income.
 
@@ -6080,7 +6078,7 @@ Perception lags the factories. Ship more of the goods that already clear a globa
 
 ## The Revision Gap
 URL: https://veda.ng/revision
-Summary: 
+Summary: Why the difference between mediocre and effective writing is not first-draft quality but revision depth, how AI systems can be structured to close this...
 
 Published writing is what survived the delete key. A model stops at the first pass. That gap is the whole fight.
 
@@ -6175,7 +6173,7 @@ The model drafts. The writer cuts the line that could sit in any other essay, ch
 
 ## Twilight Economy
 URL: https://veda.ng/twilight
-Summary: 
+Summary: The zone where human and AI labor blend indistinguishably, where attribution becomes indeterminate, and where the legal, economic, and psychological...
 
 The replacement story is too clean. In 2025-2026, human and AI contributions to a piece of work blend to the point where attribution becomes indeterminate. You can still put a name on the file. You cannot disentangle the work.
 
@@ -6259,7 +6257,7 @@ Write the disclosure rule, train the teams that have not adopted the tool, and d
 
 ## Are We in a Computer Simulation?
 URL: https://veda.ng/simulation
-Summary: 
+Summary: A structured examination of the simulation hypothesis: Bostrom's trilemma, the computational constraints, the consciousness dependency, and what modern...
 
 In 2003 Nick Bostrom published a three-page argument ([PDF](https://www.simulation-argument.com/simulation.pdf)) that still eats lunch on Reddit. His claim is statistical, not mystical. If a civilization can simulate its ancestors at scale, and if it chooses to, simulated minds outnumber biological ones. You might be in the majority.
 
@@ -6402,7 +6400,7 @@ Whether we live in a simulation may stay untestable. Whether a detailed simulate
 
 ## The Singularity Paradox
 URL: https://veda.ng/paradox
-Summary: 
+Summary: Why every prediction about post-singularity futures is self-defeating, how the alignment problem compounds with the control problem, and what the...
 
 The singularity is a prediction that undermines prediction. You are trying to forecast something defined as being better at this than you. The moment it is real, your model of it is already old.
 
@@ -6499,7 +6497,7 @@ Instrumental convergence and specification gaming show up before deployment if y
 
 ## Synthetic Empathy
 URL: https://veda.ng/empathy
-Summary: 
+Summary: A clinical trial showed AI therapy reduced depression symptoms by 51%. The WHO reports 1 in 6 people experience loneliness.
 
 A 2025 [*NEJM AI*](https://ai.nejm.org/) trial put a therapy chatbot ("Therabot") against a waitlist. Depression scores fell 51% on average. Anxiety scores fell 31%. That is in the range of early human CBT sessions. The WHO still counts a shortage of more than 4 million mental health workers. The bot has no waitlist. Attachment to a product with no off-ramp is the other half of the same file.
 
@@ -6577,7 +6575,7 @@ A session-limited therapy bot with a human referral is a bridge. A companion wit
 
 ## The AI Agent Economy
 URL: https://veda.ng/agenteconomy
-Summary: 
+Summary: When software starts acting as an economic agent, sourcing suppliers, executing trades, managing projects, the corporation as it exists today faces...
 
 Every prior automation wave replaced human muscle with machines. AI agents replace human cognition with software: sourcing suppliers, executing trades, negotiating contracts, managing projects. When the cost of an agent performing a cognitive task drops below the cost of a human performing it, the economic logic that holds corporations together, [Ronald Coase's 1937 theory of the firm](https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0335.1937.tb00002.x), inverts. Agents are already in the economy. The open question is what happens to the organizations built for a world where humans were the only economic actors.
 
@@ -6687,7 +6685,7 @@ A hotel's value to an agent is an API that returns availability and price, not a
 
 ## AI Superintelligence Timeline
 URL: https://veda.ng/asi
-Summary: 
+Summary: Why expert predictions for artificial superintelligence range from 2027 to 2100+, what the key bottlenecks are (compute, data, architecture,...
 
 The date is the only number that tells you how much time the safety people actually have.
 
@@ -6774,7 +6772,7 @@ The year is a spread: some CEOs say late 2020s, Metaculus says 2030-33, conserva
 
 ## The In-Between State
 URL: https://veda.ng/liminal
-Summary: 
+Summary: Transhumanism's actual near-term trajectory: not dramatic transcendence but a multi-decade period of partial, uneven, and socially disruptive...
 
 The upload stories skip the middle. Mind in the cloud, biology retired, credits roll. What you actually get is [21 Neuralink trial participants](https://www.reuters.com/legal/litigation/elon-musks-neuralink-says-it-has-21-participants-enrolled-trials-2026-01-28/), hundreds of thousands of cochlear implants, and a legal system that still assumes one brain per person. [The explosion](/singularity) is the other essay. Gmail drafting the reply is [this one](/instinct).
 
@@ -6842,7 +6840,7 @@ Neuralink and Synchron are still surgical and visible. If the implant moves from
 
 ## The Hustle Trap
 URL: https://veda.ng/hustle
-Summary: 
+Summary: After 55 hours per week, productivity drops to nearly zero.
 
 Stanford economist John Pencavel measured workers on 70-hour weeks. They produced no more than the 55-hour group. The extra 15 hours added nothing. A 2025 MRI paper in *Occupational & Environmental Medicine* found a 19% volume increase in stress-response regions and damage in the hippocampus. Longer hours, worse recall.
 
@@ -6932,7 +6930,7 @@ The usable schedule is already measured: 4-5 hours of protected deep work, 7-9 h
 
 ## An Internet of Lies
 URL: https://veda.ng/lies
-Summary: 
+Summary: Vendor reports put deepfake volume up hundreds of percent. Human detection of high-quality fakes is near chance in lab work. Official loss tallies lag.
 
 The internet has an asymmetry problem. The cost of producing a convincing falsehood, a deepfake video, a synthetic news article, a cloned voice, has dropped to near zero. The cost of verifying whether a piece of content is real has not dropped at all. This asymmetry is the defining structural problem of the information environment, and it is getting worse every month.
 
@@ -7095,7 +7093,7 @@ Keep a manual override, an audit log, and a person who can still do the job. If 
 
 ## Governance for AGI
 URL: https://veda.ng/governance
-Summary: 
+Summary: Three regulatory superpowers are building incompatible AI governance frameworks. The EU bans practices. The US deregulates. China registers algorithms.
 
 Every major AI lab CEO predicts AGI within 3-8 years. The three largest regulatory powers, the EU, the US, and China, are building incompatible governance frameworks for current AI, and none of them address the structural challenges that AGI will introduce. The governance gap is institutional.
 
@@ -7217,7 +7215,7 @@ Lab CEOs place AGI in a three-to-eight-year window. No framework in force has an
 
 ## The Substrate Shift
 URL: https://veda.ng/substrate
-Summary: 
+Summary: Silicon is hitting physical limits at the atomic scale. DNA stores 455 exabytes per gram.
 
 Silicon ran computing for seventy years because transistors kept shrinking. At 3nm they are about 12 atoms wide, and electrons leak. Photonic chips, DNA storage, quantum processors, and neuromorphic chips are already in labs and a few products. None of them replaces silicon alone. The stack will mix.
 
@@ -7304,7 +7302,7 @@ The firms that matter next run silicon CPUs, photonic accelerators, quantum co-p
 
 ## The World as an Interface
 URL: https://veda.ng/ambient
-Summary: 
+Summary: The smart home market will reach $175 billion in 2025. Device shipments approach 1.25 billion units.
 
 Every previous interface transition, command line to GUI, GUI to touchscreen, touchscreen to voice, replaced one mode of explicit interaction with another. Ambient intelligence is different: it eliminates explicit interaction entirely. The environment observes, infers, and acts. The user does not issue commands. The interface disappears. This transition is already underway in homes, cars, and hospitals, driven by sensor economics, edge computing, and the Matter interoperability standard.
 
@@ -7424,7 +7422,7 @@ If the speaker has to phone a vendor to hear a doorbell, don't buy the room. Loc
 
 ## What is the Singularity?
 URL: https://veda.ng/singularity
-Summary: 
+Summary: The word, the alignment problem, and why the only speed question that matters is a week versus a decade. Dates live elsewhere.
 
 In 2021, [Metaculus](https://www.metaculus.com/questions/5121/date-of-artificial-general-intelligence/) put AGI in the mid-2040s. By early 2026 the median sat at 2030-2033. Almost twenty years gone in under five. [Kurzweil's 2005 date](https://www.thesingularity.com/), 2045, now looks late. A machine that beats us at the work, then designs the next machine, used to sit in philosophy. The calendar moved it into engineering.
 
@@ -7485,7 +7483,7 @@ Who sets the objective, whether anyone can read the weights, and which lab rule 
 
 ## API States
 URL: https://veda.ng/apis
-Summary: 
+Summary: Estonia runs 99% of public services digitally and saves 2% of GDP annually. India's UPI processes billions of transactions monthly.
 
 Governments ran on paper for a long time. A few countries now ship public services the way a cloud vendor ships an API. Citizens and firms hit those endpoints instead of a counter. Wait times go from weeks to hours. Compliance costs fall hard. Estonia and others put the GDP save from this stack at about 2-3.4% a year, with a decade of production data.
 
@@ -7598,7 +7596,7 @@ A paper-first agency next to Estonia is a talent export. Copy the identity, data
 
 ## Cognitive Load Crisis
 URL: https://veda.ng/cognition
-Summary: 
+Summary: The average attention span on a screen is 47 seconds. A 2025 US survey put daily phone checks at 205.
 
 Gloria Mark's workplace logs put average screen attention at about 47 seconds, down from 2.5 minutes in 2004. Notification systems, algorithmic feeds, and always-on connectivity are the tax. The brain did not get a matching upgrade.
 
@@ -7692,7 +7690,7 @@ Portugal made after-hours contact illegal except in emergencies. Shopify deleted
 
 ## Artificial Intuition
 URL: https://veda.ng/intuition
-Summary: 
+Summary: How machines may develop synthetic analogues to human intuition through pattern recognition at scale, what Kahneman's dual-process theory reveals about...
 
 In 2016, AlphaGo played move 37 in game 2 against Lee Sedol. Commentators called it a mistake. It won the game. The network had not walked a rule tree out loud. It had ranked a pattern from millions of board positions.
 
@@ -7774,7 +7772,7 @@ Chain-of-thought prompting and test-time compute already pair fast pattern recog
 
 ## Bureaucracy is the friction tax everyone pays
 URL: https://veda.ng/bureaucracy
-Summary: 
+Summary: Why institutional complexity accumulates faster than it resolves, what the measurable costs are across sectors, and where digital-first governance...
 
 You need a permit to build a house. Then another permit. Then an inspection. Then more permits. You submit a form to your bank. Three weeks pass. Another form needs another signature. Time evaporates and nothing happens.
 
@@ -7891,7 +7889,7 @@ The World Bank's B-READY data already prices the result: economies that cut regu
 
 ## The Dark Forest Internet
 URL: https://veda.ng/darkforest
-Summary: 
+Summary: Bots now generate 51% of all web traffic. 74% of new web pages contain AI-generated text.
 
 The open web is no longer mostly people. Bots now carry more traffic than humans. Most new pages have some machine text in them. I keep watching people leave public feeds for rooms that are private, encrypted, or gated.
 
@@ -7994,7 +7992,7 @@ C2PA, World ID, and personal filtering agents are the remaining bets on a public
 
 ## Rationality in AI
 URL: https://veda.ng/rationality
-Summary: 
+Summary: What it means for an AI system to be rational, how decision theory applies to artificial agents, why the orthogonality thesis makes alignment a...
 
 A calculator never breaks a logical rule. Nobody calls it rational. GPT-4 will write a brief and then invent a case. Nick Bostrom's orthogonality thesis says more capability does not buy you a better goal. A smarter system can still maximize the wrong number.
 
@@ -8085,7 +8083,7 @@ Before deployment, check three things: the system accepts a human override, shut
 
 ## Digital Monasticism
 URL: https://veda.ng/monasticism
-Summary: 
+Summary: Silence is the new luxury. The average person spends 7 hours on screens daily. Gloria Mark's mean screen attention is 47 seconds. The median is 40.
 
 Every period of technological excess has produced a counter-movement of deliberate withdrawal. Roman complexity produced desert monasticism. Industrial mechanization produced Romanticism and Transcendentalism. Information saturation is producing digital monasticism: the structured practice of technological withdrawal as a cognitive survival strategy. The monks were protecting the conditions for thought. Cognitive science now measures the same constraints they designed around.
 
@@ -8200,7 +8198,7 @@ The Digital Services Act already restricts manipulative design patterns. Keep as
 
 ## Attention Refinery
 URL: https://veda.ng/attention
-Summary: 
+Summary: The five largest technology companies generate over $600 billion per year by extracting and reselling human attention.
 
 Digital platforms are industrial-scale attention refineries. Raw human focus enters one end. Targeted advertising revenue exits the other. Forecasters put 2025 global digital ad spend in a band, not a single official total: MAGNA at about $715 billion, eMarketer at about $754 billion. Either figure is the market price of human attention, sold per impression, per click, per completed view.
 
@@ -8431,7 +8429,7 @@ Smart contracts can set spend limits and settlement rules for agents. That links
 
 ## Sacred Algorithms
 URL: https://veda.ng/algorithms
-Summary: 
+Summary: COMPAS predicts recidivism with racial bias baked in. Healthcare AI underestimates illness in minority patients.
 
 COMPAS scores defendants for US courts. ProPublica found Black defendants were more often labeled high-risk and then did not reoffend. The tool is math. The training data is history. Calling the score "objective" does not wash the history out.
 
@@ -8531,7 +8529,7 @@ The fairness metric is a moral choice, and it is currently defaulting to whoever
 
 ## Computational Social Science
 URL: https://veda.ng/socialscience
-Summary: 
+Summary: Twitter's API shutdown disrupted 20 years of social research. Digital twins simulate voter behavior.
 
 Social science used to mean surveys, interviews, and a few hundred people in a lab. Computational social science uses the traces billions of us leave: posts, clicks, buys, GPS, search. ML instead of a simple regression. Graphs instead of a focus group. Platform logs instead of a clipboard. Millions of rows, not hundreds. The catch is the same as the gift: APIs close when a company gets bored, the feed you see is already filtered, and the sample is not "everyone." You can watch more behavior than any prior method. You can also lose the firehose overnight.
 
@@ -8635,7 +8633,7 @@ Data donation under GDPR and CCPA, DSA Article 40 access for vetted researchers,
 
 ## Computational Constitutions
 URL: https://veda.ng/constitutions
-Summary: 
+Summary: Wyoming legalized DAO LLCs in 2021. Smart contracts execute governance rules automatically.
 
 Wyoming recognized DAO LLCs in 2021. Uniswap's fee, Aave's interest model, and a DAO vote are already rules that fire without a clerk. Billions sit behind those contracts. A bug or a whale vote still settles. There is no judge in the loop unless someone sues later.
 
@@ -8745,7 +8743,7 @@ Keep a court, human or Kleros, for the cases where the vote passed and the resul
 
 ## Pseudonymous Agency
 URL: https://veda.ng/pseudonymity
-Summary: 
+Summary: Satoshi Nakamoto built a $1 trillion protocol without revealing an identity. Banksy generates $25M+ per auction without a face.
 
 For a long time, to publish, trade, or get a reputation online you had to show a legal name. A persistent alias inverts that. Same handle. Same score. Same consequences. No passport. DIDs, verifiable credentials, ZKPs, and on-chain attestation already run in production.
 
@@ -8863,7 +8861,7 @@ Zero-knowledge proofs can satisfy KYC, sanctions screening, and tax residency wh
 
 ## Programmable Trust
 URL: https://veda.ng/trust
-Summary: 
+Summary: Zero-knowledge proofs verify without revealing. Trusted execution environments create hardware-enforced privacy.
 
 Banks, courts, notaries, regulators: that is how trust used to work. They check identity, enforce a contract, sit in the middle of a fight. Each one costs money, time, and a place the deal can die. Programmable trust swaps the institution for a proof. You verify a fact without seeing the file and without a third party. Not "show me everything." "Show me math that this one fact is true."
 
@@ -8987,7 +8985,7 @@ A mortgage, an insurance claim, or a background check can ask for a proof of one
 
 ## The God Protocol
 URL: https://veda.ng/godprotocol
-Summary: 
+Summary: Nick Szabo imagined a trusted third party with infinite integrity, no self-interest, and perfect confidentiality. Bitcoin approximated it.
 
 In 1997 [Nick Szabo](https://en.wikipedia.org/wiki/Nick_Szabo) named a thought experiment the "God Protocol." A third party that always runs the computation you asked for, never leaks the inputs, never works for itself, and is always on. No bank, court, or company has all of those at once. That is why he used the word God. Bitcoin got close for one job. AGI talk keeps reaching for the rest. We keep getting nearer. We do not arrive.
 
@@ -9115,7 +9113,7 @@ Bitcoin, Ethereum, zero-knowledge proofs, and oracles replace a named intermedia
 
 ## The Sensory Internet
 URL: https://veda.ng/sensory
-Summary: 
+Summary: The haptic technology market reaches $4-12 billion in 2025. Apple shipped 390,000 Vision Pro units. Neuralink implanted its first human BCI.
 
 The internet is a visual medium. Text, images, and video account for nearly all information transmitted. This is a fraction of human sensory capacity. Touch, proprioception, temperature, smell, and spatial awareness carry information that no screen can reproduce. The sensory internet extends digital transmission beyond sight and sound, through haptic interfaces, spatial computing, and brain-computer interfaces, creating a medium that communicates with the full bandwidth of human perception.
 
@@ -9259,7 +9257,7 @@ Consumer use still needs 60 PPD, haptics under 23ms, and a headset light enough 
 
 ## The Mesh Economy
 URL: https://veda.ng/mesh
-Summary: 
+Summary: DeFi protocols execute billions in daily volume with zero employees. DAOs manage tens of billions in treasury assets through on-chain governance.
 
 In 1937 [Ronald Coase](https://en.wikipedia.org/wiki/Ronald_Coase) asked why firms exist. His answer: finding a partner, writing a contract, and enforcing it costs more than doing the work inside one shop. Drop those costs and the shop should shrink. Drop them near zero with smart contracts, agents, and protocols, and the shop unravels into a mesh: people and bots rewiring around a protocol instead of a manager.
 
@@ -9399,7 +9397,7 @@ Uniswap can clear a trade at a 0.3% fee. The top five DAOs still hold 60%+ of tr
 
 ## The Plurality Trap
 URL: https://veda.ng/plurality
-Summary: 
+Summary: More information was supposed to produce better understanding. Instead, it produced more ways to be wrong confidently.
 
 The internet was supposed to dump every library on every desk and make us smarter. What we got is more ways to be wrong with confidence. Unlimited facts without a shared filter do not produce one public. They produce camps, each with its own experts and its own rules for what counts as true. That is the plurality trap: more information, less overlap.
 
@@ -9553,7 +9551,7 @@ In 2025, 8% of Republicans and 51% of Democrats said they trust mass media, and 
 
 ## The Simulation Layer
 URL: https://veda.ng/simulayer
-Summary: 
+Summary: Digital twins save Boeing over $1 billion in manufacturing. Waymo has driven 20+ billion simulated miles.
 
 Boeing tests factory changes on a digital twin before it cuts metal. Waymo logs tens of billions of miles in simulation. Drug candidates get screened in software before a clinical trial. Climate models run thousands of futures. The physical object is often the second draft.
 

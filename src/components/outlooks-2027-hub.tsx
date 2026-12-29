@@ -9,26 +9,19 @@ import {
   Tooltip,
   ResponsiveContainer,
   CartesianGrid,
-  Cell,
   LabelList,
+  Cell,
 } from 'recharts';
-import {
-  Search,
-  ExternalLink,
-  Download,
-  LayoutGrid,
-  Table2,
-  ChevronDown,
-  ChevronUp,
-  X,
-  Scale,
-  AlertTriangle,
-  Sparkles,
-  TrendingUp,
-  BarChart3,
-  MessageSquareQuote,
-} from 'lucide-react';
+import { Search, MoveUpRight, Download, ChevronDown, ChevronUp, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import {
+  computeNgrams,
+  computeNumericStats,
+  computeTopicShares,
+  computeThemeGraph,
+  computeRegionStances,
+  computeTechAndMacroTrends,
+} from '@/lib/outlooks-2027-analysis';
 
 export interface InstitutionOutlook {
   name: string;
@@ -52,13 +45,19 @@ export interface InstitutionOutlook {
     globalGdp: string | null;
     usGdp: string | null;
     euroGdp: string | null;
+    chinaGdp: string | null;
+    indiaGdp: string | null;
+    japanGdp: string | null;
     usInflation: string | null;
     fedRate: string | null;
+    ecbRate: string | null;
     us10y: string | null;
     sp500: number | string | null;
     gold: string | null;
     oil: string | null;
     aiCapex: string | null;
+    fx: string | null;
+    epsGrowth: string | null;
   };
   keyCalls: string[];
   topRisks: string[];
@@ -66,14 +65,14 @@ export interface InstitutionOutlook {
   notableQuote: string | null;
 }
 
-export interface XPrediction {
+export interface PrimaryOutlook {
   author: string;
-  handle: string;
-  role: string;
+  affiliation: string;
+  sourceKind: 'Individual' | 'Institution';
+  sourceTitle: string;
+  sourceUrl: string;
   theme: string;
-  likes: number | null;
   date: string;
-  origin: string;
   text: string;
 }
 
@@ -82,15 +81,13 @@ export interface Outlooks2027Dataset {
   institutionCount: number;
   institutions: InstitutionOutlook[];
   xPredictions: {
-    sourceUrl: string;
-    sourceTitle: string;
+    sourceNote: string;
     totalPredictionsIndexed: number;
     totalPeopleIndexed: number;
-    note: string;
     themeBreakdown: { theme: string; predictions: number; people: number }[];
     consensus: { title: string; summary: string; voices: string[] }[];
     splits: { topic: string; bullSide: string; cautiousSide: string }[];
-    predictions: XPrediction[];
+    predictions: PrimaryOutlook[];
   };
   faultLines: {
     title: string;
@@ -98,140 +95,398 @@ export interface Outlooks2027Dataset {
     siliconValley: string;
     signal: string;
   }[];
+  regionalConsensus: {
+    region: string;
+    gdpRange: string;
+    typical: string;
+    inflation: string;
+    policy: string;
+    sources: string;
+  }[];
+  centralBankSplit: {
+    camp: string;
+    firms: string;
+    call: string;
+  }[];
+  aiCreditLedger: {
+    institution: string;
+    metric: string;
+    figure: string;
+    note: string;
+  }[];
+  calendar2027: {
+    window: string;
+    event: string;
+    whyItMatters: string;
+  }[];
 }
 
-type TabId = 'overview' | 'institutions' | 'forecasts' | 'x';
+type TabId = 'summary' | 'analysis' | 'sources';
+type CompareMode = 'all' | 'list' | 'numbers';
+type MetricChartId = 'sp500' | 'gold' | 'aiCapex' | 'usGdp' | 'globalGdp';
+type StanceDim = keyof InstitutionOutlook['stance'];
 
-const STANCE_RANK: Record<string, number> = {
-  Bullish: 4,
-  Overweight: 4,
-  Constructive: 3,
-  Selective: 2,
-  Neutral: 2,
-  Cautious: 1,
-  Skeptical: 0,
-  Underweight: 0,
-  Bearish: 0,
-};
+const BLUE_1 = 'hsl(210, 90%, 35%)';
+const BLUE_2 = 'hsl(210, 72%, 48%)';
+const NEUTRAL_BAR = '#e3e3e0';
+const SEMANTIC_POS = 'hsl(160, 75%, 32%)';
+const SEMANTIC_WARN = 'hsl(38, 82%, 44%)';
+const SEMANTIC_NEG = 'hsl(0, 68%, 46%)';
 
-function stanceBadgeClass(val: string): string {
-  switch (val) {
-    case 'Bullish':
-    case 'Overweight':
-      return 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25';
-    case 'Constructive':
-      return 'bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/25';
-    case 'Selective':
-      return 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25';
-    case 'Neutral':
-      return 'bg-zinc-500/10 text-zinc-700 dark:text-zinc-300 border-zinc-500/25';
-    case 'Cautious':
-      return 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25';
-    case 'Underweight':
-    case 'Skeptical':
-    case 'Bearish':
-      return 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25';
-    default:
-      return 'bg-muted/50 text-muted-foreground border-border/50';
-  }
+function stanceBucket(val: string): 'Positive' | 'Balanced' | 'Cautious' | 'NotStated' {
+  if (val === 'Bullish' || val === 'Overweight' || val === 'Constructive') return 'Positive';
+  if (val === 'Selective' || val === 'Neutral') return 'Balanced';
+  if (val === 'Cautious' || val === 'Underweight' || val === 'Skeptical' || val === 'Bearish') return 'Cautious';
+  return 'NotStated';
+}
+
+function stanceTextClass(val: string): string {
+  const b = stanceBucket(val);
+  if (b === 'Positive') return 'text-[#157a55] font-medium';
+  if (b === 'Cautious') return 'text-[#a14d12] font-medium';
+  if (b === 'Balanced') return 'text-[#37352f]';
+  return 'text-muted-foreground';
 }
 
 function parseSp500Num(val: number | string | null): number | null {
   if (typeof val === 'number') return val;
   if (!val) return null;
-  const nums = String(val)
-    .replace(/,/g, '')
-    .match(/\d{4}/g);
-  if (!nums || nums.length === 0) return null;
-  if (nums.length >= 2) return Math.round((Number(nums[0]) + Number(nums[1])) / 2);
-  return Number(nums[0]);
+  const nums = String(val).replace(/,/g, '').match(/\d{4}/g);
+  return nums && nums.length > 0 ? Number(nums[0]) : null;
 }
 
 function countForecasts(inst: InstitutionOutlook): number {
   return Object.values(inst.forecasts).filter((v) => v !== null && v !== '').length;
 }
 
-const SP500_TARGETS = [
-  { firm: 'Bank of America', target: 7800, label: '7,800' },
-  { firm: 'Deutsche Bank', target: 8200, label: '8,200' },
-  { firm: 'UBS', target: 8200, label: '8,200' },
-  { firm: 'Wells Fargo', target: 8300, label: '8,200–8,400' },
-  { firm: 'Pictet AM', target: 8350, label: '8,350' },
-  { firm: 'Standard Chartered', target: 8400, label: '8,400' },
-  { firm: 'Morgan Stanley', target: 8700, label: '8,700' },
+const METRIC_SERIES: Record<
+  MetricChartId,
+  {
+    label: string;
+    title: string;
+    source: string;
+    domain: [number, number];
+    unit: (v: number) => string;
+    rows: { firm: string; value: number; label: string }[];
+  }
+> = {
+  sp500: {
+    label: 'S&P 500',
+    title: 'Year-End 2027 S&P 500 Targets (19 sources)',
+    source: 'Midpoint plotted for ranges. J.P. Morgan Wealth upside (8,600) shown beside Research (8,200).',
+    domain: [7200, 9200],
+    unit: (v) => v.toLocaleString(),
+    rows: [
+      { firm: 'Franklin Templeton', value: 7600, label: '7,400 to 7,800' },
+      { firm: 'Bank of America', value: 7800, label: '7,800' },
+      { firm: 'Evercore ISI', value: 7900, label: '7,900' },
+      { firm: 'Deutsche Bank', value: 8200, label: '8,200' },
+      { firm: 'Jefferies', value: 8200, label: '8,200' },
+      { firm: 'J.P. Morgan Research', value: 8200, label: '8,200' },
+      { firm: 'KKR', value: 8200, label: '8,200' },
+      { firm: 'UBS', value: 8200, label: '8,200' },
+      { firm: 'BMO Private', value: 8300, label: '8,300' },
+      { firm: 'Citi', value: 8300, label: '8,300' },
+      { firm: 'Wells Fargo', value: 8300, label: '8,200 to 8,400' },
+      { firm: 'Pictet AM', value: 8350, label: '8,350' },
+      { firm: 'Standard Chartered', value: 8400, label: '8,400' },
+      { firm: 'Societe Generale', value: 8500, label: '8,500' },
+      { firm: 'Yardeni Research', value: 8500, label: '8,500 (to 9,000)' },
+      { firm: 'Oppenheimer', value: 8550, label: '8,550' },
+      { firm: 'J.P. Morgan Wealth', value: 8600, label: '8,600 (upside)' },
+      { firm: 'Morgan Stanley', value: 8700, label: '8,700' },
+      { firm: 'Fundstrat', value: 8900, label: '8,900' },
+    ],
+  },
+  gold: {
+    label: 'Gold',
+    title: 'Gold 2027 Targets ($/oz)',
+    source: 'J.P. Morgan Research cites $6,300/oz as a multi-year bull case.',
+    domain: [3500, 6800],
+    unit: (v) => `$${v.toLocaleString()}/oz`,
+    rows: [
+      { firm: 'State Street', value: 4000, label: '~$4,000' },
+      { firm: 'Standard Chartered', value: 4300, label: '$4,300' },
+      { firm: 'Wells Fargo', value: 4400, label: '$4,300 to $4,500' },
+      { firm: 'Deutsche Bank', value: 4500, label: '$4,500' },
+      { firm: 'Pictet AM', value: 4500, label: '~$4,500' },
+      { firm: 'UBS', value: 5000, label: '$5,000' },
+      { firm: 'J.P. Morgan Research', value: 6300, label: '$6,300 (long-term)' },
+    ],
+  },
+  aiCapex: {
+    label: 'AI Spending',
+    title: '2027 Cloud & Data-Center Capital Spending ($T)',
+    source: 'Merrill Lynch covers the 15 largest data-center developers. Separately, Gartner forecasts $4.05T in total global AI spending.',
+    domain: [0, 2.0],
+    unit: (v) => `$${v.toFixed(1)}T`,
+    rows: [
+      { firm: 'J.P. Morgan AM', value: 1.1, label: '$1.1T' },
+      { firm: 'State Street', value: 1.1, label: '>$1.1T' },
+      { firm: 'Standard Chartered', value: 1.2, label: '$1.2T' },
+      { firm: 'Merrill Lynch', value: 1.4, label: '>$1.4T' },
+      { firm: 'UBS', value: 1.4, label: '$1.4T' },
+      { firm: 'Barclays Private', value: 1.5, label: '>$1.5T' },
+      { firm: 'Morgan Stanley', value: 1.7, label: '$1.7T' },
+      { firm: 'Pictet AM', value: 1.7, label: '$1.7T' },
+    ],
+  },
+  usGdp: {
+    label: 'US GDP',
+    title: '2027 US Real GDP Growth (%)',
+    source: 'Official US Fed and Vanguard measure Q4-over-Q4 change. UBS (2.3%) and World Bank Jun 2026 (2.1%) included.',
+    domain: [0, 3.5],
+    unit: (v) => `${v.toFixed(1)}%`,
+    rows: [
+      { firm: 'J.P. Morgan AM', value: 1.6, label: '1.6%' },
+      { firm: 'CIBC Economics', value: 1.8, label: '1.8%' },
+      { firm: 'BlackRock', value: 2.0, label: '~2.0%' },
+      { firm: 'BNY Mellon', value: 2.0, label: '~2.0%' },
+      { firm: 'Credit Agricole', value: 2.0, label: '2.0%' },
+      { firm: 'Moodys', value: 2.0, label: '~2.0%' },
+      { firm: 'MUFG Bank', value: 2.0, label: '<=2.0%' },
+      { firm: 'Barclays PB', value: 2.1, label: '2.1%' },
+      { firm: 'Deutsche Bank', value: 2.1, label: '2.1%' },
+      { firm: 'DWS', value: 2.1, label: '2.1%' },
+      { firm: 'World Bank', value: 2.1, label: '2.1%' },
+      { firm: 'Goldman Sachs', value: 2.2, label: '2.0% to 2.4%' },
+      { firm: 'Wells Fargo', value: 2.2, label: '2.2%' },
+      { firm: 'Aviva Investors', value: 2.3, label: '2.3%' },
+      { firm: 'HSBC GIR', value: 2.3, label: '2.3%' },
+      { firm: 'IMF', value: 2.3, label: '2.3%' },
+      { firm: 'ING', value: 2.3, label: '2.3%' },
+      { firm: 'Merrill Lynch', value: 2.3, label: '2.3%' },
+      { firm: 'UBS', value: 2.3, label: '2.3%' },
+      { firm: 'OECD', value: 2.4, label: '2.4%' },
+      { firm: 'Scotiabank', value: 2.4, label: '2.4%' },
+      { firm: 'US Fed (official)', value: 2.5, label: '2.5% (Q4/Q4)' },
+      { firm: 'Franklin Templeton', value: 2.5, label: '2.5%' },
+      { firm: 'UniCredit', value: 2.5, label: '2.5%' },
+      { firm: 'BNP Paribas', value: 2.85, label: '2.8% to 2.9%' },
+      { firm: 'Vanguard', value: 3.0, label: '3.0% (Q4/Q4)' },
+    ],
+  },
+  globalGdp: {
+    label: 'Global GDP',
+    title: '2027 Global Real GDP Growth (%)',
+    source: 'World Bank (Jun 2026) and UN DESA (mid-2026) predate late-2026 IMF and OECD updates.',
+    domain: [2.0, 3.8],
+    unit: (v) => `${v.toFixed(1)}%`,
+    rows: [
+      { firm: 'HSBC AM', value: 2.7, label: '2.7%' },
+      { firm: 'J.P. Morgan GR', value: 2.7, label: '2.7%' },
+      { firm: 'Pictet AM', value: 2.7, label: '2.7%' },
+      { firm: 'Goldman Sachs', value: 2.8, label: '2.8%' },
+      { firm: 'UN DESA', value: 2.8, label: '2.8%' },
+      { firm: 'World Bank', value: 2.8, label: '2.8%' },
+      { firm: 'Allianz', value: 3.0, label: '~3.0%' },
+      { firm: 'Oxford Economics', value: 3.0, label: '3.0%' },
+      { firm: 'State Street', value: 3.0, label: '3.0%' },
+      { firm: 'Wells Fargo', value: 3.0, label: '3.0%' },
+      { firm: 'Barclays PB', value: 3.2, label: '3.2%' },
+      { firm: 'Amundi', value: 3.3, label: '3.3%' },
+      { firm: 'OECD', value: 3.3, label: '3.3%' },
+      { firm: 'Deutsche Bank', value: 3.4, label: '3.4%' },
+      { firm: 'DWS', value: 3.4, label: '3.4%' },
+      { firm: 'EY-Parthenon', value: 3.4, label: '3.4%' },
+      { firm: 'IMF', value: 3.4, label: '3.4%' },
+      { firm: 'Merrill Lynch', value: 3.4, label: '3.4%' },
+      { firm: 'UBS', value: 3.5, label: '3.5%' },
+    ],
+  },
+};
+
+const TRANSMISSION_NODES = [
+  {
+    id: 'oil',
+    label: 'Oil & Hormuz',
+    sub: '$70 to $110 a barrel',
+    x: 9, y: 12, w: 172, h: 56,
+    summary: "Oil passing through the Strait of Hormuz dropped from 21 million to 5 million barrels a day (Apollo). Moody's and Credit Agricole assume $90 to $110 a barrel early in 2027; ING, J.P. Morgan, and Standard Chartered model easing toward $70 to $77 later.",
+    firms: ['Apollo', "Moody's", 'Credit Agricole', 'ING', 'Standard Chartered', 'RBC Capital Markets'],
+  },
+  {
+    id: 'inflation',
+    label: 'Sticky Inflation',
+    sub: '2.4% to 3.0% US',
+    x: 199, y: 12, w: 172, h: 56,
+    summary: 'ING expects US inflation falling to 1.8% by late 2027; Wells Fargo expects 3.0% in December 2027; NatWest flags Bank of England estimates near ~5% UK inflation at mid-2027.',
+    firms: ['Wells Fargo', 'ING', 'Aviva Investors', 'Danske Bank', 'RBC Capital Markets', 'NatWest'],
+  },
+  {
+    id: 'cb',
+    label: 'Central Banks',
+    sub: '4.00% to 5.00% Fed',
+    x: 389, y: 12, w: 172, h: 56,
+    summary: 'Widest split across rate forecasts: Wells Fargo models 3 US Fed hikes to 4.75% to 5.00%; ABN AMRO models 0.75% of cuts starting late in 2027.',
+    firms: ['Wells Fargo', 'Allianz', 'ABN AMRO', 'ING', 'Goldman Sachs', 'Standard Chartered'],
+  },
+  {
+    id: 'yields',
+    label: 'Bond Yields & Debt',
+    sub: '4.5% to 5.5% 10-yr',
+    x: 579, y: 12, w: 172, h: 56,
+    summary: "US budget deficits (5% to 8% of GDP), the Spring debt-ceiling deadline, and France's April 2027 election hold 10-year US Treasury yield targets between 4.5% (Pictet) and 5.0% to 5.5% (Wells Fargo).",
+    firms: ['BlackRock', 'Wells Fargo', 'BNY Mellon', 'ABN AMRO', 'Lazard', 'Pictet AM'],
+  },
+  {
+    id: 'ai',
+    label: 'AI Spending & Debt',
+    sub: '$1.1T to $1.7T',
+    x: 65, y: 122, w: 186, h: 58,
+    summary: 'Debt rises from 25% to 40% of AI capital spending (Standard Chartered). Apollo tracks negative big-tech free cash flow and 49% of new high-grade corporate bonds. RBC flags 5 to 7 year waits for gas power turbines.',
+    firms: ['Apollo', 'J.P. Morgan AM', 'J.P. Morgan Wealth', 'Standard Chartered', 'Pictet AM', 'RBC Capital Markets'],
+  },
+  {
+    id: 'equities',
+    label: 'Stocks & Profits',
+    sub: 'S&P 7,400 to 8,900',
+    x: 287, y: 122, w: 186, h: 58,
+    summary: 'Tech drives 80% of 2027 S&P 500 profit growth (Schwab). Wealth managers spread bets into industrials, healthcare, financials, Japan, Europe, and India.',
+    firms: ['Morgan Stanley', 'Standard Chartered', 'Citi', 'Deutsche Bank', 'UBS', 'Bank of America'],
+  },
+  {
+    id: 'cyber',
+    label: 'AI Agents & Cyber',
+    sub: 'Top investor focus',
+    x: 509, y: 122, w: 186, h: 58,
+    summary: 'Founders, investors, and analysts expect agent teams (Cursor, Vercel), $100B in agent-led online sales (Menlo), security spending passing coding-agent spending late in 2027 (Theory Ventures), and bank or utility cyberattacks.',
+    firms: ['Elad Gil', 'Theory Ventures', 'Menlo Ventures', 'Andreessen Horowitz', 'Deepwater', 'Dan Robinson'],
+  },
 ];
 
-const GOLD_TARGETS = [
-  { firm: 'State Street', target: 4000, label: '~$4,000' },
-  { firm: 'Standard Chartered', target: 4300, label: '$4,300' },
-  { firm: 'Wells Fargo', target: 4400, label: '$4,300–$4,500' },
-  { firm: 'Deutsche Bank', target: 4500, label: '$4,500' },
-  { firm: 'Pictet AM', target: 4500, label: '~$4,500' },
-  { firm: 'UBS', target: 5000, label: '$5,000' },
+const FED_SPECTRUM: {
+  firm: string;
+  label: string;
+  camp: string;
+  note: string;
+  low?: number;
+  high?: number;
+}[] = [
+  { firm: 'ING', label: '4.00%', camp: 'Cuts', low: 4.0, high: 4.0, note: 'Hold at 4.25%, then a 0.25% cut late in 2027 as US inflation drops to 1.8%.' },
+  { firm: 'ABN AMRO', label: 'Late-2027 cuts', camp: 'Cuts', note: 'Hold through Q3 2027, then 0.75% of cuts starting late 2027 toward 3.5% in 2028 (exact year-end 2027 level unstated).' },
+  { firm: 'Standard Chartered', label: '4.25%', camp: 'Cuts', low: 4.25, high: 4.25, note: 'One 0.25% hike in March to 4.50%, then a 0.25% cut late in 2027.' },
+  { firm: 'Deutsche Bank', label: '4.25% to 4.50%', camp: 'Pause', low: 4.25, high: 4.5, note: 'On hold with US inflation stuck near 2.9%.' },
+  { firm: 'Franklin Templeton', label: '4.25% to 4.50%', camp: 'Pause', low: 4.25, high: 4.5, note: 'One hike to 4.25% to 4.50%; 10-year US Treasury yield target of 5.25%.' },
+  { firm: 'CIBC Economics', label: '4.375%', camp: 'Cuts', low: 4.375, high: 4.375, note: 'Holds at 4.625% through Q3 2027, cutting to 4.375% by year-end (Dec 2026 forecast).' },
+  { firm: 'Merrill Lynch', label: '4.38%', camp: 'Pause', low: 4.38, high: 4.38, note: 'Bank of America Global Research year-end 2027 target.' },
+  { firm: 'Vanguard', label: '4.40%', camp: 'Pause', low: 4.25, high: 4.5, note: 'At least one early hike, then hold at 4.25% to 4.50% (4.4% year-end).' },
+  { firm: 'UBS', label: '4.50%', camp: 'Pause', low: 4.5, high: 4.5, note: 'Base case 4.50% (4.00% upside, 5.25% downside).' },
+  { firm: 'US Fed median (official)', label: '4.625%', camp: 'Official', low: 4.625, high: 4.625, note: 'December 9, 2026 Federal Reserve dot plot: 9 of 19 officials sit at 4.625%, 8 at 4.875%, and the lowest sits at 3.625%.' },
+  { firm: 'Danske Bank', label: '4.50% to 4.75%', camp: 'Hikes', low: 4.5, high: 4.75, note: 'Rates stay high through 2027; cuts pushed to late 2028.' },
+  { firm: 'Allianz', label: '4.75%', camp: 'Hikes', low: 4.75, high: 4.75, note: 'US Fed hikes to 4.75% by June 2027, with risks tilted higher.' },
+  { firm: 'Wells Fargo', label: '4.75% to 5.00%', camp: 'Hikes', low: 4.75, high: 5.0, note: 'Three hikes in 2027 pushing 10-year US Treasury yields to 5.00% to 5.50%.' },
 ];
 
-const AI_CAPEX_ESTIMATES = [
-  { firm: 'J.P. Morgan AM', capex: 1.1, label: '$1.1T' },
-  { firm: 'State Street', capex: 1.1, label: '>$1.1T' },
-  { firm: 'Standard Chartered', capex: 1.2, label: '$1.2T' },
-  { firm: 'Merrill Lynch', capex: 1.4, label: '>$1.4T' },
-  { firm: 'UBS', capex: 1.4, label: '$1.4T' },
-  { firm: 'Barclays PB', capex: 1.5, label: '>$1.5T' },
-  { firm: 'Morgan Stanley', capex: 1.7, label: '$1.7T' },
-  { firm: 'Pictet AM', capex: 1.7, label: '$1.7T' },
+const AI_FUNNEL_STAGES = [
+  { step: '1. Spending', value: '$1.1T to $1.7T', sub: '2027 buildout', detail: 'Cloud and data-center spending ranges from $1.1T (J.P. Morgan AM, State Street) to $1.2T (Standard Chartered), $1.4T (Merrill Lynch, UBS), over $1.5T (Barclays Private Bank), and $1.7T (Morgan Stanley, Pictet).' },
+  { step: '2. Borrowing', value: '25% to 40%', sub: 'Debt-funded capex', detail: 'Standard Chartered expects debt to cover 40% of AI capital spending in 2027, up from 25% in 2026. Pictet counts over $4T in debt plus off-balance-sheet deals.' },
+  { step: '3. Bond Market', value: '49%', sub: 'Of new debt', detail: 'Apollo tracks negative big-tech free cash flow across 2026 to 2027, with AI issuers making up 49% of net new high-grade corporate bond supply. Merrill Lynch notes top data-center developer bond yields jumped from under 5% to ~7%.' },
+  { step: '4. Power Grid', value: '5 to 7 yrs', sub: 'Turbine wait', detail: 'RBC Capital Markets flags 5 to 7 year wait times for gas power turbines. J.P. Morgan Wealth notes 50 of 51 local US ballot votes restricted data-center builds.' },
+  { step: '5. Payback', value: '80% of spend', sub: 'From 1% of firms', detail: 'J.P. Morgan Wealth notes 80% of enterprise AI spending still comes from 1% of companies. RBC Wealth cites McKinsey surveys showing 37% report AI profit gains.' },
 ];
+
+const THEME_LABELS: Record<string, string> = {
+  'Startups, software, and venture': 'Startups & SaaS',
+  'Security and cyber': 'Security & Cyber',
+  'Agents and the future of work': 'AI Agents & Work',
+  'AI models and labs': 'AI Models & Labs',
+  'Compute, chips, and data centers': 'Chips & Data Centers',
+  'Science, bio, robotics, and hardware': 'Robotics & Bio',
+  'Markets, public companies, and crypto': 'Markets & Crypto',
+  'Consumer, media, and commerce': 'Consumer & Media',
+  'Policy, society, and geopolitics': 'Policy & Geopolitics',
+};
 
 function csvEscape(v: unknown): string {
   const s = v === null || v === undefined ? '' : String(v);
-  if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-  return s;
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function FigureCard({
+  title,
+  source,
+  rightSlot,
+  children,
+}: {
+  title?: string;
+  source?: string;
+  rightSlot?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <figure className="not-prose w-full space-y-4">
+      {(title || rightSlot) && (
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          {title ? <figcaption className="text-sm font-semibold text-[#37352f]">{title}</figcaption> : <span />}
+          {rightSlot}
+        </div>
+      )}
+      <div>{children}</div>
+      {source && <p className="text-[11px] text-muted-foreground">Source: {source}</p>}
+    </figure>
+  );
 }
 
 export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
-  const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const [activeTab, setActiveTab] = useState<TabId>('summary');
+  const [compareMode, setCompareMode] = useState<CompareMode>('all');
 
-  // Institution filters
+  // Summary interactive state
+  const [selectedStance, setSelectedStance] = useState<{ dim: StanceDim; bucket: 'Positive' | 'Balanced' | 'Cautious' } | null>(null);
+  const [metricChart, setMetricChart] = useState<MetricChartId>('sp500');
+  const [selectedNodeId, setSelectedNodeId] = useState<string>('ai');
+  const [selectedFedFirm, setSelectedFedFirm] = useState<string>('Wells Fargo');
+  const [selectedFunnelIdx, setSelectedFunnelIdx] = useState<number>(1);
+  const [selectedCalIdx, setSelectedCalIdx] = useState<number>(3);
+  const [showAiTable, setShowAiTable] = useState(false);
+
+  // Compare state
   const [query, setQuery] = useState('');
-  const [regionFilter, setRegionFilter] = useState('All');
   const [categoryFilter, setCategoryFilter] = useState('All');
+  const [regionFilter, setRegionFilter] = useState('All');
   const [macroFilter, setMacroFilter] = useState('All');
-  const [equityFilter, setEquityFilter] = useState('All');
-  const [bondFilter, setBondFilter] = useState('All');
-  const [aiFilter, setAiFilter] = useState('All');
-  const [themeFilter, setThemeFilter] = useState('All');
-  const [sortBy, setSortBy] = useState<'name' | 'bullish' | 'cautious' | 'sp500' | 'forecasts'>('name');
-  const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
+  const [matrixFilter, setMatrixFilter] = useState<'any' | 'gdp' | 'rates' | 'equities' | 'commodities' | 'ai'>('any');
+  const [sortBy, setSortBy] = useState<'name' | 'sp500' | 'forecasts'>('name');
   const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(new Set());
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
-  const [showCompareModal, setShowCompareModal] = useState(false);
+  const [showCompare, setShowCompare] = useState(false);
 
-  // Forecast matrix filter
-  const [matrixFilter, setMatrixFilter] = useState<'any' | 'sp500' | 'gold' | 'aiCapex' | 'rates' | 'gdp'>('any');
+  // Sources state
+  const [pQuery, setPQuery] = useState('');
+  const [pTheme, setPTheme] = useState('All');
+  const [pKind, setPKind] = useState<'All' | 'Institutional' | 'Memos'>('All');
 
-  // X predictions filter
-  const [xQuery, setXQuery] = useState('');
-  const [xTheme, setXTheme] = useState('All');
+  // Analysis state
+  const [selectedPhrase, setSelectedPhrase] = useState<string | null>(null);
+  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+  const [selectedThemeNode, setSelectedThemeNode] = useState<string>('Higher for Longer');
+  const [selectedRegion, setSelectedRegion] = useState<string>('US');
+
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(data.institutions.map((i) => i.category))).sort()],
+    [data.institutions]
+  );
 
   const regions = useMemo(
     () => ['All', ...Array.from(new Set(data.institutions.map((i) => i.region))).sort()],
     [data.institutions]
   );
-  const categories = useMemo(
-    () => ['All', ...Array.from(new Set(data.institutions.map((i) => i.category))).sort()],
-    [data.institutions]
-  );
-  const allThemes = useMemo(() => {
-    const counts = new Map<string, number>();
+
+  const totalCount = data.institutions.length;
+  const macroCounts = useMemo(() => {
+    let pos = 0, bal = 0, caut = 0;
     for (const inst of data.institutions) {
-      for (const t of inst.themes) counts.set(t, (counts.get(t) ?? 0) + 1);
+      const b = stanceBucket(inst.stance.macro);
+      if (b === 'Positive') pos++;
+      else if (b === 'Balanced') bal++;
+      else if (b === 'Cautious') caut++;
     }
-    return Array.from(counts.entries())
-      .sort((a, b) => b[1] - a[1])
-      .map(([theme, count]) => ({ theme, count }));
+    return { pos, bal, caut };
   }, [data.institutions]);
 
   const stanceConsensus = useMemo(() => {
-    const dims: { key: keyof InstitutionOutlook['stance']; label: string }[] = [
+    const dims: { key: StanceDim; label: string }[] = [
       { key: 'macro', label: 'Macro' },
       { key: 'equities', label: 'Equities' },
       { key: 'bonds', label: 'Bonds' },
@@ -240,115 +495,159 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
       { key: 'gold', label: 'Gold' },
     ];
     return dims.map(({ key, label }) => {
-      let positive = 0;
-      let balanced = 0;
-      let cautious = 0;
-      let notStated = 0;
+      let positive = 0, balanced = 0, cautious = 0, unstated = 0;
       for (const inst of data.institutions) {
-        const v = inst.stance[key];
-        if (v === 'Bullish' || v === 'Overweight' || v === 'Constructive') positive++;
-        else if (v === 'Selective' || v === 'Neutral') balanced++;
-        else if (v === 'Cautious' || v === 'Underweight' || v === 'Skeptical' || v === 'Bearish') cautious++;
-        else notStated++;
+        const b = stanceBucket(inst.stance[key]);
+        if (b === 'Positive') positive++;
+        else if (b === 'Balanced') balanced++;
+        else if (b === 'Cautious') cautious++;
+        else unstated++;
       }
-      return { key, label, Positive: positive, Balanced: balanced, Cautious: cautious, 'Not Stated': notStated };
+      return { key, label, Positive: positive, Balanced: balanced, Cautious: cautious, NotStated: unstated };
     });
   }, [data.institutions]);
 
-  const macroConstructiveCount = useMemo(
-    () => data.institutions.filter((i) => i.stance.macro === 'Constructive' || i.stance.macro === 'Bullish').length,
-    [data.institutions]
-  );
+  const stanceDrilldownFirms = useMemo(() => {
+    if (!selectedStance) return [];
+    return data.institutions.filter((i) => stanceBucket(i.stance[selectedStance.dim]) === selectedStance.bucket);
+  }, [data.institutions, selectedStance]);
 
   const filteredInstitutions = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = data.institutions.filter((inst) => {
-      if (regionFilter !== 'All' && inst.region !== regionFilter) return false;
       if (categoryFilter !== 'All' && inst.category !== categoryFilter) return false;
-      if (macroFilter !== 'All' && inst.stance.macro !== macroFilter) return false;
-      if (equityFilter !== 'All' && inst.stance.equities !== equityFilter) return false;
-      if (bondFilter !== 'All' && inst.stance.bonds !== bondFilter) return false;
-      if (aiFilter !== 'All' && inst.stance.ai !== aiFilter) return false;
-      if (themeFilter !== 'All' && !inst.themes.includes(themeFilter)) return false;
+      if (regionFilter !== 'All' && inst.region !== regionFilter) return false;
+      if (compareMode === 'list' && macroFilter !== 'All' && inst.stance.macro !== macroFilter) return false;
+      if (compareMode === 'numbers') {
+        const f = inst.forecasts;
+        if (matrixFilter === 'gdp' && !(f.globalGdp || f.usGdp || f.euroGdp || f.chinaGdp || f.indiaGdp || f.japanGdp)) return false;
+        if (matrixFilter === 'rates' && !(f.usInflation || f.fedRate || f.ecbRate || f.us10y)) return false;
+        if (matrixFilter === 'equities' && !(f.sp500 || f.epsGrowth)) return false;
+        if (matrixFilter === 'commodities' && !(f.gold || f.oil || f.fx)) return false;
+        if (matrixFilter === 'ai' && !f.aiCapex) return false;
+        if (matrixFilter === 'any' && countForecasts(inst) === 0) return false;
+      }
       if (q) {
         const hay = [
-          inst.name,
-          inst.reportTitle,
-          inst.headlineThesis,
-          inst.region,
-          inst.category,
-          ...inst.keyCalls,
-          ...inst.topRisks,
-          ...inst.themes,
-          inst.notableQuote ?? '',
-        ]
-          .join(' ')
-          .toLowerCase();
+          inst.name, inst.reportTitle, inst.headlineThesis, inst.region, inst.category,
+          ...inst.keyCalls, ...inst.topRisks, ...inst.themes, inst.notableQuote ?? '',
+        ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
     list.sort((a, b) => {
-      if (sortBy === 'bullish') {
-        const diff = (STANCE_RANK[b.stance.macro] ?? 0) - (STANCE_RANK[a.stance.macro] ?? 0);
-        if (diff !== 0) return diff;
-      } else if (sortBy === 'cautious') {
-        const diff = (STANCE_RANK[a.stance.macro] ?? 0) - (STANCE_RANK[b.stance.macro] ?? 0);
-        if (diff !== 0) return diff;
-      } else if (sortBy === 'sp500') {
+      if (sortBy === 'sp500') {
         const av = parseSp500Num(a.forecasts.sp500) ?? -1;
         const bv = parseSp500Num(b.forecasts.sp500) ?? -1;
         if (av !== bv) return bv - av;
-      } else if (sortBy === 'forecasts') {
+      } else if (sortBy === 'forecasts' || compareMode === 'numbers') {
         const diff = countForecasts(b) - countForecasts(a);
         if (diff !== 0) return diff;
       }
       return a.name.localeCompare(b.name);
     });
     return list;
-  }, [
-    data.institutions,
-    query,
-    regionFilter,
-    categoryFilter,
-    macroFilter,
-    equityFilter,
-    bondFilter,
-    aiFilter,
-    themeFilter,
-    sortBy,
-  ]);
+  }, [data.institutions, query, categoryFilter, regionFilter, macroFilter, sortBy, compareMode, matrixFilter]);
 
-  const forecastRows = useMemo(() => {
-    return data.institutions
-      .filter((inst) => {
-        const f = inst.forecasts;
-        if (matrixFilter === 'sp500') return Boolean(f.sp500);
-        if (matrixFilter === 'gold') return Boolean(f.gold);
-        if (matrixFilter === 'aiCapex') return Boolean(f.aiCapex);
-        if (matrixFilter === 'rates') return Boolean(f.fedRate || f.us10y || f.usInflation);
-        if (matrixFilter === 'gdp') return Boolean(f.globalGdp || f.usGdp || f.euroGdp);
-        return countForecasts(inst) > 0;
-      })
-      .sort((a, b) => countForecasts(b) - countForecasts(a) || a.name.localeCompare(b.name));
-  }, [data.institutions, matrixFilter]);
+  const topicShares = useMemo(
+    () => computeTopicShares(data.institutions, data.xPredictions.predictions),
+    [data.institutions, data.xPredictions.predictions]
+  );
+  const topicsByUrl = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const t of topicShares) {
+      for (const s of t.sources) {
+        const list = map.get(s.url) ?? [];
+        list.push(t.topic);
+        map.set(s.url, list);
+      }
+    }
+    return map;
+  }, [topicShares]);
 
-  const filteredX = useMemo(() => {
-    const q = xQuery.trim().toLowerCase();
-    return data.xPredictions.predictions.filter((p) => {
-      if (xTheme !== 'All' && p.theme !== xTheme) return false;
+  const unifiedSources = useMemo(() => {
+    const instItems = data.institutions.map((inst) => ({
+      key: `inst-${inst.slug}`,
+      group: 'Institutional' as const,
+      name: inst.name,
+      sub: `${inst.category} · ${inst.region}`,
+      kindLabel: inst.sourceType ? `Institutional · ${inst.sourceType}` : 'Institutional',
+      text: inst.headlineThesis,
+      tag: `${inst.stance.macro} macro`,
+      topics: topicsByUrl.get(inst.url) ?? [],
+      sourceTitle: inst.reportTitle,
+      sourceUrl: inst.url,
+    }));
+    const memoItems = data.xPredictions.predictions.map((p, idx) => ({
+      key: `memo-${p.author}-${idx}`,
+      group: 'Memos' as const,
+      name: p.author,
+      sub: p.affiliation,
+      kindLabel: `${p.sourceKind} · ${p.date}`,
+      text: p.text,
+      tag: THEME_LABELS[p.theme] ?? p.theme,
+      topics: topicsByUrl.get(p.sourceUrl) ?? [],
+      sourceTitle: p.sourceTitle,
+      sourceUrl: p.sourceUrl,
+    }));
+    return [...instItems, ...memoItems];
+  }, [data.institutions, data.xPredictions.predictions, topicsByUrl]);
+
+  const filteredPrimary = useMemo(() => {
+    const q = pQuery.trim().toLowerCase();
+    return unifiedSources.filter((item) => {
+      if (pKind !== 'All' && item.group !== pKind) return false;
+      if (pTheme !== 'All' && !item.topics.includes(pTheme)) return false;
       if (q) {
-        const hay = `${p.author} ${p.handle} ${p.role} ${p.theme} ${p.text} ${p.origin}`.toLowerCase();
+        const hay = `${item.name} ${item.sub} ${item.sourceTitle} ${item.tag} ${item.topics.join(' ')} ${item.text}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [data.xPredictions.predictions, xQuery, xTheme]);
+  }, [unifiedSources, pQuery, pTheme, pKind]);
 
   const comparedInstitutions = useMemo(
     () => compareSlugs.map((s) => data.institutions.find((i) => i.slug === s)).filter(Boolean) as InstitutionOutlook[],
     [compareSlugs, data.institutions]
+  );
+
+  const activeNode = TRANSMISSION_NODES.find((n) => n.id === selectedNodeId) ?? TRANSMISSION_NODES[0];
+  const activeFed = FED_SPECTRUM.find((f) => f.firm === selectedFedFirm) ?? FED_SPECTRUM[0];
+  const activeSeries = METRIC_SERIES[metricChart];
+
+  const combinedCount = data.institutions.length + data.xPredictions.predictions.length;
+  const ngramRows = useMemo(
+    () => computeNgrams(data.institutions, data.xPredictions.predictions, 'all', 2, 15),
+    [data.institutions, data.xPredictions.predictions]
+  );
+  const activeNgram = selectedPhrase ? ngramRows.find((r) => r.phrase === selectedPhrase) ?? null : null;
+
+  const numericStats = useMemo(() => computeNumericStats(), []);
+  const activeTopic = selectedTopic ? topicShares.find((t) => t.topic === selectedTopic) ?? null : null;
+  const themeGraph = useMemo(
+    () => computeThemeGraph(data.institutions, 8),
+    [data.institutions]
+  );
+  const activeThemeNode = themeGraph.nodes.find((n) => n.id === selectedThemeNode) ?? themeGraph.nodes[0];
+  const connectedThemeEdges = useMemo(
+    () =>
+      activeThemeNode
+        ? themeGraph.edges
+            .filter((e) => e.from === activeThemeNode.id || e.to === activeThemeNode.id)
+            .sort((a, b) => b.count - a.count)
+        : [],
+    [themeGraph.edges, activeThemeNode]
+  );
+  const regionStances = useMemo(
+    () => computeRegionStances(data.institutions),
+    [data.institutions]
+  );
+  const activeRegionRow = regionStances.find((r) => r.region === selectedRegion) ?? regionStances[0];
+  const trendGroups = useMemo(
+    () => computeTechAndMacroTrends(data.institutions, data.xPredictions.predictions),
+    [data.institutions, data.xPredictions.predictions]
   );
 
   function toggleExpand(slug: string) {
@@ -368,961 +667,1378 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
     });
   }
 
-  function resetFilters() {
-    setQuery('');
-    setRegionFilter('All');
-    setCategoryFilter('All');
-    setMacroFilter('All');
-    setEquityFilter('All');
-    setBondFilter('All');
-    setAiFilter('All');
-    setThemeFilter('All');
-    setSortBy('name');
-  }
-
-  function jumpToTheme(theme: string) {
-    resetFilters();
-    setThemeFilter(theme);
-    setActiveTab('institutions');
-  }
-
   function exportCsv() {
     const headers = [
-      'Institution',
-      'Category',
-      'Region',
-      'Report Title',
-      'Macro',
-      'Equities',
-      'Bonds',
-      'AI',
-      'Gold',
-      'EM',
-      'Global GDP',
-      'US GDP',
-      'Euro GDP',
-      'US Inflation',
-      'Fed Rate',
-      'US 10Y',
-      'S&P 500',
-      'Gold Target',
-      'Oil',
-      'AI Capex',
-      'Themes',
-      'Thesis',
-      'URL',
+      'Institution', 'Category', 'Region', 'Report Title', 'Source Type',
+      'Macro', 'Equities', 'Bonds', 'AI', 'Gold', 'EM',
+      'Global GDP', 'US GDP', 'Euro GDP', 'China GDP', 'India GDP', 'Japan GDP',
+      'US Inflation', 'Fed Rate', 'ECB Rate', 'US 10Y', 'S&P 500', 'EPS Growth',
+      'Gold Target', 'Oil', 'AI Capex', 'FX', 'Themes', 'Summary', 'URL',
     ];
     const rows = filteredInstitutions.map((i) =>
       [
-        i.name,
-        i.category,
-        i.region,
-        i.reportTitle,
-        i.stance.macro,
-        i.stance.equities,
-        i.stance.bonds,
-        i.stance.ai,
-        i.stance.gold,
-        i.stance.em,
-        i.forecasts.globalGdp,
-        i.forecasts.usGdp,
-        i.forecasts.euroGdp,
-        i.forecasts.usInflation,
-        i.forecasts.fedRate,
-        i.forecasts.us10y,
-        i.forecasts.sp500,
-        i.forecasts.gold,
-        i.forecasts.oil,
-        i.forecasts.aiCapex,
-        i.themes.join('; '),
-        i.headlineThesis,
-        i.url,
-      ]
-        .map(csvEscape)
-        .join(',')
+        i.name, i.category, i.region, i.reportTitle, i.sourceType,
+        i.stance.macro, i.stance.equities, i.stance.bonds, i.stance.ai, i.stance.gold, i.stance.em,
+        i.forecasts.globalGdp, i.forecasts.usGdp, i.forecasts.euroGdp, i.forecasts.chinaGdp, i.forecasts.indiaGdp, i.forecasts.japanGdp,
+        i.forecasts.usInflation, i.forecasts.fedRate, i.forecasts.ecbRate, i.forecasts.us10y, i.forecasts.sp500, i.forecasts.epsGrowth,
+        i.forecasts.gold, i.forecasts.oil, i.forecasts.aiCapex, i.forecasts.fx,
+        i.themes.join('; '), i.headlineThesis, i.url,
+      ].map(csvEscape).join(',')
     );
-    const csv = [headers.join(','), ...rows].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `2027-institutional-outlooks-${filteredInstitutions.length}.csv`;
+    a.download = `veda-2027-outlooks-${filteredInstitutions.length}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
 
-  const hasActiveFilters =
+  const hasFilters = Boolean(
     query ||
-    regionFilter !== 'All' ||
     categoryFilter !== 'All' ||
-    macroFilter !== 'All' ||
-    equityFilter !== 'All' ||
-    bondFilter !== 'All' ||
-    aiFilter !== 'All' ||
-    themeFilter !== 'All';
+    regionFilter !== 'All' ||
+    (compareMode === 'list' && macroFilter !== 'All') ||
+    (compareMode === 'numbers' && matrixFilter !== 'any')
+  );
+
+  function resetCompareFilters() {
+    setQuery('');
+    setCategoryFilter('All');
+    setRegionFilter('All');
+    setMacroFilter('All');
+    setMatrixFilter('any');
+  }
 
   return (
-    <div className="space-y-8">
-      {/* KPI strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        {[
-          { label: 'Institutions', value: String(data.institutionCount), sub: 'Global banks, AMs & wealth' },
-          { label: 'Macro Constructive', value: `${macroConstructiveCount}/${data.institutionCount}`, sub: `${data.institutionCount - macroConstructiveCount} cautious` },
-          { label: 'S&P 500 Range', value: '7,800–8,700', sub: '7 named year-end targets' },
-          { label: 'Gold Range', value: '$4k–$5k', sub: '6 named 2027 targets' },
-          { label: '2027 AI Capex', value: '$1.1T–$1.7T', sub: '8 named estimates' },
-          { label: 'X Predictions', value: `${data.xPredictions.totalPredictionsIndexed}`, sub: `${data.xPredictions.totalPeopleIndexed} VCs & founders` },
-        ].map((kpi) => (
-          <div
-            key={kpi.label}
-            className="rounded-lg border border-border/70 bg-muted/20 p-3.5 text-left"
-          >
-            <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              {kpi.label}
-            </p>
-            <p className="mt-1 text-lg sm:text-xl font-semibold tracking-tight tabular-nums text-foreground">
-              {kpi.value}
-            </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">{kpi.sub}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Primary tab bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
-        <div role="tablist" aria-label="2027 Outlook sections" className="flex flex-wrap gap-1.5">
-          {[
-            { id: 'overview' as const, label: 'Overview & Charts', icon: BarChart3 },
-            { id: 'institutions' as const, label: `48 Institutions`, icon: TrendingUp },
-            { id: 'forecasts' as const, label: `Forecast Matrix (${forecastRows.length})`, icon: Table2 },
-            { id: 'x' as const, label: 'X Predictions (VCs & Founders)', icon: Sparkles },
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                role="tab"
-                type="button"
-                aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors',
-                  active
-                    ? 'border-foreground bg-foreground text-background'
-                    : 'border-border/70 bg-background text-foreground hover:bg-muted/60'
-                )}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {tab.label}
-              </button>
-            );
-          })}
+    <div className="w-full pb-8">
+      {/* Compact symmetric underline tabs */}
+      <div className="mb-6 border-b border-[#e3e3e0]">
+        <div role="tablist" aria-label="2027 Outlooks sections" className="flex flex-wrap justify-center gap-x-8 gap-y-1 whitespace-nowrap">
+          {([
+            ['summary', 'Summary'],
+            ['analysis', 'Analysis'],
+            ['sources', `Sources (${combinedCount})`],
+          ] as [TabId, string][]).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === id}
+              onClick={() => setActiveTab(id)}
+              className={cn(
+                'shrink-0 border-b-2 -mb-px px-1 pb-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                activeTab === id
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-muted-foreground hover:text-[#37352f]'
+              )}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-
-        <p className="text-[11px] text-muted-foreground">Updated {data.updatedAt} · Static zero-API index</p>
       </div>
 
-      {/* ────────────────────────── TAB 1: OVERVIEW ────────────────────────── */}
-      {activeTab === 'overview' && (
-        <div className="space-y-8">
-          {/* Stance Consensus */}
-          <section className="rounded-xl border border-border/70 bg-background p-4 sm:p-6 space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <h2 className="text-lg font-semibold tracking-tight">Institutional Stance Consensus (48 Firms)</h2>
-                <p className="text-xs sm:text-sm text-muted-foreground">
-                  Distribution of explicit 2027 views across macro, asset classes, and themes.
-                </p>
+      {/* ────────────────────────── TAB 1: SUMMARY ────────────────────────── */}
+      {activeTab === 'summary' && (
+        <article className="space-y-9 text-[15px] leading-[1.7] text-[#37352f]">
+          {/* Stances */}
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold tracking-tight">Institutional stances</h2>
+            <p className="text-muted-foreground">
+              {macroCounts.pos} of {totalCount} institutions expect growth in 2027, {macroCounts.caut} stay cautious,
+              {' '}{macroCounts.bal} are neutral, and none predict a US recession. Click a bar to list firms.
+            </p>
+            <FigureCard>
+              <div className="mb-2 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: SEMANTIC_POS }} /> Positive / Overweight</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: BLUE_2 }} /> Selective / Neutral</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: SEMANTIC_WARN }} /> Cautious / Underweight</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: NEUTRAL_BAR }} /> Not stated</span>
               </div>
-              <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-emerald-600" /> Positive / OW / Constructive
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-sky-500" /> Selective / Neutral
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" /> Cautious / UW / Skeptical
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-zinc-300 dark:bg-zinc-700" /> Not Stated
-                </span>
+              <div className="h-[168px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={stanceConsensus} layout="vertical" margin={{ top: 0, right: 16, left: 6, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#ecece8" />
+                    <XAxis type="number" domain={[0, totalCount]} tick={{ fontSize: 11, fill: '#6b6a65' }} />
+                    <YAxis type="category" dataKey="label" width={76} tick={{ fontSize: 12, fill: '#37352f' }} interval={0} />
+                    <Tooltip contentStyle={{ fontSize: 12, borderColor: '#e3e3e0', borderRadius: 3 }} />
+                    <Bar dataKey="Positive" stackId="s" barSize={16} fill={SEMANTIC_POS} fillOpacity={0.8} isAnimationActive={false} className="cursor-pointer" onClick={(d) => setSelectedStance({ dim: d.key as StanceDim, bucket: 'Positive' })} />
+                    <Bar dataKey="Balanced" name="Selective / Neutral" stackId="s" barSize={16} fill={BLUE_2} fillOpacity={0.75} isAnimationActive={false} className="cursor-pointer" onClick={(d) => setSelectedStance({ dim: d.key as StanceDim, bucket: 'Balanced' })} />
+                    <Bar dataKey="Cautious" stackId="s" barSize={16} fill={SEMANTIC_WARN} fillOpacity={0.82} isAnimationActive={false} className="cursor-pointer" onClick={(d) => setSelectedStance({ dim: d.key as StanceDim, bucket: 'Cautious' })} />
+                    <Bar dataKey="NotStated" name="Not stated" stackId="s" barSize={16} fill={NEUTRAL_BAR} isAnimationActive={false} />
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
-            </div>
+              {selectedStance && (
+                <div className="mt-3 border-t border-[#e3e3e0] pt-3 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold">{selectedStance.dim.toUpperCase()} / {selectedStance.bucket} ({stanceDrilldownFirms.length})</span>
+                    <button type="button" onClick={() => setSelectedStance(null)} className="text-primary hover:underline">Close</button>
+                  </div>
+                  <p className="mt-1 leading-relaxed text-muted-foreground">{stanceDrilldownFirms.map((f) => f.name).join(', ')}</p>
+                </div>
+              )}
+            </FigureCard>
+          </section>
 
-            <div className="h-[260px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={stanceConsensus} layout="vertical" margin={{ top: 4, right: 20, left: 10, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} opacity={0.2} />
-                  <XAxis type="number" domain={[0, 48]} tick={{ fontSize: 11 }} />
-                  <YAxis type="category" dataKey="label" width={78} tick={{ fontSize: 12 }} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'hsl(var(--background))',
-                      borderColor: 'hsl(var(--border))',
-                      borderRadius: '8px',
-                      fontSize: '12px',
-                    }}
-                  />
-                  <Bar dataKey="Positive" stackId="a" fill="#059669" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="Balanced" stackId="a" fill="#0ea5e9" />
-                  <Bar dataKey="Cautious" stackId="a" fill="#f59e0b" />
-                  <Bar dataKey="Not Stated" stackId="a" fill="#71717a" fillOpacity={0.35} radius={[0, 4, 4, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
+          <section className="space-y-3 border-t border-[#e3e3e0] pt-7">
+            <h2 className="text-lg font-bold tracking-tight">Published 2027 targets</h2>
+            <p className="text-muted-foreground">
+              S&amp;P 500 targets span 7,400 to 8,900 across 19 calls. Global GDP ranges from 2.7% (HSBC, J.P. Morgan GR,
+              Pictet) to 3.5% (UBS).
+            </p>
+            <FigureCard
+              title={activeSeries.title}
+              source={activeSeries.source}
+              rightSlot={
+                <div className="flex flex-wrap gap-1.5">
+                  {(Object.keys(METRIC_SERIES) as MetricChartId[]).map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setMetricChart(id)}
+                      className={cn(
+                        'rounded-[3px] border px-2.5 py-1 text-[11px] font-medium transition-colors',
+                        metricChart === id
+                          ? 'border-primary bg-primary text-white'
+                          : 'border-[#e3e3e0] bg-white text-[#37352f] hover:border-foreground'
+                      )}
+                    >
+                      {METRIC_SERIES[id].label}
+                    </button>
+                  ))}
+                </div>
+              }
+            >
+              <div className="h-[440px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={activeSeries.rows} layout="vertical" margin={{ top: 0, right: 92, left: 6, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#ecece8" />
+                    <XAxis type="number" domain={activeSeries.domain} tick={{ fontSize: 11, fill: '#6b6a65' }} />
+                    <YAxis type="category" dataKey="firm" width={172} tick={{ fontSize: 11, fill: '#37352f' }} interval={0} />
+                    <Tooltip formatter={(v: number) => [activeSeries.unit(v), activeSeries.label]} contentStyle={{ fontSize: 12, borderColor: '#e3e3e0', borderRadius: 3 }} />
+                    <Bar dataKey="value" barSize={13} fillOpacity={0.76} isAnimationActive={false}>
+                      {activeSeries.rows.map((r, idx) => (
+                        <Cell key={r.firm} fill={idx === activeSeries.rows.length - 1 ? BLUE_1 : BLUE_2} />
+                      ))}
+                      <LabelList dataKey="label" position="right" style={{ fontSize: 11, fill: '#37352f' }} />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </FigureCard>
+
+            <div className="overflow-x-auto rounded-[3px] border border-[#e3e3e0]">
+              <table className="w-full min-w-[560px] text-left text-xs">
+                <thead className="border-b border-[#e3e3e0] bg-[#f8f8f7] text-[10px] uppercase tracking-wider text-muted-foreground">
+                  <tr>
+                    <th className="px-3 py-2 font-semibold">Region</th>
+                    <th className="px-3 py-2 font-semibold">2027 GDP</th>
+                    <th className="px-3 py-2 font-semibold">Inflation</th>
+                    <th className="px-3 py-2 font-semibold">Central Bank</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3e3e0]/70">
+                  {data.regionalConsensus.map((row) => (
+                    <tr key={row.region}>
+                      <td className="px-3 py-2 font-semibold whitespace-nowrap">{row.region}</td>
+                      <td className="px-3 py-2 tabular-nums whitespace-nowrap">{row.gdpRange}</td>
+                      <td className="px-3 py-2 text-muted-foreground">{row.inflation}</td>
+                      <td className="px-3 py-2 text-muted-foreground">{row.policy}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </section>
 
-          {/* 3 Quantitative Forecast Charts */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <section className="rounded-xl border border-border/70 bg-background p-4 sm:p-5 space-y-3">
-              <div>
-                <h2 className="text-sm font-semibold">S&amp;P 500 Year-End 2027 Targets</h2>
-                <p className="text-xs text-muted-foreground">Base-case targets (midpoint where ranged)</p>
+          <section className="space-y-4 border-t border-[#e3e3e0] pt-7">
+            <h2 className="text-lg font-bold tracking-tight">Fed rate split</h2>
+            <p className="text-muted-foreground">
+              Year-end 2027 Fed funds calls span 4.00% to 5.00%. Click a row for details.
+            </p>
+            <FigureCard>
+              <div className="space-y-3">
+                <div className="flex flex-wrap gap-4 text-[11px] text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px] bg-[#9ca3af]" /> Rate cuts expected</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px] bg-[#64748b]" /> Hold / pause</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px] bg-[#2563eb]" /> Rate hikes expected</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px] bg-[#37352f]" /> Official Fed median / selected</span>
+                </div>
+                <div className="grid grid-cols-[148px_1fr_92px] items-center gap-3 border-b border-[#e3e3e0] pb-1.5 text-[10px] uppercase tracking-wider text-muted-foreground sm:grid-cols-[176px_1fr_108px]">
+                  <span>Institution</span>
+                  <div className="relative h-3.5 w-full tabular-nums">
+                    <span className="absolute left-0">4.00%</span>
+                    <span className="absolute left-1/4 -translate-x-1/2">4.25%</span>
+                    <span className="absolute left-1/2 -translate-x-1/2">4.50%</span>
+                    <span className="absolute left-3/4 -translate-x-1/2">4.75%</span>
+                    <span className="absolute right-0">5.00%</span>
+                  </div>
+                  <span className="text-right">Call</span>
+                </div>
+                <div className="divide-y divide-[#e3e3e0]/60">
+                  {FED_SPECTRUM.map((f) => {
+                    const active = f.firm === selectedFedFirm;
+                    const hasRange = typeof f.low === 'number' && typeof f.high === 'number';
+                    const leftPct = hasRange ? ((f.low! - 4.0) / 1.0) * 100 : 0;
+                    const widthPct = hasRange ? ((f.high! - f.low!) / 1.0) * 100 : 0;
+                    const barColor =
+                      active || f.camp === 'Official'
+                        ? '#37352f'
+                        : f.camp === 'Hikes'
+                          ? '#2563eb'
+                          : f.camp === 'Cuts'
+                            ? '#9ca3af'
+                            : '#64748b';
+                    return (
+                      <button
+                        key={f.firm}
+                        type="button"
+                        onClick={() => setSelectedFedFirm(f.firm)}
+                        className={cn(
+                          'grid w-full grid-cols-[148px_1fr_92px] items-center gap-3 py-2 text-left text-xs transition-colors sm:grid-cols-[176px_1fr_108px]',
+                          active ? 'bg-[#f8f8f7] font-semibold text-[#37352f]' : 'text-[#37352f] hover:bg-[#f8f8f7]/60'
+                        )}
+                      >
+                        <span className="truncate">{f.firm}</span>
+                        <div className="relative h-5 w-full">
+                          {[0, 25, 50, 75, 100].map((pct) => (
+                            <span
+                              key={pct}
+                              className="pointer-events-none absolute top-0 h-full w-px bg-[#e3e3e0]"
+                              style={{ left: `${pct}%` }}
+                            />
+                          ))}
+                          {hasRange ? (
+                            widthPct > 0 ? (
+                              <span
+                                className="absolute top-1/2 h-2 -translate-y-1/2 rounded-[2px]"
+                                style={{
+                                  left: `${leftPct}%`,
+                                  width: `${widthPct}%`,
+                                  backgroundColor: barColor,
+                                }}
+                              />
+                            ) : (
+                              <span
+                                className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-[2px]"
+                                style={{
+                                  left: `${leftPct}%`,
+                                  backgroundColor: barColor,
+                                }}
+                              />
+                            )
+                          ) : (
+                            <span className="absolute left-0 top-1/2 -translate-y-1/2 text-[11px] font-normal text-muted-foreground">
+                              Cuts start late 2027 (year-end level unstated)
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-right tabular-nums text-[11px] text-muted-foreground">
+                          {f.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="min-h-[44px] border-t border-[#e3e3e0] pt-3 text-xs leading-relaxed">
+                  <strong>{activeFed.firm} ({activeFed.label}, {activeFed.camp}):</strong>{' '}
+                  <span className="text-muted-foreground">{activeFed.note}</span>
+                </p>
               </div>
-              <div className="h-[230px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={SP500_TARGETS} layout="vertical" margin={{ top: 4, right: 48, left: 4, bottom: 4 }}>
-                    <XAxis type="number" domain={[7200, 9000]} hide />
-                    <YAxis type="category" dataKey="firm" width={118} tick={{ fontSize: 11 }} />
-                    <Tooltip
-                      formatter={(v: number) => [`${v.toLocaleString()}`, 'Target']}
-                      contentStyle={{ backgroundColor: 'hsl(var(--background))', borderColor: 'hsl(var(--border))', fontSize: '12px' }}
-                    />
-                    <Bar dataKey="target" radius={[0, 4, 4, 0]}>
-                      {SP500_TARGETS.map((entry, idx) => (
-                        <Cell key={entry.firm} fill={idx === SP500_TARGETS.length - 1 ? '#059669' : '#3f3f46'} />
-                      ))}
-                      <LabelList dataKey="label" position="right" style={{ fontSize: 10, fill: 'currentColor' }} />
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </section>
+            </FigureCard>
 
-            <section className="rounded-xl border border-border/70 bg-background p-4 sm:p-5 space-y-3">
-              <div>
-                <h2 className="text-sm font-semibold">Gold 2027 Targets ($/oz)</h2>
-                <p className="text-xs text-muted-foreground">Structural hedge against debt &amp; geopolitics</p>
+            <FigureCard
+              title="How 2026 events connect to 2027"
+              rightSlot={<span className="text-[11px] text-muted-foreground">Click a box</span>}
+            >
+              <div className="overflow-x-auto">
+                <svg
+                  width="760"
+                  height="208"
+                  viewBox="0 0 760 208"
+                  className="block h-auto w-full"
+                  role="img"
+                  aria-label="2027 macro, credit, and AI transmission diagram"
+                >
+                  <defs>
+                    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d4d4d0" />
+                    </marker>
+                    <marker id="arr-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#37352f" />
+                    </marker>
+                  </defs>
+                  {([
+                    { from: 'oil', to: 'inflation', x1: 181, y1: 40, x2: 197, y2: 40, dashed: false },
+                    { from: 'oil', to: 'ai', x1: 95, y1: 68, x2: 135, y2: 120, dashed: true },
+                    { from: 'inflation', to: 'cb', x1: 371, y1: 40, x2: 387, y2: 40, dashed: false },
+                    { from: 'cb', to: 'yields', x1: 561, y1: 40, x2: 577, y2: 40, dashed: false },
+                    { from: 'cb', to: 'equities', x1: 465, y1: 68, x2: 395, y2: 120, dashed: false },
+                    { from: 'yields', to: 'ai', x1: 635, y1: 68, x2: 253, y2: 132, dashed: true },
+                    { from: 'yields', to: 'equities', x1: 665, y1: 68, x2: 435, y2: 120, dashed: true },
+                    { from: 'ai', to: 'equities', x1: 251, y1: 151, x2: 285, y2: 151, dashed: false },
+                    { from: 'equities', to: 'cyber', x1: 473, y1: 151, x2: 507, y2: 151, dashed: true },
+                  ] as const).map((edge) => {
+                    const isHot = edge.from === selectedNodeId || edge.to === selectedNodeId;
+                    return (
+                      <line
+                        key={`${edge.from}-${edge.to}`}
+                        x1={edge.x1}
+                        y1={edge.y1}
+                        x2={edge.x2}
+                        y2={edge.y2}
+                        stroke={isHot ? '#37352f' : '#e3e3e0'}
+                        strokeWidth={isHot ? 1.8 : 1.2}
+                        strokeDasharray={edge.dashed ? '4 3' : undefined}
+                        markerEnd={isHot ? 'url(#arr-active)' : 'url(#arr-dim)'}
+                      />
+                    );
+                  })}
+                  {(() => {
+                    const isHot = selectedNodeId === 'ai' || selectedNodeId === 'cyber';
+                    return (
+                      <path
+                        d="M 158 180 Q 380 206 602 182"
+                        fill="none"
+                        stroke={isHot ? '#37352f' : '#e3e3e0'}
+                        strokeWidth={isHot ? 1.8 : 1.2}
+                        markerEnd={isHot ? 'url(#arr-active)' : 'url(#arr-dim)'}
+                      />
+                    );
+                  })()}
+                  {TRANSMISSION_NODES.map((node) => {
+                    const active = node.id === selectedNodeId;
+                    return (
+                      <g
+                        key={node.id}
+                        onClick={() => setSelectedNodeId(node.id)}
+                        className="cursor-pointer focus:outline-none focus-visible:[&>rect]:stroke-[#2563eb] focus-visible:[&>rect]:stroke-[2.5]"
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedNodeId(node.id); } }}
+                      >
+                        <rect x={node.x} y={node.y} width={node.w} height={node.h} rx="3" fill={active ? '#f8f8f7' : '#ffffff'} stroke={active ? '#37352f' : '#e3e3e0'} strokeWidth={active ? 1.5 : 1} />
+                        <text x={node.x + 12} y={node.y + 24} fontSize="12" fontWeight="700" fill="#37352f" fontFamily="system-ui, sans-serif">{node.label}</text>
+                        <text x={node.x + 12} y={node.y + 42} fontSize="11" fill={active ? '#37352f' : '#6b6a65'} fontWeight={active ? '600' : '400'} fontFamily="system-ui, sans-serif">{node.sub}</text>
+                      </g>
+                    );
+                  })}
+                </svg>
               </div>
-              <div className="h-[230px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={GOLD_TARGETS} layout="vertical" margin={{ top: 4, right: 56, left: 4, bottom: 4 }}>
-                    <XAxis type="number" domain={[3500, 5400]} hide />
-                    <YAxis type="category" dataKey="firm" width={118} tick={{ fontSize: 11 }} />
-                    <Tooltip
-                      formatter={(v: number) => [`$${v.toLocaleString()}/oz`, 'Target']}
-                      contentStyle={{ backgroundColor: 'hsl(var(--background))', borderColor: 'hsl(var(--border))', fontSize: '12px' }}
-                    />
-                    <Bar dataKey="target" fill="#d97706" radius={[0, 4, 4, 0]}>
-                      <LabelList dataKey="label" position="right" style={{ fontSize: 10, fill: 'currentColor' }} />
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </section>
-
-            <section className="rounded-xl border border-border/70 bg-background p-4 sm:p-5 space-y-3">
-              <div>
-                <h2 className="text-sm font-semibold">2027 AI Capex Estimates ($T)</h2>
-                <p className="text-xs text-muted-foreground">Hyperscaler &amp; data-center spend forecasts</p>
-              </div>
-              <div className="h-[230px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={AI_CAPEX_ESTIMATES} layout="vertical" margin={{ top: 4, right: 44, left: 4, bottom: 4 }}>
-                    <XAxis type="number" domain={[0, 2.0]} hide />
-                    <YAxis type="category" dataKey="firm" width={118} tick={{ fontSize: 11 }} />
-                    <Tooltip
-                      formatter={(v: number) => [`$${v.toFixed(1)}T`, 'AI Capex']}
-                      contentStyle={{ backgroundColor: 'hsl(var(--background))', borderColor: 'hsl(var(--border))', fontSize: '12px' }}
-                    />
-                    <Bar dataKey="capex" fill="#0284c7" radius={[0, 4, 4, 0]}>
-                      <LabelList dataKey="label" position="right" style={{ fontSize: 10, fill: 'currentColor' }} />
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </section>
-          </div>
-
-          {/* Fault Lines: Wall Street vs. Silicon Valley */}
-          <section className="space-y-4">
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight">
-                The 4 Great Fault Lines: Wall Street vs. Silicon Valley
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                Comparing 48 global financial institutions against 75 VCs and founders on X reveals radically different mental models for 2027.
+              <p className="mt-2.5 min-h-[64px] border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
+                <strong>{activeNode.label}:</strong>{' '}
+                <span className="text-muted-foreground">{activeNode.summary}</span>{' '}
+                <span className="mt-1 block text-[11px] text-muted-foreground">Cited by: {activeNode.firms.join(', ')}</span>
               </p>
+            </FigureCard>
+          </section>
+
+          <section className="space-y-3 border-t border-[#e3e3e0] pt-7">
+            <h2 className="text-lg font-bold tracking-tight">AI spending and debt</h2>
+            <p className="text-muted-foreground">
+              Credit and macro reports treat 2027 AI spending as a borrowing and power-grid constraint.
+            </p>
+            <FigureCard
+              title="Five steps from AI spending to returns"
+              rightSlot={<span className="text-[11px] text-muted-foreground">Click a step</span>}
+            >
+              <div className="overflow-x-auto">
+                <svg
+                  width="760"
+                  height="82"
+                  viewBox="0 0 760 82"
+                  className="block h-auto w-full"
+                  role="img"
+                  aria-label="Five steps from AI spending to payback"
+                >
+                  <defs>
+                    <marker id="arr-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d4d4d0" />
+                    </marker>
+                    <marker id="arr-flow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#37352f" />
+                    </marker>
+                  </defs>
+                  {AI_FUNNEL_STAGES.slice(0, -1).map((st, idx) => {
+                    const x = 5 + idx * 153;
+                    const isHot = idx === selectedFunnelIdx || idx + 1 === selectedFunnelIdx;
+                    return (
+                      <line
+                        key={`edge-${st.step}`}
+                        x1={x + 138}
+                        y1="41"
+                        x2={x + 151}
+                        y2="41"
+                        stroke={isHot ? '#37352f' : '#e3e3e0'}
+                        strokeWidth={isHot ? 1.8 : 1.2}
+                        markerEnd={isHot ? 'url(#arr-flow-active)' : 'url(#arr-flow)'}
+                      />
+                    );
+                  })}
+                  {AI_FUNNEL_STAGES.map((st, idx) => {
+                    const active = idx === selectedFunnelIdx;
+                    const x = 5 + idx * 153;
+                    return (
+                      <g
+                        key={st.step}
+                        onClick={() => setSelectedFunnelIdx(idx)}
+                        className="cursor-pointer focus:outline-none focus-visible:[&>rect]:stroke-[#2563eb] focus-visible:[&>rect]:stroke-[2.5]"
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedFunnelIdx(idx); } }}
+                      >
+                        <rect
+                          x={x}
+                          y="7"
+                          width="138"
+                          height="68"
+                          rx="3"
+                          fill={active ? '#f8f8f7' : '#ffffff'}
+                          stroke={active ? '#37352f' : '#e3e3e0'}
+                          strokeWidth={active ? 1.5 : 1}
+                        />
+                        <text x={x + 12} y="25" fontSize="10" fill="#6b6a65" fontFamily="system-ui, sans-serif">{st.step}</text>
+                        <text x={x + 12} y="46" fontSize="14" fontWeight="700" fill="#37352f" fontFamily="system-ui, sans-serif">{st.value}</text>
+                        <text x={x + 12} y="63" fontSize="10.5" fill="#6b6a65" fontFamily="system-ui, sans-serif">{st.sub}</text>
+                      </g>
+                    );
+                  })}
+                </svg>
+              </div>
+              <p className="mt-2.5 min-h-[48px] border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
+                <strong>{AI_FUNNEL_STAGES[selectedFunnelIdx].step}:</strong>{' '}
+                <span className="text-muted-foreground">{AI_FUNNEL_STAGES[selectedFunnelIdx].detail}</span>
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowAiTable((v) => !v)}
+                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+              >
+                {showAiTable ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                {showAiTable ? 'Hide table' : 'Show full table'}
+              </button>
+              {showAiTable && (
+                <div className="mt-3 overflow-x-auto rounded-[3px] border border-[#e3e3e0]">
+                  <table className="w-full min-w-[640px] text-left text-xs">
+                    <thead className="border-b border-[#e3e3e0] bg-[#f8f8f7] text-[10px] uppercase tracking-wider text-muted-foreground">
+                      <tr>
+                        <th className="px-3 py-2 font-semibold">Institution</th>
+                        <th className="px-3 py-2 font-semibold">Metric</th>
+                        <th className="px-3 py-2 font-semibold">Figure</th>
+                        <th className="px-3 py-2 font-semibold">Note</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#e3e3e0]/70">
+                      {data.aiCreditLedger.map((row) => (
+                        <tr key={`${row.institution}-${row.metric}`}>
+                          <td className="px-3 py-2 font-semibold whitespace-nowrap align-top">{row.institution}</td>
+                          <td className="px-3 py-2 text-muted-foreground align-top">{row.metric}</td>
+                          <td className="px-3 py-2 font-medium tabular-nums align-top">{row.figure}</td>
+                          <td className="px-3 py-2 text-muted-foreground align-top">{row.note}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </FigureCard>
+          </section>
+
+          <section className="space-y-4 border-t border-[#e3e3e0] pt-7">
+            <h2 className="text-lg font-bold tracking-tight">2027 dates and the macro-tech gap</h2>
+            <FigureCard
+              title="Key 2027 dates"
+              rightSlot={<span className="text-[11px] text-muted-foreground">Click a window</span>}
+            >
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                {data.calendar2027.map((c, idx) => {
+                  const active = idx === selectedCalIdx;
+                  return (
+                    <button
+                      key={c.window}
+                      type="button"
+                      onClick={() => setSelectedCalIdx(idx)}
+                      className={cn(
+                        'border-t-2 pt-1.5 text-left transition-colors',
+                        active ? 'border-[#37352f]' : 'border-[#e3e3e0] hover:border-[#9ca3af]'
+                      )}
+                    >
+                      <p className="text-[11px] tabular-nums text-muted-foreground">{c.window}</p>
+                      <p className="mt-0.5 text-xs font-semibold leading-snug text-[#37352f]">{c.event}</p>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-2.5 min-h-[44px] border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
+                <strong>{data.calendar2027[selectedCalIdx].window}: {data.calendar2027[selectedCalIdx].event}.</strong>{' '}
+                <span className="text-muted-foreground">{data.calendar2027[selectedCalIdx].whyItMatters}</span>
+              </p>
+            </FigureCard>
+
+            <div className="overflow-x-auto rounded-[3px] border border-[#e3e3e0]">
+              <table className="w-full min-w-[600px] table-fixed text-left text-xs">
+                <thead className="border-b border-[#e3e3e0] bg-[#f8f8f7] text-[10px] uppercase tracking-wider text-muted-foreground">
+                  <tr>
+                    <th className="w-[22%] px-3 py-2 font-semibold">Topic</th>
+                    <th className="w-[39%] px-3 py-2 font-semibold">Institutional &amp; Research ({totalCount})</th>
+                    <th className="w-[39%] px-3 py-2 font-semibold">Investors, Founders &amp; Analysts ({data.xPredictions.predictions.length})</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e3e3e0]/70">
+                  {data.faultLines.map((fl) => (
+                    <tr key={fl.title}>
+                      <td className="px-3 py-2.5 font-semibold align-top">{fl.title}</td>
+                      <td className="px-3 py-2.5 text-muted-foreground align-top leading-relaxed">{fl.wallStreet}</td>
+                      <td className="px-3 py-2.5 text-muted-foreground align-top leading-relaxed">{fl.siliconValley}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {data.faultLines.map((fl) => (
-                <div key={fl.title} className="rounded-xl border border-border/70 bg-muted/15 p-4 sm:p-5 space-y-3">
-                  <h3 className="text-sm font-semibold text-foreground">{fl.title}</h3>
-                  <div className="space-y-2 text-xs leading-relaxed">
-                    <div className="rounded-lg border border-border/50 bg-background p-3">
-                      <span className="font-semibold uppercase tracking-wider text-[10px] text-sky-600 dark:text-sky-400">
-                        Wall Street (48 Institutions)
-                      </span>
-                      <p className="mt-1 text-muted-foreground">{fl.wallStreet}</p>
+
+            <div className="flex flex-wrap gap-6 pt-2 text-sm font-medium">
+              <button type="button" onClick={() => setActiveTab('analysis')} className="text-primary underline-offset-4 hover:underline">
+                Open phrase &amp; trend analysis
+              </button>
+              <button type="button" onClick={() => { setCompareMode('numbers'); setActiveTab('sources'); }} className="text-primary underline-offset-4 hover:underline">
+                Open 16-column forecast table
+              </button>
+              <button type="button" onClick={() => { setCompareMode('all'); setActiveTab('sources'); }} className="text-primary underline-offset-4 hover:underline">
+                Browse all {combinedCount} sources
+              </button>
+            </div>
+          </section>
+        </article>
+      )}
+
+      {/* ────────────────────────── TAB 2: ANALYSIS ────────────────────────── */}
+      {activeTab === 'analysis' && (
+        <article className="space-y-9 text-[15px] leading-[1.7] text-[#37352f]">
+          {/* Most repeated phrases */}
+          <section className="space-y-3">
+            <h2 className="text-lg font-bold tracking-tight">Most repeated phrases</h2>
+            <p className="text-muted-foreground">
+              Distinct sources mentioning each phrase across all {combinedCount} outlooks. Click a bar to list sources.
+            </p>
+            <FigureCard>
+              <div className="h-[315px] w-full">
+                {ngramRows.length > 0 ? (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={ngramRows} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#ecece8" />
+                      <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#6b6a65' }} />
+                      <YAxis type="category" dataKey="phrase" width={176} tick={{ fontSize: 11, fill: '#37352f' }} interval={0} />
+                      <Tooltip
+                        formatter={(v: number, _n, props) => [`${v} sources (${props.payload.mentions} total mentions)`, 'Document count']}
+                        contentStyle={{ fontSize: 12, borderColor: '#e3e3e0', borderRadius: 3 }}
+                      />
+                      <Bar
+                        dataKey="docs"
+                        barSize={13}
+                        fillOpacity={0.8}
+                        isAnimationActive={false}
+                        className="cursor-pointer"
+                        onClick={(d) => setSelectedPhrase(selectedPhrase === d.phrase ? null : String(d.phrase))}
+                      >
+                        {ngramRows.map((r) => (
+                          <Cell key={r.phrase} fill={selectedPhrase === r.phrase ? '#37352f' : BLUE_2} />
+                        ))}
+                        <LabelList dataKey="docs" position="right" style={{ fontSize: 11, fill: '#37352f' }} />
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <p className="py-12 text-center text-xs text-muted-foreground">No repeated phrases meet the minimum threshold for this filter.</p>
+                )}
+              </div>
+              {activeNgram && (
+                <div className="mt-2.5 border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold">
+                      &ldquo;{activeNgram.phrase}&rdquo; ({activeNgram.docs} sources, {activeNgram.mentions} mentions)
+                    </span>
+                    <button type="button" onClick={() => setSelectedPhrase(null)} className="text-primary hover:underline">Close</button>
+                  </div>
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
+                    {activeNgram.sources.slice(0, 24).map((s) => (
+                      <a key={`${s.name}-${s.url}`} href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">
+                        {s.name}
+                      </a>
+                    ))}
+                    {activeNgram.sources.length > 24 && <span>+{activeNgram.sources.length - 24} more</span>}
+                  </div>
+                </div>
+              )}
+            </FigureCard>
+          </section>
+
+          {/* Most discussed topics across all outlooks */}
+          <section className="space-y-3 border-t border-[#e3e3e0] pt-7">
+            <h2 className="text-lg font-bold tracking-tight">Most discussed topics</h2>
+            <p className="text-muted-foreground">
+              Share of all {combinedCount} outlooks covering each topic. Click a bar to list sources.
+            </p>
+            <FigureCard>
+              <div className="h-[340px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={topicShares} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#ecece8" />
+                    <XAxis type="number" domain={[0, 45]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11, fill: '#6b6a65' }} />
+                    <YAxis type="category" dataKey="topic" width={196} tick={{ fontSize: 11, fill: '#37352f' }} interval={0} />
+                    <Tooltip
+                      cursor={{ fill: '#f8f8f7' }}
+                      formatter={(v: number, _n, props) => {
+                        const cnt = props.payload.count;
+                        return [`${v}% (${cnt} ${cnt === 1 ? 'source' : 'sources'})`, 'Mention share'];
+                      }}
+                      contentStyle={{ fontSize: 12, borderColor: '#e3e3e0', borderRadius: 3 }}
+                    />
+                    <Bar
+                      dataKey="pct"
+                      barSize={13}
+                      fillOpacity={0.82}
+                      isAnimationActive={false}
+                      className="cursor-pointer"
+                      onClick={(d) => setSelectedTopic(selectedTopic === d.topic ? null : String(d.topic))}
+                    >
+                      {topicShares.map((t) => (
+                        <Cell key={t.topic} fill={selectedTopic === t.topic ? '#37352f' : BLUE_1} />
+                      ))}
+                      <LabelList dataKey="pct" position="right" formatter={(v: number) => `${v}%`} style={{ fontSize: 11, fill: '#37352f' }} />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              {activeTopic && (
+                <div className="mt-2.5 border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold">
+                      {activeTopic.topic} ({activeTopic.count} of {combinedCount} sources, {activeTopic.pct}%)
+                    </span>
+                    <button type="button" onClick={() => setSelectedTopic(null)} className="text-primary hover:underline">Close</button>
+                  </div>
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
+                    {activeTopic.sources.slice(0, 28).map((s) => (
+                      <a key={`${s.name}-${s.url}`} href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">
+                        {s.name}
+                      </a>
+                    ))}
+                    {activeTopic.sources.length > 28 && <span>+{activeTopic.sources.length - 28} more</span>}
+                  </div>
+                </div>
+              )}
+            </FigureCard>
+          </section>
+
+          {/* Numeric distribution statistics */}
+          <section className="space-y-3 border-t border-[#e3e3e0] pt-7">
+            <h2 className="text-lg font-bold tracking-tight">Forecast spread statistics</h2>
+            <p className="text-muted-foreground">
+              Published 2027 target spreads. Blue bars mark the middle 50% (IQR), vertical ticks mark the median, and
+              {' '}n is the forecast count.
+            </p>
+            <div className="divide-y divide-[#e3e3e0]/70 border-y border-[#e3e3e0]">
+              {numericStats.map((s) => {
+                const span = s.max - s.min || 1;
+                const q1Pct = ((s.q1 - s.min) / span) * 100;
+                const iqrPct = Math.max(((s.q3 - s.q1) / span) * 100, 2);
+                const medPct = ((s.median - s.min) / span) * 100;
+                return (
+                  <div key={s.label} className="grid grid-cols-1 gap-3 py-2.5 text-xs md:grid-cols-[185px_1fr_230px] md:items-center">
+                    <div>
+                      <p className="font-semibold text-[#37352f]">{s.label}</p>
+                      <p className="text-[11px] text-muted-foreground">{s.n} sources</p>
                     </div>
-                    <div className="rounded-lg border border-border/50 bg-background p-3">
-                      <span className="font-semibold uppercase tracking-wider text-[10px] text-emerald-600 dark:text-emerald-400">
-                        Silicon Valley / X (75 VCs &amp; Founders)
-                      </span>
-                      <p className="mt-1 text-muted-foreground">{fl.siliconValley}</p>
+                    <div className="space-y-0.5">
+                      <div className="relative h-4 w-full">
+                        <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-[#c7c6c0]" />
+                        <div className="absolute left-0 top-1/2 h-2.5 w-px -translate-y-1/2 bg-[#6b6a65]" />
+                        <div className="absolute right-0 top-1/2 h-2.5 w-px -translate-y-1/2 bg-[#6b6a65]" />
+                        <div
+                          className="absolute top-1/2 h-2.5 -translate-y-1/2 rounded-[2px]"
+                          style={{ left: `${q1Pct}%`, width: `${iqrPct}%`, backgroundColor: BLUE_2, opacity: 0.72 }}
+                        />
+                        <div
+                          className="absolute top-1/2 h-3.5 w-0.5 -translate-x-1/2 -translate-y-1/2 bg-[#37352f]"
+                          style={{ left: `${medPct}%` }}
+                        />
+                      </div>
+                      <div className="flex justify-between text-[10px] tabular-nums text-muted-foreground">
+                        <span>{s.fmt(s.min)}</span>
+                        <span>{s.fmt(s.max)}</span>
+                      </div>
+                    </div>
+                    <div className="text-[11px] tabular-nums text-muted-foreground md:text-right">
+                      <p>Median <strong className="text-[#37352f]">{s.fmt(s.median)}</strong> · Mean <strong className="text-[#37352f]">{s.fmt(s.mean)}</strong> · Middle 50% {s.fmt(s.q1)} to {s.fmt(s.q3)}</p>
+                      {s.note && <p className="mt-0.5 text-[10px] leading-snug">{s.note}</p>}
                     </div>
                   </div>
-                  <p className="text-[11px] text-foreground/80">
-                    <span className="font-medium">Signal to watch:</span> {fl.signal}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 
-          {/* Top Institutional Themes (clickable filters) */}
-          <section className="rounded-xl border border-border/70 bg-background p-4 sm:p-6 space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <h2 className="text-lg font-semibold tracking-tight">Top Themes Across 48 Institutions</h2>
-                <p className="text-xs sm:text-sm text-muted-foreground">
-                  Click any theme to filter the 48-institution explorer immediately.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveTab('institutions')}
-                className="text-xs font-medium text-primary hover:underline"
-              >
-                Browse all 48 →
-              </button>
+          {/* Tech Trends + Macro Trends */}
+          <section className="space-y-4 border-t border-[#e3e3e0] pt-7">
+            <div className="space-y-1">
+              <h2 className="text-lg font-bold tracking-tight">2027 tech and macro trends</h2>
+              <p className="text-muted-foreground">Share of all {combinedCount} outlooks citing each driver.</p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {allThemes.map(({ theme, count }) => (
+            <div className="space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Technology</h3>
+              <div className="overflow-x-auto rounded-[3px] border border-[#e3e3e0]">
+                <table className="w-full min-w-[600px] table-fixed text-left text-xs">
+                  <thead className="border-b border-[#e3e3e0] bg-[#f8f8f7] text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <tr>
+                      <th className="w-[42%] px-3 py-1.5 font-semibold">Trend</th>
+                      <th className="w-[15%] px-3 py-1.5 font-semibold text-right">Sources</th>
+                      <th className="w-[9%] px-3 py-1.5 font-semibold text-right">Share</th>
+                      <th className="w-[34%] px-3 py-1.5 font-semibold">Examples</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#e3e3e0]/70">
+                    {trendGroups.tech.map((t) => (
+                      <tr key={t.trend}>
+                        <td className="px-3 py-1.5 font-semibold">{t.trend}</td>
+                        <td className="px-3 py-1.5 text-right tabular-nums whitespace-nowrap">
+                          <span className="inline-flex items-center justify-end gap-2">
+                            <span className="inline-block h-1.5 rounded-[1px] bg-[#2563eb]/70" style={{ width: `${Math.max(4, Math.round((t.pct / 22) * 44))}px` }} />
+                            {t.docs}
+                          </span>
+                        </td>
+                        <td className="px-3 py-1.5 text-right tabular-nums text-muted-foreground">{t.pct}%</td>
+                        <td className="px-3 py-1.5 text-muted-foreground">{t.examples.join(', ')}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Macro &amp; markets</h3>
+              <div className="overflow-x-auto rounded-[3px] border border-[#e3e3e0]">
+                <table className="w-full min-w-[600px] table-fixed text-left text-xs">
+                  <thead className="border-b border-[#e3e3e0] bg-[#f8f8f7] text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <tr>
+                      <th className="w-[42%] px-3 py-1.5 font-semibold">Trend</th>
+                      <th className="w-[15%] px-3 py-1.5 font-semibold text-right">Sources</th>
+                      <th className="w-[9%] px-3 py-1.5 font-semibold text-right">Share</th>
+                      <th className="w-[34%] px-3 py-1.5 font-semibold">Examples</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#e3e3e0]/70">
+                    {trendGroups.macro.map((t) => (
+                      <tr key={t.trend}>
+                        <td className="px-3 py-1.5 font-semibold">{t.trend}</td>
+                        <td className="px-3 py-1.5 text-right tabular-nums whitespace-nowrap">
+                          <span className="inline-flex items-center justify-end gap-2">
+                            <span className="inline-block h-1.5 rounded-[1px] bg-[#2563eb]/70" style={{ width: `${Math.max(4, Math.round((t.pct / 36) * 44))}px` }} />
+                            {t.docs}
+                          </span>
+                        </td>
+                        <td className="px-3 py-1.5 text-right tabular-nums text-muted-foreground">{t.pct}%</td>
+                        <td className="px-3 py-1.5 text-muted-foreground">{t.examples.join(', ')}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          {/* Interactive theme connection map + regional stance strips */}
+          <section className="space-y-9 border-t border-[#e3e3e0] pt-7">
+            <div className="space-y-3">
+              <h2 className="text-lg font-bold tracking-tight">How themes connect</h2>
+              <p className="text-muted-foreground">
+                Drawn where four or more of the {totalCount} institutional reports share both themes; thicker lines mean more overlap. Click a circle to inspect.
+              </p>
+              <FigureCard>
+                <div className="overflow-x-auto">
+                  <svg
+                    width="760"
+                    height="264"
+                    viewBox="0 0 760 264"
+                    className="block h-auto w-full"
+                    role="img"
+                    aria-label="Interactive network diagram of connected 2027 outlook themes"
+                  >
+                    {themeGraph.edges.map((edge) => {
+                      const a = themeGraph.nodes.find((n) => n.id === edge.from);
+                      const b = themeGraph.nodes.find((n) => n.id === edge.to);
+                      if (!a || !b) return null;
+                      const isHot = activeThemeNode && (edge.from === activeThemeNode.id || edge.to === activeThemeNode.id);
+                      const w = 1 + (edge.count / themeGraph.maxEdge) * 3.5;
+                      return (
+                        <line
+                          key={`${edge.from}-${edge.to}`}
+                          x1={a.x}
+                          y1={a.y}
+                          x2={b.x}
+                          y2={b.y}
+                          stroke={isHot ? '#2563eb' : '#e3e3e0'}
+                          strokeOpacity={isHot ? 0.8 : 0.75}
+                          strokeWidth={isHot ? w : 1}
+                        />
+                      );
+                    })}
+                    {themeGraph.nodes.map((node) => {
+                      const active = activeThemeNode?.id === node.id;
+                      const linked = connectedThemeEdges.some((e) => e.from === node.id || e.to === node.id);
+                      return (
+                        <g
+                          key={node.id}
+                          onClick={() => setSelectedThemeNode(node.id)}
+                          className="cursor-pointer focus:outline-none focus-visible:[&>circle]:stroke-[#2563eb] focus-visible:[&>circle]:stroke-[3]"
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedThemeNode(node.id); } }}
+                        >
+                          <circle
+                            cx={node.x}
+                            cy={node.y}
+                            r={active ? 8.5 : linked ? 6.5 : 5.5}
+                            fill={active ? '#37352f' : linked ? '#2563eb' : '#ffffff'}
+                            stroke={active ? '#37352f' : linked ? '#2563eb' : '#9ca3af'}
+                            strokeWidth="1.5"
+                          />
+                          <text
+                            x={node.lx}
+                            y={node.ly}
+                            textAnchor={node.align}
+                            fontSize="11.5"
+                            fontWeight={active ? '700' : linked ? '600' : '400'}
+                            fill={active ? '#37352f' : linked ? '#37352f' : '#6b6a65'}
+                            fontFamily="system-ui, sans-serif"
+                          >
+                            {node.label} ({node.count})
+                          </text>
+                        </g>
+                      );
+                    })}
+                  </svg>
+                </div>
+                {activeThemeNode && (
+                  <div className="mt-2.5 min-h-[76px] border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
+                    <p className="font-bold text-[#37352f]">
+                      {activeThemeNode.label} ({activeThemeNode.count} reports) most often pairs with:
+                    </p>
+                    <p className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-muted-foreground">
+                      {connectedThemeEdges.map((e) => {
+                        const other = e.from === activeThemeNode.id ? e.to : e.from;
+                        return (
+                          <span key={other} className="whitespace-nowrap">
+                            {other} ({e.count})
+                          </span>
+                        );
+                      })}
+                    </p>
+                  </div>
+                )}
+              </FigureCard>
+            </div>
+
+            <div className="space-y-3 border-t border-[#e3e3e0] pt-7">
+              <h2 className="text-lg font-bold tracking-tight">Macro tone by region</h2>
+              <p className="text-muted-foreground">
+                Headline 2027 stance across the {totalCount} institutional reports by headquarters region (0% to 100%). Click a row for exact counts.
+              </p>
+              <FigureCard>
+                <div className="mb-2 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: SEMANTIC_POS }} /> Positive</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: BLUE_2 }} /> Neutral</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: SEMANTIC_WARN }} /> Cautious</span>
+                </div>
+                <div className="divide-y divide-[#e3e3e0]/60 border-y border-[#e3e3e0]">
+                  {regionStances.map((r) => {
+                    const active = activeRegionRow?.region === r.region;
+                    const posW = (r.positive / r.total) * 100;
+                    const neutW = (r.neutral / r.total) * 100;
+                    const cautW = (r.cautious / r.total) * 100;
+                    return (
+                      <button
+                        key={r.region}
+                        type="button"
+                        onClick={() => setSelectedRegion(r.region)}
+                        className={cn(
+                          'grid w-full grid-cols-[110px_1fr_104px] items-center gap-3 py-2 text-left text-xs transition-colors sm:grid-cols-[124px_1fr_112px]',
+                          active ? 'bg-[#f8f8f7] font-semibold' : 'hover:bg-[#f8f8f7]/60'
+                        )}
+                      >
+                        <span className="truncate">{r.region}</span>
+                        <div className="flex h-3 w-full overflow-hidden rounded-[2px] bg-[#f3f3f1]">
+                          {posW > 0 && <span style={{ width: `${posW}%`, backgroundColor: SEMANTIC_POS, opacity: 0.8 }} />}
+                          {neutW > 0 && <span style={{ width: `${neutW}%`, backgroundColor: BLUE_2, opacity: 0.78 }} />}
+                          {cautW > 0 && <span style={{ width: `${cautW}%`, backgroundColor: SEMANTIC_WARN, opacity: 0.85 }} />}
+                        </div>
+                        <span className="text-right tabular-nums text-[11px] text-muted-foreground">
+                          {r.posPct}% positive ({r.total})
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {activeRegionRow && (
+                  <p className="mt-2.5 min-h-[24px] text-xs text-muted-foreground">
+                    <strong className="text-[#37352f]">{activeRegionRow.region} ({activeRegionRow.total} reports):</strong>{' '}
+                    {activeRegionRow.positive} positive ({activeRegionRow.posPct}%), {activeRegionRow.neutral} neutral, and {activeRegionRow.cautious} cautious.
+                  </p>
+                )}
+              </FigureCard>
+            </div>
+          </section>
+        </article>
+      )}
+
+      {/* ────────────────────────── TAB 3: SOURCES (207) ────────────────────────── */}
+      {activeTab === 'sources' && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex rounded-[3px] border border-[#e3e3e0] bg-white text-xs">
+              {([
+                ['all', `All Sources (${combinedCount})`],
+                ['list', `Compare Cards (${totalCount})`],
+                ['numbers', `Forecast Table (${totalCount})`],
+              ] as const).map(([mode, label]) => (
                 <button
-                  key={theme}
+                  key={mode}
                   type="button"
-                  onClick={() => jumpToTheme(theme)}
-                  className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-muted/30 px-3 py-1.5 text-xs font-medium transition-colors hover:border-foreground hover:bg-muted"
+                  onClick={() => setCompareMode(mode)}
+                  className={cn('px-3 py-2 font-medium', compareMode === mode ? 'bg-primary text-white' : 'text-[#37352f] hover:bg-[#fafaf9]')}
                 >
-                  <span>{theme}</span>
-                  <span className="rounded-full bg-background px-1.5 py-0.5 text-[10px] tabular-nums text-muted-foreground">
-                    {count}
-                  </span>
+                  {label}
                 </button>
               ))}
             </div>
-          </section>
-        </div>
-      )}
+            {compareMode !== 'all' && (
+              <button
+                type="button"
+                onClick={exportCsv}
+                className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#e3e3e0] bg-white px-3 py-2 text-xs font-medium text-[#37352f] hover:border-foreground"
+              >
+                <Download className="h-3.5 w-3.5" /> CSV
+              </button>
+            )}
+          </div>
 
-      {/* ────────────────────────── TAB 2: 48 INSTITUTIONS ────────────────────────── */}
-      {activeTab === 'institutions' && (
-        <div className="space-y-4">
-          {/* Controls */}
-          <div className="rounded-xl border border-border/70 bg-muted/20 p-4 space-y-3">
-            <div className="flex flex-col sm:flex-row gap-2.5">
+          {compareMode !== 'all' && (
+          <div className="space-y-3 rounded-[3px] border border-[#e3e3e0] bg-white p-4">
+            <div className="flex flex-col gap-2 sm:flex-row">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search institutions, theses, tickers, risks, quotes (e.g. Hormuz, France, 8,200, neocloud)..."
-                  className="w-full rounded-md border border-border bg-background py-2 pl-9 pr-3 text-sm outline-none focus:border-foreground"
+                  placeholder="Search source, risk, or keyword..."
+                  className="w-full rounded-[3px] border border-[#e3e3e0] bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-primary"
                 />
               </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setViewMode(viewMode === 'cards' ? 'table' : 'cards')}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-2 text-xs font-medium hover:bg-muted"
-                >
-                  {viewMode === 'cards' ? <Table2 className="h-3.5 w-3.5" /> : <LayoutGrid className="h-3.5 w-3.5" />}
-                  {viewMode === 'cards' ? 'Table' : 'Cards'}
-                </button>
-                <button
-                  type="button"
-                  onClick={exportCsv}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-2 text-xs font-medium hover:bg-muted"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  CSV
-                </button>
-              </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-              <select aria-label="Region" value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)} className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs">
-                {regions.map((r) => <option key={r} value={r}>{r === 'All' ? 'All Regions' : r}</option>)}
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <select aria-label="Category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
+                {categories.map((c) => <option key={c} value={c}>{c === 'All' ? 'All types' : c}</option>)}
               </select>
-              <select aria-label="Category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs">
-                {categories.map((c) => <option key={c} value={c}>{c === 'All' ? 'All Types' : c}</option>)}
+              <select aria-label="Region" value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
+                {regions.map((r) => <option key={r} value={r}>{r === 'All' ? 'All regions' : r}</option>)}
               </select>
-              <select aria-label="Macro stance" value={macroFilter} onChange={(e) => setMacroFilter(e.target.value)} className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs">
-                <option value="All">Macro: All</option>
-                <option value="Bullish">Bullish</option>
-                <option value="Constructive">Constructive</option>
-                <option value="Cautious">Cautious</option>
-              </select>
-              <select aria-label="Equities stance" value={equityFilter} onChange={(e) => setEquityFilter(e.target.value)} className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs">
-                <option value="All">Equities: All</option>
-                <option value="Overweight">Overweight</option>
-                <option value="Selective">Selective</option>
-                <option value="Neutral">Neutral</option>
-                <option value="Underweight">Underweight</option>
-              </select>
-              <select aria-label="Bonds stance" value={bondFilter} onChange={(e) => setBondFilter(e.target.value)} className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs">
-                <option value="All">Bonds: All</option>
-                <option value="Overweight">Overweight</option>
-                <option value="Selective">Selective</option>
-                <option value="Neutral">Neutral</option>
-                <option value="Cautious">Cautious</option>
-                <option value="Underweight">Underweight</option>
-              </select>
-              <select aria-label="AI stance" value={aiFilter} onChange={(e) => setAiFilter(e.target.value)} className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs">
-                <option value="All">AI: All</option>
-                <option value="Bullish">Bullish</option>
-                <option value="Selective">Selective</option>
-                <option value="Cautious">Cautious</option>
-                <option value="Skeptical">Skeptical</option>
-              </select>
-              <select aria-label="Sort by" value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs">
-                <option value="name">Sort: A–Z</option>
-                <option value="bullish">Most Bullish Macro</option>
-                <option value="cautious">Most Cautious Macro</option>
-                <option value="sp500">Highest S&amp;P Target</option>
-                <option value="forecasts">Most Targets</option>
-              </select>
-            </div>
+              {compareMode === 'list' && (
+                <select aria-label="Macro stance" value={macroFilter} onChange={(e) => setMacroFilter(e.target.value)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
+                  <option value="All">All macro</option>
+                  <option value="Bullish">Bullish</option>
+                  <option value="Constructive">Constructive</option>
+                  <option value="Neutral">Neutral</option>
+                  <option value="Cautious">Cautious</option>
+                </select>
+              )}
+              {compareMode === 'numbers' ? (
+                <div className="flex flex-wrap gap-3 pl-2">
+                  {([
+                    ['any', 'All'],
+                    ['gdp', 'GDP'],
+                    ['rates', 'Rates'],
+                    ['equities', 'S&P/EPS'],
+                    ['commodities', 'Gold/Oil/FX'],
+                    ['ai', 'AI Capex'],
+                  ] as const).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setMatrixFilter(id)}
+                      className={cn(
+                        'border-b-2 pb-0.5 font-medium',
+                        matrixFilter === id ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-[#37352f]'
+                      )}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <select aria-label="Sort" value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
+                  <option value="name">Sort: A to Z</option>
+                  <option value="sp500">Highest S&amp;P target</option>
+                  <option value="forecasts">Most numbers</option>
+                </select>
+              )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-              <div className="flex flex-wrap items-center gap-2">
-                <span>
-                  Showing <strong className="text-foreground">{filteredInstitutions.length}</strong> of {data.institutionCount} institutions
-                </span>
-                {themeFilter !== 'All' && (
+              <span className="ml-auto text-muted-foreground">
+                <strong className="text-[#37352f]">{filteredInstitutions.length}</strong> shown
+                {hasFilters && (
                   <button
                     type="button"
-                    onClick={() => setThemeFilter('All')}
-                    className="inline-flex items-center gap-1 rounded-full bg-foreground px-2.5 py-0.5 text-[11px] text-background"
+                    onClick={resetCompareFilters}
+                    className="ml-2 text-primary hover:underline"
                   >
-                    Theme: {themeFilter} <X className="h-3 w-3" />
+                    Reset
                   </button>
                 )}
-                {hasActiveFilters && (
-                  <button type="button" onClick={resetFilters} className="text-primary hover:underline">
-                    Reset filters
-                  </button>
-                )}
-              </div>
-
-              {compareSlugs.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setShowCompareModal(true)}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-foreground px-3 py-1 text-xs font-medium text-background"
-                >
-                  <Scale className="h-3.5 w-3.5" />
-                  Compare selected ({compareSlugs.length}/4)
-                </button>
-              )}
+              </span>
             </div>
           </div>
+          )}
 
-          {/* Cards View */}
-          {viewMode === 'cards' ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {compareMode !== 'all' && (filteredInstitutions.length === 0 ? (
+            <div className="rounded-[3px] border border-[#e3e3e0] bg-white p-8 text-center text-sm text-muted-foreground">
+              No matching sources.{' '}
+              <button type="button" onClick={resetCompareFilters} className="font-medium text-primary hover:underline">
+                Reset filters
+              </button>
+            </div>
+          ) : compareMode === 'list' ? (
+            <div className="divide-y divide-[#e3e3e0] rounded-[3px] border border-[#e3e3e0] bg-white">
               {filteredInstitutions.map((inst) => {
                 const expanded = expandedSlugs.has(inst.slug);
                 const selected = compareSlugs.includes(inst.slug);
-                const isMismatch = inst.sourceType === 'Source Mismatch';
                 const chips: [string, string][] = [];
-                if (inst.forecasts.globalGdp) chips.push(['Global GDP', inst.forecasts.globalGdp]);
                 if (inst.forecasts.usGdp) chips.push(['US GDP', inst.forecasts.usGdp]);
-                if (inst.forecasts.usInflation) chips.push(['US CPI', inst.forecasts.usInflation]);
-                if (inst.forecasts.fedRate) chips.push(['Fed', inst.forecasts.fedRate]);
-                if (inst.forecasts.us10y) chips.push(['10Y UST', inst.forecasts.us10y]);
-                if (inst.forecasts.sp500) chips.push(['S&P 500', String(inst.forecasts.sp500)]);
+                if (inst.forecasts.globalGdp) chips.push(['Global', inst.forecasts.globalGdp]);
+                if (inst.forecasts.sp500) chips.push(['S&P', String(inst.forecasts.sp500)]);
                 if (inst.forecasts.gold) chips.push(['Gold', inst.forecasts.gold]);
-                if (inst.forecasts.oil) chips.push(['Oil', inst.forecasts.oil]);
+                if (inst.forecasts.fedRate) chips.push(['Fed', inst.forecasts.fedRate]);
                 if (inst.forecasts.aiCapex) chips.push(['AI Capex', inst.forecasts.aiCapex]);
 
                 return (
-                  <article
-                    key={inst.slug}
-                    className={cn(
-                      'rounded-xl border bg-background p-4 sm:p-5 space-y-3 transition-colors',
-                      selected ? 'border-foreground ring-1 ring-foreground/20' : 'border-border/70'
-                    )}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-base font-semibold text-foreground">{inst.name}</h3>
-                          <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground border border-border/60 rounded px-1.5 py-0.5">
-                            {inst.region}
-                          </span>
-                          <span className="text-[10px] text-muted-foreground">{inst.category}</span>
-                        </div>
-                        <p className="mt-0.5 text-xs text-muted-foreground line-clamp-1">{inst.reportTitle}</p>
+                  <article key={inst.slug} className={cn('space-y-2 p-4 sm:p-5', selected && 'bg-[#f8f8f7]')}>
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h3 className="text-base font-bold text-[#37352f]">
+                          {inst.name}{' '}
+                          <span className="text-xs font-normal text-muted-foreground">· {inst.category} · {inst.region}</span>
+                        </h3>
+                        <p className="text-xs text-muted-foreground">
+                          {inst.reportTitle}
+                          {inst.sourceType === 'Secondary Report' || inst.sourceType === 'Official Projection' ? ` · ${inst.sourceType}` : ''}
+                        </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => toggleCompare(inst.slug)}
-                        aria-label={`Compare ${inst.name}`}
-                        className={cn(
-                          'shrink-0 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors',
-                          selected
-                            ? 'border-foreground bg-foreground text-background'
-                            : 'border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted'
-                        )}
-                      >
-                        {selected ? 'Selected' : 'Compare'}
-                      </button>
+                      <div className="flex items-center gap-3 text-xs">
+                        <label className="inline-flex cursor-pointer items-center gap-1.5 text-muted-foreground hover:text-[#37352f]">
+                          <input type="checkbox" checked={selected} onChange={() => toggleCompare(inst.slug)} className="h-3.5 w-3.5 accent-primary" />
+                          Compare
+                        </label>
+                        <a href={inst.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline">
+                          Source <MoveUpRight className="h-3 w-3" />
+                        </a>
+                      </div>
                     </div>
 
-                    {isMismatch && (
-                      <div className="flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-800 dark:text-amber-300">
-                        <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                        <span>Source URL resolves to an archived Sept 2024 PDF — flagged honestly without fabricated 2027 figures.</span>
-                      </div>
-                    )}
-
-                    {/* Stance pills */}
-                    <div className="flex flex-wrap gap-1.5 text-[11px]">
-                      {[
-                        ['Macro', inst.stance.macro],
-                        ['EQ', inst.stance.equities],
-                        ['Bonds', inst.stance.bonds],
-                        ['AI', inst.stance.ai],
-                        inst.stance.em !== 'Not Stated' ? ['EM', inst.stance.em] : null,
-                        inst.stance.gold !== 'Not Stated' ? ['Gold', inst.stance.gold] : null,
-                      ]
-                        .filter(Boolean)
-                        .map((pair) => {
-                          const [k, v] = pair as [string, string];
-                          return (
-                            <span
-                              key={k}
-                              className={cn('rounded-full border px-2 py-0.5 font-medium', stanceBadgeClass(v))}
-                            >
-                              {k}: {v}
-                            </span>
-                          );
-                        })}
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+                      <span>Macro: <span className={stanceTextClass(inst.stance.macro)}>{inst.stance.macro}</span></span>
+                      <span>Equities: <span className={stanceTextClass(inst.stance.equities)}>{inst.stance.equities}</span></span>
+                      <span>Bonds: <span className={stanceTextClass(inst.stance.bonds)}>{inst.stance.bonds}</span></span>
+                      <span>AI: <span className={stanceTextClass(inst.stance.ai)}>{inst.stance.ai}</span></span>
                     </div>
 
-                    <p className="text-xs sm:text-sm leading-relaxed text-foreground/90">
-                      {inst.headlineThesis}
-                    </p>
+                    <p className="text-sm leading-relaxed text-[#37352f]/90">{inst.headlineThesis}</p>
 
                     {chips.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs tabular-nums">
                         {chips.map(([k, v]) => (
-                          <span
-                            key={k}
-                            className="rounded-md bg-muted/60 px-2 py-1 text-[11px] tabular-nums text-foreground"
-                          >
-                            <span className="text-muted-foreground">{k}:</span> <strong>{v}</strong>
-                          </span>
+                          <span key={k}><span className="text-muted-foreground">{k}:</span> <strong>{v}</strong></span>
                         ))}
                       </div>
                     )}
 
                     {expanded && (
-                      <div className="space-y-3 border-t border-border/50 pt-3 text-xs">
-                        <div>
-                          <p className="font-semibold text-foreground mb-1">Key Calls</p>
-                          <ul className="list-disc pl-4 space-y-1 text-muted-foreground">
-                            {inst.keyCalls.map((c, idx) => <li key={idx}>{c}</li>)}
-                          </ul>
-                        </div>
-                        <div>
-                          <p className="font-semibold text-foreground mb-1">Top Risks</p>
-                          <ul className="list-disc pl-4 space-y-1 text-muted-foreground">
-                            {inst.topRisks.map((r, idx) => <li key={idx}>{r}</li>)}
-                          </ul>
+                      <div className="mt-2 space-y-3 border-t border-[#e3e3e0]/70 pt-3 text-xs leading-relaxed">
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                          <div>
+                            <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Key Calls</p>
+                            <ul className="list-disc space-y-1 pl-4 text-[#37352f]/90">
+                              {inst.keyCalls.map((c, idx) => <li key={idx}>{c}</li>)}
+                            </ul>
+                          </div>
+                          <div>
+                            <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Top Risks</p>
+                            <ul className="list-disc space-y-1 pl-4 text-[#37352f]/90">
+                              {inst.topRisks.map((r, idx) => <li key={idx}>{r}</li>)}
+                            </ul>
+                          </div>
                         </div>
                         {inst.notableQuote && (
-                          <blockquote className="flex gap-2 rounded-md border-l-2 border-foreground/40 bg-muted/30 px-3 py-2 italic text-foreground/85">
-                            <MessageSquareQuote className="h-3.5 w-3.5 shrink-0 mt-0.5 text-muted-foreground" />
-                            <span>&ldquo;{inst.notableQuote}&rdquo;</span>
+                          <blockquote className="border-l border-[#d4d4d0] pl-3 italic text-[#37352f]/80">
+                            &ldquo;{inst.notableQuote}&rdquo;
                           </blockquote>
                         )}
                       </div>
                     )}
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => toggleExpand(inst.slug)}
-                          className="inline-flex items-center gap-1 font-medium text-foreground hover:underline"
-                        >
-                          {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-                          {expanded ? 'Hide details' : `Key calls & risks (${inst.keyCalls.length})`}
-                        </button>
-                      </div>
-                      <div className="flex items-center gap-3 text-muted-foreground">
-                        <span className="text-[10px]">{inst.sourceType}</span>
-                        <a
-                          href={inst.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-                        >
-                          Report <ExternalLink className="h-3 w-3" />
-                        </a>
-                      </div>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(inst.slug)}
+                      className="inline-flex items-center gap-1 pt-0.5 text-xs font-medium text-primary hover:underline"
+                    >
+                      {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                      {expanded ? 'Hide details' : 'Read key calls & risks'}
+                    </button>
                   </article>
                 );
               })}
             </div>
           ) : (
-            /* Table View */
-            <div className="overflow-x-auto rounded-xl border border-border/70">
-              <table className="w-full text-xs text-left">
-                <thead className="bg-muted/40 text-muted-foreground uppercase tracking-wider text-[10px]">
+            <div className="space-y-2">
+              <p className="text-[11px] text-muted-foreground">
+                CPI = inflation · Fed = US policy rate · ECB = European Central Bank rate · 10Y UST = 10-year US Treasury yield · EPS = earnings per share · - = not published.
+              </p>
+              <div className="overflow-x-auto rounded-[3px] border border-[#e3e3e0] bg-white">
+              <table className="w-full min-w-[1150px] text-left text-xs">
+                <thead className="border-b border-[#e3e3e0] bg-[#f8f8f7] text-[10px] uppercase tracking-wider text-muted-foreground">
                   <tr>
-                    <th className="sticky left-0 bg-muted/40 px-3 py-2.5 font-semibold">Institution</th>
-                    <th className="px-2.5 py-2.5 font-semibold">Region</th>
-                    <th className="px-2.5 py-2.5 font-semibold">Macro</th>
-                    <th className="px-2.5 py-2.5 font-semibold">Equities</th>
-                    <th className="px-2.5 py-2.5 font-semibold">Bonds</th>
-                    <th className="px-2.5 py-2.5 font-semibold">AI</th>
+                    <th className="sticky left-0 bg-[#f8f8f7] px-3 py-2.5 font-semibold">Institution</th>
+                    <th className="px-2.5 py-2.5 font-semibold">Global</th>
                     <th className="px-2.5 py-2.5 font-semibold">US GDP</th>
+                    <th className="px-2.5 py-2.5 font-semibold">Euro</th>
+                    <th className="px-2.5 py-2.5 font-semibold">China</th>
+                    <th className="px-2.5 py-2.5 font-semibold">India</th>
+                    <th className="px-2.5 py-2.5 font-semibold">Japan</th>
+                    <th className="px-2.5 py-2.5 font-semibold">US CPI</th>
+                    <th className="px-2.5 py-2.5 font-semibold">Fed</th>
+                    <th className="px-2.5 py-2.5 font-semibold">ECB</th>
+                    <th className="px-2.5 py-2.5 font-semibold">10Y UST</th>
                     <th className="px-2.5 py-2.5 font-semibold">S&amp;P 500</th>
+                    <th className="px-2.5 py-2.5 font-semibold">EPS</th>
                     <th className="px-2.5 py-2.5 font-semibold">Gold</th>
-                    <th className="px-2.5 py-2.5 font-semibold">Report</th>
+                    <th className="px-2.5 py-2.5 font-semibold">Oil</th>
+                    <th className="px-2.5 py-2.5 font-semibold">AI Capex</th>
+                    <th className="px-2.5 py-2.5 font-semibold">FX</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/50">
-                  {filteredInstitutions.map((inst) => (
-                    <tr key={inst.slug} className="hover:bg-muted/20">
-                      <td className="sticky left-0 bg-background px-3 py-2.5 font-medium whitespace-nowrap">
-                        {inst.name}
+                <tbody className="divide-y divide-[#e3e3e0]/70">
+                  {filteredInstitutions.map((i) => (
+                    <tr key={i.slug} className="hover:bg-[#f8f8f7]/70">
+                      <td className="sticky left-0 bg-white px-3 py-2 font-semibold whitespace-nowrap">
+                        <a href={i.url} target="_blank" rel="noopener noreferrer" className="text-[#37352f] hover:text-primary hover:underline">{i.name}</a>
                       </td>
-                      <td className="px-2.5 py-2.5 text-muted-foreground whitespace-nowrap">{inst.region}</td>
-                      <td className="px-2.5 py-2.5 whitespace-nowrap">
-                        <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-medium', stanceBadgeClass(inst.stance.macro))}>
-                          {inst.stance.macro}
-                        </span>
-                      </td>
-                      <td className="px-2.5 py-2.5 whitespace-nowrap">
-                        <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-medium', stanceBadgeClass(inst.stance.equities))}>
-                          {inst.stance.equities}
-                        </span>
-                      </td>
-                      <td className="px-2.5 py-2.5 whitespace-nowrap">
-                        <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-medium', stanceBadgeClass(inst.stance.bonds))}>
-                          {inst.stance.bonds}
-                        </span>
-                      </td>
-                      <td className="px-2.5 py-2.5 whitespace-nowrap">
-                        <span className={cn('rounded-full border px-2 py-0.5 text-[10px] font-medium', stanceBadgeClass(inst.stance.ai))}>
-                          {inst.stance.ai}
-                        </span>
-                      </td>
-                      <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.usGdp ?? '—'}</td>
-                      <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.sp500 ?? '—'}</td>
-                      <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.gold ?? '—'}</td>
-                      <td className="px-2.5 py-2.5 whitespace-nowrap">
-                        <a href={inst.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-0.5">
-                          Open <ExternalLink className="h-2.5 w-2.5" />
-                        </a>
-                      </td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.globalGdp ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.usGdp ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.euroGdp ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.chinaGdp ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.indiaGdp ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.japanGdp ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.usInflation ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.fedRate ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.ecbRate ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.us10y ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums font-semibold whitespace-nowrap">{i.forecasts.sp500 ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.epsGrowth ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums font-semibold whitespace-nowrap">{i.forecasts.gold ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.oil ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.aiCapex ?? '-'}</td>
+                      <td className="px-2.5 py-2 tabular-nums whitespace-nowrap">{i.forecasts.fx ?? '-'}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
-          )}
+          ))}
         </div>
       )}
 
-      {/* ────────────────────────── TAB 3: FORECAST MATRIX ────────────────────────── */}
-      {activeTab === 'forecasts' && (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight">Quantitative 2027 Forecast Matrix</h2>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                Every explicit numeric 2027 target extracted verbatim from the 48 institutional reports (blank = not stated).
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {[
-                { id: 'any' as const, label: 'All w/ numbers' },
-                { id: 'sp500' as const, label: 'S&P 500' },
-                { id: 'gold' as const, label: 'Gold' },
-                { id: 'aiCapex' as const, label: 'AI Capex' },
-                { id: 'rates' as const, label: 'Fed / 10Y / CPI' },
-                { id: 'gdp' as const, label: 'GDP' },
-              ].map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setMatrixFilter(f.id)}
-                  className={cn(
-                    'rounded-full border px-2.5 py-1 text-xs font-medium transition-colors',
-                    matrixFilter === f.id
-                      ? 'border-foreground bg-foreground text-background'
-                      : 'border-border/70 hover:bg-muted'
-                  )}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="overflow-x-auto rounded-xl border border-border/70">
-            <table className="w-full text-xs text-left">
-              <thead className="bg-muted/40 text-muted-foreground uppercase tracking-wider text-[10px]">
-                <tr>
-                  <th className="sticky left-0 bg-muted/40 px-3 py-2.5 font-semibold">Institution</th>
-                  <th className="px-2.5 py-2.5 font-semibold">Global GDP</th>
-                  <th className="px-2.5 py-2.5 font-semibold">US GDP</th>
-                  <th className="px-2.5 py-2.5 font-semibold">Euro GDP</th>
-                  <th className="px-2.5 py-2.5 font-semibold">US Inflation</th>
-                  <th className="px-2.5 py-2.5 font-semibold">Fed Rate</th>
-                  <th className="px-2.5 py-2.5 font-semibold">10Y UST</th>
-                  <th className="px-2.5 py-2.5 font-semibold">S&amp;P 500</th>
-                  <th className="px-2.5 py-2.5 font-semibold">Gold</th>
-                  <th className="px-2.5 py-2.5 font-semibold">Oil</th>
-                  <th className="px-2.5 py-2.5 font-semibold">AI Capex</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/50">
-                {forecastRows.map((inst) => (
-                  <tr key={inst.slug} className="hover:bg-muted/20">
-                    <td className="sticky left-0 bg-background px-3 py-2.5 font-medium whitespace-nowrap">
-                      <a href={inst.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                        {inst.name}
-                      </a>
-                    </td>
-                    <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.globalGdp ?? '—'}</td>
-                    <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.usGdp ?? '—'}</td>
-                    <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.euroGdp ?? '—'}</td>
-                    <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.usInflation ?? '—'}</td>
-                    <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.fedRate ?? '—'}</td>
-                    <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.us10y ?? '—'}</td>
-                    <td className="px-2.5 py-2.5 tabular-nums font-semibold whitespace-nowrap">{inst.forecasts.sp500 ?? '—'}</td>
-                    <td className="px-2.5 py-2.5 tabular-nums font-semibold whitespace-nowrap">{inst.forecasts.gold ?? '—'}</td>
-                    <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.oil ?? '—'}</td>
-                    <td className="px-2.5 py-2.5 tabular-nums whitespace-nowrap">{inst.forecasts.aiCapex ?? '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* ────────────────────────── TAB 4: X PREDICTIONS ────────────────────────── */}
-      {activeTab === 'x' && (
-        <div className="space-y-6">
-          <div className="rounded-xl border border-border/70 bg-muted/20 p-4 text-xs leading-relaxed text-muted-foreground">
-            <strong className="text-foreground">Source &amp; scope:</strong> Indexed from{' '}
-            <a
-              href={data.xPredictions.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              {data.xPredictions.sourceTitle}
-            </a>{' '}
-            ({data.xPredictions.totalPredictionsIndexed} predictions from {data.xPredictions.totalPeopleIndexed} people).{' '}
-            {data.xPredictions.note}
-          </div>
-
-          {/* 9-Theme Bar Chart */}
-          <section className="rounded-xl border border-border/70 bg-background p-4 sm:p-6 space-y-3">
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight">All 163 X Predictions by Theme</h2>
-              <p className="text-xs text-muted-foreground">Complete 9-theme distribution across 75 VCs, founders, and researchers.</p>
-            </div>
-            <div className="h-[290px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={data.xPredictions.themeBreakdown} layout="vertical" margin={{ top: 4, right: 44, left: 10, bottom: 4 }}>
-                  <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="theme" width={205} tick={{ fontSize: 11 }} />
-                  <Tooltip
-                    formatter={(v: number, _n, props) => [`${v} predictions (${props.payload.people} people)`, 'Count']}
-                    contentStyle={{ backgroundColor: 'hsl(var(--background))', borderColor: 'hsl(var(--border))', fontSize: '12px' }}
-                  />
-                  <Bar dataKey="predictions" fill="#0f172a" radius={[0, 4, 4, 0]}>
-                    <LabelList dataKey="predictions" position="right" style={{ fontSize: 11, fill: 'currentColor' }} />
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </section>
-
-          {/* Where they agree & split */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <section className="rounded-xl border border-border/70 bg-background p-4 sm:p-5 space-y-3">
-              <h2 className="text-base font-semibold">Where VCs &amp; Founders Agree (5 Pillars)</h2>
-              <div className="space-y-3">
+      {activeTab === 'sources' && compareMode === 'all' && (
+        <div className="mt-5 space-y-6 text-[15px] leading-[1.65] text-[#37352f]">
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+            <section className="space-y-2">
+              <h2 className="text-sm font-bold">Where they agree</h2>
+              <div className="divide-y divide-[#e3e3e0] rounded-[3px] border border-[#e3e3e0] bg-white">
                 {data.xPredictions.consensus.map((item) => (
-                  <div key={item.title} className="rounded-lg border border-border/50 bg-muted/20 p-3 space-y-1">
-                    <p className="text-xs font-semibold text-foreground">{item.title}</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{item.summary}</p>
-                    <p className="text-[10px] text-muted-foreground/80">Voices: {item.voices.join(', ')}</p>
+                  <div key={item.title} className="space-y-0.5 p-3 text-xs leading-relaxed">
+                    <p className="font-bold text-[#37352f]">{item.title}</p>
+                    <p className="text-muted-foreground">{item.summary}</p>
                   </div>
                 ))}
               </div>
             </section>
-
-            <section className="rounded-xl border border-border/70 bg-background p-4 sm:p-5 space-y-3">
-              <h2 className="text-base font-semibold">Where VCs &amp; Founders Split (4 Debates)</h2>
-              <div className="space-y-3">
+            <section className="space-y-2">
+              <h2 className="text-sm font-bold">Where they split</h2>
+              <div className="divide-y divide-[#e3e3e0] rounded-[3px] border border-[#e3e3e0] bg-white">
                 {data.xPredictions.splits.map((s) => (
-                  <div key={s.topic} className="rounded-lg border border-border/50 bg-muted/20 p-3 space-y-1.5">
-                    <p className="text-xs font-semibold text-foreground">{s.topic}</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      <span className="font-medium text-emerald-700 dark:text-emerald-400">Optimistic:</span> {s.bullSide}
-                    </p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      <span className="font-medium text-amber-700 dark:text-amber-400">Skeptical / Shift:</span> {s.cautiousSide}
-                    </p>
+                  <div key={s.topic} className="space-y-0.5 p-3 text-xs leading-relaxed">
+                    <p className="font-bold text-[#37352f]">{s.topic}</p>
+                    <p className="text-muted-foreground"><strong className="text-[#157a55]">Faster:</strong> {s.bullSide}</p>
+                    <p className="text-muted-foreground"><strong style={{ color: SEMANTIC_NEG }}>Slower:</strong> {s.cautiousSide}</p>
                   </div>
                 ))}
               </div>
             </section>
           </div>
 
-          {/* Searchable verified predictions */}
           <section className="space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h2 className="text-base font-semibold">Verified Founder &amp; VC 2027 Predictions ({filteredX.length})</h2>
-              <div className="flex flex-wrap gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <h2 className="text-base font-bold">Sources ({filteredPrimary.length})</h2>
+              <div className="flex flex-wrap gap-2 text-xs">
+                <div className="inline-flex rounded-[3px] border border-[#e3e3e0] bg-white">
+                  {([
+                    ['All', 'All'],
+                    ['Institutional', 'Institutional'],
+                    ['Memos', 'Investors & Founders'],
+                  ] as const).map(([k, label]) => (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() => setPKind(k)}
+                      className={cn('px-2.5 py-1.5 font-medium', pKind === k ? 'bg-primary text-white' : 'text-[#37352f] hover:bg-[#fafaf9]')}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
                 <input
                   type="search"
-                  value={xQuery}
-                  onChange={(e) => setXQuery(e.target.value)}
-                  placeholder="Filter author, handle, or keyword..."
-                  className="rounded-md border border-border bg-background px-3 py-1.5 text-xs outline-none focus:border-foreground"
+                  value={pQuery}
+                  onChange={(e) => setPQuery(e.target.value)}
+                  placeholder="Search sources..."
+                  className="w-40 rounded-[3px] border border-[#e3e3e0] bg-white px-3 py-1.5 outline-none focus:border-primary sm:w-44"
                 />
                 <select
-                  aria-label="X theme filter"
-                  value={xTheme}
-                  onChange={(e) => setXTheme(e.target.value)}
-                  className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs"
+                  value={pTheme}
+                  onChange={(e) => setPTheme(e.target.value)}
+                  aria-label="Filter by topic"
+                  className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5 outline-none focus:border-primary"
                 >
-                  <option value="All">All themes</option>
-                  {data.xPredictions.themeBreakdown.map((t) => (
-                    <option key={t.theme} value={t.theme}>{t.theme}</option>
+                  <option value="All">All topics</option>
+                  {topicShares.map((t) => (
+                    <option key={t.topic} value={t.topic}>
+                      {t.topic} ({t.count})
+                    </option>
                   ))}
                 </select>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {filteredX.map((p, idx) => (
-                <article key={`${p.handle}-${idx}`} className="rounded-xl border border-border/70 bg-background p-4 space-y-2">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">
-                        {p.author} <span className="font-normal text-muted-foreground text-xs">{p.handle}</span>
-                      </p>
-                      <p className="text-[11px] text-muted-foreground">{p.role}</p>
-                    </div>
-                    <span className="shrink-0 rounded-full border border-border/60 bg-muted/40 px-2 py-0.5 text-[10px] text-muted-foreground">
-                      {p.date}
-                    </span>
+            {filteredPrimary.length === 0 ? (
+              <div className="rounded-[3px] border border-[#e3e3e0] bg-white p-8 text-center text-sm text-muted-foreground">
+                No matching sources.{' '}
+                <button
+                  type="button"
+                  onClick={() => { setPQuery(''); setPKind('All'); setPTheme('All'); }}
+                  className="font-medium text-primary hover:underline"
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : (
+            <div className="divide-y divide-[#e3e3e0] rounded-[3px] border border-[#e3e3e0] bg-white">
+              {filteredPrimary.map((item) => (
+                <article key={item.key} className="space-y-1 p-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="text-sm font-bold text-[#37352f]">
+                      {item.name}{' '}
+                      <span className="text-xs font-normal text-muted-foreground">· {item.sub}</span>
+                    </p>
+                    <span className="text-[11px] text-muted-foreground">{item.kindLabel}</span>
                   </div>
-                  <p className="text-xs sm:text-sm leading-relaxed text-foreground/90">{p.text}</p>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px] text-muted-foreground">
-                    <span className="rounded bg-muted/50 px-1.5 py-0.5">{p.theme}</span>
-                    <span>
-                      {p.likes !== null ? `${p.likes.toLocaleString()} likes · ` : ''}
-                      {p.origin}
-                    </span>
+                  <p className="text-sm leading-relaxed text-[#37352f]/90">{item.text}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-muted-foreground">
+                    <span>{item.tag}</span>
+                    <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline">
+                      {item.sourceTitle} <MoveUpRight className="h-3 w-3" />
+                    </a>
                   </div>
                 </article>
               ))}
             </div>
+            )}
           </section>
         </div>
       )}
 
-      {/* Side-by-Side Comparison Modal */}
-      {showCompareModal && comparedInstitutions.length > 0 && (
+      {/* Sticky bottom bar when comparing firms */}
+      {compareSlugs.length > 0 && !showCompare && (
+        <div className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-[3px] border border-[#37352f] bg-white px-4 py-2 text-xs">
+          <span><strong>{compareSlugs.length}/4</strong> selected</span>
+          <button
+            type="button"
+            onClick={() => setShowCompare(true)}
+            className="rounded-[3px] bg-primary px-3 py-1 font-medium text-white"
+          >
+            Compare side-by-side
+          </button>
+          <button
+            type="button"
+            onClick={() => setCompareSlugs([])}
+            className="text-muted-foreground hover:text-[#37352f]"
+          >
+            Clear
+          </button>
+        </div>
+      )}
+
+      {/* Bordered comparison modal */}
+      {showCompare && comparedInstitutions.length > 0 && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Compare selected institutions"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-          onClick={() => setShowCompareModal(false)}
+          aria-label="Side-by-side comparison"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          onClick={() => setShowCompare(false)}
         >
           <div
-            className="max-h-[85vh] w-full max-w-5xl overflow-auto rounded-xl border border-border bg-background p-5 shadow-2xl space-y-4"
+            className="max-h-[85vh] w-full max-w-5xl overflow-auto rounded-[3px] border border-[#e3e3e0] bg-white p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold">Side-by-Side Comparison ({comparedInstitutions.length})</h2>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => { setCompareSlugs([]); setShowCompareModal(false); }}
-                  className="text-xs text-muted-foreground hover:text-foreground"
-                >
-                  Clear all
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowCompareModal(false)}
-                  aria-label="Close comparison"
-                  className="rounded-md border border-border p-1 hover:bg-muted"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+            <div className="flex items-center justify-between border-b border-[#e3e3e0] pb-3">
+              <h2 className="text-base font-bold">Comparison ({comparedInstitutions.length})</h2>
+              <button type="button" onClick={() => setShowCompare(false)} aria-label="Close" className="p-1 text-muted-foreground hover:text-[#37352f]">
+                <X className="h-4 w-4" />
+              </button>
             </div>
-
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left border-collapse">
+              <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-border">
-                    <th className="py-2 pr-3 text-muted-foreground font-semibold w-28">Metric</th>
-                    {comparedInstitutions.map((inst) => (
-                      <th key={inst.slug} className="py-2 px-3 font-semibold text-sm min-w-[180px]">
-                        {inst.name}
-                      </th>
+                  <tr className="border-b border-[#e3e3e0]">
+                    <th className="w-28 py-2 pr-3 font-semibold text-muted-foreground">Metric</th>
+                    {comparedInstitutions.map((i) => (
+                      <th key={i.slug} className="min-w-[180px] px-3 py-2 font-bold">{i.name}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/50">
+                <tbody className="divide-y divide-[#e3e3e0]/70">
                   {[
-                    ['Report', (i: InstitutionOutlook) => i.reportTitle],
                     ['Macro', (i: InstitutionOutlook) => i.stance.macro],
                     ['Equities', (i: InstitutionOutlook) => i.stance.equities],
                     ['Bonds', (i: InstitutionOutlook) => i.stance.bonds],
                     ['AI View', (i: InstitutionOutlook) => i.stance.ai],
-                    ['Gold View', (i: InstitutionOutlook) => i.stance.gold],
-                    ['EM / Asia', (i: InstitutionOutlook) => i.stance.em],
-                    ['Global GDP', (i: InstitutionOutlook) => i.forecasts.globalGdp ?? '—'],
-                    ['US GDP', (i: InstitutionOutlook) => i.forecasts.usGdp ?? '—'],
-                    ['US Inflation', (i: InstitutionOutlook) => i.forecasts.usInflation ?? '—'],
-                    ['Fed Rate', (i: InstitutionOutlook) => i.forecasts.fedRate ?? '—'],
-                    ['10Y UST', (i: InstitutionOutlook) => i.forecasts.us10y ?? '—'],
-                    ['S&P 500', (i: InstitutionOutlook) => String(i.forecasts.sp500 ?? '—')],
-                    ['Gold Target', (i: InstitutionOutlook) => i.forecasts.gold ?? '—'],
-                    ['Oil', (i: InstitutionOutlook) => i.forecasts.oil ?? '—'],
-                    ['AI Capex', (i: InstitutionOutlook) => i.forecasts.aiCapex ?? '—'],
-                    ['Core Thesis', (i: InstitutionOutlook) => i.headlineThesis],
-                  ].map(([label, getter]) => (
+                    ['US GDP', (i: InstitutionOutlook) => i.forecasts.usGdp ?? '-'],
+                    ['China GDP', (i: InstitutionOutlook) => i.forecasts.chinaGdp ?? '-'],
+                    ['India GDP', (i: InstitutionOutlook) => i.forecasts.indiaGdp ?? '-'],
+                    ['US CPI', (i: InstitutionOutlook) => i.forecasts.usInflation ?? '-'],
+                    ['Fed Rate', (i: InstitutionOutlook) => i.forecasts.fedRate ?? '-'],
+                    ['10Y UST', (i: InstitutionOutlook) => i.forecasts.us10y ?? '-'],
+                    ['S&P 500', (i: InstitutionOutlook) => String(i.forecasts.sp500 ?? '-')],
+                    ['Gold', (i: InstitutionOutlook) => i.forecasts.gold ?? '-'],
+                    ['Oil', (i: InstitutionOutlook) => i.forecasts.oil ?? '-'],
+                    ['AI Capex', (i: InstitutionOutlook) => i.forecasts.aiCapex ?? '-'],
+                    ['View', (i: InstitutionOutlook) => i.headlineThesis],
+                  ].map(([label, fn]) => (
                     <tr key={label as string}>
-                      <td className="py-2 pr-3 font-medium text-muted-foreground align-top">{label as string}</td>
-                      {comparedInstitutions.map((inst) => (
-                        <td key={inst.slug} className="py-2 px-3 align-top text-foreground/90">
-                          {(getter as (i: InstitutionOutlook) => string)(inst)}
-                        </td>
+                      <td className="py-2 pr-3 align-top font-medium text-muted-foreground">{label as string}</td>
+                      {comparedInstitutions.map((i) => (
+                        <td key={i.slug} className="px-3 py-2 align-top">{(fn as (x: InstitutionOutlook) => string)(i)}</td>
                       ))}
                     </tr>
                   ))}

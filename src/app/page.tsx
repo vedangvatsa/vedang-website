@@ -39,6 +39,7 @@ const tools = [
 ];
 
 const libraries = [
+  { title: '2027 Outlooks', url: '/2027' },
   { title: 'AI Reports Library', url: '/ailib' },
   { title: 'Web3 Reports Library', url: '/web3lib' },
   { title: 'Health Protocols', url: '/health' },

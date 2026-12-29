@@ -34,7 +34,7 @@ export function KnowledgeCheck({ questions, question, options, correctAnswerInde
               <AccordionTrigger className="text-lg text-left font-medium">
                 {item.q}
               </AccordionTrigger>
-              <AccordionContent className="text-base text-muted-foreground border-l-4 border-primary/50 pl-4">
+              <AccordionContent className="text-base text-muted-foreground border-t border-[#e3e3e0] pt-3">
                 {item.a}
               </AccordionContent>
             </AccordionItem>

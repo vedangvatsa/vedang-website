@@ -5,8 +5,8 @@ export function AutomationLayers() {
   const layers = [
     { label: 'Manual', desc: 'You do everything by hand', effort: '100%', examples: 'Copy-paste, manual data entry, typing emails one-by-one', color: '#ef4444' },
     { label: 'Templates & Snippets', desc: 'Reusable shortcuts', effort: '60%', examples: 'Text expanders, saved replies, shell aliases', color: '#f59e0b' },
-    { label: 'No-Code Workflows', desc: 'n8n, Make, Zapier', effort: '30%', examples: 'Visual automations, drag-and-drop triggers, app connectors', color: '#3b82f6' },
-    { label: 'AI Agents', desc: 'Claude, Antigravity, GPT', effort: '10%', examples: 'Natural language instructions, tool calling, reasoning', color: '#8b5cf6' },
+    { label: 'No-Code Workflows', desc: 'n8n, Make, Zapier', effort: '30%', examples: 'Visual automations, drag-and-drop triggers, app connectors', color: '#2563eb' },
+    { label: 'AI Agents', desc: 'Claude, Antigravity, GPT', effort: '10%', examples: 'Natural language instructions, tool calling, reasoning', color: '#2563eb' },
     { label: 'Autonomous Pipelines', desc: 'MCP + Agents + Cron', effort: '~0%', examples: 'Self-running systems, error recovery, continuous monitoring', color: '#10b981' },
   ];
   return (
@@ -40,10 +40,10 @@ export function AutomationLayers() {
 /* ─── Module 2: API Request Flow ─── */
 export function APIFlowDiagram() {
   const flow = [
-    { step: 'Your Script / Agent', detail: 'Sends HTTP request with method, URL, headers, and body', color: '#3b82f6' },
+    { step: 'Your Script / Agent', detail: 'Sends HTTP request with method, URL, headers, and body', color: '#2563eb' },
     { step: 'API Server', detail: 'Authenticates, validates, processes the request, queries data', color: '#f59e0b' },
     { step: 'Database / Service', detail: 'Stores or retrieves the requested data', color: '#10b981' },
-    { step: 'JSON Response', detail: 'Structured data returned: status code, headers, body', color: '#8b5cf6' },
+    { step: 'JSON Response', detail: 'Structured data returned: status code, headers, body', color: '#2563eb' },
   ];
   const methods = [
     { method: 'GET', desc: 'Read data', example: 'Fetch job listings' },
@@ -101,7 +101,7 @@ export function NoCodeToolsGrid() {
       name: 'Make', tagline: 'Visual workflow builder',
       pros: ['Best visual branching logic', 'Great data mapping UI', 'Error handling routes', '1,500+ integrations'],
       cons: ['Per-operation pricing', 'No self-hosting option'],
-      best: 'Complex multi-branch flows', color: '#8b5cf6',
+      best: 'Complex multi-branch flows', color: '#2563eb',
     },
     {
       name: 'Zapier', tagline: 'Largest ecosystem',
@@ -147,7 +147,7 @@ export function NoCodeToolsGrid() {
 /* ─── Module 4: Agent Architecture ─── */
 export function AgentArchitecture() {
   const phases = [
-    { phase: 'Observe', desc: 'Read current context: user request, data from APIs, error messages, previous results', color: '#3b82f6', icon: '1' },
+    { phase: 'Observe', desc: 'Read current context: user request, data from APIs, error messages, previous results', color: '#2563eb', icon: '1' },
     { phase: 'Think', desc: 'Plan the next action. The LLM reasons about tools to call, order of operations, potential failures', color: '#f59e0b', icon: '2' },
     { phase: 'Act', desc: 'Execute the plan: call an API, run a query, send a message, write a file, browse a page', color: '#10b981', icon: '3' },
     { phase: 'Learn', desc: 'Evaluate the result. Did it work? If not, adjust the plan and loop again with new context', color: '#ef4444', icon: '4' },
@@ -165,7 +165,7 @@ export function AgentArchitecture() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-5">
           {phases.map((p) => (
-            <div key={p.phase} className="rounded-[3px] border-t-[3px] border border-[#e3e3e0] p-3" style={{ borderTopColor: p.color }}>
+            <div key={p.phase} className="rounded-[3px] border border-[#e3e3e0] p-3">
               <div className="flex items-center gap-1.5 mb-1">
                 <div className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style={{ backgroundColor: p.color }}>{p.icon}</div>
                 <span className="text-xs font-bold" style={{ color: p.color }}>{p.phase}</span>
@@ -193,8 +193,8 @@ export function AgentArchitecture() {
 /* ─── Module 5: MCP Automation Stack ─── */
 export function MCPAutomationStack() {
   const layers = [
-    { layer: 'Natural Language', desc: 'You describe the automation in plain English', color: '#8b5cf6', examples: '"Pull sales data, calculate totals, update the sheet"' },
-    { layer: 'AI Agent', desc: 'Claude / Antigravity / GPT interprets and plans', color: '#3b82f6', examples: 'Reasons about which tools to call in what order' },
+    { layer: 'Natural Language', desc: 'You describe the automation in plain English', color: '#2563eb', examples: '"Pull sales data, calculate totals, update the sheet"' },
+    { layer: 'AI Agent', desc: 'Claude / Antigravity / GPT interprets and plans', color: '#2563eb', examples: 'Reasons about which tools to call in what order' },
     { layer: 'MCP Client', desc: 'Routes tool calls to the correct MCP server', color: '#f59e0b', examples: 'JSON-RPC protocol, tool discovery, schema validation' },
     { layer: 'MCP Servers', desc: 'Google Sheets, Slack, PostgreSQL, GitHub, Filesystem', color: '#10b981', examples: 'Each server exposes tools for one specific service' },
     { layer: 'External APIs', desc: 'The real-world services being automated', color: '#ef4444', examples: 'Google APIs, Slack API, database connections, file I/O' },
@@ -207,7 +207,7 @@ export function MCPAutomationStack() {
 
         <div className="space-y-1.5">
           {layers.map((l, i) => (
-            <div key={l.layer} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: l.color }}>
+            <div key={l.layer} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="px-4 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-1">
                 <div>
                   <span className="text-xs font-bold" style={{ color: l.color }}>{l.layer}</span>
@@ -232,8 +232,8 @@ export function PipelineBlueprint() {
   const stages = [
     { num: '1', label: 'Trigger', desc: 'What starts the pipeline', examples: 'Cron schedule, webhook, database change, manual command', color: '#ef4444' },
     { num: '2', label: 'Fetch', desc: 'Gather input data', examples: 'API calls, database queries, web scraping, MCP reads', color: '#f59e0b' },
-    { num: '3', label: 'Transform', desc: 'Process and enrich', examples: 'Filter, deduplicate, AI summarize, normalize formats', color: '#3b82f6' },
-    { num: '4', label: 'Act', desc: 'Execute the output', examples: 'Write to DB, send messages, publish content, update sheets', color: '#8b5cf6' },
+    { num: '3', label: 'Transform', desc: 'Process and enrich', examples: 'Filter, deduplicate, AI summarize, normalize formats', color: '#2563eb' },
+    { num: '4', label: 'Act', desc: 'Execute the output', examples: 'Write to DB, send messages, publish content, update sheets', color: '#2563eb' },
     { num: '5', label: 'Report', desc: 'Log and notify', examples: 'Console logs, Slack alerts, dashboard updates, error handling', color: '#10b981' },
   ];
   return (
@@ -323,8 +323,8 @@ export function AuthPatterns() {
   const patterns = [
     { method: 'API Key', security: 'Low', setup: 'Instant', use: 'Testing, internal tools', how: 'Header: Authorization: Bearer sk-xxx', color: '#f59e0b' },
     { method: 'OAuth 2.0', security: 'High', setup: '30 min', use: 'Production, user data', how: 'Token exchange flow with refresh tokens', color: '#10b981' },
-    { method: 'Webhook Secret', security: 'Medium', setup: '5 min', use: 'Incoming webhooks', how: 'HMAC-SHA256 signature verification', color: '#3b82f6' },
-    { method: 'Service Account', security: 'High', setup: '15 min', use: 'Server-to-server', how: 'JSON key file, no user interaction', color: '#8b5cf6' },
+    { method: 'Webhook Secret', security: 'Medium', setup: '5 min', use: 'Incoming webhooks', how: 'HMAC-SHA256 signature verification', color: '#2563eb' },
+    { method: 'Service Account', security: 'High', setup: '15 min', use: 'Server-to-server', how: 'JSON key file, no user interaction', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -333,7 +333,7 @@ export function AuthPatterns() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Four methods ranked by security level and setup complexity</p>
         <div className="space-y-2">
           {patterns.map(p => (
-            <div key={p.method} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: p.color }}>
+            <div key={p.method} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="px-4 py-2.5 flex flex-col md:flex-row md:items-center gap-1 md:gap-4">
                 <div className="flex items-center gap-2 min-w-[120px]">
                   <span className="text-xs font-bold" style={{ color: p.color }}>{p.method}</span>
@@ -353,8 +353,8 @@ export function AuthPatterns() {
 /* ─── Module 3 (B): Workflow Decision Tree ─── */
 export function WorkflowDecisionTree() {
   const decisions = [
-    { question: 'Do you need to write custom code?', yes: 'Use n8n (Code Node) or raw scripts', no: 'Any no-code tool works', color: '#3b82f6' },
-    { question: 'Do you need self-hosting / data control?', yes: 'n8n (Docker, Railway, VPS)', no: 'Make or Zapier (cloud-hosted)', color: '#8b5cf6' },
+    { question: 'Do you need to write custom code?', yes: 'Use n8n (Code Node) or raw scripts', no: 'Any no-code tool works', color: '#2563eb' },
+    { question: 'Do you need self-hosting / data control?', yes: 'n8n (Docker, Railway, VPS)', no: 'Make or Zapier (cloud-hosted)', color: '#2563eb' },
     { question: 'Do you need complex branching logic?', yes: 'Make (best visual branching)', no: 'Zapier (simplest setup)', color: '#f59e0b' },
     { question: 'Will you process >1,000 tasks/month?', yes: 'n8n (no per-task pricing)', no: 'Any tool (free tiers suffice)', color: '#10b981' },
     { question: 'Do you need AI processing in workflows?', yes: 'n8n (best AI node support)', no: 'All three support basic AI', color: '#ef4444' },
@@ -397,7 +397,7 @@ export function ToolCallingFlow() {
     { label: 'Tool Call 3', detail: 'sheets.update("Jobs!A2:E13", formattedData) → 12 rows written', type: 'action' },
     { label: 'Result', detail: '"Done. Added 12 engineering positions from Stripe to your Jobs spreadsheet."', type: 'output' },
   ];
-  const colors: Record<string, string> = { input: '#3b82f6', think: '#f59e0b', action: '#10b981', output: '#8b5cf6' };
+  const colors: Record<string, string> = { input: '#2563eb', think: '#f59e0b', action: '#10b981', output: '#2563eb' };
   return (
     <figure className="not-prose chart-card chart-card--sm">
       <div className="p-5 md:p-8">
@@ -428,11 +428,11 @@ export function ToolCallingFlow() {
 export function MCPServerCatalog() {
   const servers = [
     { name: 'Google Sheets', tools: 8, examples: 'read, write, create, search cells', category: 'Data', color: '#10b981' },
-    { name: 'Slack', tools: 5, examples: 'post message, read channels, react', category: 'Communication', color: '#3b82f6' },
-    { name: 'PostgreSQL', tools: 4, examples: 'query, insert, update, schema', category: 'Database', color: '#8b5cf6' },
+    { name: 'Slack', tools: 5, examples: 'post message, read channels, react', category: 'Communication', color: '#2563eb' },
+    { name: 'PostgreSQL', tools: 4, examples: 'query, insert, update, schema', category: 'Database', color: '#2563eb' },
     { name: 'GitHub', tools: 12, examples: 'create PR, read issues, merge, search', category: 'Development', color: '#ef4444' },
     { name: 'Filesystem', tools: 6, examples: 'read, write, list, search, move files', category: 'System', color: '#f59e0b' },
-    { name: 'Browser', tools: 5, examples: 'navigate, click, screenshot, read page', category: 'Web', color: '#06b6d4' },
+    { name: 'Browser', tools: 5, examples: 'navigate, click, screenshot, read page', category: 'Web', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -464,9 +464,9 @@ export function MCPServerCatalog() {
 /* ─── Module 6 (B): Pipeline Case Studies ─── */
 export function PipelineCaseStudies() {
   const cases = [
-    { name: 'Job Aggregation', trigger: 'Cron 3x/day', fetch: '50+ company APIs', transform: 'Deduplicate, filter roles', act: 'Post to Telegram', report: 'Log to Sheets', stack: 'Node.js + GitHub Actions', color: '#3b82f6' },
+    { name: 'Job Aggregation', trigger: 'Cron 3x/day', fetch: '50+ company APIs', transform: 'Deduplicate, filter roles', act: 'Post to Telegram', report: 'Log to Sheets', stack: 'Node.js + GitHub Actions', color: '#2563eb' },
     { name: 'News Digest', trigger: 'Cron daily', fetch: '30 RSS feeds', transform: 'AI summarize, score', act: 'Email via SES', report: 'Slack notification', stack: 'Node.js + AWS SES', color: '#10b981' },
-    { name: 'Lead Enrichment', trigger: 'New Sheets row', fetch: 'LinkedIn + Clearbit', transform: 'ICP scoring, AI personalize', act: 'Add to outreach sequence', report: 'CRM update', stack: 'n8n + Claude', color: '#8b5cf6' },
+    { name: 'Lead Enrichment', trigger: 'New Sheets row', fetch: 'LinkedIn + Clearbit', transform: 'ICP scoring, AI personalize', act: 'Add to outreach sequence', report: 'CRM update', stack: 'n8n + Claude', color: '#2563eb' },
     { name: 'Content Publishing', trigger: 'Git push', fetch: 'MDX files', transform: 'Build + optimize images', act: 'Deploy to Vercel', report: 'Social post', stack: 'GitHub Actions + Vercel', color: '#f59e0b' },
   ];
   return (
@@ -507,7 +507,7 @@ export function PipelineCaseStudies() {
 export function CostBreakdown() {
   const items = [
     { service: 'GitHub Actions', free: '2,000 min/mo', paid: '$0.008/min', usage: 'Cron triggers, CI/CD', color: '#37352f' },
-    { service: 'Claude API', free: 'None', paid: '$3/M input, $15/M output', usage: 'AI processing, summarization', color: '#8b5cf6' },
+    { service: 'Claude API', free: 'None', paid: '$3/M input, $15/M output', usage: 'AI processing, summarization', color: '#2563eb' },
     { service: 'OpenAI API', free: 'None', paid: '$2.50/M input, $10/M output', usage: 'Embeddings, classification', color: '#10b981' },
     { service: 'Vercel Cron', free: '1 cron/day', paid: '$20/mo (Pro)', usage: 'Serverless triggers', color: '#37352f' },
     { service: 'n8n Cloud', free: 'None', paid: '$24/mo starter', usage: 'No-code workflows', color: '#ef4444' },
@@ -551,9 +551,9 @@ export function CostBreakdown() {
 export function MonitoringDashboard() {
   const metrics = [
     { label: 'Pipeline Uptime', value: '99.9%', detail: 'Last 30 days', color: '#10b981' },
-    { label: 'Tasks / Day', value: '1,247', detail: 'Across all pipelines', color: '#3b82f6' },
+    { label: 'Tasks / Day', value: '1,247', detail: 'Across all pipelines', color: '#2563eb' },
     { label: 'Error Rate', value: '0.3%', detail: '3 failures / 1,247 tasks', color: '#f59e0b' },
-    { label: 'Time Saved', value: '40h/wk', detail: 'vs manual processing', color: '#8b5cf6' },
+    { label: 'Time Saved', value: '40h/wk', detail: 'vs manual processing', color: '#2563eb' },
   ];
   const checklist = [
     { item: 'Cron schedule configured', tool: 'GitHub Actions / Vercel Cron' },

@@ -1,0 +1,581 @@
+import type { InstitutionOutlook, PrimaryOutlook } from '@/components/outlooks-2027-hub';
+
+export type CorpusScope = 'all' | 'institutional' | 'investors';
+
+export interface NgramRow {
+  phrase: string;
+  docs: number;
+  mentions: number;
+  sources: { name: string; url: string; kind: 'Institutional' | 'Investor / Analyst' }[];
+}
+
+export interface NumericStatRow {
+  label: string;
+  unit: string;
+  n: number;
+  min: number;
+  q1: number;
+  median: number;
+  mean: number;
+  q3: number;
+  max: number;
+  fmt: (v: number) => string;
+  note?: string;
+}
+
+export interface TopicShareRow {
+  topic: string;
+  count: number;
+  pct: number;
+  sources: { name: string; url: string }[];
+}
+
+export interface CoOccurrenceRow {
+  pair: string;
+  count: number;
+  pct: number;
+  sample: string[];
+}
+
+export interface RegionStanceRow {
+  region: string;
+  total: number;
+  positive: number;
+  neutral: number;
+  cautious: number;
+  posPct: number;
+}
+
+export interface ThemeGraphNode {
+  id: string;
+  label: string;
+  count: number;
+  x: number;
+  y: number;
+  align: 'start' | 'middle' | 'end';
+  lx: number;
+  ly: number;
+}
+
+export interface ThemeGraphEdge {
+  from: string;
+  to: string;
+  count: number;
+  sample: string[];
+}
+
+export interface ThemeGraph {
+  nodes: ThemeGraphNode[];
+  edges: ThemeGraphEdge[];
+  maxEdge: number;
+}
+
+export interface TrendBreakdownRow {
+  trend: string;
+  docs: number;
+  pct: number;
+  examples: string[];
+}
+
+const STOPWORDS = new Set([
+  'the', 'and', 'for', 'that', 'with', 'from', 'into', 'over', 'more', 'than', 'this', 'are', 'was', 'were',
+  'will', 'its', 'their', 'they', 'them', 'but', 'not', 'can', 'may', 'has', 'have', 'had', 'been', 'being',
+  'also', 'about', 'such', 'when', 'where', 'which', 'while', 'who', 'what', 'both', 'most', 'some', 'other',
+  'only', 'just', 'even', 'still', 'very', 'much', 'many', 'each', 'between', 'through', 'under', 'across',
+  'around', 'after', 'before', 'during', 'against', 'toward', 'towards', 'near', 'next', 'year', 'years',
+  '2026', '2027', '2028', '2029', '2030', '2024', '2025', '2020', '2030s', 'new', 'high', 'higher', 'low',
+  'lower', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'to', 'in', 'on',
+  'of', 'as', 'by', 'is', 'at', 'or', 'an', 'be', 'it', 'no', 'so', 'do', 'we', 'if', 'up', 'vs', 'ex', 'per',
+  'via', 'non', 'all', 'any', 'now', 'own', 'our', 'his', 'her', 'out', 'off', 'too', 'yet', 'end', 'mid',
+  'late', 'early', 'top', 'big', 'large', 'major', 'broad', 'broader', 'global', 'us', 'uk', 'eu', 'pct',
+  'bps', 'bp', 'yoy', 'avg', 'est', 'outlook', 'outlooks', 'report', 'reports', 'expects', 'expect', 'expected',
+  'expectations', 'projects', 'project', 'projected', 'forecasts', 'forecast', 'forecasted', 'sees', 'see',
+  'says', 'say', 'said', 'flags', 'flag', 'warns', 'warn', 'notes', 'note', 'calls', 'call', 'views', 'view',
+  'citing', 'cited', 'cites', 'remain', 'remains', 'stay', 'stays', 'keeps', 'keep', 'likely', 'could',
+  'would', 'should', 'does', 'did', 'well', 'get', 'gets', 'make', 'makes', 'made', 'set', 'sets', 'put',
+  'puts', 'take', 'takes', 'rise', 'rises', 'rising', 'fall', 'falls', 'falling', 'grow', 'grows', 'growing',
+  'slow', 'slows', 'slowing', 'cool', 'cools', 'cooling', 'hold', 'holds', 'push', 'pushes', 'pull', 'pulls',
+  'run', 'runs', 'running', 'move', 'moves', 'moving', 'turn', 'turns', 'turning', 'lead', 'leads', 'leading',
+  'face', 'faces', 'facing', 'based', 'like', 'because', 'despite', 'though', 'without', 'within', 'along',
+  'until', 'since', 'above', 'below', 'beyond', 'past', 'prior', 'real', 'total', 'net', 'key', 'main',
+  'core', 'first', 'second', 'third', 'fourth', 'percent', 'points', 'point', 'level', 'levels', 'pace',
+  'path', 'term', 'long', 'short', 'single', 'number', 'numbers', 'rather', 'instead', 'less', 'least', 'far',
+  'whose', 'already', 'whether', 'however', 'meanwhile', 'mostly', 'largely', 'strongly', 'sharply',
+  'modestly', 'slightly', 'gradually', 'steeply', 'clearly', 'heavily', 'directly', 'increasingly',
+  'broadly', 'focus', 'focuses', 'focused', 'highlight', 'highlights', 'tracked', 'tracks', 'models',
+  'model', 'favor', 'favors', 'favored', 'prefer', 'prefers', 'target', 'targets', 'range', 'ranges',
+  'base', 'case', 'cases', 'back', 'side', 'part', 'parts', 'time', 'times', 'way', 'ways', 'need', 'needs',
+  'given', 'drive', 'drives', 'driven', 'support', 'supports', 'supported', 'help', 'helps', 'limit',
+  'limits', 'limited', 'weigh', 'weighs', 'hit', 'hits', 'reach', 'reaches', 'reaching', 'leave', 'leaves',
+  'become', 'becomes', 'becoming', 'come', 'comes', 'coming', 'go', 'goes', 'going', 'start', 'starts',
+  'starting', 'ends', 'line', 'lines', 'area', 'areas', 'room', 'place', 'step', 'steps', 'mark', 'marks',
+  'build', 'builds', 'building', 'built', 'use', 'uses', 'used', 'using', 'work', 'works', 'working',
+  'show', 'shows', 'showing', 'find', 'finds', 'mean', 'means', 'tell', 'tells', 'give', 'gives', 'look',
+  'looks', 'looking', 'seem', 'seems', 'think', 'thinks', 'believe', 'believes', 'predict', 'predicts',
+  'predicted', 'argues', 'argue', 'risk', 'risks', 'firm', 'firms', 'source', 'sources', 'memo', 'memos',
+  'annual', 'quarterly', 'monthly', 'full', 'half', 'quarter', 'months', 'month', 'days', 'day', 'hours',
+  'hour', 'q1', 'q2', 'q3', 'q4', 'h1', 'h2', 'fomc', 'sep', 'bn', 'tn', 'mn', 'trillion', 'billion',
+  'million', 'backed', 'while', 'even', 'into', 'here', 'there', 'from', 'more', 'most', 'very', 'well',
+  'really', 'actually', 'surveyed', 'list', 'lists', 'listed', 'alongside', 'ahead', 'behind', 'away',
+  'back', 'still', 'again', 'once', 'every', 'self', 'multi', 'non', 'pre', 'sub', 're', 'co', 'de',
+  'fy27', 'fy28', 'ytd', 'eoy', 'sp', 'jp', 'gr', 'wm', 'am', 'pb', 'ssga', 'bnpp', 'gs', 'db', 'ms',
+  'fails', 'fail', 'making', 'feel', 'taking', 'getting', 'keeping', 'moving', 'going', 'coming', 'looking',
+  'setting', 'turning', 'bringing', 'leaving', 'putting', 'giving', 'seeing', 'saying', 'finding', 'using',
+  'prediction', 'predictions', 'trend', 'trends', 'guide', 'takeaways', 'perspectives', 'questions', 'thoughts',
+  'things', 'matter', 'matters', 'things', 'look', 'looks', 'beyond', 'next', 'toward', 'ahead', 'mean', 'does',
+  'will', 'why', 'how', 'who', 'here', 'what', 'when', 'where', 'deepwater', 'fintech', 'vc', 'vcs', 'investor',
+  'investors', 'founders', 'founder', 'leaders', 'leader', 'experts', 'analyst', 'analysts', 'teams', 'team',
+  'enterprise', 'enterprises', 'company', 'companies', 'business', 'industry', 'market', 'markets',
+]);
+
+const SKIP_PHRASES = new Set([
+  'jp morgan', 'wells fargo', 'standard chartered', 'deutsche bank', 'merrill lynch', 'morgan stanley',
+  'goldman sachs', 'credit agricole', 'danske bank', 'abn amro', 'bny mellon', 'state street',
+  'bank of america', 'asset management', 'wealth management', 'private bank', 'federal reserve',
+  'united states', 'year end', 'sp500 eps', 'gdp growth in', 'gdp growth to', 'gdp growth at',
+  'central banks to', 'central banks in', 'in backed by', 'capex fails to', 'an ai capex',
+  'real gdp growth', 'real gdp grows', 'ai vertical frontier', 'predictions for ai', 'ai data',
+]);
+
+const PLURAL_MAP: Record<string, string> = {
+  agents: 'agent',
+  centers: 'center',
+  rates: 'rate',
+  yields: 'yield',
+  bonds: 'bond',
+  deficits: 'deficit',
+  chips: 'chip',
+  gpus: 'gpu',
+  robots: 'robot',
+  stablecoins: 'stablecoin',
+  startups: 'startup',
+  models: 'model',
+  attacks: 'attack',
+  banks: 'bank',
+  jobs: 'job',
+  tokens: 'token',
+  spreads: 'spread',
+  shocks: 'shock',
+  budgets: 'budget',
+  tariffs: 'tariff',
+  hikes: 'hike',
+  cuts: 'cut',
+};
+
+function normalizeText(text: string): string[] {
+  const cleaned = text
+    .toLowerCase()
+    .replace(/s&p\s*500/g, 'sp500')
+    .replace(/s&p/g, 'sp500')
+    .replace(/u\.s\./g, 'us')
+    .replace(/j\.p\./g, 'jp')
+    .replace(/ai-driven|ai-related|ai-enabled|ai-powered/g, 'ai')
+    .replace(/ai-native/g, 'ai native')
+    .replace(/open-weight/g, 'open weight')
+    .replace(/post-quantum/g, 'post quantum')
+    .replace(/data-center/g, 'data center')
+    .replace(/mega-cap/g, 'mega cap')
+    .replace(/multi-agent/g, 'multi agent')
+    .replace(/human-in-the-loop/g, 'human loop')
+    .replace(/higher-for-longer/g, 'higher for longer')
+    .replace(/debt-funded/g, 'debt funded')
+    .replace(/power-grid/g, 'power grid');
+
+  const raw = cleaned.match(/[a-z][a-z0-9']*/g) ?? [];
+  const out: string[] = [];
+  for (const tok of raw) {
+    let t = tok.replace(/^'+|'+$/g, '');
+    if (t.endsWith("'s")) t = t.slice(0, -2);
+    if (t.length <= 1 || /^\d+$/.test(t)) continue;
+    t = PLURAL_MAP[t] ?? t;
+    out.push(t);
+  }
+  return out;
+}
+
+interface CorpusDoc {
+  name: string;
+  url: string;
+  kind: 'Institutional' | 'Investor / Analyst';
+  text: string;
+}
+
+function buildDocs(
+  institutions: InstitutionOutlook[],
+  investors: PrimaryOutlook[],
+  scope: CorpusScope
+): CorpusDoc[] {
+  const docs: CorpusDoc[] = [];
+  if (scope === 'all' || scope === 'institutional') {
+    for (const i of institutions) {
+      docs.push({
+        name: i.name,
+        url: i.url,
+        kind: 'Institutional',
+        text: [i.headlineThesis, ...i.keyCalls, ...i.topRisks].join(' '),
+      });
+    }
+  }
+  if (scope === 'all' || scope === 'investors') {
+    for (const p of investors) {
+      docs.push({
+        name: p.author,
+        url: p.sourceUrl,
+        kind: 'Investor / Analyst',
+        text: [p.sourceTitle, p.text].join(' '),
+      });
+    }
+  }
+  return docs;
+}
+
+export function computeNgrams(
+  institutions: InstitutionOutlook[],
+  investors: PrimaryOutlook[],
+  scope: CorpusScope,
+  n: 1 | 2 | 3,
+  topK = 15
+): NgramRow[] {
+  const docs = buildDocs(institutions, investors, scope);
+  const df = new Map<string, { docs: CorpusDoc[]; mentions: number }>();
+
+  for (const doc of docs) {
+    const tokens = normalizeText(doc.text);
+    const seen = new Set<string>();
+
+    if (n === 1) {
+      for (const t of tokens) {
+        if (STOPWORDS.has(t) || t.length < 2) continue;
+        let entry = df.get(t);
+        if (!entry) {
+          entry = { docs: [], mentions: 0 };
+          df.set(t, entry);
+        }
+        entry.mentions += 1;
+        if (!seen.has(t)) {
+          seen.add(t);
+          entry.docs.push(doc);
+        }
+      }
+    } else {
+      for (let idx = 0; idx <= tokens.length - n; idx++) {
+        const gram = tokens.slice(idx, idx + n);
+        if (new Set(gram).size < n) continue;
+
+        let valid = true;
+        if (n === 2) {
+          if (STOPWORDS.has(gram[0]) || STOPWORDS.has(gram[1])) valid = false;
+        } else {
+          const midAllow = gram[1] === 'of' || gram[1] === 'for' || gram[1] === 'on';
+          if (STOPWORDS.has(gram[0]) || STOPWORDS.has(gram[2])) valid = false;
+          if (!midAllow && STOPWORDS.has(gram[1])) valid = false;
+        }
+        if (!valid) continue;
+
+        const phrase = gram.join(' ');
+        if (SKIP_PHRASES.has(phrase)) continue;
+
+        let entry = df.get(phrase);
+        if (!entry) {
+          entry = { docs: [], mentions: 0 };
+          df.set(phrase, entry);
+        }
+        entry.mentions += 1;
+        if (!seen.has(phrase)) {
+          seen.add(phrase);
+          entry.docs.push(doc);
+        }
+      }
+    }
+  }
+
+  return Array.from(df.entries())
+    .filter(([, v]) => (n === 3 ? v.docs.length >= 2 : v.docs.length >= 2))
+    .sort((a, b) => b[1].docs.length - a[1].docs.length || b[1].mentions - a[1].mentions || a[0].localeCompare(b[0]))
+    .slice(0, topK)
+    .map(([phrase, v]) => ({
+      phrase,
+      docs: v.docs.length,
+      mentions: v.mentions,
+      sources: v.docs.map((d) => ({ name: d.name, url: d.url, kind: d.kind })),
+    }));
+}
+
+function quantile(sorted: number[], p: number): number {
+  const pos = (sorted.length - 1) * p;
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  if (lo === hi) return sorted[lo];
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+}
+
+function statsFor(
+  label: string,
+  unit: string,
+  vals: number[],
+  fmt: (v: number) => string,
+  note?: string
+): NumericStatRow {
+  const sorted = [...vals].sort((a, b) => a - b);
+  const mean = sorted.reduce((a, b) => a + b, 0) / sorted.length;
+  return {
+    label,
+    unit,
+    n: sorted.length,
+    min: sorted[0],
+    q1: quantile(sorted, 0.25),
+    median: quantile(sorted, 0.5),
+    mean,
+    q3: quantile(sorted, 0.75),
+    max: sorted[sorted.length - 1],
+    fmt,
+    note,
+  };
+}
+
+export function computeNumericStats(): NumericStatRow[] {
+  // Exact values matching our verified 109-source charts (midpoint for ranges)
+  return [
+    statsFor(
+      'S&P 500 year-end 2027',
+      'index',
+      [7600, 7800, 7900, 8200, 8200, 8200, 8200, 8200, 8300, 8300, 8300, 8350, 8400, 8500, 8500, 8550, 8600, 8700, 8900],
+      (v) => Math.round(v).toLocaleString(),
+      '1,300-point spread; Franklin Templeton low (7,600 mid) to Fundstrat high (8,900).'
+    ),
+    statsFor(
+      'US real GDP 2027',
+      '%',
+      [1.6, 1.8, 2.0, 2.0, 2.0, 2.0, 2.0, 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.4, 2.4, 2.5, 2.5, 2.5, 2.85, 3.0],
+      (v) => `${v.toFixed(2)}%`,
+      'Tight middle 50% (2.00% to 2.40%); J.P. Morgan AM (1.6%) low to Vanguard (3.0%) high.'
+    ),
+    statsFor(
+      'Global real GDP 2027',
+      '%',
+      [2.7, 2.7, 2.7, 2.8, 2.8, 2.8, 3.0, 3.0, 3.0, 3.0, 3.2, 3.3, 3.3, 3.4, 3.4, 3.4, 3.4, 3.4, 3.5],
+      (v) => `${v.toFixed(2)}%`,
+      '0.80 percentage-point spread from HSBC/J.P. Morgan GR/Pictet (2.7%) to UBS (3.5%).'
+    ),
+    statsFor(
+      'Fed funds YE 2027',
+      '%',
+      [4.0, 4.25, 4.375, 4.375, 4.375, 4.38, 4.4, 4.5, 4.625, 4.625, 4.75, 4.875],
+      (v) => `${v.toFixed(2)}%`,
+      '12 explicit numeric calls/midpoints (including the official US Fed median of 4.625%).'
+    ),
+    statsFor(
+      'Gold 2027 targets',
+      '$/oz',
+      [4000, 4300, 4400, 4500, 4500, 5000, 6300],
+      (v) => `$${Math.round(v).toLocaleString()}`,
+      'J.P. Morgan GR $6,300/oz is a multi-year bull case.'
+    ),
+    statsFor(
+      'Hyperscaler / DC capex',
+      '$T',
+      [1.1, 1.1, 1.2, 1.4, 1.4, 1.5, 1.7, 1.7],
+      (v) => `$${v.toFixed(2)}T`,
+      'Separate from Gartner $4.05T total worldwide AI spending.'
+    ),
+  ];
+}
+
+const TOPIC_REGEXES: { topic: string; re: RegExp }[] = [
+  { topic: 'Debt, deficits & credit', re: /\b(debt|deficits?|fiscal|credit|spreads?|bonds?|yields?|treasur\w*|sovereign)\b/i },
+  { topic: 'Rates & central banks', re: /\b(rates?|fed|ecb|boe|boj|hikes?|cuts?|easing|tightening)\b/i },
+  { topic: 'Inflation (CPI / PCE)', re: /\b(inflation|cpi|pce|hicp|disinflation)\b/i },
+  { topic: 'AI agents & autonomy', re: /\b(agents?|agentic|autonomous)\b/i },
+  { topic: 'Security & cyber', re: /\b(cyber\w*|security|breach\w*|attack\w*|cves?|prompt injection|quantum)\b/i },
+  { topic: 'Power, grid & data centers', re: /\b(power|electricity|grid|turbines?|nuclear|watts?|gw|data centers?)\b/i },
+  { topic: 'Pricing, payback & SaaS', re: /\b(roi|monetiz\w*|outcome\w*|pricing|per-seat|saas|payback|margins?)\b/i },
+  { topic: 'Private markets & M&A', re: /\b(private|secondar\w*|m&a|acquisitions?|ipo|buyouts?|venture)\b/i },
+  { topic: 'Oil & Strait of Hormuz', re: /\b(oil|brent|hormuz|crude|opec|middle east|gas)\b/i },
+  { topic: 'Chips, memory & compute', re: /\b(chips?|gpus?|nvidia|micron|asics?|semiconductors?|memory|hbm|compute|silicon)\b/i },
+  { topic: 'Gold & commodities', re: /\b(gold|precious|metals?|commodit\w*)\b/i },
+  { topic: 'Defense & space', re: /\b(defense|space|satellites?|starship|military|dual-use)\b/i },
+  { topic: 'China', re: /\b(china|chinese)\b/i },
+  { topic: 'Robotics & physical AI', re: /\b(robot\w*|humanoid\w*|physical ai|edge ai|autonomous vehicles?)\b/i },
+  { topic: 'India', re: /\b(india|indian)\b/i },
+  { topic: 'Crypto & stablecoins', re: /\b(crypto|bitcoin|stablecoins?|blockchain|tokeniz\w*|on-chain|onchain)\b/i },
+];
+
+export function computeTopicShares(
+  institutions: InstitutionOutlook[],
+  investors: PrimaryOutlook[]
+): TopicShareRow[] {
+  const allDocs = buildDocs(institutions, investors, 'all');
+  const denom = Math.max(allDocs.length, 1);
+
+  return TOPIC_REGEXES.map(({ topic, re }) => {
+    const matched = allDocs.filter((d) => re.test(d.text));
+    return {
+      topic,
+      count: matched.length,
+      pct: Math.round((matched.length / denom) * 100),
+      sources: matched.map((d) => ({ name: d.name, url: d.url })),
+    };
+  }).sort((a, b) => b.count - a.count || a.topic.localeCompare(b.topic));
+}
+
+export function computeThemeCoOccurrence(institutions: InstitutionOutlook[], topK = 10): CoOccurrenceRow[] {
+  const map = new Map<string, { count: number; sample: string[] }>();
+  for (const inst of institutions) {
+    const themes = Array.from(new Set(inst.themes)).sort();
+    for (let a = 0; a < themes.length; a++) {
+      for (let b = a + 1; b < themes.length; b++) {
+        const key = `${themes[a]} + ${themes[b]}`;
+        let entry = map.get(key);
+        if (!entry) {
+          entry = { count: 0, sample: [] };
+          map.set(key, entry);
+        }
+        entry.count += 1;
+        if (entry.sample.length < 3) entry.sample.push(inst.name);
+      }
+    }
+  }
+  const denom = Math.max(institutions.length, 1);
+  return Array.from(map.entries())
+    .sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0]))
+    .slice(0, topK)
+    .map(([pair, v]) => ({
+      pair,
+      count: v.count,
+      pct: Math.round((v.count / denom) * 100),
+      sample: v.sample,
+    }));
+}
+
+export function computeThemeGraph(institutions: InstitutionOutlook[], nodeLimit = 8): ThemeGraph {
+  const counts = new Map<string, number>();
+  for (const inst of institutions) {
+    for (const t of new Set(inst.themes)) {
+      counts.set(t, (counts.get(t) ?? 0) + 1);
+    }
+  }
+  const topNames = Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, nodeLimit)
+    .map(([name]) => name);
+  const topSet = new Set(topNames);
+
+  const cx = 380;
+  const cy = 132;
+  const rx = 196;
+  const ry = 88;
+
+  const nodes: ThemeGraphNode[] = topNames.map((name, idx) => {
+    const angle = (idx / topNames.length) * Math.PI * 2 - Math.PI / 2;
+    const x = Math.round(cx + rx * Math.cos(angle));
+    const y = Math.round(cy + ry * Math.sin(angle));
+    const cosA = Math.cos(angle);
+    const sinA = Math.sin(angle);
+    const align: 'start' | 'middle' | 'end' =
+      Math.abs(cosA) < 0.25 ? 'middle' : cosA > 0 ? 'start' : 'end';
+    const lx = align === 'middle' ? x : x + (cosA > 0 ? 14 : -14);
+    const ly = align === 'middle' ? y + (sinA < 0 ? -16 : 22) : y + 4;
+    return {
+      id: name,
+      label: name,
+      count: counts.get(name) ?? 0,
+      x,
+      y,
+      align,
+      lx,
+      ly,
+    };
+  });
+
+  const edgeMap = new Map<string, { from: string; to: string; count: number; sample: string[] }>();
+  for (const inst of institutions) {
+    const ts = Array.from(new Set(inst.themes)).filter((t) => topSet.has(t)).sort();
+    for (let a = 0; a < ts.length; a++) {
+      for (let b = a + 1; b < ts.length; b++) {
+        const key = `${ts[a]}|||${ts[b]}`;
+        let entry = edgeMap.get(key);
+        if (!entry) {
+          entry = { from: ts[a], to: ts[b], count: 0, sample: [] };
+          edgeMap.set(key, entry);
+        }
+        entry.count += 1;
+        if (entry.sample.length < 3) entry.sample.push(inst.name);
+      }
+    }
+  }
+
+  const edges = Array.from(edgeMap.values()).filter((e) => e.count >= 4);
+  const maxEdge = edges.reduce((m, e) => Math.max(m, e.count), 1);
+  return { nodes, edges, maxEdge };
+}
+
+export function computeRegionStances(institutions: InstitutionOutlook[]): RegionStanceRow[] {
+  const map = new Map<string, { positive: number; neutral: number; cautious: number }>();
+  for (const inst of institutions) {
+    const cur = map.get(inst.region) ?? { positive: 0, neutral: 0, cautious: 0 };
+    const m = inst.stance.macro;
+    if (m === 'Bullish' || m === 'Constructive' || m === 'Overweight') cur.positive += 1;
+    else if (m === 'Cautious' || m === 'Bearish' || m === 'Underweight' || m === 'Skeptical') cur.cautious += 1;
+    else cur.neutral += 1;
+    map.set(inst.region, cur);
+  }
+  return Array.from(map.entries())
+    .map(([region, c]) => {
+      const total = c.positive + c.neutral + c.cautious;
+      return { region, total, ...c, posPct: Math.round((c.positive / Math.max(total, 1)) * 100) };
+    })
+    .sort((a, b) => b.total - a.total);
+}
+
+const TECH_TREND_DEFS: { trend: string; re: RegExp }[] = [
+  { trend: 'Autonomous agents & multi-agent workflows', re: /\b(agents?|agentic|multi-agent)\b/i },
+  { trend: 'Power, grid & data-center bottlenecks', re: /\b(power|grid|electricity|turbines?|nuclear|watts?|gw|data centers?)\b/i },
+  { trend: 'Cyber defense, software flaws (CVEs) & agent identity', re: /\b(cyber\w*|security|breach\w*|cves?|agent identity|quantum)\b/i },
+  { trend: 'Outcome pricing, SaaS pressure & payback (ROI)', re: /\b(roi|outcome\w*|per-seat|saas|monetiz\w*|pricing)\b/i },
+  { trend: 'Chips, custom AI chips (ASICs) & memory shortages', re: /\b(chips?|asics?|gpus?|nvidia|micron|memory|hbm|semiconductors?|silicon)\b/i },
+  { trend: 'Physical AI, robotics & edge devices', re: /\b(robot\w*|humanoid\w*|physical ai|edge ai|world models?)\b/i },
+  { trend: 'Open-weight & sovereign AI models', re: /\b(open-weight|open weight|open-source|sovereign|local inference)\b/i },
+  { trend: 'Stablecoins, tokenization & agent payments', re: /\b(stablecoins?|tokeniz\w*|agentic commerce|on-chain|onchain|blockchain)\b/i },
+  { trend: 'AI in biotech, medicine & science', re: /\b(biotech|pharma|drug|medicine|clinical|cancer|health\w*|science)\b/i },
+  { trend: 'Space, orbital compute & defense tech', re: /\b(space|orbital|starship|satellites?|defense|dual-use)\b/i },
+];
+
+const MACRO_TREND_DEFS: { trend: string; re: RegExp }[] = [
+  { trend: 'Sticky inflation & higher-for-longer rates', re: /\b(inflation|sticky|higher for longer|cpi|pce|hicp)\b/i },
+  { trend: 'Fiscal deficits & sovereign bond supply', re: /\b(fiscal|deficits?|sovereign|debt|treasur\w*|bund|oat)\b/i },
+  { trend: 'Oil shocks & Strait of Hormuz risk', re: /\b(oil|hormuz|brent|middle east|energy shock|crude)\b/i },
+  { trend: 'Bond income & shorter duration', re: /\b(bond income|starting yields?|carry|short-maturity|floating-rate|duration)\b/i },
+  { trend: 'Broadening beyond mega-cap tech', re: /\b(broaden\w*|rotation|small\/mid|value|industrials|healthcare|diversif\w*)\b/i },
+  { trend: 'Emerging Asia & India growth', re: /\b(india|emerging|developing asia|em )\b/i },
+  { trend: 'Gold as inflation & fiscal hedge', re: /\b(gold|precious metals?)\b/i },
+  { trend: 'Private credit, secondaries & acquisitions (M&A)', re: /\b(private credit|secondar\w*|m&a|acquisitions?|asset-based|exit)\b/i },
+];
+
+function computeTrendGroup(
+  defs: { trend: string; re: RegExp }[],
+  docs: CorpusDoc[]
+): TrendBreakdownRow[] {
+  const denom = Math.max(docs.length, 1);
+  return defs
+    .map(({ trend, re }) => {
+      const matched = docs.filter((d) => re.test(d.text));
+      return {
+        trend,
+        docs: matched.length,
+        pct: Math.round((matched.length / denom) * 100),
+        examples: matched.slice(0, 3).map((d) => d.name),
+      };
+    })
+    .sort((a, b) => b.docs - a.docs);
+}
+
+export function computeTechAndMacroTrends(
+  institutions: InstitutionOutlook[],
+  investors: PrimaryOutlook[]
+): { tech: TrendBreakdownRow[]; macro: TrendBreakdownRow[] } {
+  const allDocs = buildDocs(institutions, investors, 'all');
+  return {
+    tech: computeTrendGroup(TECH_TREND_DEFS, allDocs),
+    macro: computeTrendGroup(MACRO_TREND_DEFS, allDocs),
+  };
+}

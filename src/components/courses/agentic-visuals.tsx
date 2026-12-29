@@ -30,8 +30,8 @@ export function ActionWebEvolution() {
 /* ─── Module 2: Core Components ─── */
 export function AgentComponents() {
   const components = [
-    { title: 'LLM Core', desc: 'The reasoning engine that plans, decides, and generates responses', role: 'Brain: processes language and makes decisions', color: '#8b5cf6' },
-    { title: 'Tools', desc: 'APIs, databases, browsers: the hands the agent uses to act', role: 'Hands: executes actions in the real world', color: '#3b82f6' },
+    { title: 'LLM Core', desc: 'The reasoning engine that plans, decides, and generates responses', role: 'Brain: processes language and makes decisions', color: '#2563eb' },
+    { title: 'Tools', desc: 'APIs, databases, browsers: the hands the agent uses to act', role: 'Hands: executes actions in the real world', color: '#2563eb' },
     { title: 'Memory', desc: 'Short-term (conversation) and long-term (vector DB) context', role: 'Memory: maintains continuity across sessions', color: '#f59e0b' },
     { title: 'Orchestration', desc: 'Planning loops, task decomposition, and self-reflection', role: 'Manager: coordinates multi-step workflows', color: '#10b981' },
   ];
@@ -43,7 +43,7 @@ export function AgentComponents() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {components.map((c) => (
-            <div key={c.title} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: c.color }}>
+            <div key={c.title} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="px-4 py-2.5">
                 <span className="text-xs font-bold" style={{ color: c.color }}>{c.title}</span>
                 <p className="text-[10px] text-muted-foreground mt-0.5">{c.desc}</p>
@@ -60,8 +60,8 @@ export function AgentComponents() {
 /* ─── Module 3: Three Dimensions ─── */
 export function AgenticDimensions() {
   const dims = [
-    { title: 'Single Agent', desc: 'One LLM with tools: handles research, coding, data analysis', examples: 'Claude + MCP, Cursor, ChatGPT with plugins', complexity: 'Simple', color: '#3b82f6' },
-    { title: 'Multi-Agent', desc: 'Teams of specialized agents collaborating on complex tasks', examples: 'Researcher + Coder + Reviewer pipeline', complexity: 'Moderate', color: '#8b5cf6' },
+    { title: 'Single Agent', desc: 'One LLM with tools: handles research, coding, data analysis', examples: 'Claude + MCP, Cursor, ChatGPT with plugins', complexity: 'Simple', color: '#2563eb' },
+    { title: 'Multi-Agent', desc: 'Teams of specialized agents collaborating on complex tasks', examples: 'Researcher + Coder + Reviewer pipeline', complexity: 'Moderate', color: '#2563eb' },
     { title: 'Agent-to-Agent', desc: 'Agents across organizations communicate via open protocols', examples: 'Your booking agent talks to airline agent via A2A', complexity: 'Advanced', color: '#ef4444' },
   ];
   return (
@@ -72,7 +72,7 @@ export function AgenticDimensions() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {dims.map((d) => (
-            <div key={d.title} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderTopWidth: '3px', borderTopColor: d.color }}>
+            <div key={d.title} className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
               <div className="p-3">
                 <span className="text-xs font-bold" style={{ color: d.color }}>{d.title}</span>
                 <p className="text-[10px] text-muted-foreground mt-1 mb-2">{d.desc}</p>
@@ -91,9 +91,9 @@ export function AgenticDimensions() {
 export function AgenticApps() {
   const apps = [
     { title: 'Coding Agents', desc: 'Write, test, and deploy code autonomously', examples: 'Devin, Claude Code, Cursor, Antigravity', status: 'Production-ready', color: '#10b981' },
-    { title: 'Research Agents', desc: 'Multi-step web research with cited reports', examples: 'Deep Research, Perplexity, Grok', status: 'Production-ready', color: '#3b82f6' },
+    { title: 'Research Agents', desc: 'Multi-step web research with cited reports', examples: 'Deep Research, Perplexity, Grok', status: 'Production-ready', color: '#2563eb' },
     { title: 'Workflow Agents', desc: 'Automate business processes across SaaS tools', examples: 'n8n, Zapier AI, Make AI', status: 'Growing', color: '#f59e0b' },
-    { title: 'Computer Use', desc: 'Control a full desktop GUI like a human', examples: 'Claude Computer Use, OpenAI Operator', status: 'Early stage', color: '#8b5cf6' },
+    { title: 'Computer Use', desc: 'Control a full desktop GUI like a human', examples: 'Claude Computer Use, OpenAI Operator', status: 'Early stage', color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">
@@ -188,7 +188,7 @@ export function ProtocolDiagram() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">MCP connects agents to tools; A2A connects agents to agents</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: '#3b82f6' }}>
+          <div className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
             <div className="px-4 py-2 border-b border-[#e3e3e0] bg-blue-500/5">
               <div className="text-xs font-bold text-blue-600">MCP: Model Context Protocol</div>
               <div className="text-[10px] text-muted-foreground">Agent ↔ Tools</div>
@@ -202,7 +202,7 @@ export function ProtocolDiagram() {
               <div className="text-[10px] text-muted-foreground">Anthropic (open standard)</div>
             </div>
           </div>
-          <div className="rounded-[3px] border border-[#e3e3e0] overflow-hidden" style={{ borderLeftWidth: '3px', borderLeftColor: '#10b981' }}>
+          <div className="rounded-[3px] border border-[#e3e3e0] overflow-hidden">
             <div className="px-4 py-2 border-b border-[#e3e3e0] bg-green-500/5">
               <div className="text-xs font-bold text-green-600">A2A: Agent-to-Agent Protocol</div>
               <div className="text-[10px] text-muted-foreground">Agent ↔ Agent</div>
@@ -225,8 +225,8 @@ export function ProtocolDiagram() {
 /* ─── Module 7: Build Your First Agent ─── */
 export function AgentBuildSteps() {
   const steps = [
-    { num: '1', label: 'Define Goal', desc: 'What should the agent accomplish? Be specific about the desired outcome.', time: '5 min', color: '#3b82f6' },
-    { num: '2', label: 'Choose Tools', desc: 'Search, APIs, databases, code execution: what does the agent need access to?', time: '10 min', color: '#8b5cf6' },
+    { num: '1', label: 'Define Goal', desc: 'What should the agent accomplish? Be specific about the desired outcome.', time: '5 min', color: '#2563eb' },
+    { num: '2', label: 'Choose Tools', desc: 'Search, APIs, databases, code execution: what does the agent need access to?', time: '10 min', color: '#2563eb' },
     { num: '3', label: 'Write System Prompt', desc: 'Define role, rules, available tools, and output format expectations.', time: '15 min', color: '#f59e0b' },
     { num: '4', label: 'Build the Loop', desc: 'Observe → Think → Act → Repeat. Implement the core agent cycle.', time: '30 min', color: '#10b981' },
     { num: '5', label: 'Test & Evaluate', desc: 'Run against edge cases. Measure quality. Add guardrails for failures.', time: '20 min', color: '#ef4444' },
@@ -264,8 +264,8 @@ export function AgentBuildSteps() {
 /* ─── Module 1 (B): Web Paradigm Stats ─── */
 export function WebParadigmStats() {
   const stats = [
-    { label: 'API calls/day globally', value: '50B+', source: 'Akamai 2024', color: '#3b82f6' },
-    { label: 'AI agent market (2028)', value: '$65B', source: 'MarketsandMarkets', color: '#8b5cf6' },
+    { label: 'API calls/day globally', value: '50B+', source: 'Akamai 2024', color: '#2563eb' },
+    { label: 'AI agent market (2028)', value: '$65B', source: 'MarketsandMarkets', color: '#2563eb' },
     { label: 'Tasks delegated to agents', value: '35%', source: 'McKinsey 2025', color: '#10b981' },
     { label: 'MCP servers published', value: '2,500+', source: 'Anthropic Registry', color: '#f59e0b' },
   ];
@@ -291,8 +291,8 @@ export function WebParadigmStats() {
 /* ─── Module 2 (B): Tool Ecosystem ─── */
 export function ToolEcosystem() {
   const categories = [
-    { name: 'Search', tools: ['Perplexity', 'Genspark', 'You.com'], color: '#3b82f6' },
-    { name: 'Code', tools: ['Cursor', 'Claude Code', 'Antigravity'], color: '#8b5cf6' },
+    { name: 'Search', tools: ['Perplexity', 'Genspark', 'You.com'], color: '#2563eb' },
+    { name: 'Code', tools: ['Cursor', 'Claude Code', 'Antigravity'], color: '#2563eb' },
     { name: 'Data', tools: ['MCP Sheets', 'Postgres MCP', 'Browser MCP'], color: '#10b981' },
     { name: 'Commerce', tools: ['Shopify Agents', 'Stripe MCP', 'Payment APIs'], color: '#f59e0b' },
   ];
@@ -325,7 +325,7 @@ export function AutonomySpectrum() {
   const levels = [
     { level: 'L1: Copilot', desc: 'AI suggests, human decides and executes', example: 'GitHub Copilot autocomplete', effort: '80% human', color: '#ef4444' },
     { level: 'L2: Assistant', desc: 'AI drafts, human reviews and approves', example: 'Claude drafting emails for review', effort: '50% human', color: '#f59e0b' },
-    { level: 'L3: Agent', desc: 'AI plans and executes, human monitors', example: 'Antigravity building a feature end-to-end', effort: '20% human', color: '#3b82f6' },
+    { level: 'L3: Agent', desc: 'AI plans and executes, human monitors', example: 'Antigravity building a feature end-to-end', effort: '20% human', color: '#2563eb' },
     { level: 'L4: Autonomous', desc: 'AI runs independently, human sets goals', example: 'Cron-triggered pipeline with error recovery', effort: '5% human', color: '#10b981' },
   ];
   return (
@@ -335,7 +335,7 @@ export function AutonomySpectrum() {
         <p className="text-[11px] text-muted-foreground mb-5 uppercase tracking-widest font-semibold">Four levels of AI agency, from copilot to fully autonomous</p>
         <div className="space-y-2">
           {levels.map(l => (
-            <div key={l.level} className="rounded-[3px] border border-[#e3e3e0] p-3 flex flex-col md:flex-row md:items-center gap-1 md:gap-4" style={{ borderLeftWidth: '3px', borderLeftColor: l.color }}>
+            <div key={l.level} className="rounded-[3px] border border-[#e3e3e0] p-3 flex flex-col md:flex-row md:items-center gap-1 md:gap-4">
               <div className="min-w-[100px]">
                 <span className="text-xs font-bold" style={{ color: l.color }}>{l.level}</span>
               </div>
@@ -353,8 +353,8 @@ export function AutonomySpectrum() {
 /* ─── Module 4 (B): Industry Adoption ─── */
 export function AgenticIndustryAdoption() {
   const sectors = [
-    { sector: 'Software Dev', adoption: '72%', use: 'Code generation, testing, deployment', leader: 'Cursor, Antigravity', color: '#8b5cf6' },
-    { sector: 'Customer Support', adoption: '58%', use: 'Ticket resolution, knowledge retrieval', leader: 'Intercom, Zendesk AI', color: '#3b82f6' },
+    { sector: 'Software Dev', adoption: '72%', use: 'Code generation, testing, deployment', leader: 'Cursor, Antigravity', color: '#2563eb' },
+    { sector: 'Customer Support', adoption: '58%', use: 'Ticket resolution, knowledge retrieval', leader: 'Intercom, Zendesk AI', color: '#2563eb' },
     { sector: 'Finance', adoption: '41%', use: 'Fraud detection, report generation', leader: 'Bloomberg GPT, Stripe', color: '#10b981' },
     { sector: 'Legal', adoption: '23%', use: 'Contract review, case research', leader: 'Harvey AI, Casetext', color: '#f59e0b' },
   ];
@@ -388,7 +388,7 @@ export function AgentRiskMatrix() {
     { risk: 'Prompt Injection', severity: 'Critical', mitigation: 'Input validation, output filtering, sandboxed execution', color: '#ef4444' },
     { risk: 'Hallucinated Actions', severity: 'High', mitigation: 'Human-in-the-loop for destructive operations, confirmation gates', color: '#f59e0b' },
     { risk: 'Data Exfiltration', severity: 'High', mitigation: 'Least-privilege tool access, audit logging, network isolation', color: '#f59e0b' },
-    { risk: 'Cost Runaway', severity: 'Medium', mitigation: 'Token budgets, rate limiting, billing alerts per pipeline', color: '#3b82f6' },
+    { risk: 'Cost Runaway', severity: 'Medium', mitigation: 'Token budgets, rate limiting, billing alerts per pipeline', color: '#2563eb' },
     { risk: 'Stale Context', severity: 'Low', mitigation: 'Context window management, explicit memory resets', color: '#10b981' },
   ];
   return (
@@ -415,8 +415,8 @@ export function AgentRiskMatrix() {
 /* ─── Module 6 (B): Protocol Comparison ─── */
 export function AgentProtocolComparison() {
   const protocols = [
-    { name: 'MCP', org: 'Anthropic', transport: 'stdio / HTTP', focus: 'Tool calling for AI agents', status: 'Production', color: '#8b5cf6' },
-    { name: 'OpenAPI', org: 'Linux Foundation', transport: 'HTTP REST', focus: 'API documentation and client generation', status: 'Mature', color: '#3b82f6' },
+    { name: 'MCP', org: 'Anthropic', transport: 'stdio / HTTP', focus: 'Tool calling for AI agents', status: 'Production', color: '#2563eb' },
+    { name: 'OpenAPI', org: 'Linux Foundation', transport: 'HTTP REST', focus: 'API documentation and client generation', status: 'Mature', color: '#2563eb' },
     { name: 'A2A', org: 'Google', transport: 'HTTP + SSE', focus: 'Agent-to-agent communication', status: 'Early', color: '#10b981' },
     { name: 'ACP', org: 'Cisco', transport: 'HTTP', focus: 'Enterprise agent collaboration', status: 'Draft', color: '#f59e0b' },
   ];
@@ -455,10 +455,10 @@ export function AgentProtocolComparison() {
 /* ─── Module 7 (B): Agent Build Checklist ─── */
 export function AgentBuildChecklist() {
   const phases = [
-    { phase: 'Define', items: ['Write the agent goal in one sentence', 'List required tools and APIs', 'Identify the output format'], color: '#3b82f6' },
+    { phase: 'Define', items: ['Write the agent goal in one sentence', 'List required tools and APIs', 'Identify the output format'], color: '#2563eb' },
     { phase: 'Build', items: ['Set up MCP servers or tool definitions', 'Write the system prompt with constraints', 'Test with sample inputs'], color: '#f59e0b' },
     { phase: 'Harden', items: ['Add error handling and retry logic', 'Set token/cost budgets', 'Add human review gates for destructive actions'], color: '#10b981' },
-    { phase: 'Deploy', items: ['Wire to a scheduler (cron, webhook)', 'Set up monitoring and alerting', 'Document the pipeline in a README'], color: '#8b5cf6' },
+    { phase: 'Deploy', items: ['Wire to a scheduler (cron, webhook)', 'Set up monitoring and alerting', 'Document the pipeline in a README'], color: '#2563eb' },
   ];
   return (
     <figure className="not-prose chart-card chart-card--sm">

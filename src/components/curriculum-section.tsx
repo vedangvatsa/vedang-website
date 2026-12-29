@@ -25,7 +25,7 @@ export function CurriculumSection({ description, items }: CurriculumSectionProps
             <Link
               key={item.href}
               href={item.href}
-              className="block p-6 rounded-lg border bg-card hover:border-primary/50 transition-colors shadow-sm"
+              className="block p-5 rounded-[3px] border border-[#e3e3e0] bg-white hover:border-[#37352f] transition-colors"
             >
               <div className="flex items-center justify-between">
                 <div>

@@ -71,7 +71,7 @@ export function MarkComplete({ courseId, moduleSlug, prevModule, nextModule, bas
           ) : isLastModule && completed && willBeAllComplete ? (
             <Link 
               href={`${basePath}/final-exam`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-gradient-to-r from-amber-500 to-yellow-500 text-black hover:from-amber-600 hover:to-yellow-600 transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-[3px] text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
             >
               <GraduationCap className="h-4 w-4" />
               Final Exam
