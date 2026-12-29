@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "institutionCount": 109,
   "institutions": [
     {
@@ -5813,23 +5813,33 @@
   ],
   "xPredictions": {
     "sourceNote": "98 verified 2027 predictions and memos across 90 investors, founders, and analysts.",
-    "totalPredictionsIndexed": 98,
-    "totalPeopleIndexed": 90,
+    "totalPredictionsIndexed": 121,
+    "totalPeopleIndexed": 113,
     "themeBreakdown": [
       {
-        "theme": "Startups, software, and venture",
-        "predictions": 18,
-        "people": 18
+        "theme": "Security and cyber",
+        "predictions": 21,
+        "people": 21
       },
       {
-        "theme": "Security and cyber",
-        "predictions": 16,
-        "people": 16
+        "theme": "Startups, software, and venture",
+        "predictions": 19,
+        "people": 19
       },
       {
         "theme": "Agents and the future of work",
-        "predictions": 16,
-        "people": 16
+        "predictions": 17,
+        "people": 17
+      },
+      {
+        "theme": "Compute, chips, and data centers",
+        "predictions": 15,
+        "people": 15
+      },
+      {
+        "theme": "Science, bio, robotics, and hardware",
+        "predictions": 14,
+        "people": 14
       },
       {
         "theme": "AI models and labs",
@@ -5837,19 +5847,9 @@
         "people": 11
       },
       {
-        "theme": "Compute, chips, and data centers",
-        "predictions": 10,
-        "people": 10
-      },
-      {
-        "theme": "Science, bio, robotics, and hardware",
-        "predictions": 8,
-        "people": 8
-      },
-      {
         "theme": "Markets, public companies, and crypto",
-        "predictions": 7,
-        "people": 7
+        "predictions": 11,
+        "people": 11
       },
       {
         "theme": "Consumer, media, and commerce",
@@ -5858,81 +5858,97 @@
       },
       {
         "theme": "Policy, society, and geopolitics",
-        "predictions": 5,
-        "people": 5
+        "predictions": 6,
+        "people": 6
       }
     ],
     "consensus": [
       {
         "title": "Security worsens and becomes the top AI budget line",
-        "summary": "Multiple investors expect accelerating AI-driven cyberattacks, a major breach or utility outage, defensive agent swarms rebuilding cyber stacks, and security spend passing coding-agent spend by Q4.",
+        "summary": "Check Point, Fortinet, Deloitte, and venture investors expect machine-speed cyberattacks on agent permissions and cloud identities, with security spending outpacing coding-agent spend by late 2027.",
         "voices": [
           "Elad Gil",
           "Dan Robinson",
           "Andrew Pignanelli",
-          "Gene Munster",
-          "Tomasz Tunguz",
-          "Ed Sim",
-          "Stephenie Zhang"
+          "Deepwater Asset Management (Gene Munster)",
+          "Theory Ventures (Tomasz Tunguz)",
+          "Check Point Research",
+          "Fortinet",
+          "Deloitte TMT (Susanne Hupfer et al.)"
         ]
       },
       {
-        "title": "Agents graduate into teams and AI employees",
-        "summary": "Consensus shifts from single chat windows to coordinated agent swarms, multiplayer enterprise agents, personal agents by year-end, and self-sustaining agents buying their own compute.",
+        "title": "Agents graduate into teams and outcome-priced workflows",
+        "summary": "Focus moves from chat windows to multi-agent teams across engineering, GTM, pharma trials (IQVIA), and simulation loops (a16z), paired with per-outcome pricing and stricter permission audits.",
         "voices": [
           "Elad Gil",
           "Michael Truell",
           "Guillermo Rauch",
-          "Gene Munster",
-          "Raoul Pal",
-          "Mustafa Suleyman",
+          "Andreessen Horowitz (Seema Amble)",
+          "IQVIA Experts (Express Pharma)",
           "Menlo Ventures"
         ]
       },
       {
-        "title": "Scientific discovery accelerates sharply",
-        "summary": "Investors and researchers anticipate major breakthroughs in math, biology, physics, and autonomous R&D workflows from frontier models.",
+        "title": "Open-weight models, R&D & proprietary context advance",
+        "summary": "Investors and researchers expect faster R&D across biology, physics, and hardware CAD alongside competitive open-weight and fine-tuned corporate models.",
         "voices": [
           "Elad Gil",
           "Dan Robinson",
-          "Andrew Pignanelli",
           "David Shapiro",
           "Andrew Curran",
-          "Lisha Li"
+          "FirstMark (Matt Turck)",
+          "Andreessen Horowitz (Jessica Leao)"
         ]
       },
       {
-        "title": "Open-weight models & enterprise AI ownership advance",
-        "summary": "Investors expect open-weight and local models to catch up rapidly in H2 2027 while enterprises build proprietary reward models and encrypted workflows for sovereignty.",
+        "title": "Post-quantum migration & stablecoin rails move into production",
+        "summary": "Enterprise compliance teams target 2027 post-quantum cryptography (PQC) inventories and TLS upgrades, while financial platforms scale stablecoin B2B settlement and tokenized RWA collateral.",
         "voices": [
-          "Dan Robinson",
-          "Matt Turck",
-          "Tomasz Tunguz",
-          "Angela Strange",
-          "James da Costa"
+          "Laurence Coldicott",
+          "Matt Swayne (Quantum Insider Expert Survey)",
+          "21Shares (Eliezer Ndinga)",
+          "Juniper Research",
+          "Bitwise (Matt Hougan & Ryan Rasmussen)",
+          "Andreessen Horowitz (Stephenie Zhang)"
+        ]
+      },
+      {
+        "title": "Physical power, transformers & grid waits gate scaling",
+        "summary": "Data-center and hardware buildouts hit physical limits: 5 to 7 year gas-turbine waits (RBC), 160-week power-transformer lead times (HCLTech), and 2027 nuclear SMR licensing catalysts (HANetf).",
+        "voices": [
+          "RBC Capital Markets",
+          "HCLTech",
+          "HANetf",
+          "Andreessen Horowitz"
         ]
       }
     ],
     "splits": [
       {
-        "topic": "AI in Medicine",
-        "bullSide": "Gene Munster expects AI to cure a disease; Andrew Pignanelli expects an Anthropic cancer treatment to enter Phase 1 trials.",
-        "cautiousSide": "Dan Robinson argues biology stays jagged, with limited real-world medical impact so far in 2027."
+        "topic": "AI in Medicine & Pharma",
+        "bullSide": "Gene Munster expects AI to cure a disease; Andrew Pignanelli expects an Anthropic cancer treatment in Phase 1 trials; IQVIA sees proactive agentic trial management.",
+        "cautiousSide": "BiopharmaTrend argues pharma keeps upfront cash tied to clinical proof; Dan Robinson expects biology to stay jagged with limited 2027 therapeutic impact."
       },
       {
-        "topic": "Robotics & Humanoids",
-        "bullSide": "Chubby calls 2027 the year of robotics; Andrew Pignanelli expects humanoids in SF/Austin; Talia Goldberg sees H2 deployments moving bottlenecks to supply chains.",
-        "cautiousSide": "Dan Robinson expects robot brains solved by Q4 but hardware too scarce for big 2027 impact; Menlo Ventures forecasts $500M AI-robot sales with humanoids lagging."
+        "topic": "Robotics & Physical AI",
+        "bullSide": "ABI Research forecasts ~63,420 humanoid shipments; Talia Goldberg sees H2 factory deployments; Will Bitsky (a16z) expects factories built for machine ergonomics.",
+        "cautiousSide": "Dan Robinson sees robot brains ready by Q4 but hardware too scarce for mass impact; Menlo Ventures projects $500M AI-robot sales with humanoids lagging."
       },
       {
-        "topic": "Jobs & White-Collar Work",
-        "bullSide": "Talia Goldberg expects back-office replacement alongside surging demand for front-office human labor.",
-        "cautiousSide": "Dan Robinson sees superhuman white-collar models by Q3; Andrew Pignanelli expects late-year losses in SWE/design/finance/legal; Jason Calacanis flags driver/courier losses."
+        "topic": "Jobs & Early-Career Hiring",
+        "bullSide": "Talia Goldberg expects back-office automation alongside stronger demand for front-office human workers.",
+        "cautiousSide": "Stanford HAI (James Landay) cites lower hiring for 22- to 25-year-olds in AI-exposed jobs; Dan Robinson expects superhuman white-collar models by Q3."
       },
       {
-        "topic": "Government & Frontier Labs",
-        "bullSide": "Dan Robinson expects regulatory reviews slowing RSI without government takeovers.",
-        "cautiousSide": "Andrew Pignanelli expects US soft-nationalization/ownership stakes in labs; Elad Gil flags regulatory risks on open-source models and data centers."
+        "topic": "Crypto & Tokenized Markets",
+        "bullSide": "21Shares projects a new Bitcoin ATH in 2027 and tokenized RWAs tripling from $5T to $15T alongside 15 G20 rulebooks.",
+        "cautiousSide": "CoinShares expects Bitcoin stuck between $60,000 and $90,000 until inflation cools for Fed cuts; Bitwise flags quantum and AI math as key tail risks."
+      },
+      {
+        "topic": "Quantum & Lab Governance",
+        "bullSide": "IonQ targets 10,000 physical qubits and QuEra pushes QEC 2027 ahead of 2028 Libra; Dan Robinson sees regulatory reviews without takeovers.",
+        "cautiousSide": "Fujitsu (Dr. Ellen Devereux) and Quantum.Tech caution fault tolerance remains multi-year, making PQC migration the urgent 2027 enterprise priority."
       }
     ],
     "predictions": [
@@ -6915,6 +6931,236 @@
         "theme": "Startups, software, and venture",
         "date": "2026-12-13",
         "text": "Outlines consolidation across AI app startups, tighter corporate hiring, and more mergers as buyers prefer integrated suites over point tools."
+      },
+      {
+        "author": "21Shares (Eliezer Ndinga)",
+        "affiliation": "21Shares",
+        "sourceKind": "Institution",
+        "date": "2026-11-19",
+        "theme": "Markets, public companies, and crypto",
+        "text": "Expects a new Bitcoin all-time high in 2027, 15 of 21 G20 members under digital-asset rulebooks, over 100M monthly active stablecoin addresses, and tokenized real-world asset trading rising from $5T to $15T.",
+        "sourceTitle": "21shares Investment Outlook 2027: Ten predictions for digital assets",
+        "sourceUrl": "https://www.21shares.com/en-eu/insights/crypto-outlook-2027"
+      },
+      {
+        "author": "Bitwise (Matt Hougan & Ryan Rasmussen)",
+        "affiliation": "Bitwise Asset Management",
+        "sourceKind": "Institution",
+        "date": "2026-10-28",
+        "theme": "Markets, public companies, and crypto",
+        "text": "Projects Bitcoin at 34.3% compound annual return to $1.6M by 2036 with 0.43 equity correlation, while naming quantum computing and AI math advances as the biggest long-term cryptographic risks.",
+        "sourceTitle": "2027 Bitcoin Long-Term Capital Market Assumptions",
+        "sourceUrl": "https://bitwiseinvestments.com/crypto-market-insights/2027-bitcoin-long-term-capital-market-assumptions"
+      },
+      {
+        "author": "Dr. Ellen Devereux",
+        "affiliation": "Fsas Technologies (Fujitsu)",
+        "sourceKind": "Individual",
+        "date": "2026-12-28",
+        "theme": "Compute, chips, and data centers",
+        "text": "In 2027 quantum computing moves past lab extremes into distributed quantum architectures and specialized engineering advantage on tightly scoped industrial problems.",
+        "sourceTitle": "Guest Post: Quantum Computing Predictions for 2027",
+        "sourceUrl": "https://thequantuminsider.com/2026/12/28/quantum-computing-predictions-2027-infrastructure-applications/"
+      },
+      {
+        "author": "Laurence Coldicott",
+        "affiliation": "Quantum.Tech",
+        "sourceKind": "Individual",
+        "date": "2026-12-18",
+        "theme": "Security and cyber",
+        "text": "Predicts post-quantum cryptography (PQC) becomes the top enterprise activity in 2027 following the June 2026 US Executive Order and NIST migration guidance, as logical qubits overtake raw qubit counts.",
+        "sourceTitle": "Quantum in 2027: 10 Realistic Predictions for the Year Ahead",
+        "sourceUrl": "https://www.quantumtechexpo.com/blog/quantum-2027-10-realistic-hype-predictions-year-ahead"
+      },
+      {
+        "author": "Matt Swayne (Quantum Insider Expert Survey)",
+        "affiliation": "The Quantum Insider",
+        "sourceKind": "Institution",
+        "date": "2026-12-28",
+        "theme": "Security and cyber",
+        "text": "Global quantum experts highlight 2027 post-quantum cybersecurity migration urgency alongside firmer milestones toward fault-tolerant logical qubit operations.",
+        "sourceTitle": "Where Is Quantum Headed in 2027? We Asked the Experts",
+        "sourceUrl": "https://thequantuminsider.com/2026/12/28/where-is-quantum-headed-in-2027-we-asked-the-experts/"
+      },
+      {
+        "author": "Infrastructure Capital (HANetf)",
+        "affiliation": "HANetf",
+        "sourceKind": "Institution",
+        "date": "2026-12-14",
+        "theme": "Compute, chips, and data centers",
+        "text": "Points to non-AI nuclear catalysts in 2027: US NRC reviews of two Michigan small modular reactors (SMRs), Holtec's reactor restart attempt, and Silex and Orano enrichment licensing decisions.",
+        "sourceTitle": "Nuclear Energy: 2027 Outlook",
+        "sourceUrl": "https://hanetf.com/news-insights/nuclear-energy-2027-outlook/"
+      },
+      {
+        "author": "George Chowdhury (ABI Research)",
+        "affiliation": "ABI Research",
+        "sourceKind": "Institution",
+        "date": "2026-12-18",
+        "theme": "Science, bio, robotics, and hardware",
+        "text": "Forecasts roughly 63,420 humanoid robot shipments in 2027 while Robotics Foundation Models and Physical AI shift toward factory ROI and defense unmanned systems.",
+        "sourceTitle": "Robotics Research 2027: Analyst-Backed Intelligence",
+        "sourceUrl": "https://www.abiresearch.com/blog/robotics-research-2027"
+      },
+      {
+        "author": "James Landay",
+        "affiliation": "Stanford HAI",
+        "sourceKind": "Individual",
+        "date": "2026-12-15",
+        "theme": "Policy, society, and geopolitics",
+        "text": "Cites Stanford Digital Economy Lab findings that 22- to 25-year-olds in AI-exposed roles are hired at much lower rates, making augmentation vs automation a defining 2027 labor debate.",
+        "sourceTitle": "What Will Happen in AI in 2027? Eight Predictions from Stanford HAI Experts",
+        "sourceUrl": "https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts"
+      },
+      {
+        "author": "Andreessen Horowitz (Jessica Leao)",
+        "affiliation": "a16z",
+        "sourceKind": "Institution",
+        "date": "2026-12-16",
+        "theme": "Science, bio, robotics, and hardware",
+        "text": "Applies closed-loop AI engineering to interceptors, transformers, motors, satellites, and reactors in 2027 to drive down hardware unit costs and boost production volume.",
+        "sourceTitle": "Big Ideas 2027: Part 1",
+        "sourceUrl": "https://a16z.com/newsletter/big-ideas-2027-part-1/"
+      },
+      {
+        "author": "Andreessen Horowitz (Will Bitsky)",
+        "affiliation": "a16z",
+        "sourceKind": "Institution",
+        "date": "2026-12-16",
+        "theme": "Science, bio, robotics, and hardware",
+        "text": "Predicts 2027 retrofits manufacturing and supply chains for 'machine ergonomics', redesigning factory floors around autonomous robots rather than human ergonomics.",
+        "sourceTitle": "Big Ideas 2027: Part 1",
+        "sourceUrl": "https://a16z.com/newsletter/big-ideas-2027-part-1/"
+      },
+      {
+        "author": "Andreessen Horowitz (Seema Amble)",
+        "affiliation": "a16z",
+        "sourceKind": "Institution",
+        "date": "2026-12-16",
+        "theme": "Agents and the future of work",
+        "text": "Expects non-engineering teams in 2027 to adopt coding-agent loops: agents simulate marketing or pricing campaigns, run live slices, measure outcomes, and pick the next move.",
+        "sourceTitle": "Big Ideas 2027: Part 1",
+        "sourceUrl": "https://a16z.com/newsletter/big-ideas-2027-part-1/"
+      },
+      {
+        "author": "Andreessen Horowitz (Pranav Garimidi)",
+        "affiliation": "a16z Frontier",
+        "sourceKind": "Institution",
+        "date": "2026-12-16",
+        "theme": "Startups, software, and venture",
+        "text": "Predicts agentic mechanism design and global agent message boards in 2027 where autonomous agents selectively share context, negotiate offers, and clear complex markets.",
+        "sourceTitle": "Big Ideas 2027: Part 1",
+        "sourceUrl": "https://a16z.com/newsletter/big-ideas-2027-part-1/"
+      },
+      {
+        "author": "CoinShares (James Butterfill)",
+        "affiliation": "CoinShares",
+        "sourceKind": "Institution",
+        "date": "2026-12-02",
+        "theme": "Markets, public companies, and crypto",
+        "text": "Forecasts Bitcoin trading between $60,000 and $90,000 through much of 2027 until US inflation cools enough for Fed rate cuts, while tracking stablecoin issuer and Bitcoin miner AI-hosting monetization.",
+        "sourceTitle": "CoinShares 2027 Outlook: Bitcoin Expected to Trade Between $60,000 and $90,000",
+        "sourceUrl": "https://investor.coinshares.com/pressreleases/coinshares-2027-outlook-bitcoin-expected-to-trade-between-60-000-and-90-000-until-inflation-clearly-eases"
+      },
+      {
+        "author": "IonQ",
+        "affiliation": "IonQ",
+        "sourceKind": "Institution",
+        "date": "2026-12-10",
+        "theme": "Compute, chips, and data centers",
+        "text": "Targets 10,000 physical qubits on a single chip in 2027 under its accelerated trapped-ion roadmap, setting up networked multi-chip scaling in 2028.",
+        "sourceTitle": "IonQ's Accelerated Roadmap: Turning Quantum Ambition into Reality",
+        "sourceUrl": "https://www.ionq.com/blog/ionqs-accelerated-roadmap-turning-quantum-ambition-into-reality"
+      },
+      {
+        "author": "QuEra Computing",
+        "affiliation": "QuEra",
+        "sourceKind": "Institution",
+        "date": "2026-12-15",
+        "theme": "Compute, chips, and data centers",
+        "text": "Focuses 2027 on neutral-atom error correction (QEC 2027) and scaling array fidelity ahead of its 256-logical-qubit Libra system on Amazon Braket in 2028.",
+        "sourceTitle": "Fault-Tolerant Quantum Computing Roadmap: Libra 2028",
+        "sourceUrl": "https://www.quera.com/our-quantum-roadmap"
+      },
+      {
+        "author": "Check Point Research",
+        "affiliation": "Check Point Software",
+        "sourceKind": "Institution",
+        "date": "2026-12-15",
+        "theme": "Security and cyber",
+        "text": "Outlines 10 CISO shifts for 2027 as autonomous AI attacks move at machine speed, forcing boards to defend AI agent permissions, automated exploit chains, and cloud identities.",
+        "sourceTitle": "Check Point Cybersecurity Predictions 2027: Security at Machine Speed",
+        "sourceUrl": "https://blog.checkpoint.com/security/check-points-cybersecurity-predictions-2027-security-at-machine-speed-and-the-ten-shifts-cisos-and-boards-must-prepare-for/"
+      },
+      {
+        "author": "Fortinet",
+        "affiliation": "Fortinet FortiGuard Labs",
+        "sourceKind": "Institution",
+        "date": "2026-12-12",
+        "theme": "Security and cyber",
+        "text": "Warns that as enterprises grant AI agents authority to act across business systems in 2027, attackers will target trusted agent permissions and specialized AI cybercrime services.",
+        "sourceTitle": "Cybersecurity Predictions for 2027: Emerging Threats and Evolving Defenses",
+        "sourceUrl": "https://www.fortinet.com/resources/reports/cybersecurity-predictions"
+      },
+      {
+        "author": "Deloitte TMT (Susanne Hupfer et al.)",
+        "affiliation": "Deloitte Insights",
+        "sourceKind": "Institution",
+        "date": "2026-12-10",
+        "theme": "Security and cyber",
+        "text": "Projects AI-enabled cybersecurity spending to grow far faster than overall IT security in 2027 as machine-speed threats and agentic attack surfaces expand.",
+        "sourceTitle": "TMT Predictions 2027: AI-Enabled Cybersecurity Spending Trends",
+        "sourceUrl": "https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2027/cybersecurity-spending-trends.html"
+      },
+      {
+        "author": "Juniper Research",
+        "affiliation": "Juniper Research",
+        "sourceKind": "Institution",
+        "date": "2026-12-14",
+        "theme": "Markets, public companies, and crypto",
+        "text": "Identifies agentic AI commerce, stablecoin B2B settlement rails, and national payment sovereignty as the top fintech and payments drivers for 2027.",
+        "sourceTitle": "Top 10 Fintech & Payments Trends 2027",
+        "sourceUrl": "https://www.juniperresearch.com/marketing/top-10-fintech-payments-trends-2027/"
+      },
+      {
+        "author": "Ameer Saithu (HCLTech)",
+        "affiliation": "HCLTech Semiconductors",
+        "sourceKind": "Individual",
+        "date": "2026-12-10",
+        "theme": "Compute, chips, and data centers",
+        "text": "Argues 2027 AI semiconductor growth hinges on engineering capacity, custom ASIC design talent, and physical power-transformer bottlenecks alongside 2nm and HBM4 packaging.",
+        "sourceTitle": "Semiconductor Industry Trends for 2027",
+        "sourceUrl": "https://www.hcltech.com/trends-and-insights/semiconductor-industry-trends"
+      },
+      {
+        "author": "mPower Technology",
+        "affiliation": "mPower Technology",
+        "sourceKind": "Institution",
+        "date": "2026-12-22",
+        "theme": "Science, bio, robotics, and hardware",
+        "text": "Predicts 2027 space power and orbital data-center plans hit a thermal and power-budget constraint as proliferated LEO constellations and lunar defense missions scale.",
+        "sourceTitle": "Space Power in 2027: Five Predictions for the Year Ahead",
+        "sourceUrl": "https://mpowertech.com/blog/space-power-in-2027-five-predictions-for-the-year-ahead"
+      },
+      {
+        "author": "BiopharmaTrend",
+        "affiliation": "BiopharmaTrend",
+        "sourceKind": "Institution",
+        "date": "2026-12-18",
+        "theme": "Science, bio, robotics, and hardware",
+        "text": "Calls 2027 the year pharma draws the line with AI labs: upfront deal cash stays tied to clinical validation while pharma expands in-house generative chemistry and wet-lab stacks.",
+        "sourceTitle": "10 Predictions for 2027: The Year Pharma Draws the Line with AI Labs",
+        "sourceUrl": "https://www.biopharmatrend.com/business-intelligence/10-predictions-for-2027-the-year-pharma-draws-the-line-with-ai-labs/"
+      },
+      {
+        "author": "IQVIA Experts (Express Pharma)",
+        "affiliation": "IQVIA",
+        "sourceKind": "Institution",
+        "date": "2026-12-20",
+        "theme": "Science, bio, robotics, and hardware",
+        "text": "Five IQVIA leaders predict AI agents move into proactive clinical trial site selection and everyday pharmacovigilance safety operations in 2027 under stricter Good AI Practice governance.",
+        "sourceTitle": "Outlook 2027: On the Next Phase of AI Adoption in Pharma",
+        "sourceUrl": "https://www.expresspharma.in/outlook-2027-on-the-next-phase-of-ai-adoption-in-pharma/"
       }
     ]
   },
@@ -6942,6 +7188,12 @@
       "wallStreet": "Models 2.0% to 2.5% US GDP (J.P. Morgan AM 1.6%, CIBC 1.8%, Vanguard 3.0%), 2.7% to 3.5% global GDP, and spending concentrated among top earners (Man Group).",
       "siliconValley": "Debates fast white-collar disruption: human-level knowledge work (Mustafa Suleyman, Microsoft AI), back-office automation (Bessemer), and lower labor needs in creative work (David Shapiro).",
       "signal": "Whether 11% to 20% consensus profit growth comes from higher sales or fewer workers."
+    },
+    {
+      "title": "Physical Limits: Power, Quantum & Crypto Rails",
+      "wallStreet": "Credit desks track 5 to 7 year gas-turbine waits (RBC), 50 of 51 US local ballots restricting data centers (J.P. Morgan Wealth), and high-grade debt supply pressure.",
+      "siliconValley": "21Shares projects $15T tokenized RWA trading; HANetf flags 2027 US NRC nuclear SMR decisions; HCLTech tracks 2nm/HBM4 transformer bottlenecks; IonQ and QuEra target 2027 error-correction milestones.",
+      "signal": "Physical infrastructure (power transformers, nuclear licensing, robot hardware) and cryptographic readiness now pace software gains."
     }
   ],
   "regionalConsensus": [

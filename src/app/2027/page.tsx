@@ -19,9 +19,10 @@ export const metadata: Metadata = generateMetadata({
     '2027 investment outlook',
     '2027 macro outlook',
     '2027 S&P 500 targets',
-    '2027 gold forecast',
+    '2027 AI agents',
+    '2027 crypto tokenization outlook',
+    '2027 quantum computing PQC',
     '2027 AI capex',
-    '2027 venture capital predictions',
   ],
 });
 
@@ -60,9 +61,10 @@ export default function Outlooks2027Page() {
       </div>
 
       <p className="text-[16px] leading-[1.8] text-[#37352f]">
-        Most institutional forecasts put US growth at 2.0% to 2.5% and Fed funds between 4.00% and 5.00%, with credit
-        and macro desks flagging debt-funded AI spending. Most investors, founders, and analysts focus on agent teams,
-        faster research, and cyber defense.
+        Institutional forecasts center on 2.0% to 2.5% US growth, 4.00% to 5.00% Fed funds, and 7,400 to 8,900 on the
+        S&amp;P 500, while tracking $1.1T to $1.7T in data-center spending and power-grid delays. Across all{' '}
+        {instCount + primaryCount} sources, focus turns to autonomous agents, cyber defense, tokenized assets,
+        post-quantum migration, nuclear restarts, and factory robotics.
       </p>
 
       <section aria-label="2027 Outlooks data and diagrams" className="w-full">

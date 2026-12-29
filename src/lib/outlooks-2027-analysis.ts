@@ -75,6 +75,21 @@ export interface TrendBreakdownRow {
   docs: number;
   pct: number;
   examples: string[];
+  sources: { name: string; url: string }[];
+}
+
+export interface SectorTopicRow {
+  topic: string;
+  count: number;
+  pct: number;
+  sources: { name: string; url: string }[];
+}
+
+export interface SectorBreakdown {
+  id: 'ai' | 'macro' | 'crypto' | 'quantum' | 'cyber' | 'energy_space';
+  label: string;
+  totalDocs: number;
+  topics: SectorTopicRow[];
 }
 
 const STOPWORDS = new Set([
@@ -341,42 +356,42 @@ export function computeNumericStats(): NumericStatRow[] {
       'index',
       [7600, 7800, 7900, 8200, 8200, 8200, 8200, 8200, 8300, 8300, 8300, 8350, 8400, 8500, 8500, 8550, 8600, 8700, 8900],
       (v) => Math.round(v).toLocaleString(),
-      '1,300-point spread; Franklin Templeton low (7,600 mid) to Fundstrat high (8,900).'
+      'Low: Franklin Templeton · High: Fundstrat'
     ),
     statsFor(
       'US real GDP 2027',
       '%',
       [1.6, 1.8, 2.0, 2.0, 2.0, 2.0, 2.0, 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.4, 2.4, 2.5, 2.5, 2.5, 2.85, 3.0],
       (v) => `${v.toFixed(2)}%`,
-      'Tight middle 50% (2.00% to 2.40%); J.P. Morgan AM (1.6%) low to Vanguard (3.0%) high.'
+      'Low: J.P. Morgan AM · High: Vanguard'
     ),
     statsFor(
       'Global real GDP 2027',
       '%',
       [2.7, 2.7, 2.7, 2.8, 2.8, 2.8, 3.0, 3.0, 3.0, 3.0, 3.2, 3.3, 3.3, 3.4, 3.4, 3.4, 3.4, 3.4, 3.5],
       (v) => `${v.toFixed(2)}%`,
-      '0.80 percentage-point spread from HSBC/J.P. Morgan GR/Pictet (2.7%) to UBS (3.5%).'
+      'Low: HSBC, J.P. Morgan GR, Pictet · High: UBS'
     ),
     statsFor(
       'Fed funds YE 2027',
       '%',
       [4.0, 4.25, 4.375, 4.375, 4.375, 4.38, 4.4, 4.5, 4.625, 4.625, 4.75, 4.875],
       (v) => `${v.toFixed(2)}%`,
-      '12 explicit numeric calls/midpoints (including the official US Fed median of 4.625%).'
+      'Includes 4.625% official Fed median'
     ),
     statsFor(
       'Gold 2027 targets',
       '$/oz',
       [4000, 4300, 4400, 4500, 4500, 5000, 6300],
       (v) => `$${Math.round(v).toLocaleString()}`,
-      'J.P. Morgan GR $6,300/oz is a multi-year bull case.'
+      '$6,300/oz J.P. Morgan bull case'
     ),
     statsFor(
       'Hyperscaler / DC capex',
       '$T',
       [1.1, 1.1, 1.2, 1.4, 1.4, 1.5, 1.7, 1.7],
       (v) => `$${v.toFixed(2)}T`,
-      'Separate from Gartner $4.05T total worldwide AI spending.'
+      'Excludes Gartner $4.05T total AI spend'
     ),
   ];
 }
@@ -386,7 +401,8 @@ const TOPIC_REGEXES: { topic: string; re: RegExp }[] = [
   { topic: 'Rates & central banks', re: /\b(rates?|fed|ecb|boe|boj|hikes?|cuts?|easing|tightening)\b/i },
   { topic: 'Inflation (CPI / PCE)', re: /\b(inflation|cpi|pce|hicp|disinflation)\b/i },
   { topic: 'AI agents & autonomy', re: /\b(agents?|agentic|autonomous)\b/i },
-  { topic: 'Security & cyber', re: /\b(cyber\w*|security|breach\w*|attack\w*|cves?|prompt injection|quantum)\b/i },
+  { topic: 'Security & cyber', re: /\b(cyber\w*|security|breach\w*|attack\w*|cves?|prompt injection)\b/i },
+  { topic: 'Quantum & post-quantum', re: /\b(quantum|qubits?|pqc|post-quantum|fault-tolerant)\b/i },
   { topic: 'Power, grid & data centers', re: /\b(power|electricity|grid|turbines?|nuclear|watts?|gw|data centers?)\b/i },
   { topic: 'Pricing, payback & SaaS', re: /\b(roi|monetiz\w*|outcome\w*|pricing|per-seat|saas|payback|margins?)\b/i },
   { topic: 'Private markets & M&A', re: /\b(private|secondar\w*|m&a|acquisitions?|ipo|buyouts?|venture)\b/i },
@@ -396,6 +412,7 @@ const TOPIC_REGEXES: { topic: string; re: RegExp }[] = [
   { topic: 'Defense & space', re: /\b(defense|space|satellites?|starship|military|dual-use)\b/i },
   { topic: 'China', re: /\b(china|chinese)\b/i },
   { topic: 'Robotics & physical AI', re: /\b(robot\w*|humanoid\w*|physical ai|edge ai|autonomous vehicles?)\b/i },
+  { topic: 'Biotech & pharma AI', re: /\b(biotech|pharma|drug|medicine|clinical|pharmacovigilance|wet-lab)\b/i },
   { topic: 'India', re: /\b(india|indian)\b/i },
   { topic: 'Crypto & stablecoins', re: /\b(crypto|bitcoin|stablecoins?|blockchain|tokeniz\w*|on-chain|onchain)\b/i },
 ];
@@ -447,10 +464,19 @@ export function computeThemeCoOccurrence(institutions: InstitutionOutlook[], top
     }));
 }
 
-export function computeThemeGraph(institutions: InstitutionOutlook[], nodeLimit = 8): ThemeGraph {
+export function computeThemeGraph(
+  institutions: InstitutionOutlook[],
+  investors: PrimaryOutlook[],
+  nodeLimit = 8
+): ThemeGraph {
+  const allDocs = buildDocs(institutions, investors, 'all');
+  const docTopics = allDocs.map((d) => ({
+    name: d.name,
+    topics: TOPIC_REGEXES.filter(({ re }) => re.test(d.text)).map(({ topic }) => topic),
+  }));
   const counts = new Map<string, number>();
-  for (const inst of institutions) {
-    for (const t of new Set(inst.themes)) {
+  for (const dt of docTopics) {
+    for (const t of dt.topics) {
       counts.set(t, (counts.get(t) ?? 0) + 1);
     }
   }
@@ -488,8 +514,8 @@ export function computeThemeGraph(institutions: InstitutionOutlook[], nodeLimit 
   });
 
   const edgeMap = new Map<string, { from: string; to: string; count: number; sample: string[] }>();
-  for (const inst of institutions) {
-    const ts = Array.from(new Set(inst.themes)).filter((t) => topSet.has(t)).sort();
+  for (const dt of docTopics) {
+    const ts = dt.topics.filter((t) => topSet.has(t)).sort();
     for (let a = 0; a < ts.length; a++) {
       for (let b = a + 1; b < ts.length; b++) {
         const key = `${ts[a]}|||${ts[b]}`;
@@ -499,12 +525,12 @@ export function computeThemeGraph(institutions: InstitutionOutlook[], nodeLimit 
           edgeMap.set(key, entry);
         }
         entry.count += 1;
-        if (entry.sample.length < 3) entry.sample.push(inst.name);
+        if (entry.sample.length < 3) entry.sample.push(dt.name);
       }
     }
   }
 
-  const edges = Array.from(edgeMap.values()).filter((e) => e.count >= 4);
+  const edges = Array.from(edgeMap.values()).filter((e) => e.count >= 5);
   const maxEdge = edges.reduce((m, e) => Math.max(m, e.count), 1);
   return { nodes, edges, maxEdge };
 }
@@ -528,27 +554,28 @@ export function computeRegionStances(institutions: InstitutionOutlook[]): Region
 }
 
 const TECH_TREND_DEFS: { trend: string; re: RegExp }[] = [
-  { trend: 'Autonomous agents & multi-agent workflows', re: /\b(agents?|agentic|multi-agent)\b/i },
-  { trend: 'Power, grid & data-center bottlenecks', re: /\b(power|grid|electricity|turbines?|nuclear|watts?|gw|data centers?)\b/i },
-  { trend: 'Cyber defense, software flaws (CVEs) & agent identity', re: /\b(cyber\w*|security|breach\w*|cves?|agent identity|quantum)\b/i },
-  { trend: 'Outcome pricing, SaaS pressure & payback (ROI)', re: /\b(roi|outcome\w*|per-seat|saas|monetiz\w*|pricing)\b/i },
-  { trend: 'Chips, custom AI chips (ASICs) & memory shortages', re: /\b(chips?|asics?|gpus?|nvidia|micron|memory|hbm|semiconductors?|silicon)\b/i },
-  { trend: 'Physical AI, robotics & edge devices', re: /\b(robot\w*|humanoid\w*|physical ai|edge ai|world models?)\b/i },
-  { trend: 'Open-weight & sovereign AI models', re: /\b(open-weight|open weight|open-source|sovereign|local inference)\b/i },
-  { trend: 'Stablecoins, tokenization & agent payments', re: /\b(stablecoins?|tokeniz\w*|agentic commerce|on-chain|onchain|blockchain)\b/i },
-  { trend: 'AI in biotech, medicine & science', re: /\b(biotech|pharma|drug|medicine|clinical|cancer|health\w*|science)\b/i },
-  { trend: 'Space, orbital compute & defense tech', re: /\b(space|orbital|starship|satellites?|defense|dual-use)\b/i },
+  { trend: 'Agents & multi-step workflows', re: /\b(agents?|agentic|multi-agent)\b/i },
+  { trend: 'Power, grid & data centers', re: /\b(power|grid|electricity|turbines?|nuclear|watts?|gw|data centers?)\b/i },
+  { trend: 'Cyber defense & agent identity', re: /\b(cyber\w*|security|breach\w*|cves?|agent identity)\b/i },
+  { trend: 'Quantum & post-quantum security', re: /\b(quantum|qubits?|pqc|post-quantum|fault-tolerant)\b/i },
+  { trend: 'Outcome pricing & AI payback', re: /\b(roi|outcome\w*|per-seat|saas|monetiz\w*|pricing)\b/i },
+  { trend: 'Chips, custom ASICs & memory', re: /\b(chips?|asics?|gpus?|nvidia|micron|memory|hbm|semiconductors?|silicon)\b/i },
+  { trend: 'Physical AI, robotics & edge', re: /\b(robot\w*|humanoid\w*|physical ai|edge ai|world models?)\b/i },
+  { trend: 'Open-weight & sovereign models', re: /\b(open-weight|open weight|open-source|sovereign|local inference)\b/i },
+  { trend: 'Stablecoins, RWAs & tokenization', re: /\b(stablecoins?|tokeniz\w*|agentic commerce|on-chain|onchain|blockchain)\b/i },
+  { trend: 'AI in biotech & pharma', re: /\b(biotech|pharma|drug|medicine|clinical|cancer|health\w*|science)\b/i },
+  { trend: 'Space, LEO & defense tech', re: /\b(space|orbital|starship|satellites?|defense|dual-use)\b/i },
 ];
 
 const MACRO_TREND_DEFS: { trend: string; re: RegExp }[] = [
-  { trend: 'Sticky inflation & higher-for-longer rates', re: /\b(inflation|sticky|higher for longer|cpi|pce|hicp)\b/i },
-  { trend: 'Fiscal deficits & sovereign bond supply', re: /\b(fiscal|deficits?|sovereign|debt|treasur\w*|bund|oat)\b/i },
-  { trend: 'Oil shocks & Strait of Hormuz risk', re: /\b(oil|hormuz|brent|middle east|energy shock|crude)\b/i },
+  { trend: 'Sticky inflation & higher rates', re: /\b(inflation|sticky|higher for longer|cpi|pce|hicp)\b/i },
+  { trend: 'Fiscal deficits & bond supply', re: /\b(fiscal|deficits?|sovereign|debt|treasur\w*|bund|oat)\b/i },
+  { trend: 'Oil shocks & Strait of Hormuz', re: /\b(oil|hormuz|brent|middle east|energy shock|crude)\b/i },
   { trend: 'Bond income & shorter duration', re: /\b(bond income|starting yields?|carry|short-maturity|floating-rate|duration)\b/i },
   { trend: 'Broadening beyond mega-cap tech', re: /\b(broaden\w*|rotation|small\/mid|value|industrials|healthcare|diversif\w*)\b/i },
   { trend: 'Emerging Asia & India growth', re: /\b(india|emerging|developing asia|em )\b/i },
-  { trend: 'Gold as inflation & fiscal hedge', re: /\b(gold|precious metals?)\b/i },
-  { trend: 'Private credit, secondaries & acquisitions (M&A)', re: /\b(private credit|secondar\w*|m&a|acquisitions?|asset-based|exit)\b/i },
+  { trend: 'Gold as fiscal hedge', re: /\b(gold|precious metals?)\b/i },
+  { trend: 'Private credit, secondaries & M&A', re: /\b(private credit|secondar\w*|m&a|acquisitions?|asset-based|exit)\b/i },
 ];
 
 function computeTrendGroup(
@@ -564,6 +591,7 @@ function computeTrendGroup(
         docs: matched.length,
         pct: Math.round((matched.length / denom) * 100),
         examples: matched.slice(0, 3).map((d) => d.name),
+        sources: matched.map((d) => ({ name: d.name, url: d.url })),
       };
     })
     .sort((a, b) => b.docs - a.docs);
@@ -578,4 +606,121 @@ export function computeTechAndMacroTrends(
     tech: computeTrendGroup(TECH_TREND_DEFS, allDocs),
     macro: computeTrendGroup(MACRO_TREND_DEFS, allDocs),
   };
+}
+
+const SECTOR_SUBTOPICS: {
+  id: SectorBreakdown['id'];
+  label: string;
+  gate: RegExp;
+  topics: { topic: string; re: RegExp }[];
+}[] = [
+  {
+    id: 'ai',
+    label: 'AI',
+    gate: /\b(ai|artificial intelligence|llm|llms|agents?|agentic|models?|inference|open-weight|biotech)\b/i,
+    topics: [
+      { topic: 'Agents & multi-step workflows', re: /\b(agents?|agentic|multi-agent|autonomous)\b/i },
+      { topic: 'Governance, safety & liability', re: /\b(courts?|regulat\w*|liability|governance|compliance|audit|safety|policy)\b/i },
+      { topic: 'ROI, outcome pricing & SaaS shift', re: /\b(roi|outcome\w*|per-seat|saas|monetiz\w*|pricing|payback)\b/i },
+      { topic: 'Data centers, power & grid limits', re: /\b(power|grid|electricity|turbines?|nuclear|watts?|gw|data centers?|capex)\b/i },
+      { topic: 'Chips, custom ASICs & memory', re: /\b(chips?|asics?|gpus?|nvidia|micron|memory|hbm|semiconductors?|silicon)\b/i },
+      { topic: 'Open-weight & sovereign models', re: /\b(open-weight|open weight|open-source|sovereign|local inference)\b/i },
+      { topic: 'Coding & software workflows', re: /\b(coding|developers?|pull requests?|software engineering|github|code)\b/i },
+      { topic: 'Early-career hiring & labor', re: /\b(jobs?|hiring|labor|entry-level|early-career|workforce|layoffs?)\b/i },
+      { topic: 'Biotech, pharma & science', re: /\b(biotech|pharma|drug|medicine|clinical|cancer|wet-lab|science)\b/i },
+      { topic: 'Physical AI, robotics & wearables', re: /\b(robot\w*|humanoid\w*|physical ai|edge ai|world models?|glasses)\b/i },
+    ],
+  },
+  {
+    id: 'macro',
+    label: 'Macro & Markets',
+    gate: /\b(fed|rates?|inflation|gdp|s&p|equit\w*|bonds?|yields?|credit|fiscal|deficits?|m&a|fintech)\b/i,
+    topics: [
+      { topic: 'Rates, Fed & inflation', re: /\b(fed|rates?|ecb|boe|boj|inflation|cpi|pce|hicp)\b/i },
+      { topic: 'Debt-funded capex & credit', re: /\b(capex|debt|borrowing|bond|free cash flow|credit|spreads?)\b/i },
+      { topic: 'Equities broadening & EPS', re: /\b(broaden\w*|rotation|s&p|equit\w*|eps|earnings|multiples?|valuation)\b/i },
+      { topic: 'Private credit, M&A & IPOs', re: /\b(private credit|secondar\w*|m&a|ipo|buyouts?|venture)\b/i },
+      { topic: 'Fintech & agentic payments', re: /\b(fintech|payments?|stablecoins?|charters?|b2b|commerce|banking)\b/i },
+    ],
+  },
+  {
+    id: 'crypto',
+    label: 'Crypto',
+    gate: /\b(crypto|bitcoin|btc|eth|ethereum|stablecoins?|blockchain|tokeniz\w*|defi|on-chain|onchain|rwa)\b/i,
+    topics: [
+      { topic: 'Stablecoins & payment rails', re: /\b(stablecoins?|usdc|payment\w*|settlement|b2b|commerce|card)\b/i },
+      { topic: 'Tokenized assets (RWAs) & DeFi', re: /\b(tokeniz\w*|rwa|real-world|defi|collateral|on-chain|onchain)\b/i },
+      { topic: 'Bitcoin cycle & macro liquidity', re: /\b(bitcoin|btc|all-time high|fed|inflation|rates?|etfs?|halving|store of value)\b/i },
+      { topic: 'Regulation & G20 rulebooks', re: /\b(regulat\w*|g20|rulebook\w*|clarity act|sec|cftc|sovereign)\b/i },
+      { topic: 'Crypto x AI agents & compute', re: /\b(ai|agents?|compute|miners?|hosting|open-weight)\b/i },
+      { topic: 'Quantum & math security risks', re: /\b(quantum|cryptograph\w*|post-quantum|security)\b/i },
+    ],
+  },
+  {
+    id: 'quantum',
+    label: 'Quantum',
+    gate: /\b(quantum|qubits?|pqc|post-quantum|fault-tolerant)\b/i,
+    topics: [
+      { topic: 'Post-quantum security (PQC)', re: /\b(pqc|post-quantum|cryptograph\w*|nist|migration|cybersecurity|executive order)\b/i },
+      { topic: 'AI x quantum & math risks', re: /\b(ai|artificial intelligence|math)\b/i },
+      { topic: 'Crypto & Bitcoin risk timelines', re: /\b(bitcoin|crypto|blockchain|rsa|ecc|harvest now)\b/i },
+      { topic: 'Enterprise & VC roadmaps', re: /\b(enterprise|business|commercial|industrial|venture|funding|budgets?)\b/i },
+      { topic: 'Error correction & logical qubits', re: /\b(logical|error|qec|fault-tolerant|fidelity|surface code|qldpc)\b/i },
+      { topic: 'Modular & distributed hardware', re: /\b(distributed|modular|chip|trapped-ion|neutral-atom|photonic|cockatoo|sol|libra)\b/i },
+    ],
+  },
+  {
+    id: 'cyber',
+    label: 'Cybersecurity',
+    gate: /\b(cyber\w*|security|breach\w*|cves?|ransomware|pqc|post-quantum)\b/i,
+    topics: [
+      { topic: 'AI-driven security spending', re: /\b(spend\w*|budgets?|boards?|cisos?|defense|swarms?|decoys?)\b/i },
+      { topic: 'AI agent permissions & identity', re: /\b(agents?|agentic|permissions?|identity|tokens?|privileg\w*)\b/i },
+      { topic: 'Compliance, CISO & governance', re: /\b(sovereign\w*|regulat\w*|compliance|board|ciso|audit|govern\w*)\b/i },
+      { topic: 'Banks, utilities & outage risks', re: /\b(bank\w*|utilit\w*|grid|outage|water|power|hospital|telecom|infrastructure)\b/i },
+      { topic: 'Post-quantum migration', re: /\b(quantum|pqc|post-quantum|cryptograph\w*|nist)\b/i },
+      { topic: 'Cloud & supply-chain exposure', re: /\b(cloud|supplier|supply chain|identit\w*|credentials?)\b/i },
+      { topic: 'Machine-speed attacks & CVEs', re: /\b(machine-speed|cves?|exploit\w*|vulnerabilit\w*|automated|zero-day)\b/i },
+    ],
+  },
+  {
+    id: 'energy_space',
+    label: 'Energy & Space',
+    gate: /\b(nuclear|smrs?|turbines?|oil|hormuz|batter\w*|grid|space|orbital|satellites?|solar|power)\b/i,
+    topics: [
+      { topic: 'Data-center power & grid limits', re: /\b(data centers?|grid|power|electricity|congestion)\b/i },
+      { topic: 'Battery storage & grid gear', re: /\b(batter\w*|storage|sodium-ion|lfp|transformers?|turbines?)\b/i },
+      { topic: 'Oil supply & Strait of Hormuz', re: /\b(oil|hormuz|brent|crude|opec|middle east)\b/i },
+      { topic: 'Nuclear SMRs & restarts', re: /\b(nuclear|smrs?|reactor|enrichment|nrc|holtec)\b/i },
+      { topic: 'Space power, LEO & defense', re: /\b(space|orbital|leo|satellites?|lunar|defense|thermal)\b/i },
+    ],
+  },
+];
+
+export function computeSectorBreakdowns(
+  institutions: InstitutionOutlook[],
+  investors: PrimaryOutlook[]
+): SectorBreakdown[] {
+  const allDocs = buildDocs(institutions, investors, 'all');
+  return SECTOR_SUBTOPICS.map((sec) => {
+    const sectorDocs = allDocs.filter((d) => sec.gate.test(d.text));
+    const denom = Math.max(sectorDocs.length, 1);
+    const topics = sec.topics
+      .map(({ topic, re }) => {
+        const matched = sectorDocs.filter((d) => re.test(d.text));
+        return {
+          topic,
+          count: matched.length,
+          pct: Math.round((matched.length / denom) * 100),
+          sources: matched.map((d) => ({ name: d.name, url: d.url })),
+        };
+      })
+      .sort((a, b) => b.count - a.count || a.topic.localeCompare(b.topic));
+    return {
+      id: sec.id,
+      label: sec.label,
+      totalDocs: sectorDocs.length,
+      topics,
+    };
+  });
 }

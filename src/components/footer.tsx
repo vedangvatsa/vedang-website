@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border/30 py-6">
       <div className="content-width">
-        <div className="flex items-center justify-center gap-2 sm:gap-4 text-muted-foreground/50">
+        <div className="flex items-center justify-center gap-2 sm:gap-4 text-foreground/75">
           <Link href="https://x.com/vedangvatsa" target="_blank" rel="noopener noreferrer" aria-label="X" className="p-2 hover:text-foreground transition-colors">
             <XBrandIcon className="h-4 w-4" />
           </Link>

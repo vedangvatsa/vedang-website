@@ -4,6 +4,9 @@ import React, { useMemo, useState } from 'react';
 import {
   BarChart,
   Bar,
+  ScatterChart,
+  Scatter,
+  ReferenceLine,
   XAxis,
   YAxis,
   Tooltip,
@@ -21,6 +24,8 @@ import {
   computeThemeGraph,
   computeRegionStances,
   computeTechAndMacroTrends,
+  computeSectorBreakdowns,
+  type SectorBreakdown,
 } from '@/lib/outlooks-2027-analysis';
 
 export interface InstitutionOutlook {
@@ -122,7 +127,7 @@ export interface Outlooks2027Dataset {
 }
 
 type TabId = 'summary' | 'analysis' | 'sources';
-type CompareMode = 'all' | 'list' | 'numbers';
+type CompareMode = 'all' | 'numbers';
 type MetricChartId = 'sp500' | 'gold' | 'aiCapex' | 'usGdp' | 'globalGdp';
 type StanceDim = keyof InstitutionOutlook['stance'];
 
@@ -334,48 +339,25 @@ const TRANSMISSION_NODES = [
     label: 'AI Spending & Debt',
     sub: '$1.1T to $1.7T',
     x: 65, y: 122, w: 186, h: 58,
-    summary: 'Debt rises from 25% to 40% of AI capital spending (Standard Chartered). Apollo tracks negative big-tech free cash flow and 49% of new high-grade corporate bonds. RBC flags 5 to 7 year waits for gas power turbines.',
-    firms: ['Apollo', 'J.P. Morgan AM', 'J.P. Morgan Wealth', 'Standard Chartered', 'Pictet AM', 'RBC Capital Markets'],
+    summary: 'Debt rises from 25% to 40% of AI capex (Standard Chartered); AI issuers hit 49% of new high-grade bonds (Apollo). RBC flags 5 to 7 year gas-turbine waits; HCLTech, HANetf, and mPower track ASIC, nuclear SMR, and orbital power limits.',
+    firms: ['Apollo', 'Standard Chartered', 'Pictet AM', 'RBC Capital Markets', 'HCLTech', 'HANetf', 'mPower Tech'],
   },
   {
     id: 'equities',
-    label: 'Stocks & Profits',
+    label: 'Stocks, Crypto & Assets',
     sub: 'S&P 7,400 to 8,900',
     x: 287, y: 122, w: 186, h: 58,
-    summary: 'Tech drives 80% of 2027 S&P 500 profit growth (Schwab). Wealth managers spread bets into industrials, healthcare, financials, Japan, Europe, and India.',
-    firms: ['Morgan Stanley', 'Standard Chartered', 'Citi', 'Deutsche Bank', 'UBS', 'Bank of America'],
+    summary: 'Tech drives 80% of 2027 S&P 500 profit growth (Schwab) while institutions broaden into industrials, India, and Japan. In crypto, 21Shares forecasts tokenized RWAs rising from $5T to $15T, while CoinShares sees BTC range-bound until Fed cuts.',
+    firms: ['Morgan Stanley', 'Standard Chartered', 'Citi', 'UBS', '21Shares', 'CoinShares', 'Bitwise'],
   },
   {
     id: 'cyber',
-    label: 'AI Agents & Cyber',
-    sub: 'Top investor focus',
+    label: 'Agents, Cyber & Quantum',
+    sub: '230-outlook focus',
     x: 509, y: 122, w: 186, h: 58,
-    summary: 'Founders, investors, and analysts expect agent teams (Cursor, Vercel), $100B in agent-led online sales (Menlo), security spending passing coding-agent spending late in 2027 (Theory Ventures), and bank or utility cyberattacks.',
-    firms: ['Elad Gil', 'Theory Ventures', 'Menlo Ventures', 'Andreessen Horowitz', 'Deepwater', 'Dan Robinson'],
+    summary: 'Agent teams (a16z, Menlo), physical AI (~63k humanoids, ABI Research), and pharma agents (IQVIA) scale alongside machine-speed attacks (Check Point, Fortinet, Deloitte) and 2027 post-quantum migration (Quantum.Tech, IonQ, QuEra).',
+    firms: ['Andreessen Horowitz', 'Theory Ventures', 'Check Point', 'Fortinet', 'Deloitte', 'Quantum.Tech', 'Stanford HAI'],
   },
-];
-
-const FED_SPECTRUM: {
-  firm: string;
-  label: string;
-  camp: string;
-  note: string;
-  low?: number;
-  high?: number;
-}[] = [
-  { firm: 'ING', label: '4.00%', camp: 'Cuts', low: 4.0, high: 4.0, note: 'Hold at 4.25%, then a 0.25% cut late in 2027 as US inflation drops to 1.8%.' },
-  { firm: 'ABN AMRO', label: 'Late-2027 cuts', camp: 'Cuts', note: 'Hold through Q3 2027, then 0.75% of cuts starting late 2027 toward 3.5% in 2028 (exact year-end 2027 level unstated).' },
-  { firm: 'Standard Chartered', label: '4.25%', camp: 'Cuts', low: 4.25, high: 4.25, note: 'One 0.25% hike in March to 4.50%, then a 0.25% cut late in 2027.' },
-  { firm: 'Deutsche Bank', label: '4.25% to 4.50%', camp: 'Pause', low: 4.25, high: 4.5, note: 'On hold with US inflation stuck near 2.9%.' },
-  { firm: 'Franklin Templeton', label: '4.25% to 4.50%', camp: 'Pause', low: 4.25, high: 4.5, note: 'One hike to 4.25% to 4.50%; 10-year US Treasury yield target of 5.25%.' },
-  { firm: 'CIBC Economics', label: '4.375%', camp: 'Cuts', low: 4.375, high: 4.375, note: 'Holds at 4.625% through Q3 2027, cutting to 4.375% by year-end (Dec 2026 forecast).' },
-  { firm: 'Merrill Lynch', label: '4.38%', camp: 'Pause', low: 4.38, high: 4.38, note: 'Bank of America Global Research year-end 2027 target.' },
-  { firm: 'Vanguard', label: '4.40%', camp: 'Pause', low: 4.25, high: 4.5, note: 'At least one early hike, then hold at 4.25% to 4.50% (4.4% year-end).' },
-  { firm: 'UBS', label: '4.50%', camp: 'Pause', low: 4.5, high: 4.5, note: 'Base case 4.50% (4.00% upside, 5.25% downside).' },
-  { firm: 'US Fed median (official)', label: '4.625%', camp: 'Official', low: 4.625, high: 4.625, note: 'December 9, 2026 Federal Reserve dot plot: 9 of 19 officials sit at 4.625%, 8 at 4.875%, and the lowest sits at 3.625%.' },
-  { firm: 'Danske Bank', label: '4.50% to 4.75%', camp: 'Hikes', low: 4.5, high: 4.75, note: 'Rates stay high through 2027; cuts pushed to late 2028.' },
-  { firm: 'Allianz', label: '4.75%', camp: 'Hikes', low: 4.75, high: 4.75, note: 'US Fed hikes to 4.75% by June 2027, with risks tilted higher.' },
-  { firm: 'Wells Fargo', label: '4.75% to 5.00%', camp: 'Hikes', low: 4.75, high: 5.0, note: 'Three hikes in 2027 pushing 10-year US Treasury yields to 5.00% to 5.50%.' },
 ];
 
 const AI_FUNNEL_STAGES = [
@@ -436,7 +418,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
   const [selectedStance, setSelectedStance] = useState<{ dim: StanceDim; bucket: 'Positive' | 'Balanced' | 'Cautious' } | null>(null);
   const [metricChart, setMetricChart] = useState<MetricChartId>('sp500');
   const [selectedNodeId, setSelectedNodeId] = useState<string>('ai');
-  const [selectedFedFirm, setSelectedFedFirm] = useState<string>('Wells Fargo');
+  const [selectedScatterFirm, setSelectedScatterFirm] = useState<string>('Wells Fargo');
   const [selectedFunnelIdx, setSelectedFunnelIdx] = useState<number>(1);
   const [selectedCalIdx, setSelectedCalIdx] = useState<number>(3);
   const [showAiTable, setShowAiTable] = useState(false);
@@ -460,7 +442,10 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
   // Analysis state
   const [selectedPhrase, setSelectedPhrase] = useState<string | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
-  const [selectedThemeNode, setSelectedThemeNode] = useState<string>('Higher for Longer');
+  const [selectedSector, setSelectedSector] = useState<SectorBreakdown['id']>('ai');
+  const [selectedSectorTopic, setSelectedSectorTopic] = useState<string | null>(null);
+  const [topicViewTab, setTopicViewTab] = useState<'all' | 'tech' | 'macro'>('all');
+  const [selectedThemeNode, setSelectedThemeNode] = useState<string>('Debt, deficits & credit');
   const [selectedRegion, setSelectedRegion] = useState<string>('US');
 
   const categories = useMemo(
@@ -517,7 +502,6 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
     const list = data.institutions.filter((inst) => {
       if (categoryFilter !== 'All' && inst.category !== categoryFilter) return false;
       if (regionFilter !== 'All' && inst.region !== regionFilter) return false;
-      if (compareMode === 'list' && macroFilter !== 'All' && inst.stance.macro !== macroFilter) return false;
       if (compareMode === 'numbers') {
         const f = inst.forecasts;
         if (matrixFilter === 'gdp' && !(f.globalGdp || f.usGdp || f.euroGdp || f.chinaGdp || f.indiaGdp || f.japanGdp)) return false;
@@ -579,6 +563,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
       topics: topicsByUrl.get(inst.url) ?? [],
       sourceTitle: inst.reportTitle,
       sourceUrl: inst.url,
+      inst,
     }));
     const memoItems = data.xPredictions.predictions.map((p, idx) => ({
       key: `memo-${p.author}-${idx}`,
@@ -591,22 +576,46 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
       topics: topicsByUrl.get(p.sourceUrl) ?? [],
       sourceTitle: p.sourceTitle,
       sourceUrl: p.sourceUrl,
+      inst: undefined,
     }));
     return [...instItems, ...memoItems];
   }, [data.institutions, data.xPredictions.predictions, topicsByUrl]);
 
   const filteredPrimary = useMemo(() => {
     const q = pQuery.trim().toLowerCase();
-    return unifiedSources.filter((item) => {
+    const list = unifiedSources.filter((item) => {
       if (pKind !== 'All' && item.group !== pKind) return false;
       if (pTheme !== 'All' && !item.topics.includes(pTheme)) return false;
+      if (pKind === 'Institutional' && item.inst) {
+        if (categoryFilter !== 'All' && item.inst.category !== categoryFilter) return false;
+        if (regionFilter !== 'All' && item.inst.region !== regionFilter) return false;
+        if (macroFilter !== 'All' && item.inst.stance.macro !== macroFilter) return false;
+      }
       if (q) {
-        const hay = `${item.name} ${item.sub} ${item.sourceTitle} ${item.tag} ${item.topics.join(' ')} ${item.text}`.toLowerCase();
+        const extra = item.inst
+          ? [...item.inst.keyCalls, ...item.inst.topRisks, ...item.inst.themes, item.inst.notableQuote ?? ''].join(' ')
+          : '';
+        const hay = `${item.name} ${item.sub} ${item.sourceTitle} ${item.tag} ${item.topics.join(' ')} ${item.text} ${extra}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [unifiedSources, pQuery, pTheme, pKind]);
+    if (pKind === 'Institutional') {
+      list.sort((a, b) => {
+        if (!a.inst || !b.inst) return 0;
+        if (sortBy === 'sp500') {
+          const av = parseSp500Num(a.inst.forecasts.sp500) ?? -1;
+          const bv = parseSp500Num(b.inst.forecasts.sp500) ?? -1;
+          if (av !== bv) return bv - av;
+        } else if (sortBy === 'forecasts') {
+          const diff = countForecasts(b.inst) - countForecasts(a.inst);
+          if (diff !== 0) return diff;
+        }
+        return a.name.localeCompare(b.name);
+      });
+    }
+    return list;
+  }, [unifiedSources, pQuery, pTheme, pKind, categoryFilter, regionFilter, macroFilter, sortBy]);
 
   const comparedInstitutions = useMemo(
     () => compareSlugs.map((s) => data.institutions.find((i) => i.slug === s)).filter(Boolean) as InstitutionOutlook[],
@@ -614,8 +623,43 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
   );
 
   const activeNode = TRANSMISSION_NODES.find((n) => n.id === selectedNodeId) ?? TRANSMISSION_NODES[0];
-  const activeFed = FED_SPECTRUM.find((f) => f.firm === selectedFedFirm) ?? FED_SPECTRUM[0];
   const activeSeries = METRIC_SERIES[metricChart];
+
+  const macroQuadrantPoints = useMemo(() => {
+    const parseMid = (raw: string | null): number | null => {
+      if (!raw) return null;
+      const nums = (raw.match(/\d+(?:,\d+)?(?:\.\d+)?/g) ?? []).map((n) => parseFloat(n.replace(/,/g, '')));
+      if (nums.length === 0) return null;
+      return nums.length >= 2 && /-|to/i.test(raw)
+        ? Math.round(((nums[0] + nums[1]) / 2) * 1000) / 1000
+        : nums[0];
+    };
+    return data.institutions
+      .map((inst) => {
+        const gdp = parseMid(inst.forecasts.usGdp);
+        const fed = parseMid(inst.forecasts.fedRate);
+        if (gdp === null || fed === null || gdp < 0.5 || gdp > 4.0 || fed < 2.5 || fed > 6.0) return null;
+        const quadrant =
+          gdp >= 2.2 && fed >= 4.5
+            ? 'Stronger growth, higher rates'
+            : gdp < 2.2 && fed >= 4.5
+              ? 'Slower growth, higher rates'
+              : gdp >= 2.2 && fed < 4.5
+                ? 'Stronger growth, lower rates'
+                : 'Slower growth, lower rates';
+        return {
+          firm: inst.name,
+          gdp,
+          fed,
+          gdpLabel: inst.forecasts.usGdp ?? `${gdp}%`,
+          fedLabel: inst.forecasts.fedRate ?? `${fed}%`,
+          quadrant,
+          thesis: inst.headlineThesis,
+        };
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null);
+  }, [data.institutions]);
+  const activeScatter = macroQuadrantPoints.find((p) => p.firm === selectedScatterFirm) ?? macroQuadrantPoints[0];
 
   const combinedCount = data.institutions.length + data.xPredictions.predictions.length;
   const ngramRows = useMemo(
@@ -625,10 +669,9 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
   const activeNgram = selectedPhrase ? ngramRows.find((r) => r.phrase === selectedPhrase) ?? null : null;
 
   const numericStats = useMemo(() => computeNumericStats(), []);
-  const activeTopic = selectedTopic ? topicShares.find((t) => t.topic === selectedTopic) ?? null : null;
   const themeGraph = useMemo(
-    () => computeThemeGraph(data.institutions, 8),
-    [data.institutions]
+    () => computeThemeGraph(data.institutions, data.xPredictions.predictions, 8),
+    [data.institutions, data.xPredictions.predictions]
   );
   const activeThemeNode = themeGraph.nodes.find((n) => n.id === selectedThemeNode) ?? themeGraph.nodes[0];
   const connectedThemeEdges = useMemo(
@@ -649,6 +692,24 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
     () => computeTechAndMacroTrends(data.institutions, data.xPredictions.predictions),
     [data.institutions, data.xPredictions.predictions]
   );
+  const topicChartRows = useMemo(() => {
+    if (topicViewTab === 'all') {
+      return topicShares.map((t) => ({ name: t.topic, count: t.count, pct: t.pct, sources: t.sources }));
+    }
+    const list = topicViewTab === 'tech' ? trendGroups.tech : trendGroups.macro;
+    return list.map((t) => ({ name: t.trend, count: t.docs, pct: t.pct, sources: t.sources }));
+  }, [topicViewTab, topicShares, trendGroups]);
+  const activeTopicRow = selectedTopic
+    ? topicChartRows.find((t) => t.name === selectedTopic) ?? null
+    : null;
+  const sectorBreakdowns = useMemo(
+    () => computeSectorBreakdowns(data.institutions, data.xPredictions.predictions),
+    [data.institutions, data.xPredictions.predictions]
+  );
+  const activeSector = sectorBreakdowns.find((s) => s.id === selectedSector) ?? sectorBreakdowns[0];
+  const activeSectorTopic = selectedSectorTopic
+    ? activeSector?.topics.find((t) => t.topic === selectedSectorTopic) ?? null
+    : null;
 
   function toggleExpand(slug: string) {
     setExpandedSlugs((prev) => {
@@ -698,7 +759,6 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
     query ||
     categoryFilter !== 'All' ||
     regionFilter !== 'All' ||
-    (compareMode === 'list' && macroFilter !== 'All') ||
     (compareMode === 'numbers' && matrixFilter !== 'any')
   );
 
@@ -747,7 +807,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
             <h2 className="text-lg font-bold tracking-tight">Institutional stances</h2>
             <p className="text-muted-foreground">
               {macroCounts.pos} of {totalCount} institutions expect growth in 2027, {macroCounts.caut} stay cautious,
-              {' '}{macroCounts.bal} are neutral, and none predict a US recession. Click a bar to list firms.
+              {' '}{macroCounts.bal} are neutral, and none predict a US recession.
             </p>
             <FigureCard>
               <div className="mb-2 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
@@ -784,10 +844,6 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
           <section className="space-y-3 border-t border-[#e3e3e0] pt-7">
             <h2 className="text-lg font-bold tracking-tight">Published 2027 targets</h2>
-            <p className="text-muted-foreground">
-              S&amp;P 500 targets span 7,400 to 8,900 across 19 calls. Global GDP ranges from 2.7% (HSBC, J.P. Morgan GR,
-              Pictet) to 3.5% (UBS).
-            </p>
             <FigureCard
               title={activeSeries.title}
               source={activeSeries.source}
@@ -811,8 +867,9 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 </div>
               }
             >
-              <div className="h-[440px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="overflow-x-auto">
+                <div className="h-[440px] w-full min-w-[540px]">
+                  <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={activeSeries.rows} layout="vertical" margin={{ top: 0, right: 92, left: 6, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#ecece8" />
                     <XAxis type="number" domain={activeSeries.domain} tick={{ fontSize: 11, fill: '#6b6a65' }} />
@@ -826,6 +883,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
+                </div>
               </div>
             </FigureCard>
 
@@ -854,111 +912,123 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
           </section>
 
           <section className="space-y-4 border-t border-[#e3e3e0] pt-7">
-            <h2 className="text-lg font-bold tracking-tight">Fed rate split</h2>
+            <h2 className="text-lg font-bold tracking-tight">Fed rate and growth split</h2>
             <p className="text-muted-foreground">
-              Year-end 2027 Fed funds calls span 4.00% to 5.00%. Click a row for details.
+              Year-end 2027 Fed funds calls span 4.00% to 5.00% against US GDP forecasts from 1.6% to 3.0%.
             </p>
-            <FigureCard>
-              <div className="space-y-3">
-                <div className="flex flex-wrap gap-4 text-[11px] text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px] bg-[#9ca3af]" /> Rate cuts expected</span>
-                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px] bg-[#64748b]" /> Hold / pause</span>
-                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px] bg-[#2563eb]" /> Rate hikes expected</span>
-                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px] bg-[#37352f]" /> Official Fed median / selected</span>
-                </div>
-                <div className="grid grid-cols-[148px_1fr_92px] items-center gap-3 border-b border-[#e3e3e0] pb-1.5 text-[10px] uppercase tracking-wider text-muted-foreground sm:grid-cols-[176px_1fr_108px]">
-                  <span>Institution</span>
-                  <div className="relative h-3.5 w-full tabular-nums">
-                    <span className="absolute left-0">4.00%</span>
-                    <span className="absolute left-1/4 -translate-x-1/2">4.25%</span>
-                    <span className="absolute left-1/2 -translate-x-1/2">4.50%</span>
-                    <span className="absolute left-3/4 -translate-x-1/2">4.75%</span>
-                    <span className="absolute right-0">5.00%</span>
-                  </div>
-                  <span className="text-right">Call</span>
-                </div>
-                <div className="divide-y divide-[#e3e3e0]/60">
-                  {FED_SPECTRUM.map((f) => {
-                    const active = f.firm === selectedFedFirm;
-                    const hasRange = typeof f.low === 'number' && typeof f.high === 'number';
-                    const leftPct = hasRange ? ((f.low! - 4.0) / 1.0) * 100 : 0;
-                    const widthPct = hasRange ? ((f.high! - f.low!) / 1.0) * 100 : 0;
-                    const barColor =
-                      active || f.camp === 'Official'
-                        ? '#37352f'
-                        : f.camp === 'Hikes'
-                          ? '#2563eb'
-                          : f.camp === 'Cuts'
-                            ? '#9ca3af'
-                            : '#64748b';
-                    return (
-                      <button
-                        key={f.firm}
-                        type="button"
-                        onClick={() => setSelectedFedFirm(f.firm)}
-                        className={cn(
-                          'grid w-full grid-cols-[148px_1fr_92px] items-center gap-3 py-2 text-left text-xs transition-colors sm:grid-cols-[176px_1fr_108px]',
-                          active ? 'bg-[#f8f8f7] font-semibold text-[#37352f]' : 'text-[#37352f] hover:bg-[#f8f8f7]/60'
-                        )}
-                      >
-                        <span className="truncate">{f.firm}</span>
-                        <div className="relative h-5 w-full">
-                          {[0, 25, 50, 75, 100].map((pct) => (
-                            <span
-                              key={pct}
-                              className="pointer-events-none absolute top-0 h-full w-px bg-[#e3e3e0]"
-                              style={{ left: `${pct}%` }}
-                            />
-                          ))}
-                          {hasRange ? (
-                            widthPct > 0 ? (
-                              <span
-                                className="absolute top-1/2 h-2 -translate-y-1/2 rounded-[2px]"
-                                style={{
-                                  left: `${leftPct}%`,
-                                  width: `${widthPct}%`,
-                                  backgroundColor: barColor,
-                                }}
-                              />
-                            ) : (
-                              <span
-                                className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-[2px]"
-                                style={{
-                                  left: `${leftPct}%`,
-                                  backgroundColor: barColor,
-                                }}
-                              />
-                            )
-                          ) : (
-                            <span className="absolute left-0 top-1/2 -translate-y-1/2 text-[11px] font-normal text-muted-foreground">
-                              Cuts start late 2027 (year-end level unstated)
-                            </span>
-                          )}
-                        </div>
-                        <span className="text-right tabular-nums text-[11px] text-muted-foreground">
-                          {f.label}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-                <p className="min-h-[44px] border-t border-[#e3e3e0] pt-3 text-xs leading-relaxed">
-                  <strong>{activeFed.firm} ({activeFed.label}, {activeFed.camp}):</strong>{' '}
-                  <span className="text-muted-foreground">{activeFed.note}</span>
-                </p>
+            <FigureCard
+              title="Growth vs. Fed rate quadrants"
+              source={`${macroQuadrantPoints.length} institutions publishing both 2027 US real GDP and year-end Fed funds`}
+            >
+              <div className="mb-2 grid grid-cols-2 gap-2 text-[11px] text-muted-foreground sm:grid-cols-4">
+                <span><strong className="text-[#37352f]">Top-left:</strong> Slower growth, higher rates</span>
+                <span><strong className="text-[#37352f]">Top-right:</strong> Stronger growth, higher rates</span>
+                <span><strong className="text-[#37352f]">Bottom-left:</strong> Slower growth, lower rates</span>
+                <span><strong className="text-[#37352f]">Bottom-right:</strong> Stronger growth, lower rates</span>
               </div>
+              <div className="overflow-x-auto">
+                <div className="h-[290px] w-full min-w-[500px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                  <ScatterChart margin={{ top: 18, right: 28, left: 6, bottom: 18 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#ecece8" />
+                    <XAxis
+                      type="number"
+                      dataKey="gdp"
+                      name="US GDP"
+                      domain={[1.4, 3.2]}
+                      tickFormatter={(v) => `${v}%`}
+                      tick={{ fontSize: 11, fill: '#6b6a65' }}
+                      label={{ value: '2027 US real GDP (%)', position: 'insideBottom', offset: -10, fontSize: 11, fill: '#6b6a65' }}
+                    />
+                    <YAxis
+                      type="number"
+                      dataKey="fed"
+                      name="Fed funds"
+                      domain={[3.8, 5.1]}
+                      tickFormatter={(v) => `${Number(v).toFixed(2)}%`}
+                      tick={{ fontSize: 11, fill: '#6b6a65' }}
+                      width={52}
+                    />
+                    <ReferenceLine x={2.2} stroke="#c7c6c0" strokeDasharray="4 3" />
+                    <ReferenceLine y={4.5} stroke="#c7c6c0" strokeDasharray="4 3" />
+                    <Tooltip
+                      cursor={{ strokeDasharray: '3 3' }}
+                      content={({ active, payload }) => {
+                        if (!active || !payload?.length) return null;
+                        const p = payload[0].payload as (typeof macroQuadrantPoints)[number];
+                        return (
+                          <div className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5 text-xs">
+                            <p className="font-bold text-[#37352f]">{p.firm}</p>
+                            <p className="text-muted-foreground">US GDP: {p.gdpLabel} · Fed: {p.fedLabel}</p>
+                            <p className="text-[11px] text-[#2563eb]">{p.quadrant}</p>
+                          </div>
+                        );
+                      }}
+                    />
+                    <Scatter
+                      data={macroQuadrantPoints}
+                      isAnimationActive={false}
+                      className="cursor-pointer"
+                      onClick={(d) => {
+                        if (d?.firm) setSelectedScatterFirm(String(d.firm));
+                      }}
+                    >
+                      {macroQuadrantPoints.map((p) => (
+                        <Cell
+                          key={p.firm}
+                          fill={p.firm === activeScatter?.firm ? '#37352f' : BLUE_1}
+                        />
+                      ))}
+                      <LabelList
+                        dataKey="firm"
+                        content={(props) => {
+                          const x = Number(props.x ?? 0);
+                          const y = Number(props.y ?? 0);
+                          const val = String(props.value ?? '');
+                          const shortNames: Record<string, string> = {
+                            'Standard Chartered': 'Std Chartered',
+                            'Federal Reserve (FOMC)': 'Fed (FOMC)',
+                          };
+                          const label = shortNames[val] ?? val;
+                          const below = val === 'Standard Chartered' || val === 'Franklin Templeton';
+                          const dx = val === 'Deutsche Bank' ? 6 : 0;
+                          const dy = below ? 16 : -9;
+                          return (
+                            <text
+                              x={x + dx}
+                              y={y + dy}
+                              textAnchor={val === 'Deutsche Bank' ? 'start' : 'middle'}
+                              fontSize={10.5}
+                              fill="#37352f"
+                              fontFamily="system-ui, sans-serif"
+                            >
+                              {label}
+                            </text>
+                          );
+                        }}
+                      />
+                    </Scatter>
+                  </ScatterChart>
+                </ResponsiveContainer>
+                </div>
+              </div>
+              {activeScatter && (
+                <p className="mt-2.5 min-h-[40px] border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
+                  <strong>{activeScatter.firm} ({activeScatter.gdpLabel} GDP, {activeScatter.fedLabel} Fed · {activeScatter.quadrant}):</strong>{' '}
+                  <span className="text-muted-foreground">{activeScatter.thesis}</span>
+                </p>
+              )}
             </FigureCard>
 
             <FigureCard
               title="How 2026 events connect to 2027"
-              rightSlot={<span className="text-[11px] text-muted-foreground">Click a box</span>}
             >
               <div className="overflow-x-auto">
                 <svg
                   width="760"
                   height="208"
                   viewBox="0 0 760 208"
-                  className="block h-auto w-full"
+                  className="block h-auto w-full min-w-[600px]"
                   role="img"
                   aria-label="2027 macro, credit, and AI transmission diagram"
                 >
@@ -1037,19 +1107,15 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
           <section className="space-y-3 border-t border-[#e3e3e0] pt-7">
             <h2 className="text-lg font-bold tracking-tight">AI spending and debt</h2>
-            <p className="text-muted-foreground">
-              Credit and macro reports treat 2027 AI spending as a borrowing and power-grid constraint.
-            </p>
             <FigureCard
               title="Five steps from AI spending to returns"
-              rightSlot={<span className="text-[11px] text-muted-foreground">Click a step</span>}
             >
               <div className="overflow-x-auto">
                 <svg
                   width="760"
                   height="82"
                   viewBox="0 0 760 82"
-                  className="block h-auto w-full"
+                  className="block h-auto w-full min-w-[600px]"
                   role="img"
                   aria-label="Five steps from AI spending to payback"
                 >
@@ -1147,11 +1213,8 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
           </section>
 
           <section className="space-y-4 border-t border-[#e3e3e0] pt-7">
-            <h2 className="text-lg font-bold tracking-tight">2027 dates and the macro-tech gap</h2>
-            <FigureCard
-              title="Key 2027 dates"
-              rightSlot={<span className="text-[11px] text-muted-foreground">Click a window</span>}
-            >
+            <h2 className="text-lg font-bold tracking-tight">Key 2027 dates</h2>
+            <FigureCard>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                 {data.calendar2027.map((c, idx) => {
                   const active = idx === selectedCalIdx;
@@ -1177,27 +1240,6 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
               </p>
             </FigureCard>
 
-            <div className="overflow-x-auto rounded-[3px] border border-[#e3e3e0]">
-              <table className="w-full min-w-[600px] table-fixed text-left text-xs">
-                <thead className="border-b border-[#e3e3e0] bg-[#f8f8f7] text-[10px] uppercase tracking-wider text-muted-foreground">
-                  <tr>
-                    <th className="w-[22%] px-3 py-2 font-semibold">Topic</th>
-                    <th className="w-[39%] px-3 py-2 font-semibold">Institutional &amp; Research ({totalCount})</th>
-                    <th className="w-[39%] px-3 py-2 font-semibold">Investors, Founders &amp; Analysts ({data.xPredictions.predictions.length})</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#e3e3e0]/70">
-                  {data.faultLines.map((fl) => (
-                    <tr key={fl.title}>
-                      <td className="px-3 py-2.5 font-semibold align-top">{fl.title}</td>
-                      <td className="px-3 py-2.5 text-muted-foreground align-top leading-relaxed">{fl.wallStreet}</td>
-                      <td className="px-3 py-2.5 text-muted-foreground align-top leading-relaxed">{fl.siliconValley}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
             <div className="flex flex-wrap gap-6 pt-2 text-sm font-medium">
               <button type="button" onClick={() => setActiveTab('analysis')} className="text-primary underline-offset-4 hover:underline">
                 Open phrase &amp; trend analysis
@@ -1219,12 +1261,10 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
           {/* Most repeated phrases */}
           <section className="space-y-3">
             <h2 className="text-lg font-bold tracking-tight">Most repeated phrases</h2>
-            <p className="text-muted-foreground">
-              Distinct sources mentioning each phrase across all {combinedCount} outlooks. Click a bar to list sources.
-            </p>
             <FigureCard>
-              <div className="h-[315px] w-full">
-                {ngramRows.length > 0 ? (
+              <div className="overflow-x-auto">
+                <div className="h-[315px] w-full min-w-[460px]">
+                  {ngramRows.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={ngramRows} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#ecece8" />
@@ -1252,6 +1292,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 ) : (
                   <p className="py-12 text-center text-xs text-muted-foreground">No repeated phrases meet the minimum threshold for this filter.</p>
                 )}
+                </div>
               </div>
               {activeNgram && (
                 <div className="mt-2.5 border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
@@ -1277,55 +1318,171 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
           {/* Most discussed topics across all outlooks */}
           <section className="space-y-3 border-t border-[#e3e3e0] pt-7">
             <h2 className="text-lg font-bold tracking-tight">Most discussed topics</h2>
-            <p className="text-muted-foreground">
-              Share of all {combinedCount} outlooks covering each topic. Click a bar to list sources.
-            </p>
-            <FigureCard>
-              <div className="h-[340px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={topicShares} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#ecece8" />
-                    <XAxis type="number" domain={[0, 45]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11, fill: '#6b6a65' }} />
-                    <YAxis type="category" dataKey="topic" width={196} tick={{ fontSize: 11, fill: '#37352f' }} interval={0} />
+            <FigureCard
+              title={
+                topicViewTab === 'all'
+                  ? `All topics (${topicShares.length})`
+                  : topicViewTab === 'tech'
+                    ? `Technology drivers (${trendGroups.tech.length})`
+                    : `Macro & market drivers (${trendGroups.macro.length})`
+              }
+              rightSlot={
+                <div className="flex flex-wrap gap-1.5">
+                  {([
+                    ['all', `All (${topicShares.length})`],
+                    ['tech', `Technology (${trendGroups.tech.length})`],
+                    ['macro', `Macro & markets (${trendGroups.macro.length})`],
+                  ] as const).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => {
+                        setTopicViewTab(id);
+                        setSelectedTopic(null);
+                      }}
+                      className={cn(
+                        'rounded-[3px] border px-2.5 py-1 text-[11px] font-medium transition-colors',
+                        topicViewTab === id
+                          ? 'border-primary bg-primary text-white'
+                          : 'border-[#e3e3e0] bg-white text-[#37352f] hover:border-foreground'
+                      )}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              }
+            >
+              <div className="overflow-x-auto">
+                <div className="h-[410px] w-full min-w-[540px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={topicChartRows} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e3e3e0" />
+                    <XAxis type="number" domain={[0, 40]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11, fill: '#6b6a65' }} />
+                    <YAxis type="category" dataKey="name" width={235} tick={{ fontSize: 11, fill: '#37352f' }} interval={0} />
                     <Tooltip
                       cursor={{ fill: '#f8f8f7' }}
                       formatter={(v: number, _n, props) => {
                         const cnt = props.payload.count;
-                        return [`${v}% (${cnt} ${cnt === 1 ? 'source' : 'sources'})`, 'Mention share'];
+                        return [`${v}% (${cnt} ${cnt === 1 ? 'source' : 'sources'})`, 'Share of outlooks'];
                       }}
                       contentStyle={{ fontSize: 12, borderColor: '#e3e3e0', borderRadius: 3 }}
                     />
                     <Bar
                       dataKey="pct"
                       barSize={13}
-                      fillOpacity={0.82}
+                      background={{ fill: '#f4f4f1' }}
+                      fillOpacity={0.85}
                       isAnimationActive={false}
                       className="cursor-pointer"
-                      onClick={(d) => setSelectedTopic(selectedTopic === d.topic ? null : String(d.topic))}
+                      onClick={(d) => setSelectedTopic(selectedTopic === d.name ? null : String(d.name))}
                     >
-                      {topicShares.map((t) => (
-                        <Cell key={t.topic} fill={selectedTopic === t.topic ? '#37352f' : BLUE_1} />
+                      {topicChartRows.map((t) => (
+                        <Cell key={t.name} fill={selectedTopic === t.name ? '#37352f' : BLUE_1} />
                       ))}
                       <LabelList dataKey="pct" position="right" formatter={(v: number) => `${v}%`} style={{ fontSize: 11, fill: '#37352f' }} />
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
+                </div>
               </div>
-              {activeTopic && (
+              {activeTopicRow && (
                 <div className="mt-2.5 border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold">
-                      {activeTopic.topic} ({activeTopic.count} of {combinedCount} sources, {activeTopic.pct}%)
+                      {activeTopicRow.name} ({activeTopicRow.count} of {combinedCount} sources, {activeTopicRow.pct}%)
                     </span>
                     <button type="button" onClick={() => setSelectedTopic(null)} className="text-primary hover:underline">Close</button>
                   </div>
                   <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
-                    {activeTopic.sources.slice(0, 28).map((s) => (
+                    {activeTopicRow.sources.slice(0, 28).map((s) => (
                       <a key={`${s.name}-${s.url}`} href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">
                         {s.name}
                       </a>
                     ))}
-                    {activeTopic.sources.length > 28 && <span>+{activeTopic.sources.length - 28} more</span>}
+                    {activeTopicRow.sources.length > 28 && <span>+{activeTopicRow.sources.length - 28} more</span>}
+                  </div>
+                </div>
+              )}
+            </FigureCard>
+          </section>
+
+          {/* Topics inside each sector */}
+          <section className="space-y-3 border-t border-[#e3e3e0] pt-7">
+            <h2 className="text-lg font-bold tracking-tight">Topics inside each sector</h2>
+            <FigureCard
+              title={`${activeSector.label} (${activeSector.totalDocs} sources)`}
+              rightSlot={
+                <div className="flex flex-wrap gap-1.5">
+                  {sectorBreakdowns.map((sec) => (
+                    <button
+                      key={sec.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedSector(sec.id);
+                        setSelectedSectorTopic(null);
+                      }}
+                      className={cn(
+                        'rounded-[3px] border px-2.5 py-1 text-[11px] font-medium transition-colors',
+                        selectedSector === sec.id
+                          ? 'border-primary bg-primary text-white'
+                          : 'border-[#e3e3e0] bg-white text-[#37352f] hover:border-foreground'
+                      )}
+                    >
+                      {sec.label}
+                    </button>
+                  ))}
+                </div>
+              }
+            >
+              <div className="overflow-x-auto">
+                <div className="h-[296px] w-full min-w-[540px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={activeSector.topics} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e3e3e0" />
+                    <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11, fill: '#6b6a65' }} />
+                    <YAxis type="category" dataKey="topic" width={235} tick={{ fontSize: 11, fill: '#37352f' }} interval={0} />
+                    <Tooltip
+                      cursor={{ fill: '#f8f8f7' }}
+                      formatter={(v: number, _n, props) => {
+                        const cnt = props.payload.count;
+                        return [`${v}% (${cnt} ${cnt === 1 ? 'source' : 'sources'})`, 'Share in sector'];
+                      }}
+                      contentStyle={{ fontSize: 12, borderColor: '#e3e3e0', borderRadius: 3 }}
+                    />
+                    <Bar
+                      dataKey="pct"
+                      barSize={14}
+                      background={{ fill: '#f4f4f1' }}
+                      fillOpacity={0.85}
+                      isAnimationActive={false}
+                      className="cursor-pointer"
+                      onClick={(d) => setSelectedSectorTopic(selectedSectorTopic === d.topic ? null : String(d.topic))}
+                    >
+                      {activeSector.topics.map((t) => (
+                        <Cell key={t.topic} fill={selectedSectorTopic === t.topic ? '#37352f' : BLUE_1} />
+                      ))}
+                      <LabelList dataKey="pct" position="right" formatter={(v: number) => `${v}%`} style={{ fontSize: 11, fill: '#37352f' }} />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+                </div>
+              </div>
+              {activeSectorTopic && (
+                <div className="mt-2.5 border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold">
+                      {activeSectorTopic.topic} ({activeSectorTopic.count} of {activeSector.totalDocs} {activeSector.label} sources, {activeSectorTopic.pct}%)
+                    </span>
+                    <button type="button" onClick={() => setSelectedSectorTopic(null)} className="text-primary hover:underline">Close</button>
+                  </div>
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
+                    {activeSectorTopic.sources.slice(0, 28).map((s) => (
+                      <a key={`${s.name}-${s.url}`} href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">
+                        {s.name}
+                      </a>
+                    ))}
+                    {activeSectorTopic.sources.length > 28 && <span>+{activeSectorTopic.sources.length - 28} more</span>}
                   </div>
                 </div>
               )}
@@ -1336,8 +1493,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
           <section className="space-y-3 border-t border-[#e3e3e0] pt-7">
             <h2 className="text-lg font-bold tracking-tight">Forecast spread statistics</h2>
             <p className="text-muted-foreground">
-              Published 2027 target spreads. Blue bars mark the middle 50% (IQR), vertical ticks mark the median, and
-              {' '}n is the forecast count.
+              Blue bars mark the middle 50% (IQR); vertical ticks mark the median.
             </p>
             <div className="divide-y divide-[#e3e3e0]/70 border-y border-[#e3e3e0]">
               {numericStats.map((s) => {
@@ -1346,7 +1502,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 const iqrPct = Math.max(((s.q3 - s.q1) / span) * 100, 2);
                 const medPct = ((s.median - s.min) / span) * 100;
                 return (
-                  <div key={s.label} className="grid grid-cols-1 gap-3 py-2.5 text-xs md:grid-cols-[185px_1fr_230px] md:items-center">
+                  <div key={s.label} className="grid grid-cols-1 gap-3 py-3 text-xs md:grid-cols-[185px_1fr_270px] md:items-center md:gap-5">
                     <div>
                       <p className="font-semibold text-[#37352f]">{s.label}</p>
                       <p className="text-[11px] text-muted-foreground">{s.n} sources</p>
@@ -1370,82 +1526,14 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                         <span>{s.fmt(s.max)}</span>
                       </div>
                     </div>
-                    <div className="text-[11px] tabular-nums text-muted-foreground md:text-right">
-                      <p>Median <strong className="text-[#37352f]">{s.fmt(s.median)}</strong> · Mean <strong className="text-[#37352f]">{s.fmt(s.mean)}</strong> · Middle 50% {s.fmt(s.q1)} to {s.fmt(s.q3)}</p>
-                      {s.note && <p className="mt-0.5 text-[10px] leading-snug">{s.note}</p>}
+                    <div className="space-y-0.5 text-[11px] tabular-nums text-muted-foreground">
+                      <p>Median <strong className="text-[#37352f]">{s.fmt(s.median)}</strong> · Mean <strong className="text-[#37352f]">{s.fmt(s.mean)}</strong></p>
+                      <p><span className="whitespace-nowrap">Middle 50%:</span> <strong className="font-medium text-[#37352f]">{s.fmt(s.q1)} to {s.fmt(s.q3)}</strong></p>
+                      {s.note && <p className="text-[10.5px] leading-snug text-muted-foreground/85">{s.note}</p>}
                     </div>
                   </div>
                 );
               })}
-            </div>
-          </section>
-
-          {/* Tech Trends + Macro Trends */}
-          <section className="space-y-4 border-t border-[#e3e3e0] pt-7">
-            <div className="space-y-1">
-              <h2 className="text-lg font-bold tracking-tight">2027 tech and macro trends</h2>
-              <p className="text-muted-foreground">Share of all {combinedCount} outlooks citing each driver.</p>
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Technology</h3>
-              <div className="overflow-x-auto rounded-[3px] border border-[#e3e3e0]">
-                <table className="w-full min-w-[600px] table-fixed text-left text-xs">
-                  <thead className="border-b border-[#e3e3e0] bg-[#f8f8f7] text-[10px] uppercase tracking-wider text-muted-foreground">
-                    <tr>
-                      <th className="w-[42%] px-3 py-1.5 font-semibold">Trend</th>
-                      <th className="w-[15%] px-3 py-1.5 font-semibold text-right">Sources</th>
-                      <th className="w-[9%] px-3 py-1.5 font-semibold text-right">Share</th>
-                      <th className="w-[34%] px-3 py-1.5 font-semibold">Examples</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#e3e3e0]/70">
-                    {trendGroups.tech.map((t) => (
-                      <tr key={t.trend}>
-                        <td className="px-3 py-1.5 font-semibold">{t.trend}</td>
-                        <td className="px-3 py-1.5 text-right tabular-nums whitespace-nowrap">
-                          <span className="inline-flex items-center justify-end gap-2">
-                            <span className="inline-block h-1.5 rounded-[1px] bg-[#2563eb]/70" style={{ width: `${Math.max(4, Math.round((t.pct / 22) * 44))}px` }} />
-                            {t.docs}
-                          </span>
-                        </td>
-                        <td className="px-3 py-1.5 text-right tabular-nums text-muted-foreground">{t.pct}%</td>
-                        <td className="px-3 py-1.5 text-muted-foreground">{t.examples.join(', ')}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Macro &amp; markets</h3>
-              <div className="overflow-x-auto rounded-[3px] border border-[#e3e3e0]">
-                <table className="w-full min-w-[600px] table-fixed text-left text-xs">
-                  <thead className="border-b border-[#e3e3e0] bg-[#f8f8f7] text-[10px] uppercase tracking-wider text-muted-foreground">
-                    <tr>
-                      <th className="w-[42%] px-3 py-1.5 font-semibold">Trend</th>
-                      <th className="w-[15%] px-3 py-1.5 font-semibold text-right">Sources</th>
-                      <th className="w-[9%] px-3 py-1.5 font-semibold text-right">Share</th>
-                      <th className="w-[34%] px-3 py-1.5 font-semibold">Examples</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#e3e3e0]/70">
-                    {trendGroups.macro.map((t) => (
-                      <tr key={t.trend}>
-                        <td className="px-3 py-1.5 font-semibold">{t.trend}</td>
-                        <td className="px-3 py-1.5 text-right tabular-nums whitespace-nowrap">
-                          <span className="inline-flex items-center justify-end gap-2">
-                            <span className="inline-block h-1.5 rounded-[1px] bg-[#2563eb]/70" style={{ width: `${Math.max(4, Math.round((t.pct / 36) * 44))}px` }} />
-                            {t.docs}
-                          </span>
-                        </td>
-                        <td className="px-3 py-1.5 text-right tabular-nums text-muted-foreground">{t.pct}%</td>
-                        <td className="px-3 py-1.5 text-muted-foreground">{t.examples.join(', ')}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
             </div>
           </section>
 
@@ -1454,7 +1542,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
             <div className="space-y-3">
               <h2 className="text-lg font-bold tracking-tight">How themes connect</h2>
               <p className="text-muted-foreground">
-                Drawn where four or more of the {totalCount} institutional reports share both themes; thicker lines mean more overlap. Click a circle to inspect.
+                Links show 5+ shared topics across {combinedCount} outlooks.
               </p>
               <FigureCard>
                 <div className="overflow-x-auto">
@@ -1462,7 +1550,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     width="760"
                     height="264"
                     viewBox="0 0 760 264"
-                    className="block h-auto w-full"
+                    className="block h-auto w-full min-w-[600px]"
                     role="img"
                     aria-label="Interactive network diagram of connected 2027 outlook themes"
                   >
@@ -1524,7 +1612,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 {activeThemeNode && (
                   <div className="mt-2.5 min-h-[76px] border-t border-[#e3e3e0] pt-2.5 text-xs leading-relaxed">
                     <p className="font-bold text-[#37352f]">
-                      {activeThemeNode.label} ({activeThemeNode.count} reports) most often pairs with:
+                      {activeThemeNode.label} ({activeThemeNode.count} outlooks) most often pairs with:
                     </p>
                     <p className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-muted-foreground">
                       {connectedThemeEdges.map((e) => {
@@ -1543,9 +1631,6 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
             <div className="space-y-3 border-t border-[#e3e3e0] pt-7">
               <h2 className="text-lg font-bold tracking-tight">Macro tone by region</h2>
-              <p className="text-muted-foreground">
-                Headline 2027 stance across the {totalCount} institutional reports by headquarters region (0% to 100%). Click a row for exact counts.
-              </p>
               <FigureCard>
                 <div className="mb-2 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: SEMANTIC_POS }} /> Positive</span>
@@ -1600,7 +1685,6 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
             <div className="inline-flex rounded-[3px] border border-[#e3e3e0] bg-white text-xs">
               {([
                 ['all', `All Sources (${combinedCount})`],
-                ['list', `Compare Cards (${totalCount})`],
                 ['numbers', `Forecast Table (${totalCount})`],
               ] as const).map(([mode, label]) => (
                 <button
@@ -1613,7 +1697,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 </button>
               ))}
             </div>
-            {compareMode !== 'all' && (
+            {compareMode === 'numbers' && (
               <button
                 type="button"
                 onClick={exportCsv}
@@ -1624,7 +1708,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
             )}
           </div>
 
-          {compareMode !== 'all' && (
+          {compareMode === 'numbers' && (
           <div className="space-y-3 rounded-[3px] border border-[#e3e3e0] bg-white p-4">
             <div className="flex flex-col gap-2 sm:flex-row">
               <div className="relative flex-1">
@@ -1646,45 +1730,28 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
               <select aria-label="Region" value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
                 {regions.map((r) => <option key={r} value={r}>{r === 'All' ? 'All regions' : r}</option>)}
               </select>
-              {compareMode === 'list' && (
-                <select aria-label="Macro stance" value={macroFilter} onChange={(e) => setMacroFilter(e.target.value)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
-                  <option value="All">All macro</option>
-                  <option value="Bullish">Bullish</option>
-                  <option value="Constructive">Constructive</option>
-                  <option value="Neutral">Neutral</option>
-                  <option value="Cautious">Cautious</option>
-                </select>
-              )}
-              {compareMode === 'numbers' ? (
-                <div className="flex flex-wrap gap-3 pl-2">
-                  {([
-                    ['any', 'All'],
-                    ['gdp', 'GDP'],
-                    ['rates', 'Rates'],
-                    ['equities', 'S&P/EPS'],
-                    ['commodities', 'Gold/Oil/FX'],
-                    ['ai', 'AI Capex'],
-                  ] as const).map(([id, label]) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setMatrixFilter(id)}
-                      className={cn(
-                        'border-b-2 pb-0.5 font-medium',
-                        matrixFilter === id ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-[#37352f]'
-                      )}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <select aria-label="Sort" value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
-                  <option value="name">Sort: A to Z</option>
-                  <option value="sp500">Highest S&amp;P target</option>
-                  <option value="forecasts">Most numbers</option>
-                </select>
-              )}
+              <div className="flex flex-wrap gap-3 pl-2">
+                {([
+                  ['any', 'All'],
+                  ['gdp', 'GDP'],
+                  ['rates', 'Rates'],
+                  ['equities', 'S&P/EPS'],
+                  ['commodities', 'Gold/Oil/FX'],
+                  ['ai', 'AI Capex'],
+                ] as const).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setMatrixFilter(id)}
+                    className={cn(
+                      'border-b-2 pb-0.5 font-medium',
+                      matrixFilter === id ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-[#37352f]'
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
 
               <span className="ml-auto text-muted-foreground">
                 <strong className="text-[#37352f]">{filteredInstitutions.length}</strong> shown
@@ -1702,102 +1769,12 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
           </div>
           )}
 
-          {compareMode !== 'all' && (filteredInstitutions.length === 0 ? (
+          {compareMode === 'numbers' && (filteredInstitutions.length === 0 ? (
             <div className="rounded-[3px] border border-[#e3e3e0] bg-white p-8 text-center text-sm text-muted-foreground">
               No matching sources.{' '}
               <button type="button" onClick={resetCompareFilters} className="font-medium text-primary hover:underline">
                 Reset filters
               </button>
-            </div>
-          ) : compareMode === 'list' ? (
-            <div className="divide-y divide-[#e3e3e0] rounded-[3px] border border-[#e3e3e0] bg-white">
-              {filteredInstitutions.map((inst) => {
-                const expanded = expandedSlugs.has(inst.slug);
-                const selected = compareSlugs.includes(inst.slug);
-                const chips: [string, string][] = [];
-                if (inst.forecasts.usGdp) chips.push(['US GDP', inst.forecasts.usGdp]);
-                if (inst.forecasts.globalGdp) chips.push(['Global', inst.forecasts.globalGdp]);
-                if (inst.forecasts.sp500) chips.push(['S&P', String(inst.forecasts.sp500)]);
-                if (inst.forecasts.gold) chips.push(['Gold', inst.forecasts.gold]);
-                if (inst.forecasts.fedRate) chips.push(['Fed', inst.forecasts.fedRate]);
-                if (inst.forecasts.aiCapex) chips.push(['AI Capex', inst.forecasts.aiCapex]);
-
-                return (
-                  <article key={inst.slug} className={cn('space-y-2 p-4 sm:p-5', selected && 'bg-[#f8f8f7]')}>
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-base font-bold text-[#37352f]">
-                          {inst.name}{' '}
-                          <span className="text-xs font-normal text-muted-foreground">· {inst.category} · {inst.region}</span>
-                        </h3>
-                        <p className="text-xs text-muted-foreground">
-                          {inst.reportTitle}
-                          {inst.sourceType === 'Secondary Report' || inst.sourceType === 'Official Projection' ? ` · ${inst.sourceType}` : ''}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-3 text-xs">
-                        <label className="inline-flex cursor-pointer items-center gap-1.5 text-muted-foreground hover:text-[#37352f]">
-                          <input type="checkbox" checked={selected} onChange={() => toggleCompare(inst.slug)} className="h-3.5 w-3.5 accent-primary" />
-                          Compare
-                        </label>
-                        <a href={inst.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline">
-                          Source <MoveUpRight className="h-3 w-3" />
-                        </a>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
-                      <span>Macro: <span className={stanceTextClass(inst.stance.macro)}>{inst.stance.macro}</span></span>
-                      <span>Equities: <span className={stanceTextClass(inst.stance.equities)}>{inst.stance.equities}</span></span>
-                      <span>Bonds: <span className={stanceTextClass(inst.stance.bonds)}>{inst.stance.bonds}</span></span>
-                      <span>AI: <span className={stanceTextClass(inst.stance.ai)}>{inst.stance.ai}</span></span>
-                    </div>
-
-                    <p className="text-sm leading-relaxed text-[#37352f]/90">{inst.headlineThesis}</p>
-
-                    {chips.length > 0 && (
-                      <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs tabular-nums">
-                        {chips.map(([k, v]) => (
-                          <span key={k}><span className="text-muted-foreground">{k}:</span> <strong>{v}</strong></span>
-                        ))}
-                      </div>
-                    )}
-
-                    {expanded && (
-                      <div className="mt-2 space-y-3 border-t border-[#e3e3e0]/70 pt-3 text-xs leading-relaxed">
-                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                          <div>
-                            <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Key Calls</p>
-                            <ul className="list-disc space-y-1 pl-4 text-[#37352f]/90">
-                              {inst.keyCalls.map((c, idx) => <li key={idx}>{c}</li>)}
-                            </ul>
-                          </div>
-                          <div>
-                            <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Top Risks</p>
-                            <ul className="list-disc space-y-1 pl-4 text-[#37352f]/90">
-                              {inst.topRisks.map((r, idx) => <li key={idx}>{r}</li>)}
-                            </ul>
-                          </div>
-                        </div>
-                        {inst.notableQuote && (
-                          <blockquote className="border-l border-[#d4d4d0] pl-3 italic text-[#37352f]/80">
-                            &ldquo;{inst.notableQuote}&rdquo;
-                          </blockquote>
-                        )}
-                      </div>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => toggleExpand(inst.slug)}
-                      className="inline-flex items-center gap-1 pt-0.5 text-xs font-medium text-primary hover:underline"
-                    >
-                      {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-                      {expanded ? 'Hide details' : 'Read key calls & risks'}
-                    </button>
-                  </article>
-                );
-              })}
             </div>
           ) : (
             <div className="space-y-2">
@@ -1861,10 +1838,10 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
       {activeTab === 'sources' && compareMode === 'all' && (
         <div className="mt-5 space-y-6 text-[15px] leading-[1.65] text-[#37352f]">
-          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
-            <section className="space-y-2">
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
+            <section className="flex flex-col space-y-2">
               <h2 className="text-sm font-bold">Where they agree</h2>
-              <div className="divide-y divide-[#e3e3e0] rounded-[3px] border border-[#e3e3e0] bg-white">
+              <div className="flex flex-1 flex-col justify-between divide-y divide-[#e3e3e0] rounded-[3px] border border-[#e3e3e0] bg-white">
                 {data.xPredictions.consensus.map((item) => (
                   <div key={item.title} className="space-y-0.5 p-3 text-xs leading-relaxed">
                     <p className="font-bold text-[#37352f]">{item.title}</p>
@@ -1873,9 +1850,9 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 ))}
               </div>
             </section>
-            <section className="space-y-2">
+            <section className="flex flex-col space-y-2">
               <h2 className="text-sm font-bold">Where they split</h2>
-              <div className="divide-y divide-[#e3e3e0] rounded-[3px] border border-[#e3e3e0] bg-white">
+              <div className="flex flex-1 flex-col justify-between divide-y divide-[#e3e3e0] rounded-[3px] border border-[#e3e3e0] bg-white">
                 {data.xPredictions.splits.map((s) => (
                   <div key={s.topic} className="space-y-0.5 p-3 text-xs leading-relaxed">
                     <p className="font-bold text-[#37352f]">{s.topic}</p>
@@ -1921,7 +1898,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                   className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5 outline-none focus:border-primary"
                 >
                   <option value="All">All topics</option>
-                  {topicShares.map((t) => (
+                  {data.xPredictions.themeBreakdown.length > 0 && topicShares.map((t) => (
                     <option key={t.topic} value={t.topic}>
                       {t.topic} ({t.count})
                     </option>
@@ -1929,13 +1906,35 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 </select>
               </div>
             </div>
+            {pKind === 'Institutional' && (
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <select aria-label="Category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
+                  {categories.map((c) => <option key={c} value={c}>{c === 'All' ? 'All types' : c}</option>)}
+                </select>
+                <select aria-label="Region" value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
+                  {regions.map((r) => <option key={r} value={r}>{r === 'All' ? 'All regions' : r}</option>)}
+                </select>
+                <select aria-label="Macro stance" value={macroFilter} onChange={(e) => setMacroFilter(e.target.value)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
+                  <option value="All">All macro</option>
+                  <option value="Bullish">Bullish</option>
+                  <option value="Constructive">Constructive</option>
+                  <option value="Neutral">Neutral</option>
+                  <option value="Cautious">Cautious</option>
+                </select>
+                <select aria-label="Sort" value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="rounded-[3px] border border-[#e3e3e0] bg-white px-2.5 py-1.5">
+                  <option value="name">Sort: A to Z</option>
+                  <option value="sp500">Highest S&amp;P target</option>
+                  <option value="forecasts">Most numbers</option>
+                </select>
+              </div>
+            )}
 
             {filteredPrimary.length === 0 ? (
               <div className="rounded-[3px] border border-[#e3e3e0] bg-white p-8 text-center text-sm text-muted-foreground">
                 No matching sources.{' '}
                 <button
                   type="button"
-                  onClick={() => { setPQuery(''); setPKind('All'); setPTheme('All'); }}
+                  onClick={() => { setPQuery(''); setPKind('All'); setPTheme('All'); resetCompareFilters(); }}
                   className="font-medium text-primary hover:underline"
                 >
                   Reset filters
@@ -1943,7 +1942,87 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
               </div>
             ) : (
             <div className="divide-y divide-[#e3e3e0] rounded-[3px] border border-[#e3e3e0] bg-white">
-              {filteredPrimary.map((item) => (
+              {filteredPrimary.map((item) => {
+                if (item.inst) {
+                  const inst = item.inst;
+                  const expanded = expandedSlugs.has(inst.slug);
+                  const selected = compareSlugs.includes(inst.slug);
+                  const chips: [string, string][] = [];
+                  if (inst.forecasts.usGdp) chips.push(['US GDP', inst.forecasts.usGdp]);
+                  if (inst.forecasts.globalGdp) chips.push(['Global', inst.forecasts.globalGdp]);
+                  if (inst.forecasts.sp500) chips.push(['S&P', String(inst.forecasts.sp500)]);
+                  if (inst.forecasts.gold) chips.push(['Gold', inst.forecasts.gold]);
+                  if (inst.forecasts.fedRate) chips.push(['Fed', inst.forecasts.fedRate]);
+                  if (inst.forecasts.aiCapex) chips.push(['AI Capex', inst.forecasts.aiCapex]);
+                  return (
+                    <article key={item.key} className={cn('space-y-2 p-4', selected && 'bg-[#f8f8f7]')}>
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <p className="text-sm font-bold text-[#37352f]">
+                            {inst.name}{' '}
+                            <span className="text-xs font-normal text-muted-foreground">· {inst.category} · {inst.region}</span>
+                          </p>
+                          <p className="text-[11px] text-muted-foreground">{item.sourceTitle}</p>
+                        </div>
+                        <div className="flex items-center gap-3 text-xs">
+                          <label className="inline-flex cursor-pointer items-center gap-1.5 text-muted-foreground hover:text-[#37352f]">
+                            <input type="checkbox" checked={selected} onChange={() => toggleCompare(inst.slug)} className="h-3.5 w-3.5 accent-primary" />
+                            Compare
+                          </label>
+                          <a href={inst.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline">
+                            Source <MoveUpRight className="h-3 w-3" />
+                          </a>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+                        <span>Macro: <span className={stanceTextClass(inst.stance.macro)}>{inst.stance.macro}</span></span>
+                        <span>Equities: <span className={stanceTextClass(inst.stance.equities)}>{inst.stance.equities}</span></span>
+                        <span>Bonds: <span className={stanceTextClass(inst.stance.bonds)}>{inst.stance.bonds}</span></span>
+                        <span>AI: <span className={stanceTextClass(inst.stance.ai)}>{inst.stance.ai}</span></span>
+                      </div>
+                      <p className="text-sm leading-relaxed text-[#37352f]/90">{inst.headlineThesis}</p>
+                      {chips.length > 0 && (
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs tabular-nums">
+                          {chips.map(([k, v]) => (
+                            <span key={k}><span className="text-muted-foreground">{k}:</span> <strong>{v}</strong></span>
+                          ))}
+                        </div>
+                      )}
+                      {expanded && (
+                        <div className="mt-2 space-y-3 border-t border-[#e3e3e0]/70 pt-3 text-xs leading-relaxed">
+                          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                            <div>
+                              <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Key Calls</p>
+                              <ul className="list-disc space-y-1 pl-4 text-[#37352f]/90">
+                                {inst.keyCalls.map((c, idx) => <li key={idx}>{c}</li>)}
+                              </ul>
+                            </div>
+                            <div>
+                              <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Top Risks</p>
+                              <ul className="list-disc space-y-1 pl-4 text-[#37352f]/90">
+                                {inst.topRisks.map((r, idx) => <li key={idx}>{r}</li>)}
+                              </ul>
+                            </div>
+                          </div>
+                          {inst.notableQuote && (
+                            <blockquote className="border-l border-[#d4d4d0] pl-3 italic text-[#37352f]/80">
+                              &ldquo;{inst.notableQuote}&rdquo;
+                            </blockquote>
+                          )}
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => toggleExpand(inst.slug)}
+                        className="inline-flex items-center gap-1 pt-0.5 text-xs font-medium text-primary hover:underline"
+                      >
+                        {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                        {expanded ? 'Hide details' : 'Read key calls & risks'}
+                      </button>
+                    </article>
+                  );
+                }
+                return (
                 <article key={item.key} className="space-y-1 p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="text-sm font-bold text-[#37352f]">
@@ -1960,7 +2039,8 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     </a>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
             )}
           </section>
