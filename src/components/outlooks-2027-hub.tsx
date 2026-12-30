@@ -362,15 +362,15 @@ const TRANSMISSION_NODES = [
   {
     id: 'cb',
     label: 'Central Banks',
-    sub: '4.00% to 5.00% Fed',
+    sub: 'Year-end Fed: 4.00% to 5.00%',
     x: 389, y: 12, w: 172, h: 56,
     summary: 'Widest split across rate forecasts: Wells Fargo models 3 US Fed hikes to 4.75% to 5.00%; ABN AMRO models a 0.25% cut in December 2027.',
     firms: ['Wells Fargo', 'Allianz', 'ABN AMRO', 'ING', 'Goldman Sachs', 'Standard Chartered'],
   },
   {
     id: 'yields',
-    label: 'Bond Yields & Debt',
-    sub: '4.5% to 5.5% 10-yr',
+    label: '10Y Treasury Yields',
+    sub: '4.5% to 5.5% (2027)',
     x: 579, y: 12, w: 172, h: 56,
     summary: "US budget deficits (5% to 8% of GDP), the Spring debt-ceiling deadline, and France's April 2027 election hold 10-year US Treasury yield targets between 4.5% (Pictet) and 5.0% to 5.5% (Wells Fargo).",
     firms: ['BlackRock', 'Wells Fargo', 'BNY Mellon', 'ABN AMRO', 'Lazard', 'Pictet AM'],
@@ -378,7 +378,7 @@ const TRANSMISSION_NODES = [
   {
     id: 'ai',
     label: 'AI Spending & Debt',
-    sub: '$1.1T to $1.7T',
+    sub: '2027 data-center capex',
     x: 65, y: 122, w: 186, h: 58,
     summary: 'Debt rises from 25% to 40% of AI capex (Standard Chartered); AI issuers hit 49% of YTD net investment-grade issuance as of June 2026 (Apollo). RBC flags 5 to 7 year gas-turbine waits; HCLTech, HANetf, and mPower track 2nm/ASIC/HBM4, nuclear SMR, and orbital power limits.',
     firms: ['Apollo', 'Standard Chartered', 'Pictet AM', 'RBC Capital Markets', 'HCLTech', 'HANetf', 'mPower Tech'],
@@ -386,7 +386,7 @@ const TRANSMISSION_NODES = [
   {
     id: 'equities',
     label: 'Stocks, Crypto & Assets',
-    sub: 'S&P 7,400 to 8,900',
+    sub: 'Year-end 2027: 7,400 to 8,900',
     x: 287, y: 122, w: 186, h: 58,
     summary: 'Tech drives 80% of 2027 S&P 500 profit growth (Schwab) while institutions broaden into industrials, India, and Japan. In crypto, 21Shares forecasts tokenized RWAs rising from $6.3T (~$5T in summary) to $15T, while CoinShares sees BTC range-bound until Fed cuts.',
     firms: ['Morgan Stanley', 'Standard Chartered', 'Citi', 'UBS', '21Shares', 'CoinShares', 'Bitwise'],
@@ -403,9 +403,9 @@ const TRANSMISSION_NODES = [
 
 const AI_FUNNEL_STAGES = [
   { step: '1. Spending', value: '$1.1T to $1.7T', sub: '2027 buildout', detail: 'Cloud and data-center spending ranges from $1.1T (J.P. Morgan AM, State Street) to $1.2T (Standard Chartered), $1.4T (Merrill Lynch, UBS), over $1.5T (Barclays Private Bank), and $1.7T (Morgan Stanley, Pictet).' },
-  { step: '2. Borrowing', value: '25% to 40%', sub: 'Debt-funded capex', detail: 'Standard Chartered expects debt to cover 40% of AI capital spending in 2027, up from 25% in 2026. Pictet cites a Bank of England warning of over $4T in debt plus off-balance-sheet deals.' },
-  { step: '3. Bond Market', value: '49%', sub: 'YTD IG share (Jun)', detail: 'Apollo highlights FactSet consensus showing negative big-tech free cash flow across 2026 to 2027, with AI issuers at 49% of YTD net investment-grade corporate bond supply (as of June 2026). Merrill Lynch notes top data-center developer bond yields jumped from under 5% to ~7%.' },
-  { step: '4. Power Grid', value: '5 to 7 yrs', sub: 'Turbine wait', detail: 'RBC Capital Markets flags 5 to 7 year wait times for gas power turbines. J.P. Morgan Wealth notes 50 of 51 local US ballot votes restricted data-center builds.' },
+  { step: '2. Borrowing', value: '25% to 40%', sub: 'AI capex funded by debt', detail: 'Standard Chartered expects debt to cover 40% of AI capital spending in 2027, up from 25% in 2026. Pictet cites a Bank of England warning of over $4T in debt plus off-balance-sheet deals.' },
+  { step: '3. Bond Market', value: '49%', sub: 'AI share of IG bonds (Jun)', detail: 'Apollo highlights FactSet consensus showing negative big-tech free cash flow across 2026 to 2027, with AI issuers at 49% of YTD net investment-grade corporate bond supply (as of June 2026). Merrill Lynch notes top data-center developer bond yields jumped from under 5% to ~7%.' },
+  { step: '4. Power Grid', value: '5 to 7 yrs', sub: 'Gas turbine wait time', detail: 'RBC Capital Markets flags 5 to 7 year wait times for gas power turbines. J.P. Morgan Wealth notes 50 of 51 local US ballot votes restricted data-center builds.' },
   { step: '5. Concentration', value: '80% of spend', sub: 'From 1% of firms', detail: 'J.P. Morgan Wealth (citing Ramp data) notes 80% of enterprise AI spending still comes from 1% of companies. RBC Wealth cites McKinsey surveys showing 37% report AI profit gains.' },
 ];
 
@@ -477,19 +477,11 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
   const sectionItems = useMemo(
     () => [
-      ['#stances', 'Views', 'Institutional views'],
-      ['#targets', 'Targets', '2027 market & growth targets'],
-      ['#rates', 'Rates', 'Fed rate & growth split'],
-      ['#ai-spending', 'AI capex', 'AI spending & debt'],
-      ['#calendar', 'Dates', 'Key 2027 dates'],
-      ['#risks', 'Risks', 'Top 2027 risks'],
-      ['#phrases', 'Phrases', 'Most repeated phrases'],
-      ['#topics', 'Topics', 'Most discussed topics'],
-      ['#sectors', 'Sectors', 'Topics inside each sector'],
-      ['#spread', 'Ranges', 'Forecast ranges'],
-      ['#themes', 'Paired', 'Topics mentioned together'],
-      ['#macro-tone', 'Regions', 'Outlook tone by region'],
-      ['#consensus', 'Debates', 'Common views & debates'],
+      ['#stances', 'Overview', 'Institutional views & regions'],
+      ['#targets', 'Targets & Rates', '2027 market, growth & rate targets'],
+      ['#ai-spending', 'AI & Tech', 'AI spending, topics & sectors'],
+      ['#calendar', 'Risks & Dates', 'Key 2027 dates & top risks'],
+      ['#consensus', 'Debates', 'Common views & open debates'],
       ['#sources', `Sources (${data.institutions.length + data.xPredictions.predictions.length})`, `Sources (${data.institutions.length + data.xPredictions.predictions.length})`],
     ] as const,
     [data.institutions.length, data.xPredictions.predictions.length]
@@ -1101,7 +1093,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
           <div className="space-y-2">
             <h2 className="text-xl font-semibold tracking-tight text-foreground">Fed rate and growth split</h2>
             <p className="text-muted-foreground">
-              Year-end 2027 Fed funds calls span 4.00% to 5.00% against US GDP forecasts from 1.6% to 3.0%.
+              Year-end 2027 US Fed rate calls span 4.00% to 5.00% against US GDP forecasts from 1.6% to 3.0%.
             </p>
           </div>
             <FigureCard

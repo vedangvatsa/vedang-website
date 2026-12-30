@@ -82,7 +82,7 @@ export default function Outlooks2027Page() {
       </div>
 
       <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-        Institutional forecasts center on 2.0% to 2.5% US growth, 4.00% to 5.00% Fed funds, and 7,400 to 8,900 on the
+        Institutional forecasts center on 2.0% to 2.5% US growth, a year-end 2027 US Fed rate of 4.00% to 5.00%, and 7,400 to 8,900 on the
         S&amp;P 500, while tracking $1.1T to $1.7T in data-center spending and power-grid delays. Reports and memos
         also cover autonomous agents, cyber defense, tokenized assets, post-quantum security, nuclear power, and robotics.
       </p>
