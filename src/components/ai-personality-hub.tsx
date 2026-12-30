@@ -312,7 +312,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
           planned: m.planned,
           kappa: m.approxKappa,
           ers: m.ersShare !== null ? Math.round(m.ersShare * 1000) / 10 : null,
-          yIdx: distTrait === 'All' ? traitRank[t.abbr] : cohortRank[m.setting] + 1,
+          yIdx: distTrait === 'All' ? traitRank[t.abbr] : 1,
         });
       }
     }
@@ -1187,19 +1187,15 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                     <YAxis
                       type="number"
                       dataKey="yIdx"
-                      domain={distTrait === 'All' ? [0.5, 5.5] : [0.5, 3.5]}
-                      ticks={distTrait === 'All' ? [1, 2, 3, 4, 5] : [1, 2, 3]}
+                      domain={distTrait === 'All' ? [0.5, 5.5] : [0.5, 1.5]}
+                      ticks={distTrait === 'All' ? [1, 2, 3, 4, 5] : [1]}
                       tickFormatter={(v) =>
                         distTrait === 'All'
                           ? (['', 'Extraversion', 'Agreeableness', 'Conscientiousness', 'Emotional Stability', 'Intellect/Imagination'][v] ?? '')
-                          : v === 1
-                            ? '10 runs'
-                            : v === 2
-                              ? '5 runs'
-                              : '3 runs'
+                          : (data.domains.find((d) => d.abbr === distTrait)?.name ?? distTrait)
                       }
                       tick={{ fontSize: 11, fill: INK_1 }}
-                      width={distTrait === 'All' ? 124 : 62}
+                      width={124}
                     />
                     <ReferenceLine x={3} stroke={INK_4} strokeDasharray="4 3" />
                     <Tooltip
@@ -1248,8 +1244,9 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                   {activeDistModel.name} ({activeDistModel.developer})
                 </span>
                 <span className="text-muted-foreground tabular-nums">
-                  {activeDistModel.traitAbbr} mean <strong className="text-foreground">{activeDistModel.mean.toFixed(2)}</strong> (SD{' '}
-                  {activeDistModel.sd.toFixed(2)}) · {activeDistModel.n}/{activeDistModel.planned} runs
+                  {data.domains.find((d) => d.abbr === activeDistModel.traitAbbr)?.name ?? activeDistModel.traitAbbr} score{' '}
+                  <strong className="text-foreground">{activeDistModel.mean.toFixed(2)}</strong> (±
+                  {activeDistModel.sd.toFixed(2)})
                   {activeDistModel.kappa !== null ? ` · consistency ${Math.round(activeDistModel.kappa * 100)}%` : ''}
                 </span>
               </div>
@@ -1323,10 +1320,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
         <section id="models" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-foreground">All {data.models.length} tested configurations</h2>
-              <p className="text-xs text-muted-foreground">
-                Means require &ge;50% complete planned runs (&ge;3 minimum).
-              </p>
+              <h2 className="text-xl font-semibold tracking-tight text-foreground">All {data.models.length} tested models</h2>
             </div>
             <button
               type="button"
