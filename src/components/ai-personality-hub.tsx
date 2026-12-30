@@ -1443,39 +1443,6 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
               </tbody>
             </table>
           </div>
-
-          <div className="rounded-lg border border-border bg-muted/20 p-4 text-xs flex flex-wrap items-center justify-between gap-3">
-            <p className="text-muted-foreground">
-              Full methodology, proofs, and 22 cited references are in the ALL-10 paper.
-            </p>
-            <div className="flex flex-wrap gap-3 font-medium">
-              <a
-                href="/AIPersonality.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-foreground underline underline-offset-4 hover:text-primary"
-              >
-                <span>Research Paper (PDF)</span>
-                <MoveUpRight className="h-3 w-3" />
-              </a>
-              <a
-                href={data.supplementUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-foreground underline underline-offset-4 hover:text-primary"
-              >
-                <span>Supplement (S1–S14)</span>
-                <MoveUpRight className="h-3 w-3" />
-              </a>
-              <Link
-                href={data.essayUrl}
-                className="inline-flex items-center gap-1 text-foreground underline underline-offset-4 hover:text-primary"
-              >
-                <span>Read Companion Essay</span>
-                <MoveUpRight className="h-3 w-3" />
-              </Link>
-            </div>
-          </div>
         </section>
       </article>
     </div>
