@@ -80,7 +80,7 @@ export default function AiPersonalityPage() {
       </div>
 
       <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-        We gave 55 AI models a standard 50-question personality test (IPIP-50) multiple times, asking each model to rate itself from{' '}
+        This study gave 55 AI models a standard 50-question personality test (IPIP-50) multiple times, asking each model to rate itself from{' '}
         <strong className="text-foreground">1 (Very Inaccurate)</strong> to <strong className="text-foreground">5 (Very Accurate)</strong>.
         Only {dataset.summary.completeProfiles} of {dataset.summary.models} models (40%) answered enough questions to receive scores on all five
         traits. Among those {dataset.summary.completeProfiles}, {dataset.summary.commonPattern} scored high on Agreeableness ({dataset.domains[1].median.toFixed(2)}),

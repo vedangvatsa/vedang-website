@@ -179,7 +179,7 @@ const PIPELINE_STAGES = [
     w: 162,
     h: 58,
     detail:
-      'We tested 55 AI models from 17 companies: 39 models were tested 10 times, 11 models 5 times, and 5 models 3 times. Each test asked all 50 personality questions at once.',
+      'The study tested 55 AI models from 17 companies: 39 models were tested 10 times, 11 models 5 times, and 5 models 3 times. Each test asked all 50 personality questions at once.',
   },
   {
     id: 'usable',
