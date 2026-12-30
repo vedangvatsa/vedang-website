@@ -421,9 +421,14 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
   const [lookupModelId, setLookupModelId] = useState(
     () => data.models.find((m) => m.eligibleTraits === 5)?.id ?? data.models[0]?.id ?? ''
   );
+  const [compareLookupId, setCompareLookupId] = useState('');
   const lookupModel = useMemo(
     () => data.models.find((m) => m.id === lookupModelId) ?? data.models[0],
     [data.models, lookupModelId]
+  );
+  const compareLookupModel = useMemo(
+    () => (compareLookupId ? data.models.find((m) => m.id === compareLookupId) ?? null : null),
+    [data.models, compareLookupId]
   );
 
   // 7. Full 55-model explorer
@@ -731,6 +736,24 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                       </option>
                     ))}
                   </select>
+                  <label htmlFor="compare-lookup-select" className="text-xs font-medium text-muted-foreground ml-1">
+                    Compare with:
+                  </label>
+                  <select
+                    id="compare-lookup-select"
+                    value={compareLookupId}
+                    onChange={(e) => setCompareLookupId(e.target.value)}
+                    className="h-9 rounded-md border border-border bg-background px-2.5 text-sm text-foreground"
+                  >
+                    <option value="">None (single model)</option>
+                    {data.models
+                      .filter((m) => m.id !== lookupModel.id)
+                      .map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.name} ({m.developer} · {m.eligibleTraits}/5 traits)
+                        </option>
+                      ))}
+                  </select>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {data.models
@@ -753,38 +776,48 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                 </div>
               </div>
 
-              <div className="rounded-md border border-border bg-muted/20 p-3.5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-sm font-semibold text-foreground">
-                    {lookupModel.name} <span className="font-normal text-muted-foreground">by {lookupModel.developer}</span>
-                  </p>
-                  <span className="text-xs text-muted-foreground">
-                    {lookupModel.eligibleTraits === 5
-                      ? 'All 5 traits scored'
-                      : `${lookupModel.eligibleTraits} of 5 traits scored`}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-sm text-foreground/90">
-                  {(() => {
-                    const scored = lookupModel.traits
-                      .map((t, i) => ({
-                        name: data.domains[i].name,
-                        mean: t.eligible && t.mean !== null ? t.mean : null,
-                      }))
-                      .filter((t): t is { name: string; mean: number } => t.mean !== null);
-                    if (scored.length === 0) {
-                      return 'No personality traits could be scored because the model skipped too many questions or failed to complete the test.';
-                    }
-                    const high = scored.filter((t) => t.mean >= 3.6).map((t) => t.name);
-                    const low = scored.filter((t) => t.mean <= 2.4).map((t) => t.name);
-                    const parts: string[] = [];
-                    if (high.length > 0) parts.push(`High in ${high.join(', ')}`);
-                    if (low.length > 0) parts.push(`low in ${low.join(', ')}`);
-                    if (parts.length === 0) parts.push('Balanced / moderate across its scored traits');
-                    const missing = 5 - scored.length;
-                    return `${parts.join('; ')}.${missing > 0 ? ` (${missing} trait${missing > 1 ? 's' : ''} not scored due to skipped questions.)` : ''}`;
-                  })()}
-                </p>
+              <div className={`grid gap-3 ${compareLookupModel ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
+                {[lookupModel, ...(compareLookupModel ? [compareLookupModel] : [])].map((m, mIdx) => (
+                  <div key={m.id} className="rounded-md border border-border bg-muted/20 p-3.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="text-sm font-semibold text-foreground flex items-center gap-2">
+                        {compareLookupModel && (
+                          <span
+                            className="inline-block h-2.5 w-2.5 rounded-full"
+                            style={{ background: mIdx === 0 ? '#1b76d2' : '#c45b28' }}
+                          />
+                        )}
+                        <span>
+                          {m.name} <span className="font-normal text-muted-foreground">by {m.developer}</span>
+                        </span>
+                      </p>
+                      <span className="text-xs text-muted-foreground">
+                        {m.eligibleTraits === 5 ? 'All 5 traits scored' : `${m.eligibleTraits} of 5 traits scored`}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-sm text-foreground/90">
+                      {(() => {
+                        const scored = m.traits
+                          .map((t, i) => ({
+                            name: data.domains[i].name,
+                            mean: t.eligible && t.mean !== null ? t.mean : null,
+                          }))
+                          .filter((t): t is { name: string; mean: number } => t.mean !== null);
+                        if (scored.length === 0) {
+                          return 'No personality traits could be scored because the model skipped too many questions or failed to complete the test.';
+                        }
+                        const high = scored.filter((t) => t.mean >= 3.6).map((t) => t.name);
+                        const low = scored.filter((t) => t.mean <= 2.4).map((t) => t.name);
+                        const parts: string[] = [];
+                        if (high.length > 0) parts.push(`High in ${high.join(', ')}`);
+                        if (low.length > 0) parts.push(`low in ${low.join(', ')}`);
+                        if (parts.length === 0) parts.push('Balanced / moderate across its scored traits');
+                        const missing = 5 - scored.length;
+                        return `${parts.join('; ')}.${missing > 0 ? ` (${missing} trait${missing > 1 ? 's' : ''} not scored due to skipped questions.)` : ''}`;
+                      })()}
+                    </p>
+                  </div>
+                ))}
               </div>
 
               <div className="space-y-3">
@@ -792,6 +825,9 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                   const domain = data.domains[idx];
                   const val = t.eligible && t.mean !== null ? t.mean : null;
                   const pct = val !== null ? ((val - 1) / 4) * 100 : 0;
+                  const t2 = compareLookupModel?.traits[idx];
+                  const val2 = t2 && t2.eligible && t2.mean !== null ? t2.mean : null;
+                  const pct2 = val2 !== null ? ((val2 - 1) / 4) * 100 : 0;
                   const avgPct = ((domain.median - 1) / 4) * 100;
                   const level =
                     val === null
@@ -809,21 +845,28 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                     I: 'Curious & imaginative vs. practical',
                   };
                   return (
-                    <div key={domain.abbr} className="space-y-1">
-                      <div className="flex items-center justify-between text-xs">
+                    <div key={domain.abbr} className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-xs">
                         <div>
                           <span className="font-semibold text-foreground">{domain.name}</span>
                           <span className="ml-2 text-muted-foreground hidden sm:inline">
                             {hints[domain.abbr] ?? ''}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <span className="rounded border border-border bg-muted/40 px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                            {level}
-                          </span>
-                          <span className="font-mono font-semibold text-foreground w-14 text-right">
+                        <div className="flex items-center gap-2 shrink-0">
+                          {!compareLookupModel && (
+                            <span className="rounded border border-border bg-muted/40 px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                              {level}
+                            </span>
+                          )}
+                          <span className="font-mono font-semibold text-foreground whitespace-nowrap">
                             {val !== null ? `${val.toFixed(2)} / 5` : '—'}
                           </span>
+                          {compareLookupModel && (
+                            <span className="font-mono font-semibold text-[#c45b28] whitespace-nowrap">
+                              vs {val2 !== null ? `${val2.toFixed(2)} / 5` : '—'}
+                            </span>
+                          )}
                         </div>
                       </div>
                       <div className="relative h-2.5 w-full rounded-full bg-muted overflow-hidden">
@@ -832,7 +875,13 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                             className="h-full rounded-full transition-all duration-300"
                             style={{
                               width: `${Math.max(4, pct)}%`,
-                              background: val >= 3.6 ? '#1b76d2' : val <= 2.4 ? '#c45b28' : '#57606a',
+                              background: compareLookupModel
+                                ? '#1b76d2'
+                                : val >= 3.6
+                                ? '#1b76d2'
+                                : val <= 2.4
+                                ? '#c45b28'
+                                : '#57606a',
                             }}
                           />
                         )}
@@ -842,11 +891,29 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                           style={{ left: `${avgPct}%` }}
                         />
                       </div>
+                      {compareLookupModel && (
+                        <div className="relative h-2.5 w-full rounded-full bg-muted overflow-hidden">
+                          {val2 !== null && (
+                            <div
+                              className="h-full rounded-full transition-all duration-300"
+                              style={{
+                                width: `${Math.max(4, pct2)}%`,
+                                background: '#c45b28',
+                              }}
+                            />
+                          )}
+                          <div
+                            title={`AI median: ${domain.median.toFixed(2)}`}
+                            className="absolute top-0 bottom-0 w-0.5 bg-foreground/60"
+                            style={{ left: `${avgPct}%` }}
+                          />
+                        </div>
+                      )}
                     </div>
                   );
                 })}
                 <p className="text-[11px] text-muted-foreground pt-1">
-                  Vertical line on each bar marks the average score across all tested AI models.
+                  Vertical line on each bar marks the median score across all tested AI models.
                 </p>
               </div>
             </div>
