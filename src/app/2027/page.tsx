@@ -43,7 +43,7 @@ const datasetSchema = {
 
 export default function Outlooks2027Page() {
   return (
-    <div className="w-full space-y-4 pb-10">
+    <div className="w-full space-y-6 pb-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetSchema) }}
@@ -55,16 +55,15 @@ export default function Outlooks2027Page() {
           title="2027 Outlooks"
           subtitle={`${instCount} institutional and research outlooks. ${primaryCount} investor, founder, and analyst memos.`}
         />
-        <div className="-mt-5">
+        <div className="-mt-3">
           <AuthorByline socials />
         </div>
       </div>
 
-      <p className="text-[16px] leading-[1.8] text-[#37352f]">
+      <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
         Institutional forecasts center on 2.0% to 2.5% US growth, 4.00% to 5.00% Fed funds, and 7,400 to 8,900 on the
-        S&amp;P 500, while tracking $1.1T to $1.7T in data-center spending and power-grid delays. Across all{' '}
-        {instCount + primaryCount} sources, focus turns to autonomous agents, cyber defense, tokenized assets,
-        post-quantum migration, nuclear restarts, and factory robotics.
+        S&amp;P 500, while tracking $1.1T to $1.7T in data-center spending and power-grid delays. Reports and memos
+        also cover autonomous agents, cyber defense, tokenized assets, post-quantum security, nuclear power, and robotics.
       </p>
 
       <section aria-label="2027 Outlooks data and diagrams" className="w-full">

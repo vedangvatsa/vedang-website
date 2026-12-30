@@ -361,7 +361,7 @@ export function computeNumericStats(): NumericStatRow[] {
     statsFor(
       'US real GDP 2027',
       '%',
-      [1.6, 1.8, 2.0, 2.0, 2.0, 2.0, 2.0, 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.4, 2.4, 2.5, 2.5, 2.5, 2.85, 3.0],
+      [1.6, 1.8, 2.0, 2.0, 2.0, 2.0, 2.0, 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.2, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.4, 2.4, 2.5, 2.5, 2.5, 2.85, 3.0],
       (v) => `${v.toFixed(2)}%`,
       'Low: J.P. Morgan AM · High: Vanguard'
     ),
@@ -384,7 +384,7 @@ export function computeNumericStats(): NumericStatRow[] {
       '$/oz',
       [4000, 4300, 4400, 4500, 4500, 5000, 6300],
       (v) => `$${Math.round(v).toLocaleString()}`,
-      '$6,300/oz J.P. Morgan bull case'
+      'Low: State Street · High: J.P. Morgan GR (long-term)'
     ),
     statsFor(
       'Hyperscaler / DC capex',
@@ -723,4 +723,34 @@ export function computeSectorBreakdowns(
       topics,
     };
   });
+}
+
+export interface TopRiskRow {
+  risk: string;
+  count: number;
+  pct: number;
+  firms: string[];
+}
+
+const TOP_RISK_DEFS: { risk: string; re: RegExp }[] = [
+  { risk: 'Inflation stays high / more rate hikes', re: /inflation|stagflat|hik|higher[- ]for[- ]longer|\brate/i },
+  { risk: 'Oil shock / Middle East / Strait of Hormuz', re: /hormuz|oil|energy|middle east|iran/i },
+  { risk: 'Government debt / bond-yield spike / French election', re: /fiscal|deficit|sovereign|france|french|oat|debt ceiling|term premi/i },
+  { risk: 'Tariffs / trade fragmentation / geopolitics', re: /tariff|trade|fragment|geopolit/i },
+  { risk: 'Credit defaults / neocloud / private debt stress', re: /credit|default|neocloud|private debt|refinanc|spread|ccc|bdc/i },
+  { risk: 'AI spending slowdown / payback miss / bubble', re: /\bai\b.*(?:capex|bubble|payback|monetiz|disappoint|overinvest|stall|slowdown)/i },
+  { risk: 'Power grid / turbine / permitting delays', re: /power|grid|turbine|permitt|electric/i },
+];
+
+export function computeTopRisks(institutions: InstitutionOutlook[]): TopRiskRow[] {
+  const denom = Math.max(institutions.length, 1);
+  return TOP_RISK_DEFS.map(({ risk, re }) => {
+    const matched = institutions.filter((inst) => re.test(inst.topRisks.join(' ')));
+    return {
+      risk,
+      count: matched.length,
+      pct: Math.round((matched.length / denom) * 100),
+      firms: matched.map((m) => m.name),
+    };
+  }).sort((a, b) => b.count - a.count || a.risk.localeCompare(b.risk));
 }
