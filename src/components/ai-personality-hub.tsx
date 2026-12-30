@@ -979,7 +979,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[360px_1fr] lg:items-start">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[360px_1fr] lg:items-center">
             {/* Custom SVG Pentagon Radar */}
             <div className="flex items-center justify-center">
               <svg viewBox="-55 0 410 285" className="mx-auto h-auto w-full max-w-[380px]" role="img" aria-label="Five-factor radar overlay">
