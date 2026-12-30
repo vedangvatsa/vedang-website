@@ -718,40 +718,44 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
           {lookupModel && (
             <div className="rounded-lg border border-border bg-background p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <label htmlFor="lookup-model-select" className="text-xs font-medium text-muted-foreground">
-                    Choose model:
-                  </label>
-                  <select
-                    id="lookup-model-select"
-                    value={lookupModel.id}
-                    onChange={(e) => setLookupModelId(e.target.value)}
-                    className="h-9 rounded-md border border-border bg-background px-2.5 text-sm font-medium text-foreground"
-                  >
-                    {data.models.map((m) => (
-                      <option key={m.id} value={m.id}>
-                        {m.name} ({m.developer} · {m.eligibleTraits}/5 traits)
-                      </option>
-                    ))}
-                  </select>
-                  <label htmlFor="compare-lookup-select" className="text-xs font-medium text-muted-foreground ml-1">
-                    Compare with:
-                  </label>
-                  <select
-                    id="compare-lookup-select"
-                    value={compareLookupId}
-                    onChange={(e) => setCompareLookupId(e.target.value)}
-                    className="h-9 rounded-md border border-border bg-background px-2.5 text-sm text-foreground"
-                  >
-                    <option value="">None (single model)</option>
-                    {data.models
-                      .filter((m) => m.id !== lookupModel.id)
-                      .map((m) => (
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-2">
+                    <label htmlFor="lookup-model-select" className="text-xs font-medium text-muted-foreground whitespace-nowrap">
+                      Choose model:
+                    </label>
+                    <select
+                      id="lookup-model-select"
+                      value={lookupModel.id}
+                      onChange={(e) => setLookupModelId(e.target.value)}
+                      className="rounded-md border border-border bg-background px-2.5 py-1.5 text-sm font-medium leading-normal text-foreground"
+                    >
+                      {data.models.map((m) => (
                         <option key={m.id} value={m.id}>
                           {m.name} ({m.developer} · {m.eligibleTraits}/5 traits)
                         </option>
                       ))}
-                  </select>
+                    </select>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <label htmlFor="compare-lookup-select" className="text-xs font-medium text-muted-foreground whitespace-nowrap">
+                      Compare with:
+                    </label>
+                    <select
+                      id="compare-lookup-select"
+                      value={compareLookupId}
+                      onChange={(e) => setCompareLookupId(e.target.value)}
+                      className="rounded-md border border-border bg-background px-2.5 py-1.5 text-sm leading-normal text-foreground"
+                    >
+                      <option value="">None (single model)</option>
+                      {data.models
+                        .filter((m) => m.id !== lookupModel.id)
+                        .map((m) => (
+                          <option key={m.id} value={m.id}>
+                            {m.name} ({m.developer} · {m.eligibleTraits}/5 traits)
+                          </option>
+                        ))}
+                    </select>
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {data.models
@@ -951,7 +955,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                   setAddModelId(id);
                   toggleCompareId(id);
                 }}
-                className="h-8 rounded-md border border-border bg-background px-2 text-xs text-foreground"
+                className="rounded-md border border-border bg-background px-2 py-1.5 text-xs leading-normal text-foreground"
               >
                 {data.models.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -1347,7 +1351,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
               aria-label="Filter by developer"
               value={tableDev}
               onChange={(e) => setTableDev(e.target.value)}
-              className="h-8 rounded-md border border-border bg-background px-2 text-xs text-foreground"
+              className="rounded-md border border-border bg-background px-2 py-1.5 text-xs leading-normal text-foreground"
             >
               <option value="All">All developers</option>
               {developers.map((d) => (
@@ -1360,7 +1364,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
               aria-label="Filter by completeness"
               value={tableCompleteness}
               onChange={(e) => setTableCompleteness(e.target.value as typeof tableCompleteness)}
-              className="h-8 rounded-md border border-border bg-background px-2 text-xs text-foreground"
+              className="rounded-md border border-border bg-background px-2 py-1.5 text-xs leading-normal text-foreground"
             >
               <option value="All">All profiles (55)</option>
               <option value="complete">Complete 5/5 (22)</option>
@@ -1371,7 +1375,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
               aria-label="Sort models"
               value={tableSort}
               onChange={(e) => setTableSort(e.target.value as typeof tableSort)}
-              className="h-8 rounded-md border border-border bg-background px-2 text-xs text-foreground"
+              className="rounded-md border border-border bg-background px-2 py-1.5 text-xs leading-normal text-foreground"
             >
               <option value="name">Sort: Name</option>
               <option value="eligible">Sort: Eligible traits</option>
