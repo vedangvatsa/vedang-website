@@ -979,10 +979,10 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[310px_1fr] lg:items-start">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[360px_1fr] lg:items-start">
             {/* Custom SVG Pentagon Radar */}
-            <div className="rounded-lg border border-border bg-background p-3">
-              <svg viewBox="-55 0 410 285" className="mx-auto h-auto w-full max-w-[340px]" role="img" aria-label="Five-factor radar overlay">
+            <div className="flex items-center justify-center">
+              <svg viewBox="-55 0 410 285" className="mx-auto h-auto w-full max-w-[380px]" role="img" aria-label="Five-factor radar overlay">
                 {(() => {
                   const cx = 150;
                   const cy = 148;
