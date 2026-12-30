@@ -80,12 +80,9 @@ export default function AiPersonalityPage() {
       </div>
 
       <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-        This study gave 55 AI models a standard 50-question personality test (IPIP-50) multiple times, asking each model to rate itself from{' '}
-        <strong className="text-foreground">1 (Very Inaccurate)</strong> to <strong className="text-foreground">5 (Very Accurate)</strong>.
-        Only {dataset.summary.completeProfiles} of {dataset.summary.models} models (40%) answered enough questions to receive scores on all five
-        traits. Among those {dataset.summary.completeProfiles}, {dataset.summary.commonPattern} scored high on Agreeableness ({dataset.domains[1].median.toFixed(2)}),
-        Conscientiousness ({dataset.domains[2].median.toFixed(2)}), and Intellect/Imagination ({dataset.domains[4].median.toFixed(2)}), and lower on
-        Extraversion ({dataset.domains[0].median.toFixed(2)}).
+        {dataset.summary.models} AI models took a 50-question Big Five personality test (1–5 scale). Only {dataset.summary.completeProfiles} (40%)
+        answered enough questions for all five scores; {dataset.summary.commonPattern} of them scored high on Agreeableness ({dataset.domains[1].median.toFixed(2)}),
+        Conscientiousness ({dataset.domains[2].median.toFixed(2)}), and Intellect ({dataset.domains[4].median.toFixed(2)}), and lower on Extraversion ({dataset.domains[0].median.toFixed(2)}).
       </p>
 
       <section aria-label="AI Personality interactive charts and data" className="w-full">
