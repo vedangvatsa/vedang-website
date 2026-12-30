@@ -13,7 +13,7 @@ import {
   CartesianGrid,
   Cell,
 } from 'recharts';
-import { Search, MoveUpRight, Download } from 'lucide-react';
+import { Search, MoveUpRight, Download, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export type TraitAbbr = 'E' | 'A' | 'C' | 'ES' | 'I';
@@ -717,47 +717,53 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
 
           {lookupModel && (
             <div className="rounded-lg border border-border bg-background p-4 sm:p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center gap-2">
-                    <label htmlFor="lookup-model-select" className="text-xs font-medium text-muted-foreground whitespace-nowrap">
-                      Choose model:
+              <div className="space-y-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="lookup-model-select" className="text-xs font-medium text-muted-foreground">
+                      Choose model
                     </label>
-                    <select
-                      id="lookup-model-select"
-                      value={lookupModel.id}
-                      onChange={(e) => setLookupModelId(e.target.value)}
-                      className="rounded-md border border-border bg-background px-2.5 py-1.5 text-sm font-medium leading-normal text-foreground"
-                    >
-                      {data.models.map((m) => (
-                        <option key={m.id} value={m.id}>
-                          {m.name} ({m.developer} · {m.eligibleTraits}/5 traits)
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <label htmlFor="compare-lookup-select" className="text-xs font-medium text-muted-foreground whitespace-nowrap">
-                      Compare with:
-                    </label>
-                    <select
-                      id="compare-lookup-select"
-                      value={compareLookupId}
-                      onChange={(e) => setCompareLookupId(e.target.value)}
-                      className="rounded-md border border-border bg-background px-2.5 py-1.5 text-sm leading-normal text-foreground"
-                    >
-                      <option value="">None (single model)</option>
-                      {data.models
-                        .filter((m) => m.id !== lookupModel.id)
-                        .map((m) => (
+                    <div className="relative">
+                      <select
+                        id="lookup-model-select"
+                        value={lookupModel.id}
+                        onChange={(e) => setLookupModelId(e.target.value)}
+                        className="w-full appearance-none rounded-md border border-border bg-background py-2 pl-3 pr-8 text-sm font-medium text-foreground focus:outline-none focus:ring-1 focus:ring-foreground"
+                      >
+                        {data.models.map((m) => (
                           <option key={m.id} value={m.id}>
                             {m.name} ({m.developer} · {m.eligibleTraits}/5 traits)
                           </option>
                         ))}
-                    </select>
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="compare-lookup-select" className="text-xs font-medium text-muted-foreground">
+                      Compare with
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="compare-lookup-select"
+                        value={compareLookupId}
+                        onChange={(e) => setCompareLookupId(e.target.value)}
+                        className="w-full appearance-none rounded-md border border-border bg-background py-2 pl-3 pr-8 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-foreground"
+                      >
+                        <option value="">None (single model)</option>
+                        {data.models
+                          .filter((m) => m.id !== lookupModel.id)
+                          .map((m) => (
+                            <option key={m.id} value={m.id}>
+                              {m.name} ({m.developer} · {m.eligibleTraits}/5 traits)
+                            </option>
+                          ))}
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    </div>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {data.models
                     .filter((m) => m.eligibleTraits === 5)
                     .slice(0, 5)
