@@ -271,33 +271,54 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
   }
 
   // 3. Trait distributions scatter
-  const [distTrait, setDistTrait] = useState<TraitAbbr>('E');
+  const [distTrait, setDistTrait] = useState<'All' | TraitAbbr>('All');
   const [distCohort, setDistCohort] = useState<'all' | '10-repeat' | '5-repeat' | '3-repeat'>('all');
   const [selectedDistModelId, setSelectedDistModelId] = useState<string>('m24');
 
   const distPoints = useMemo(() => {
     const cohortRank: Record<string, number> = { '10-repeat': 0, '5-repeat': 1, '3-repeat': 2 };
-    return data.models
-      .filter((m) => distCohort === 'all' || m.setting === distCohort)
-      .map((m) => {
-        const t = m.traits.find((x) => x.abbr === distTrait);
-        if (!t || !t.eligible || t.mean === null) return null;
-        return {
+    const traitRank: Record<TraitAbbr, number> = { E: 1, A: 2, C: 3, ES: 4, I: 5 };
+    const out: {
+      key: string;
+      id: string;
+      name: string;
+      developer: string;
+      setting: string;
+      traitAbbr: TraitAbbr;
+      traitName: string;
+      mean: number;
+      sd: number;
+      n: number;
+      planned: number;
+      kappa: number | null;
+      ers: number | null;
+      yIdx: number;
+    }[] = [];
+
+    for (const m of data.models) {
+      if (distCohort !== 'all' && m.setting !== distCohort) continue;
+      for (const t of m.traits) {
+        if (distTrait !== 'All' && t.abbr !== distTrait) continue;
+        if (!t.eligible || t.mean === null) continue;
+        out.push({
+          key: `${m.id}-${t.abbr}`,
           id: m.id,
           name: m.name,
           developer: m.developer,
           setting: m.setting,
+          traitAbbr: t.abbr,
+          traitName: t.name,
           mean: t.mean,
           sd: t.sd ?? 0,
           n: t.n,
           planned: m.planned,
           kappa: m.approxKappa,
           ers: m.ersShare !== null ? Math.round(m.ersShare * 1000) / 10 : null,
-          yIdx: cohortRank[m.setting] + 1,
-        };
-      })
-      .filter((x): x is NonNullable<typeof x> => x !== null)
-      .sort((a, b) => a.mean - b.mean);
+          yIdx: distTrait === 'All' ? traitRank[t.abbr] : cohortRank[m.setting] + 1,
+        });
+      }
+    }
+    return out.sort((a, b) => a.mean - b.mean);
   }, [data.models, distTrait, distCohort]);
 
   const activeDistModel =
@@ -894,15 +915,33 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
           <div className="space-y-2">
             <h2 className="text-xl font-semibold tracking-tight text-foreground">Distribution of all 178 trait means</h2>
             <p className="text-muted-foreground">
-              {DOMAIN_NOTES[distTrait]}
+              {distTrait === 'All'
+                ? 'Every eligible trait score across all 55 tested models (1 = Very Inaccurate, 3 = Neutral, 5 = Very Accurate).'
+                : DOMAIN_NOTES[distTrait]}
             </p>
           </div>
 
           <FigureCard
-            title={`${data.domains.find((d) => d.abbr === distTrait)?.name} across ${distPoints.length} eligible models`}
+            title={
+              distTrait === 'All'
+                ? `All 5 traits (${distPoints.length} eligible scores)`
+                : `${data.domains.find((d) => d.abbr === distTrait)?.name} across ${distPoints.length} eligible models`
+            }
             rightSlot={
               <div className="flex flex-wrap gap-1.5">
                 <div className="flex gap-1 rounded-md border border-border p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setDistTrait('All')}
+                    className={cn(
+                      'rounded px-2 py-0.5 text-[11px] transition-colors',
+                      distTrait === 'All'
+                        ? 'bg-muted font-semibold text-foreground'
+                        : 'text-muted-foreground hover:text-foreground'
+                    )}
+                  >
+                    All (178)
+                  </button>
                   {data.domains.map((d) => (
                     <button
                       key={d.abbr}
@@ -949,11 +988,19 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                     <YAxis
                       type="number"
                       dataKey="yIdx"
-                      domain={[0.5, 3.5]}
-                      ticks={[1, 2, 3]}
-                      tickFormatter={(v) => (v === 1 ? '10 runs' : v === 2 ? '5 runs' : '3 runs')}
+                      domain={distTrait === 'All' ? [0.5, 5.5] : [0.5, 3.5]}
+                      ticks={distTrait === 'All' ? [1, 2, 3, 4, 5] : [1, 2, 3]}
+                      tickFormatter={(v) =>
+                        distTrait === 'All'
+                          ? (['', 'Extraversion', 'Agreeableness', 'Conscientiousness', 'Emotional Stability', 'Intellect/Imagination'][v] ?? '')
+                          : v === 1
+                            ? '10 runs'
+                            : v === 2
+                              ? '5 runs'
+                              : '3 runs'
+                      }
                       tick={{ fontSize: 11, fill: INK_1 }}
-                      width={62}
+                      width={distTrait === 'All' ? 124 : 62}
                     />
                     <ReferenceLine x={3} stroke={INK_4} strokeDasharray="4 3" />
                     <Tooltip
@@ -978,7 +1025,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                     >
                       {distPoints.map((p) => (
                         <Cell
-                          key={p.id}
+                          key={p.key}
                           fill={
                             p.id === selectedDistModelId
                               ? INK_1
@@ -1002,9 +1049,9 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                   {activeDistModel.name} ({activeDistModel.developer})
                 </span>
                 <span className="text-muted-foreground tabular-nums">
-                  {distTrait} mean <strong className="text-foreground">{activeDistModel.mean.toFixed(2)}</strong> (SD{' '}
-                  {activeDistModel.sd.toFixed(2)}) · {activeDistModel.setting} ({activeDistModel.n}/{activeDistModel.planned} runs)
-                  {activeDistModel.kappa !== null ? ` · kappa ${activeDistModel.kappa.toFixed(3)}` : ''}
+                  {activeDistModel.traitAbbr} mean <strong className="text-foreground">{activeDistModel.mean.toFixed(2)}</strong> (SD{' '}
+                  {activeDistModel.sd.toFixed(2)}) · {activeDistModel.n}/{activeDistModel.planned} runs
+                  {activeDistModel.kappa !== null ? ` · consistency ${Math.round(activeDistModel.kappa * 100)}%` : ''}
                 </span>
               </div>
             )}
