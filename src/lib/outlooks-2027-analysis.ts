@@ -373,7 +373,7 @@ export function computeNumericStats(): NumericStatRow[] {
       'Low: HSBC, J.P. Morgan GR, Pictet · High: UBS'
     ),
     statsFor(
-      'Fed funds YE 2027',
+      'US Fed rate (end-2027)',
       '%',
       [4.0, 4.25, 4.375, 4.375, 4.375, 4.38, 4.4, 4.5, 4.625, 4.625, 4.75, 4.875],
       (v) => `${v.toFixed(2)}%`,
@@ -387,7 +387,7 @@ export function computeNumericStats(): NumericStatRow[] {
       'Low: State Street · High: UBS'
     ),
     statsFor(
-      'Hyperscaler / DC capex',
+      'Cloud & data-center spend',
       '$T',
       [1.1, 1.1, 1.2, 1.4, 1.4, 1.5, 1.7, 1.7],
       (v) => `$${v.toFixed(2)}T`,
@@ -573,7 +573,7 @@ const MACRO_TREND_DEFS: { trend: string; re: RegExp }[] = [
   { trend: 'Oil shocks & Strait of Hormuz', re: /\b(oil|hormuz|brent|middle east|energy shock|crude)\b/i },
   { trend: 'Bond income & shorter duration', re: /\b(bond income|starting yields?|carry|short-maturity|floating-rate|duration)\b/i },
   { trend: 'Broadening beyond mega-cap tech', re: /\b(broaden\w*|rotation|small\/mid|value|industrials|healthcare|diversif\w*)\b/i },
-  { trend: 'Emerging Asia & India growth', re: /\b(india|emerging|developing asia|em )\b/i },
+  { trend: 'Emerging Asia & India growth', re: /\b(india|emerging|developing asia|em)\b/i },
   { trend: 'Gold as fiscal hedge', re: /\b(gold|precious metals?)\b/i },
   { trend: 'Private credit, secondaries & M&A', re: /\b(private credit|secondar\w*|m&a|acquisitions?|asset-based|exit)\b/i },
 ];
@@ -739,7 +739,7 @@ const TOP_RISK_DEFS: { risk: string; re: RegExp }[] = [
   { risk: 'Tariffs / trade fragmentation / geopolitics', re: /tariff|trade|fragment|geopolit/i },
   { risk: 'Credit defaults / neocloud / private debt stress', re: /credit|default|neocloud|private debt|refinanc|spread|ccc|bdc/i },
   { risk: 'AI spending slowdown / payback miss / bubble', re: /\bai\b.*(?:capex|bubble|payback|monetiz|disappoint|overinvest|stall|slowdown)/i },
-  { risk: 'Power grid / turbine / permitting delays', re: /power|grid|turbine|permitt|electric/i },
+  { risk: 'Power grid / turbine / permitting delays', re: /(?<!purchasing\s)(?:\bpower\b|\bgrid\b|\bturbine|\bpermitt|\belectric)/i },
 ];
 
 export function computeTopRisks(institutions: InstitutionOutlook[]): TopRiskRow[] {

@@ -211,7 +211,7 @@ const METRIC_SERIES: Record<
       { firm: 'State Street', value: 4000, label: '~$4,000' },
       { firm: 'Standard Chartered', value: 4300, label: '$4,300' },
       { firm: 'Wells Fargo', value: 4400, label: '$4,300 to $4,500' },
-      { firm: 'Deutsche Bank', value: 4500, label: '$4,500' },
+      { firm: 'Deutsche Bank PB', value: 4500, label: '$4,500' },
       { firm: 'J.P. Morgan Research', value: 4500, label: '$4,500 (Q4 2027)' },
       { firm: 'Pictet AM', value: 4500, label: '~$4,500' },
       { firm: 'UBS', value: 5000, label: '$5,000' },
@@ -248,7 +248,7 @@ const METRIC_SERIES: Record<
       { firm: 'Moodys', value: 2.0, label: '~2.0%' },
       { firm: 'MUFG Bank', value: 2.0, label: '<=2.0%' },
       { firm: 'Barclays PB', value: 2.1, label: '2.1%' },
-      { firm: 'Deutsche Bank', value: 2.1, label: '2.1%' },
+      { firm: 'Deutsche Bank PB', value: 2.1, label: '2.1%' },
       { firm: 'DWS', value: 2.1, label: '2.1%' },
       { firm: 'World Bank', value: 2.1, label: '2.1%' },
       { firm: 'Goldman Sachs', value: 2.2, label: '2.0% to 2.4%' },
@@ -288,7 +288,7 @@ const METRIC_SERIES: Record<
       { firm: 'Barclays PB', value: 3.2, label: '3.2%' },
       { firm: 'Amundi', value: 3.3, label: '3.3%' },
       { firm: 'OECD', value: 3.3, label: '3.3%' },
-      { firm: 'Deutsche Bank', value: 3.4, label: '3.4%' },
+      { firm: 'Deutsche Bank PB', value: 3.4, label: '3.4%' },
       { firm: 'DWS', value: 3.4, label: '3.4%' },
       { firm: 'EY-Parthenon', value: 3.4, label: '3.4%' },
       { firm: 'IMF', value: 3.4, label: '3.4%' },
@@ -304,7 +304,7 @@ const METRIC_SERIES: Record<
     rows: [
       { firm: 'Pictet AM', value: 4.5, label: '4.5% (spike to 5.5%)' },
       { firm: 'Goldman Sachs AM', value: 4.6, label: '4.6%' },
-      { firm: 'Deutsche Bank', value: 4.7, label: '4.70%' },
+      { firm: 'Deutsche Bank PB', value: 4.7, label: '4.70%' },
       { firm: 'Allianz', value: 4.75, label: '4.5% to 5.0%' },
       { firm: 'BNY Mellon', value: 4.75, label: '4.5% to 5.0%' },
       { firm: 'Charles Schwab', value: 4.75, label: '4.5% to 5.0%' },
@@ -330,7 +330,7 @@ const METRIC_SERIES: Record<
       { firm: 'J.P. Morgan AM', value: 75, label: '~$75 (year-end)' },
       { firm: 'Morgan Stanley', value: 75, label: '~$75 (Q4 2027)' },
       { firm: 'ING', value: 77, label: '$77 Brent avg' },
-      { firm: 'Deutsche Bank', value: 79, label: '$79 Brent' },
+      { firm: 'Deutsche Bank PB', value: 79, label: '$79 Brent' },
       { firm: 'Bank of America', value: 80, label: '$80 Brent avg' },
       { firm: 'RBC Capital Markets', value: 80, label: '$70 / $80 / $100+ Brent' },
       { firm: 'Goldman Sachs AM', value: 82.5, label: '$80 to $85 Brent' },
@@ -404,7 +404,7 @@ const TRANSMISSION_NODES = [
 const AI_FUNNEL_STAGES = [
   { step: '1. Spending', value: '$1.1T to $1.7T', sub: '2027 buildout', detail: 'Cloud and data-center spending ranges from $1.1T (J.P. Morgan AM, State Street) to $1.2T (Standard Chartered), $1.4T (Merrill Lynch, UBS), over $1.5T (Barclays Private Bank), and $1.7T (Morgan Stanley, Pictet).' },
   { step: '2. Borrowing', value: '25% to 40%', sub: 'AI capex funded by debt', detail: 'Standard Chartered expects debt to cover 40% of AI capital spending in 2027, up from 25% in 2026. Pictet cites a Bank of England warning of over $4T in debt plus off-balance-sheet deals.' },
-  { step: '3. Bond Market', value: '49%', sub: 'AI share of IG bonds (Jun)', detail: 'Apollo highlights FactSet consensus showing negative big-tech free cash flow across 2026 to 2027, with AI issuers at 49% of YTD net investment-grade corporate bond supply (as of June 2026). Merrill Lynch notes top data-center developer bond yields jumped from under 5% to ~7%.' },
+  { step: '3. Bond Market', value: '49%', sub: 'High-grade bond share (Jun)', detail: 'Apollo highlights FactSet consensus showing negative big-tech free cash flow across 2026 to 2027, with AI issuers at 49% of YTD net investment-grade corporate bond supply (as of June 2026). Merrill Lynch notes top data-center developer bond yields jumped from under 5% to ~7%.' },
   { step: '4. Power Grid', value: '5 to 7 yrs', sub: 'Gas turbine wait time', detail: 'RBC Capital Markets flags 5 to 7 year wait times for gas power turbines. J.P. Morgan Wealth notes 50 of 51 local US ballot votes restricted data-center builds.' },
   { step: '5. Concentration', value: '80% of spend', sub: 'From 1% of firms', detail: 'J.P. Morgan Wealth (citing Ramp data) notes 80% of enterprise AI spending still comes from 1% of companies. RBC Wealth cites McKinsey surveys showing 37% report AI profit gains.' },
 ];
@@ -741,11 +741,11 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
         if (gdp === null || fed === null || gdp < 0.5 || gdp > 4.0 || fed < 2.5 || fed > 6.0) return null;
         const quadrant =
           gdp >= 2.2 && fed >= 4.5
-            ? 'Stronger growth, higher rates'
+            ? 'Faster growth, higher rates'
             : gdp < 2.2 && fed >= 4.5
               ? 'Slower growth, higher rates'
               : gdp >= 2.2 && fed < 4.5
-                ? 'Stronger growth, lower rates'
+                ? 'Faster growth, lower rates'
                 : 'Slower growth, lower rates';
         return {
           firm: inst.name,
@@ -982,8 +982,8 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
         <section id="stances" className="scroll-mt-20 space-y-5">
           <h2 className="text-xl font-semibold tracking-tight text-foreground">Institutional views</h2>
             <p className="text-muted-foreground">
-              {macroCounts.pos} of {totalCount} institutions expect growth in 2027, {macroCounts.caut} are cautious,
-              {' '}{macroCounts.bal} are neutral, and none predict a US recession.
+              Out of {totalCount} institutional reports, {macroCounts.pos} have a constructive or bullish macro view,
+              {' '}{macroCounts.caut} are cautious, and {macroCounts.bal} are neutral. None make a US recession their base case.
             </p>
             <FigureCard>
               <div className="mb-2 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
@@ -1097,18 +1097,19 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
             </p>
           </div>
             <FigureCard
-              title={`US GDP vs. year-end Fed rate (${macroQuadrantPoints.length})`}
+              title={`US GDP vs. year-end 2027 Fed rate (${macroQuadrantPoints.length})`}
+              note="Dashed lines mark 2.2% US GDP and 4.50% Fed rate."
             >
               <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
-                <span><strong className="text-foreground">Top-left:</strong> Lower growth, higher rates</span>
+                <span><strong className="text-foreground">Top-left:</strong> Slower growth, higher rates</span>
                 <span><strong className="text-foreground">Top-right:</strong> Faster growth, higher rates</span>
-                <span><strong className="text-foreground">Bottom-left:</strong> Lower growth, lower rates</span>
+                <span><strong className="text-foreground">Bottom-left:</strong> Slower growth, lower rates</span>
                 <span><strong className="text-foreground">Bottom-right:</strong> Faster growth, lower rates</span>
               </div>
               <div className="overflow-x-auto">
                 <div className="h-[290px] w-full min-w-[500px]">
                   <ResponsiveContainer width="100%" height="100%">
-                  <ScatterChart margin={{ top: 18, right: 28, left: 6, bottom: 18 }}>
+                  <ScatterChart margin={{ top: 18, right: 28, left: 16, bottom: 18 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
                     <XAxis
                       type="number"
@@ -1122,11 +1123,12 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     <YAxis
                       type="number"
                       dataKey="fed"
-                      name="Fed funds"
+                      name="Fed rate"
                       domain={[3.8, 5.1]}
                       tickFormatter={(v) => `${Number(v).toFixed(2)}%`}
                       tick={{ fontSize: 11, fill: INK_3 }}
-                      width={52}
+                      width={56}
+                      label={{ value: 'Fed rate (%)', angle: -90, position: 'insideLeft', offset: -4, fontSize: 10.5, fill: INK_3 }}
                     />
                     <ReferenceLine x={2.2} stroke="#a1a1aa" strokeDasharray="4 3" />
                     <ReferenceLine y={4.5} stroke="#a1a1aa" strokeDasharray="4 3" />
@@ -1168,17 +1170,29 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                             'Standard Chartered': 'Std Chartered',
                             'Federal Reserve (FOMC)': 'Fed (FOMC)',
                             'CIBC Economics': 'CIBC',
+                            'Barclays Private Bank': 'Barclays PB',
+                            'Deutsche Bank Private Bank': 'DB PB',
+                            'Franklin Templeton': 'Franklin T.',
+                            'Danske Bank': 'Danske',
+                            'Merrill Lynch': 'Merrill',
                           };
                           const label = shortNames[val] ?? val;
-                          const below = val === 'Standard Chartered' || val === 'Franklin Templeton' || val === 'Merrill Lynch';
-                          const dx = val === 'Deutsche Bank' ? 6 : val === 'Franklin Templeton' ? 5 : val === 'Merrill Lynch' ? -4 : 0;
-                          const dy = below ? 16 : -9;
-                          const anchor =
-                            val === 'Deutsche Bank' || val === 'Franklin Templeton'
-                              ? 'start'
-                              : val === 'Merrill Lynch'
-                                ? 'end'
-                                : 'middle';
+                          const placements: Record<string, { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }> = {
+                            Allianz: { dx: -5, dy: -9, anchor: 'end' },
+                            'Barclays Private Bank': { dx: 4, dy: -9, anchor: 'start' },
+                            'Wells Fargo': { dx: 0, dy: -9, anchor: 'middle' },
+                            'Federal Reserve (FOMC)': { dx: -5, dy: -9, anchor: 'end' },
+                            'Danske Bank': { dx: 6, dy: -9, anchor: 'start' },
+                            'Franklin Templeton': { dx: 0, dy: 15, anchor: 'middle' },
+                            'CIBC Economics': { dx: -7, dy: 3, anchor: 'end' },
+                            'Standard Chartered': { dx: 0, dy: 15, anchor: 'middle' },
+                            'Deutsche Bank Private Bank': { dx: 7, dy: 3, anchor: 'start' },
+                            UBS: { dx: 6, dy: -9, anchor: 'start' },
+                            'Merrill Lynch': { dx: 7, dy: 3, anchor: 'start' },
+                            ING: { dx: 0, dy: 15, anchor: 'middle' },
+                            Vanguard: { dx: 0, dy: -9, anchor: 'middle' },
+                          };
+                          const { dx, dy, anchor } = placements[val] ?? { dx: 0, dy: -9, anchor: 'middle' };
                           return (
                             <text
                               x={x + dx}
@@ -1487,7 +1501,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
         {/* Most repeated phrases */}
         <section id="phrases" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
           <h2 className="text-xl font-semibold tracking-tight text-foreground">Most repeated phrases</h2>
-            <FigureCard>
+            <FigureCard title={`Sources mentioning each phrase (out of ${combinedCount})`}>
               <div className="overflow-x-auto">
                 <div className="h-[315px] w-full min-w-[540px]">
                   {ngramRows.length > 0 ? (
@@ -1546,10 +1560,10 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
             <FigureCard
               title={
                 topicViewTab === 'all'
-                  ? `All topics (${topicShares.length})`
+                  ? `All topics (${topicShares.length}) · % of ${combinedCount} outlooks`
                   : topicViewTab === 'tech'
-                    ? `Technology topics (${trendGroups.tech.length})`
-                    : `Macro & market topics (${trendGroups.macro.length})`
+                    ? `Technology topics (${trendGroups.tech.length}) · % of ${combinedCount} outlooks`
+                    : `Macro & market topics (${trendGroups.macro.length}) · % of ${combinedCount} outlooks`
               }
               rightSlot={
                 <div className="flex flex-wrap gap-1">
@@ -1635,7 +1649,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
         <section id="sectors" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
           <h2 className="text-xl font-semibold tracking-tight text-foreground">Topics inside each sector</h2>
             <FigureCard
-              title={`${activeSector.label} (${activeSector.totalDocs} sources)`}
+              title={`${activeSector.label} (% of ${activeSector.totalDocs} matching sources)`}
               rightSlot={
                 <div className="flex flex-wrap gap-1">
                   {sectorBreakdowns.map((sec) => (
@@ -1856,7 +1870,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
         <section id="macro-tone" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
           <h2 className="text-xl font-semibold tracking-tight text-foreground">Outlook tone by region</h2>
-              <FigureCard>
+              <FigureCard title={`${totalCount} institutional reports`}>
                 <div className="mb-2 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: INK_1 }} /> Positive</span>
                   <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: INK_2 }} /> Neutral</span>

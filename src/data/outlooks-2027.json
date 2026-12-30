@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-31",
   "institutionCount": 109,
   "institutions": [
     {
@@ -946,7 +946,7 @@
         "Favor US and European corporate bonds (notably European Investment Grade) and inflation-linked bonds over government bonds pressured by fiscal and inflation concerns.",
         "Pursue active equity selection with ongoing tech vs. non-tech split and uncertainty over long-term AI winners, backed by positive corporate earnings growth.",
         "Prioritize selectivity, flexibility, and resilience across portfolios as AI moves from promise to reality.",
-        "BNP Paribas Economic Research projects US GDP at 2.8% to 2.9%, Japan near 1.0%, US core inflation around 3.0%, Euro core 2.4% to 2.8%, and ECB deposit rate plateauing at 2.75%."
+        "BNP Paribas Economic Research projects US GDP at 2.8%, Japan near 1.0%, US core inflation around 3.0%, Euro core 2.4% to 2.8%, and ECB deposit rate plateauing at 2.75%."
       ],
       "topRisks": [
         "Persistent global inflation and fiscal deficits weighing on sovereign bond markets.",
@@ -1553,7 +1553,7 @@
       "shortUrl": "https://shorturl.fm/mNBrR",
       "url": "https://research.danskebank.com/research/article/9f272ef2-393c-42af-a327-f4e4564702bd/EN",
       "sourceType": "Summary Research",
-      "headlineThesis": "Steady but inflation-constrained growth leads to a notably hawkish central bank stance on both sides of the Atlantic. Danske sees the ECB hiking once more to 2.75% to 3.00% in March 2027 and the Fed holding restrictive at 4.50% to 4.75% through most of 2027.",
+      "headlineThesis": "Steady but inflation-constrained growth leads to a notably hawkish central bank stance on both sides of the Atlantic. Danske sees the ECB hiking to 3.00% by March 2027 and the Fed holding restrictive at 4.50% to 4.75% through most of 2027.",
       "stance": {
         "macro": "Constructive",
         "equities": "Neutral",
@@ -3376,7 +3376,7 @@
       "shortUrl": "https://shorturl.fm/vyYEn",
       "url": "https://www.man.com/global-outlook",
       "sourceType": "Summary Web",
-      "headlineThesis": "Man Group warns that slower growth, stubborn inflation, and mounting sovereign debt leave little margin for error as markets walk a thin margin in 2027. With 'frictional populism,' widening wealth inequality, and a high likelihood of an AI capex slowdown, active management and physical commodity fundamentals will be main.",
+      "headlineThesis": "Man Group warns that slower growth, stubborn inflation, and mounting sovereign debt leave little margin for error as markets walk a thin margin in 2027. With 'frictional populism,' widening wealth inequality, and a high likelihood of an AI capex slowdown, active management and physical commodity fundamentals will drive returns.",
       "stance": {
         "macro": "Cautious",
         "equities": "Selective",
@@ -4821,7 +4821,7 @@
       "shortUrl": "",
       "url": "https://www.privatebanking.societegenerale.com/en/insights/weekly-update-ecb-and-fed-diverging-signals-heading-into-2027/",
       "sourceType": "Summary Web",
-      "headlineThesis": "Societe Generale sets a year-end 2027 S&P 500 target of 8,500 on corporate earnings and multi-year AI capex, while warning sticky services inflation could push the Fed toward 5%.",
+      "headlineThesis": "Societe Generale sets a year-end 2027 S&P 500 target of 8,500 on corporate earnings and multi-year AI capex, with sticky services inflation keeping the Fed at 4.25% to 4.50% (and 10Y Treasury risk toward 5%).",
       "stance": {
         "macro": "Constructive",
         "equities": "Overweight",
@@ -5818,8 +5818,8 @@
     "themeBreakdown": [
       {
         "theme": "Security and cyber",
-        "predictions": 21,
-        "people": 21
+        "predictions": 20,
+        "people": 20
       },
       {
         "theme": "Startups, software, and venture",
@@ -5833,8 +5833,8 @@
       },
       {
         "theme": "Compute, chips, and data centers",
-        "predictions": 15,
-        "people": 15
+        "predictions": 16,
+        "people": 16
       },
       {
         "theme": "Science, bio, robotics, and hardware",
@@ -6066,7 +6066,7 @@
         "affiliation": "Partner, Bessemer Venture Partners",
         "sourceKind": "Institution",
         "sourceTitle": "2027 AI Vertical & Frontier Outlook",
-        "sourceUrl": "https://x.com/TaliaGold",
+        "sourceUrl": "https://x.com/TaliaGold/status/2135430154688078072",
         "theme": "AI models and labs",
         "date": "Dec 22, 2026",
         "text": "The best vertical frontier models of 2027 will not be for sale: labs keep them internal for proprietary bets such as bio models discovering drugs."
@@ -6076,7 +6076,7 @@
         "affiliation": "Partner, Bessemer Venture Partners",
         "sourceKind": "Institution",
         "sourceTitle": "2027 AI Vertical & Frontier Outlook",
-        "sourceUrl": "https://x.com/TaliaGold",
+        "sourceUrl": "https://x.com/TaliaGold/status/2135430154688078072",
         "theme": "Agents and the future of work",
         "date": "Dec 22, 2026",
         "text": "Back-office workflows automate aggressively while front-office human labor demand rises; post-training hype cools except for control and sovereignty."
@@ -6086,7 +6086,7 @@
         "affiliation": "Research, Paradigm",
         "sourceKind": "Individual",
         "sourceTitle": "2027 Quarterly AI Forecast",
-        "sourceUrl": "https://x.com/danrobinson",
+        "sourceUrl": "https://x.com/danrobinson/status/2125699708559802741",
         "theme": "AI models and labs",
         "date": "Nov 25, 2026",
         "text": "Q1 brings better taste and judgment; Q2 hits an Opus 4.5 moment in research (20% to >80% of a researcher's job, held internal); Q3 delivers a spark of RSI (~2 years of progress in 3 months) before regulation slows it."
@@ -6096,7 +6096,7 @@
         "affiliation": "Research, Paradigm",
         "sourceKind": "Individual",
         "sourceTitle": "2027 Quarterly AI Forecast",
-        "sourceUrl": "https://x.com/danrobinson",
+        "sourceUrl": "https://x.com/danrobinson/status/2125699708559802741",
         "theme": "AI models and labs",
         "date": "Nov 25, 2026",
         "text": "Open-source models lag in Q1 with no RSI spark, then advance faster than the frontier by Q4 via catch-up effects. Biology stays jagged with limited medical impact so far."
@@ -6106,9 +6106,9 @@
         "affiliation": "CEO, Tesla & SpaceX",
         "sourceKind": "Individual",
         "sourceTitle": "Public 2027 Statement",
-        "sourceUrl": "https://x.com/elonmusk",
+        "sourceUrl": "https://x.com/elonmusk/status/2136330436267622853",
         "theme": "AI models and labs",
-        "date": "Dec 2026",
+        "date": "Dec 25, 2026",
         "text": "Digital superintelligence will exceed almost all, maybe all, humans at everything in 2027."
       },
       {
@@ -6116,7 +6116,7 @@
         "affiliation": "CEO, The General Intelligence Co.",
         "sourceKind": "Individual",
         "sourceTitle": "2027 AI Predictions",
-        "sourceUrl": "https://x.com/ndrewpignanelli",
+        "sourceUrl": "https://x.com/ndrewpignanelli/status/2135433691468050447",
         "theme": "Security and cyber",
         "date": "Dec 22, 2026",
         "text": "A major bank suffers a cyberattack that knocks it offline for more than 24 hours in 2027."
@@ -6126,7 +6126,7 @@
         "affiliation": "CEO, The General Intelligence Co.",
         "sourceKind": "Individual",
         "sourceTitle": "2027 AI Predictions",
-        "sourceUrl": "https://x.com/ndrewpignanelli",
+        "sourceUrl": "https://x.com/ndrewpignanelli/status/2135433691468050447",
         "theme": "Policy, society, and geopolitics",
         "date": "Dec 22, 2026",
         "text": "The US government takes an ownership stake in major frontier AI labs and soft-nationalizes them through oversight, alongside rising UBI policy debates."
@@ -6136,9 +6136,9 @@
         "affiliation": "CEO, Microsoft AI",
         "sourceKind": "Individual",
         "sourceTitle": "Public 2027 Knowledge-Work & SSA Outlook",
-        "sourceUrl": "https://x.com/mustafasuleyman",
+        "sourceUrl": "https://x.com/mustafasuleyman/status/2129423138874401075",
         "theme": "Agents and the future of work",
-        "date": "Dec 2026",
+        "date": "Dec 6, 2026",
         "text": "AI reaches human-level performance across most digital knowledge work (2027 to 2028) while self-sustaining agents earn revenue and buy their own compute."
       },
       {
@@ -6146,7 +6146,7 @@
         "affiliation": "Co-founder, Cursor (acquired by SpaceX Aug 2026)",
         "sourceKind": "Individual",
         "sourceTitle": "Year of the AI Employee",
-        "sourceUrl": "https://x.com/mntruell",
+        "sourceUrl": "https://x.com/mntruell/status/2135516175555776752",
         "theme": "Agents and the future of work",
         "date": "Dec 22, 2026",
         "text": "Predicts '2027 will be the year of the AI employee' in his Dec 22 post."
@@ -6156,7 +6156,7 @@
         "affiliation": "CEO, Vercel",
         "sourceKind": "Individual",
         "sourceTitle": "Agentic Organizations Outlook",
-        "sourceUrl": "https://x.com/rauchg",
+        "sourceUrl": "https://x.com/rauchg/status/2135878253055508813",
         "theme": "Agents and the future of work",
         "date": "Dec 23, 2026",
         "text": "In 2027, software moves beyond single chat windows (\"mainframe era\" of AI) into agentic organizations: coordinated teams that recover from failures and act autonomously."
@@ -6165,21 +6165,21 @@
         "author": "Aaron Levie",
         "affiliation": "CEO, Box",
         "sourceKind": "Individual",
-        "sourceTitle": "Agent-First Enterprise Software",
-        "sourceUrl": "https://x.com/levie",
+        "sourceTitle": "10-20x Team Output Gap in 2027",
+        "sourceUrl": "https://x.com/levie/status/2136848546066206939",
         "theme": "Startups, software, and venture",
         "date": "Dec 26, 2026",
-        "text": "In 2027, the next generation of enterprise software is built agent-first rather than human-first, turning clean context management into a critical corporate asset."
+        "text": "Predicts two similar teams with the same budget and talent can see a 10x to 20x difference in output based on their technology, workflow, and system choices."
       },
       {
         "author": "Conviction (Sarah Guo)",
         "affiliation": "Venture capital firm / No Priors",
         "sourceKind": "Institution",
-        "sourceTitle": "No Priors 2027 Outlook",
-        "sourceUrl": "https://x.com/saranormous",
-        "theme": "Security and cyber",
+        "sourceTitle": "Vertical Integration Returns in 2027",
+        "sourceUrl": "https://x.com/saranormous/status/2134158493624180933",
+        "theme": "Compute, chips, and data centers",
         "date": "Dec 19, 2026",
-        "text": "A 1% vs 99% adoption gap opens as agent swarms accelerate, paired with a cyber 'vulnpocalypse' across offense and defense."
+        "text": "Expects vertical integration to return in 2027 across chips/inference, robotics, and bio as owning costs and supply becomes a strategic imperative."
       },
       {
         "author": "FirstMark (Matt Turck)",
@@ -6206,9 +6206,9 @@
         "affiliation": "Macro research firm",
         "sourceKind": "Institution",
         "sourceTitle": "Intelligence Supercycle 2027",
-        "sourceUrl": "https://x.com/RaoulGMI",
+        "sourceUrl": "https://x.com/RaoulGMI/status/2135050773243249104",
         "theme": "Markets, public companies, and crypto",
-        "date": "Dec 2026",
+        "date": "Dec 21, 2026",
         "text": "AI infrastructure demand alters traditional liquidity cycles, keeping capital demand high alongside the intelligence explosion and normal personal agents."
       },
       {
@@ -6216,9 +6216,9 @@
         "affiliation": "Independent AI commentator (tracking Epoch AECI)",
         "sourceKind": "Individual",
         "sourceTitle": "Frontier Capability Tracking",
-        "sourceUrl": "https://x.com/scaling01",
+        "sourceUrl": "https://x.com/scaling01/status/2134119433631101028",
         "theme": "AI models and labs",
-        "date": "Dec 2026",
+        "date": "Dec 19, 2026",
         "text": "Expects Anthropic to surpass 200 AECI before the end of April 2027 with its next frontier release."
       },
       {
@@ -6236,19 +6236,19 @@
         "affiliation": "Independent AI analyst",
         "sourceKind": "Individual",
         "sourceTitle": "2027 AI R&D Commentary",
-        "sourceUrl": "https://x.com/AndrewCurran_",
+        "sourceUrl": "https://x.com/AndrewCurran_/status/2134931284304539742",
         "theme": "Science, bio, robotics, and hardware",
-        "date": "Dec 2026",
-        "text": "Models port kernels and bring up new chip architectures in days instead of months, collapsing the marginal cost of digital IP."
+        "date": "Dec 21, 2026",
+        "text": "Expects 2027 to mark the start of frontier AI models generating major research breakthroughs in biology and physics, citing an unnamed OpenAI internal math and CS model."
       },
       {
         "author": "roon",
         "affiliation": "Independent AI researcher",
         "sourceKind": "Individual",
         "sourceTitle": "Autonomous Research 2027",
-        "sourceUrl": "https://x.com/tszzl",
+        "sourceUrl": "https://x.com/tszzl/status/2133508914104987868",
         "theme": "AI models and labs",
-        "date": "Dec 2026",
+        "date": "Dec 17, 2026",
         "text": "Model-driven autonomous research produces deep learning breakthroughs that many observers will defensibly call superintelligence."
       },
       {
@@ -7166,7 +7166,7 @@
   "faultLines": [
     {
       "title": "AI in 2027: Spending Test vs. 10x Jump",
-      "wallStreet": "51 of 109 institutions are Selective and 15 are Cautious or Skeptical on AI. Reports focus on payback proof, negative big-tech free cash flow (Apollo), debt share rising from 25% to 40% (Standard Chartered), and 5 to 7 year gas turbine waits (RBC Capital Markets).",
+      "wallStreet": "52 of 109 institutions are Selective and 15 are Cautious or Skeptical on AI. Reports focus on payback proof, negative big-tech free cash flow (Apollo), debt share rising from 25% to 40% (Standard Chartered), and 5 to 7 year gas turbine waits (RBC Capital Markets).",
       "siliconValley": "Researchers, founders, and investors cite sharp jumps: '10X progress' (Elad Gil), 'year of the AI employee' (Michael Truell), research automation and AI helping improve newer models (Dan Robinson), and $100B agent-led online sales (Menlo Ventures).",
       "signal": "Enterprise AI payback and big-tech borrowing costs vs. real autonomous agent deployment."
     },
@@ -7210,7 +7210,7 @@
       "typical": "2.1% to 2.4%",
       "inflation": "2.4% to 3.0% (official Fed core estimate: 2.7%)",
       "policy": "US Fed year-end 2027 rate: 4.00% to 5.00% (official Fed median: 4.625%); early hikes vs. late-2027 cuts",
-      "sources": "Vanguard 3.0%; BNP Paribas 2.8% to 2.9%; Fed, Franklin Templeton, UniCredit 2.5%; OECD, Scotiabank 2.4%; IMF, HSBC, ING, Merrill Lynch, UBS 2.3%; World Bank 2.1%; CIBC 1.8%; J.P. Morgan AM 1.6%"
+      "sources": "Vanguard 3.0%; BNP Paribas 2.8%; Fed, Franklin Templeton, UniCredit 2.5%; OECD, Scotiabank 2.4%; IMF, HSBC, ING, Merrill Lynch, UBS 2.3%; World Bank 2.1%; CIBC 1.9%; J.P. Morgan AM 1.6%"
     },
     {
       "region": "Eurozone",
