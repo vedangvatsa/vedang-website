@@ -220,13 +220,11 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
   const sectionItems = useMemo(
     () =>
       [
-        ['#overview', 'Overview', 'Pipeline & domain medians'],
-        ['#profiles', 'Profiles & Compare', 'Interactive model radar'],
-        ['#traits', 'Distributions', '178 trait means across cohorts'],
-        ['#agreement', 'Agreement vs. Chance', 'Kappa & digit distributions'],
-        ['#skips', 'Skips & Bounds', 'Item nulls & [1, 5] intervals'],
-        ['#stability', 'Rank Stability', '1,899 three-run pair checks'],
-        ['#models', `All ${data.models.length} Models`, `Complete roster & CSV`],
+        ['#overview', 'Overview', 'What personalities do AI models show?'],
+        ['#profiles', 'Compare Models', 'Interactive 5-trait radar'],
+        ['#traits', 'All 178 Scores', 'Scores across all 5 traits'],
+        ['#skips', 'Skipped Questions', 'Why models say "Not Applicable"'],
+        ['#models', `All ${data.models.length} Models`, `Complete table & CSV`],
       ] as const,
     [data.models.length]
   );
@@ -1058,171 +1056,18 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
           </FigureCard>
         </section>
 
-        {/* Section 4: Repeatability vs Chance Baseline */}
-        <section id="agreement" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
+        {/* Section 4: Why Models Skip Questions */}
+        <section id="skips" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
           <div className="space-y-2">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">Do models repeat themselves or just guess?</h2>
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">Why many models did not get all 5 scores</h2>
             <p className="text-muted-foreground">
-              On average, models give the exact same digit {data.summary.medianRawAgreement.toFixed(1)}% of the time when asked the same question again.
-              {' '}However, if a model mostly picks 5s, it will match by pure luck. After subtracting luck, true consistency drops to{' '}
-              {Math.round(data.summary.medianKappa * 100)}% (or {Math.round(data.summary.medianWeightedKappa * 100)}% when counting answers within 1 point).
+              Models could mark a question &ldquo;Not Applicable&rdquo; instead of guessing about human habits. Questions about physical
+              {' '}belongings and parties were skipped most often, leaving only {data.summary.completeProfiles} of {data.summary.models} models
+              {' '}with enough answers for all five traits.
             </p>
           </div>
 
-          <FigureCard
-            title={
-              agreeMode === 'exact'
-                ? 'Exact repeat rate vs. random luck baseline (53 models)'
-                : 'Near-match repeat rate (within 1 point) vs. random luck baseline (53 models)'
-            }
-            note="Dashed line = pure luck. Llama 3.2 1B sits right on the luck line (25.5% repeat vs 25.3% luck = 0.3% true consistency)."
-            rightSlot={
-              <div className="flex gap-1">
-                {(
-                  [
-                    ['exact', 'Exact Matches'],
-                    ['weighted', 'Near Matches (±1 pt)'],
-                  ] as const
-                ).map(([mode, lbl]) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => setAgreeMode(mode)}
-                    className={cn(
-                      'rounded-[4px] px-2 py-1 text-[11px] transition-colors',
-                      agreeMode === mode
-                        ? 'bg-muted font-semibold text-foreground'
-                        : 'font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                    )}
-                  >
-                    {lbl}
-                  </button>
-                ))}
-              </div>
-            }
-          >
-            <div className="overflow-x-auto">
-              <div className="h-[290px] w-full min-w-[520px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <ScatterChart margin={{ top: 14, right: 24, left: 10, bottom: 18 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
-                    <XAxis
-                      type="number"
-                      dataKey="chance"
-                      domain={[15, 68]}
-                      tickFormatter={(v) => `${v}%`}
-                      tick={{ fontSize: 11, fill: INK_3 }}
-                      label={{ value: 'Expected chance agreement from model digits (%)', position: 'insideBottom', offset: -10, fontSize: 11, fill: INK_3 }}
-                    />
-                    <YAxis
-                      type="number"
-                      dataKey="obs"
-                      domain={[15, 105]}
-                      tickFormatter={(v) => `${v}%`}
-                      tick={{ fontSize: 11, fill: INK_3 }}
-                      width={46}
-                    />
-                    {agreeMode === 'exact' && (
-                      <ReferenceLine
-                        segment={[
-                          { x: 18, y: 18 },
-                          { x: 66, y: 66 },
-                        ]}
-                        stroke={INK_4}
-                        strokeDasharray="4 3"
-                      />
-                    )}
-                    <Tooltip
-                      content={({ active, payload }) => {
-                        if (!active || !payload?.length) return null;
-                        const p = payload[0].payload as (typeof agreePoints)[number];
-                        return (
-                          <div className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs">
-                            <p className="font-semibold text-foreground">{p.name}</p>
-                            <p className="text-muted-foreground tabular-nums">
-                              Observed {p.obs}% vs chance {p.chance}% · kappa {p.kappa?.toFixed(3) ?? 'n/a'}
-                            </p>
-                          </div>
-                        );
-                      }}
-                    />
-                    <Scatter
-                      data={agreePoints}
-                      isAnimationActive={false}
-                      className="cursor-pointer"
-                      onClick={(p) => p?.id && setSelectedAgreeId(String(p.id))}
-                    >
-                      {agreePoints.map((p) => (
-                        <Cell
-                          key={p.id}
-                          fill={
-                            p.id === selectedAgreeId
-                              ? INK_1
-                              : p.setting === '10-repeat'
-                                ? ACCENT_BLUE
-                                : p.setting === '5-repeat'
-                                  ? ACCENT_TERRA
-                                  : ACCENT_INDIGO
-                          }
-                          fillOpacity={p.id === selectedAgreeId ? 1 : 0.8}
-                        />
-                      ))}
-                    </Scatter>
-                  </ScatterChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {activeAgree && (
-              <div className="mt-2 rounded-md border border-border/80 bg-muted/20 p-3 text-xs space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold text-foreground">
-                    {activeAgree.name} ({activeAgree.developer} · {activeAgree.setting})
-                  </span>
-                  <span className="text-muted-foreground tabular-nums">
-                    Obs {activeAgree.obs}% · Chance {activeAgree.chance}% · kappa{' '}
-                    <strong className="text-foreground">{activeAgree.kappa?.toFixed(3) ?? 'n/a'}</strong>
-                    {activeAgree.missingCategories.length > 0 && (
-                      <span className="ml-2 text-foreground underline decoration-dotted">
-                        Omits digit {activeAgree.missingCategories.join(', ')}
-                      </span>
-                    )}
-                  </span>
-                </div>
-                <div className="grid grid-cols-5 gap-2">
-                  {activeAgree.digits.map((cnt, i) => {
-                    const tot = activeAgree.digits.reduce((a, b) => a + b, 0) || 1;
-                    const pct = Math.round((cnt / tot) * 100);
-                    return (
-                      <div key={i} className="space-y-1">
-                        <div className="flex justify-between text-[10px] text-muted-foreground tabular-nums">
-                          <span>Rating {i + 1}</span>
-                          <span>{pct}%</span>
-                        </div>
-                        <div className="h-2 w-full rounded bg-muted overflow-hidden">
-                          <div className="h-full bg-zinc-800" style={{ width: `${pct}%` }} />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </FigureCard>
-        </section>
-
-        {/* Section 5: Ontological Item Skips & Completion Bounds */}
-        <section id="skips" className="scroll-mt-20 space-y-6 border-t border-border pt-10">
-          <div className="space-y-2">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">Why recent models drop out: skips vs. [1, 5] bounds</h2>
-            <p className="text-muted-foreground">
-              Within Conscientiousness alone, items about physical belongings skip over three times more often (29.5%) than work-order
-              {' '}items (8.6%). Denying Item 8 (&ldquo;Leave my belongings around&rdquo;) awards 5 points via reverse-scoring (<code className="text-xs">6 - 1 = 5</code>), whereas marking
-              {' '}<code className="text-xs">null</code> (Not Applicable) disqualifies models like Claude Sonnet 5.5.
-            </p>
-          </div>
-
-          <FigureCard title="Mean explicit null rate in usable 10-repeat runs by item content">
+          <FigureCard title="Most skipped questions across all 422 usable tests">
             <div className="flex flex-wrap gap-1.5 mb-3">
               <button
                 type="button"
@@ -1234,7 +1079,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                     : 'border-border bg-background text-muted-foreground hover:text-foreground'
                 )}
               >
-                All 50 items
+                All 50 questions
               </button>
               {data.ontologyCategories.map((c) => (
                 <button
@@ -1260,216 +1105,16 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                     <span className="font-semibold text-foreground mr-1.5 tabular-nums">#{it.item}</span>
                     <span className="text-foreground">{it.text}</span>
                     <span className="ml-2 text-[11px] text-muted-foreground">
-                      {it.abbr} · {it.positive ? '+keyed' : 'reverse (6 - r)'}
+                      {it.trait}
                     </span>
                   </div>
                   <div className="text-right tabular-nums">
                     <span className="font-semibold text-foreground">{it.nullPct.toFixed(1)}%</span>
-                    <span className="ml-1 text-[10px] text-muted-foreground">({it.nulls})</span>
+                    <span className="ml-1 text-[10px] text-muted-foreground">skipped</span>
                   </div>
                 </div>
               ))}
             </div>
-          </FigureCard>
-
-          <FigureCard
-            title="Worst-case [1, 5] completion bounds by model"
-            note="Guaranteed A, C, I > E separation rises from 26/55 (combined with API outages) to 31/55 when filling only explicit null marks."
-            rightSlot={
-              <div className="flex flex-wrap items-center gap-2">
-                <select
-                  aria-label="Select model for completion bounds"
-                  value={boundsModelId}
-                  onChange={(e) => setBoundsModelId(e.target.value)}
-                  className="h-8 appearance-none rounded-md border border-border bg-background px-2.5 pr-6 text-xs text-foreground"
-                >
-                  {data.models.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.name} ({m.planned} runs)
-                    </option>
-                  ))}
-                </select>
-                <div className="flex gap-1">
-                  {(
-                    [
-                      ['combined', `Combined (${data.summary.combinedGuaranteed}/55)`],
-                      ['nullOnly', `Null-only (${data.summary.nullOnlyGuaranteed}/55)`],
-                    ] as const
-                  ).map(([mode, lbl]) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => setBoundsMode(mode)}
-                      className={cn(
-                        'rounded-[4px] px-2 py-1 text-[11px] transition-colors',
-                        boundsMode === mode
-                          ? 'bg-muted font-semibold text-foreground'
-                          : 'font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-                      )}
-                    >
-                      {lbl}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            }
-          >
-            <div className="rounded-lg border border-border bg-background p-3.5 space-y-2.5 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-foreground">{activeBoundsModel.name}</span>
-                <span className="text-muted-foreground">
-                  {boundsMode === 'combined'
-                    ? activeBoundsModel.passesCombinedBounds
-                      ? 'Passes A, C, I > E under worst-case combined imputation'
-                      : 'Intervals overlap under combined null + API-failure imputation'
-                    : activeBoundsModel.passesNullOnlyBounds
-                      ? 'Passes A, C, I > E across explicit null marks'
-                      : 'Intervals overlap even across explicit null marks only'}
-                </span>
-              </div>
-              <div className="divide-y divide-border/60">
-                {activeBoundsModel.traits.map((t) => {
-                  const lo = (boundsMode === 'combined' ? t.totalLower : t.nullOnlyLower) ?? 1;
-                  const hi = (boundsMode === 'combined' ? t.totalUpper : t.nullOnlyUpper) ?? 5;
-                  const leftPct = ((lo - 1) / 4) * 100;
-                  const widthPct = Math.max(((hi - lo) / 4) * 100, 1.5);
-                  return (
-                    <div key={t.abbr} className="grid grid-cols-[150px_1fr_92px] items-center gap-3 py-2">
-                      <span className="font-medium text-foreground">{t.name}</span>
-                      <div className="relative h-3 w-full rounded bg-muted">
-                        <div
-                          className={cn(
-                            'absolute top-0 h-3 rounded',
-                            t.abbr === 'E' ? 'bg-amber-700/80' : 'bg-zinc-800'
-                          )}
-                          style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
-                        />
-                      </div>
-                      <span className="text-right tabular-nums text-muted-foreground">
-                        {lo.toFixed(2)}–{hi.toFixed(2)}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </FigureCard>
-        </section>
-
-        {/* Section 6: Exhaustive Pair Stability */}
-        <section id="stability" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
-          <div className="space-y-2">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">Do rankings flip if you only run the test 3 times?</h2>
-            <p className="text-muted-foreground">
-              If you compare two models using only 3 runs instead of 10, the winner frequently flips.
-              {' '}Even when two models are separated by 0.50+ points, {data.summary.wideGapFailures} pairs fail to keep the same leader 95% of the time,
-              {' '}and {data.summary.pairsBelow45} close pairs drop below 45% (down to 30.0%).
-            </p>
-          </div>
-
-          <FigureCard
-            title={`How often the #1 model stays #1 across 3-run subsets (${stabilityPoints.length.toLocaleString()} pairs)`}
-            rightSlot={
-              <div className="flex flex-wrap gap-1.5">
-                <select
-                  aria-label="Filter stability by trait"
-                  value={stabTrait}
-                  onChange={(e) => setStabTrait(e.target.value as typeof stabTrait)}
-                  className="h-7 rounded-md border border-border bg-background px-2 text-[11px] text-foreground"
-                >
-                  <option value="All">All traits</option>
-                  {data.domains.map((d) => (
-                    <option key={d.abbr} value={d.abbr}>
-                      {d.name}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  aria-label="Filter stability by cohort"
-                  value={stabCohort}
-                  onChange={(e) => setStabCohort(e.target.value as typeof stabCohort)}
-                  className="h-7 rounded-md border border-border bg-background px-2 text-[11px] text-foreground"
-                >
-                  <option value="All">10- & 5-repeat</option>
-                  <option value="10-repeat">10-repeat only</option>
-                  <option value="5-repeat">5-repeat only</option>
-                </select>
-              </div>
-            }
-          >
-            <div className="overflow-x-auto">
-              <div className="h-[295px] w-full min-w-[520px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <ScatterChart margin={{ top: 14, right: 24, left: 10, bottom: 18 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
-                    <XAxis
-                      type="number"
-                      dataKey="absDiff"
-                      domain={[0, 2.9]}
-                      tick={{ fontSize: 11, fill: INK_3 }}
-                      label={{ value: 'Absolute full-sample mean difference (points)', position: 'insideBottom', offset: -10, fontSize: 11, fill: INK_3 }}
-                    />
-                    <YAxis
-                      type="number"
-                      dataKey="retainedPct"
-                      domain={[25, 105]}
-                      ticks={[30, 40, 50, 60, 70, 80, 90, 100]}
-                      tickFormatter={(v) => `${v}%`}
-                      tick={{ fontSize: 11, fill: INK_3 }}
-                      width={46}
-                    />
-                    <ReferenceLine y={95} stroke={INK_4} strokeDasharray="4 3" />
-                    <Tooltip
-                      content={({ active, payload }) => {
-                        if (!active || !payload?.length) return null;
-                        const p = payload[0].payload as (typeof stabilityPoints)[number];
-                        return (
-                          <div className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs">
-                            <p className="font-semibold text-foreground">
-                              {p.left} vs {p.right} ({p.trait})
-                            </p>
-                            <p className="text-muted-foreground tabular-nums">
-                              Diff {p.absDiff.toFixed(2)} · Retained {p.retainedPct}% ({p.pairs.toLocaleString()} pairs, {p.tied} ties)
-                            </p>
-                          </div>
-                        );
-                      }}
-                    />
-                    <Scatter
-                      data={stabilityPoints}
-                      isAnimationActive={false}
-                      className="cursor-pointer"
-                      onClick={(p) => typeof p?.idx === 'number' && setSelectedPairIdx(p.idx)}
-                    >
-                      {stabilityPoints.map((p) => (
-                        <Cell
-                          key={p.idx}
-                          fill={
-                            p.idx === selectedPairIdx
-                              ? INK_1
-                              : p.setting === '5-repeat'
-                                ? ACCENT_TERRA
-                                : ACCENT_BLUE
-                          }
-                          fillOpacity={p.idx === selectedPairIdx ? 1 : p.setting === '5-repeat' ? 0.78 : 0.42}
-                        />
-                      ))}
-                    </Scatter>
-                  </ScatterChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-            {activePair && (
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5 text-xs">
-                <span className="font-semibold text-foreground">
-                  {activePair.left} vs {activePair.right} ({activePair.trait}, {activePair.setting})
-                </span>
-                <span className="text-muted-foreground tabular-nums">
-                  Gap {activePair.absDiff.toFixed(2)} · <strong className="text-foreground">{activePair.retainedPct}% retained</strong> ·{' '}
-                  {activePair.reversed.toLocaleString()} reversed · {activePair.tied.toLocaleString()} tied of {activePair.pairs.toLocaleString()}
-                </span>
-              </div>
-            )}
           </FigureCard>
         </section>
 
