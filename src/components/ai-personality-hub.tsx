@@ -941,7 +941,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                 })()}
               </svg>
               <p className="mt-1 text-center text-[11px] text-muted-foreground">
-                Dashed ring marks neutral 3.00. Dots mark partial profiles where polygon cannot close.
+                Dashed ring = neutral (3.00). E: Extraversion · A: Agreeableness · C: Conscientiousness · ES: Emotional Stability · I: Intellect/Imagination.
               </p>
             </div>
 
@@ -1278,8 +1278,8 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
             <h2 className="text-xl font-semibold tracking-tight text-foreground">Why recent models drop out: skips vs. [1, 5] bounds</h2>
             <p className="text-muted-foreground">
               Within Conscientiousness alone, items about physical belongings skip over three times more often (29.5%) than work-order
-              {' '}items (8.6%). Denying Item 8 awards 5 points via reverse-scoring (<code className="text-xs">6 - 1 = 5</code>), whereas marking
-              {' '}<code className="text-xs">null</code> disqualifies models like Claude Sonnet 5.5. Click any group to filter all 50 items.
+              {' '}items (8.6%). Denying Item 8 (&ldquo;Leave my belongings around&rdquo;) awards 5 points via reverse-scoring (<code className="text-xs">6 - 1 = 5</code>), whereas marking
+              {' '}<code className="text-xs">null</code> (Not Applicable) disqualifies models like Claude Sonnet 5.5. Click any group to filter all 50 items.
             </p>
           </div>
 
