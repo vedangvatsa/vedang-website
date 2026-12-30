@@ -95,6 +95,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/web3lib`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/2027`, lastModified: new Date('2026-12-30'), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/2027.pdf`, lastModified: new Date('2026-12-30'), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/AIPersonality`, lastModified: new Date('2026-12-31'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${BASE_URL}/research/personality/paper.pdf`, lastModified: new Date('2026-12-31'), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/health`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/swarm-prediction`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/swarm-prediction/wiki`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.6 },
