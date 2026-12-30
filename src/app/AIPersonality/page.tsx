@@ -85,8 +85,7 @@ export default function AiPersonalityPage() {
         Only {dataset.summary.completeProfiles} of {dataset.summary.models} models (40%) answered enough questions to receive scores on all five
         traits. Among those {dataset.summary.completeProfiles}, {dataset.summary.commonPattern} scored high on Agreeableness ({dataset.domains[1].median.toFixed(2)}),
         Conscientiousness ({dataset.domains[2].median.toFixed(2)}), and Intellect/Imagination ({dataset.domains[4].median.toFixed(2)}), and lower on
-        Extraversion ({dataset.domains[0].median.toFixed(2)}). The charts below show how consistent these scores really are, why newer models drop out,
-        and how easily model rankings flip.
+        Extraversion ({dataset.domains[0].median.toFixed(2)}).
       </p>
 
       <section aria-label="AI Personality interactive charts and data" className="w-full">
