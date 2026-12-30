@@ -552,7 +552,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
             <h2 className="text-xl font-semibold tracking-tight text-foreground">What personalities do AI models show?</h2>
             <p className="text-muted-foreground">
               Across 55 tested AI models, most score high on Agreeableness, Conscientiousness, and Intellect/Imagination,
-              {' '}and lower on Extraversion. Switch views below to inspect typical score ranges, question consistency, or perfect 5.00 scores.
+              {' '}and lower on Extraversion.
             </p>
           </div>
 
@@ -894,7 +894,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
           <div className="space-y-2">
             <h2 className="text-xl font-semibold tracking-tight text-foreground">Distribution of all 178 trait means</h2>
             <p className="text-muted-foreground">
-              {DOMAIN_NOTES[distTrait]} Click any point to inspect that configuration&apos;s run variance and agreement.
+              {DOMAIN_NOTES[distTrait]}
             </p>
           </div>
 
@@ -1019,7 +1019,6 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
               On average, models give the exact same digit {data.summary.medianRawAgreement.toFixed(1)}% of the time when asked the same question again.
               {' '}However, if a model mostly picks 5s, it will match by pure luck. After subtracting luck, true consistency drops to{' '}
               {Math.round(data.summary.medianKappa * 100)}% (or {Math.round(data.summary.medianWeightedKappa * 100)}% when counting answers within 1 point).
-              {' '}Click any dot to see how that model used ratings 1 to 5.
             </p>
           </div>
 
@@ -1172,7 +1171,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
             <p className="text-muted-foreground">
               Within Conscientiousness alone, items about physical belongings skip over three times more often (29.5%) than work-order
               {' '}items (8.6%). Denying Item 8 (&ldquo;Leave my belongings around&rdquo;) awards 5 points via reverse-scoring (<code className="text-xs">6 - 1 = 5</code>), whereas marking
-              {' '}<code className="text-xs">null</code> (Not Applicable) disqualifies models like Claude Sonnet 5.5. Click any group to filter all 50 items.
+              {' '}<code className="text-xs">null</code> (Not Applicable) disqualifies models like Claude Sonnet 5.5.
             </p>
           </div>
 
@@ -1433,7 +1432,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
             <div>
               <h2 className="text-xl font-semibold tracking-tight text-foreground">All {data.models.length} tested configurations</h2>
               <p className="text-xs text-muted-foreground">
-                Means require &ge;50% complete planned runs (&ge;3 minimum). Click any row to load into the comparator above.
+                Means require &ge;50% complete planned runs (&ge;3 minimum).
               </p>
             </div>
             <button
