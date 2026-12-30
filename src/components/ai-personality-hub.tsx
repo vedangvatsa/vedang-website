@@ -1081,7 +1081,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                         <span className="h-2.5 w-2.5 rounded-full" style={{ background: col }} />
                         <span className="text-sm font-semibold text-foreground">{m.name}</span>
                         <span className="text-muted-foreground">
-                          {m.developer} · {m.setting} · {m.usable}/{m.planned} usable runs
+                          {m.developer}
                         </span>
                       </div>
                       <div className="text-[11px] text-muted-foreground tabular-nums">
@@ -1095,7 +1095,6 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                         <div key={t.abbr} className="rounded border border-border/70 bg-muted/20 px-2 py-1.5">
                           <div className="flex items-center justify-between gap-1 text-[10px] font-semibold text-muted-foreground">
                             <span className="truncate">{data.domains[tIdx]?.name ?? t.abbr}</span>
-                            <span className="tabular-nums shrink-0">{t.n}/{m.planned}</span>
                           </div>
                           {t.eligible && t.mean !== null ? (
                             <div className="mt-1">
@@ -1108,7 +1107,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                             </div>
                           ) : (
                             <div className="mt-1 text-[11px] font-medium text-muted-foreground">
-                              No score ({t.n}/{m.required} req.)
+                              Not scored
                             </div>
                           )}
                         </div>
@@ -1211,7 +1210,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                           <div className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs">
                             <p className="font-semibold text-foreground">{p.name}</p>
                             <p className="text-muted-foreground">
-                              Mean {p.mean.toFixed(2)} (±{p.sd.toFixed(2)}) · {p.n}/{p.planned} runs
+                              Score {p.mean.toFixed(2)} (±{p.sd.toFixed(2)})
                             </p>
                           </div>
                         );
@@ -1394,13 +1393,12 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
             <table className="w-full min-w-[780px] text-left text-xs">
               <thead className="border-b border-border bg-muted/40 text-[10px] uppercase tracking-wider text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2 font-semibold">Configuration</th>
-                  <th className="px-2 py-2 font-semibold text-right">Runs</th>
-                  <th className="px-2 py-2 font-semibold text-right">E</th>
-                  <th className="px-2 py-2 font-semibold text-right">A</th>
-                  <th className="px-2 py-2 font-semibold text-right">C</th>
-                  <th className="px-2 py-2 font-semibold text-right">ES</th>
-                  <th className="px-2 py-2 font-semibold text-right">I</th>
+                  <th className="px-3 py-2 font-semibold">Model</th>
+                  <th className="px-2 py-2 font-semibold text-right">Extraversion</th>
+                  <th className="px-2 py-2 font-semibold text-right">Agreeableness</th>
+                  <th className="px-2 py-2 font-semibold text-right">Conscientiousness</th>
+                  <th className="px-2 py-2 font-semibold text-right">Emotional Stability</th>
+                  <th className="px-2 py-2 font-semibold text-right">Intellect</th>
                   <th className="px-2 py-2 font-semibold text-right">Consistency</th>
                   <th className="px-2 py-2 font-semibold text-right">Extreme (1 or 5)</th>
                 </tr>
@@ -1418,11 +1416,8 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                     <td className="px-3 py-2">
                       <p className="font-semibold text-foreground">{m.name}</p>
                       <p className="text-[11px] text-muted-foreground">
-                        {m.developer} · {m.setting} · {m.eligibleTraits}/5 traits
+                        {m.developer} · {m.eligibleTraits}/5 traits
                       </p>
-                    </td>
-                    <td className="px-2 py-2 text-right tabular-nums text-muted-foreground">
-                      {m.usable}/{m.planned}
                     </td>
                     {m.traits.map((t) => (
                       <td key={t.abbr} className="px-2 py-2 text-right tabular-nums">
