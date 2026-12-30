@@ -1,9 +1,9 @@
 {
   "sourceVersion": "ALL-10",
-  "sourceManuscriptSha256": "421cd7a18eea10470a92583b0cfa284bc8d1535ab7e3d711bd0a6162bc659535",
+  "sourceManuscriptSha256": "a6a66518c29cce0ecc024c8178139c3f52b2dadc94397b5045b300a40388a5b1",
   "sourceFiles": {
     "results/overall/summary.json": "831fec4bdb000fb9ebc2fddcddd56959e7c7d38ccaff9d1caa628301eccb3b28",
-    "results/overall/all10_verification.json": "ddd1f093b13b9c74a5e59fcb29d715794acf1990f07191bbc6e14ec31fbbe48e",
+    "results/overall/all10_verification.json": "b576f9e6fcc2ead40e93606ff086b9aa638ade3acb4657de56b83669d54a4a63",
     "results/overall/deep/verification.json": "8750d204b421cf7b79382e7ee377a9bc5ab14fac73451fcb2cb82f82ee01b172",
     "results/overall/coverage.csv": "3ec326a2959b84a2a9f17749d9b8542f1540c6e913b1f044d977cf68a0610972",
     "results/overall/all_profiles.csv": "b9af96f122343f96805c59a4342aa1b34ac0451ecb055f7d31c0c53132132c1d",
@@ -11,7 +11,7 @@
     "results/overall/deep/pair_stability.csv": "a98aa575f8ff32ea4f3cd31e264f970197aaa9541b2f2a8519233f7a66f6ed11",
     "results/overall/deep/completion_bounds.csv": "df823448610b62b4e8d0787dea850d66a98e6dc5c4b65c99bcc4964200369be1",
     "results/overall/item_missingness.csv": "a5b1cb16ca9f7debb90b5239f7c5686e86dc049ffc257e887b4e4e2f66e63d84",
-    "template.pdf": "d5d3aaab3fa0f04c1c1861913fc89711d12dc7a8becfbb53e541bfd1e0e77d38",
+    "template.pdf": "921cd65853312b756a3c3a76e7dffd59f7f2acefde4904a5cbe0de8f501cd045",
     "supplement.html": "29694bfc6c8306841afda8fe3255a96a3f2a35df28491ced4801343375106bf4",
     "results/overall/reported_profiles.csv": "3cd2fbe50781698cefb3c589ee6a383d8dea12e1595ed170270844d7e6c93464"
   },
@@ -20,7 +20,7 @@
     "research/personality/coverage.csv": "3ec326a2959b84a2a9f17749d9b8542f1540c6e913b1f044d977cf68a0610972",
     "research/personality/data.json": "376a5098eb174e787613cb110dec771419b381cf8e131f7f952920b0ddbacf9c",
     "research/personality/pair-stability.csv": "a98aa575f8ff32ea4f3cd31e264f970197aaa9541b2f2a8519233f7a66f6ed11",
-    "research/personality/paper.pdf": "d5d3aaab3fa0f04c1c1861913fc89711d12dc7a8becfbb53e541bfd1e0e77d38",
+    "research/personality/paper.pdf": "921cd65853312b756a3c3a76e7dffd59f7f2acefde4904a5cbe0de8f501cd045",
     "research/personality/reported-profiles.csv": "3cd2fbe50781698cefb3c589ee6a383d8dea12e1595ed170270844d7e6c93464",
     "research/personality/supplement.html": "29694bfc6c8306841afda8fe3255a96a3f2a35df28491ced4801343375106bf4",
     "images/essays/personality-bounds.svg": "3fe75c05e8cdf989ff06a5d13b06e12ffc16fe9ad5b1275f70c3c1862e3af428",
