@@ -168,57 +168,6 @@ const ACCENT_INDIGO = '#483e8c';
 
 const RADAR_COLORS = [INK_1, ACCENT_BLUE, ACCENT_TERRA];
 
-const PIPELINE_STAGES = [
-  {
-    id: 'attempts',
-    step: '1. Total Tests Run',
-    value: '460 tests',
-    sub: '55 models × 50 questions',
-    x: 20,
-    y: 26,
-    w: 162,
-    h: 58,
-    detail:
-      'The study tested 55 AI models from 17 companies: 39 models were tested 10 times, 11 models 5 times, and 5 models 3 times. Each test asked all 50 personality questions at once.',
-  },
-  {
-    id: 'usable',
-    step: '2. Usable Replies',
-    value: '422 (91.7%)',
-    sub: '38 failed or cut off',
-    x: 208,
-    y: 26,
-    w: 162,
-    h: 58,
-    detail:
-      '38 tests failed before finishing: 24 hit server rate limits or errors, 9 were cut off mid-answer by length limits, 4 gave invalid numbers, and 1 dropped.',
-  },
-  {
-    id: 'positions',
-    step: '3. Questions Answered',
-    value: '17,940 ratings',
-    sub: '3,160 marked "Not Applicable"',
-    x: 396,
-    y: 26,
-    w: 162,
-    h: 58,
-    detail:
-      'Models could mark a question "Not Applicable" instead of guessing about human habits. 15% of all returned answers were skipped this way, mostly on questions about parties and physical belongings.',
-  },
-  {
-    id: 'profiles',
-    step: '4. Complete Profiles',
-    value: '22 of 55 (40%)',
-    sub: '20 share the same pattern',
-    x: 584,
-    y: 26,
-    w: 162,
-    h: 58,
-    detail:
-      'To get a trait score, a model had to answer all 10 questions for that trait on at least half of its runs (minimum 3). 47 models got at least one trait score, but only 22 got all five.',
-  },
-];
-
 const PROFILE_PRESETS: { label: string; ids: string[] }[] = [
   { label: 'Gemma 3 4B vs 12B', ids: ['m23', 'm24'] },
   { label: 'Random vs Consistent Exception', ids: ['m26', 'm23'] },
@@ -303,8 +252,6 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
   }, [sectionItems]);
 
   // 1. Overview state
-  const [selectedStageId, setSelectedStageId] = useState<string>('usable');
-  const activeStage = PIPELINE_STAGES.find((s) => s.id === selectedStageId) ?? PIPELINE_STAGES[0];
   const [domainMetricView, setDomainMetricView] = useState<'range' | 'alpha' | 'ceiling'>('range');
 
   // 2. Profile radar comparator state
@@ -599,69 +546,15 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
       </aside>
 
       <article className="space-y-12 text-[15px] leading-relaxed text-foreground">
-        {/* Section 1: Overview Pipeline & Domain Medians */}
+        {/* Section 1: Overview Domain Medians */}
         <section id="overview" className="scroll-mt-20 space-y-6">
           <div className="space-y-2">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">How many models actually finished?</h2>
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">What personalities do AI models show?</h2>
             <p className="text-muted-foreground">
-              Out of {data.summary.models} tested AI models, {data.summary.withAnyScore} got a score on at least one trait,
-              {' '}and only {data.summary.completeProfiles} (40%) finished all five traits. Click any step below to see where models dropped out.
+              Across 55 tested AI models, most score high on Agreeableness, Conscientiousness, and Intellect/Imagination,
+              {' '}and lower on Extraversion. Switch views below to inspect typical score ranges, question consistency, or perfect 5.00 scores.
             </p>
           </div>
-
-          <FigureCard
-            title="From 460 tests to 22 complete profiles"
-            note="Click any box to see details."
-          >
-            <div className="overflow-x-auto rounded-lg border border-border bg-background p-3">
-              <svg viewBox="0 0 766 112" className="h-auto w-full min-w-[620px]" role="img" aria-label="Study pipeline diagram">
-                {[
-                  [182, 55, 208, 55],
-                  [370, 55, 396, 55],
-                  [558, 55, 584, 55],
-                ].map(([x1, y1, x2, y2], idx) => (
-                  <g key={idx}>
-                    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK_4} strokeWidth={1.5} />
-                    <polygon points={`${x2},${y2} ${x2 - 5},${y2 - 3.5} ${x2 - 5},${y2 + 3.5}`} fill={INK_4} />
-                  </g>
-                ))}
-                {PIPELINE_STAGES.map((node) => {
-                  const selected = node.id === selectedStageId;
-                  return (
-                    <g
-                      key={node.id}
-                      onClick={() => setSelectedStageId(node.id)}
-                      className="cursor-pointer"
-                    >
-                      <rect
-                        x={node.x}
-                        y={node.y}
-                        width={node.w}
-                        height={node.h}
-                        rx={8}
-                        fill={selected ? '#f4f4f5' : '#ffffff'}
-                        stroke={selected ? INK_1 : GRID_STROKE}
-                        strokeWidth={selected ? 1.8 : 1.1}
-                      />
-                      <text x={node.x + 12} y={node.y + 18} fontSize={10.5} fontWeight={600} fill={INK_3}>
-                        {node.step}
-                      </text>
-                      <text x={node.x + 12} y={node.y + 36} fontSize={13.5} fontWeight={700} fill={INK_1}>
-                        {node.value}
-                      </text>
-                      <text x={node.x + 12} y={node.y + 50} fontSize={10} fill={INK_2}>
-                        {node.sub}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-              <div className="mt-2 border-t border-border/70 pt-2.5 text-xs leading-relaxed text-muted-foreground">
-                <strong className="text-foreground">{activeStage.step} ({activeStage.value}): </strong>
-                {activeStage.detail}
-              </div>
-            </div>
-          </FigureCard>
 
           <FigureCard
             title="Typical scores across the 5 personality traits (1 to 5 scale)"
