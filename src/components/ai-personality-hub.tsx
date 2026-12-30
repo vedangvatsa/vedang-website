@@ -1169,17 +1169,6 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                     </button>
                   ))}
                 </div>
-                <select
-                  aria-label="Filter distribution by cohort"
-                  value={distCohort}
-                  onChange={(e) => setDistCohort(e.target.value as typeof distCohort)}
-                  className="h-7 rounded-md border border-border bg-background px-2 text-[11px] text-foreground"
-                >
-                  <option value="all">All cohorts</option>
-                  <option value="10-repeat">10-repeat</option>
-                  <option value="5-repeat">5-repeat</option>
-                  <option value="3-repeat">3-repeat</option>
-                </select>
               </div>
             }
           >
