@@ -1099,11 +1099,11 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                     </div>
 
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-5">
-                      {m.traits.map((t) => (
+                      {m.traits.map((t, tIdx) => (
                         <div key={t.abbr} className="rounded border border-border/70 bg-muted/20 px-2 py-1.5">
-                          <div className="flex items-center justify-between text-[10px] font-semibold text-muted-foreground">
-                            <span>{t.abbr}</span>
-                            <span className="tabular-nums">{t.n}/{m.planned}</span>
+                          <div className="flex items-center justify-between gap-1 text-[10px] font-semibold text-muted-foreground">
+                            <span className="truncate">{data.domains[tIdx]?.name ?? t.abbr}</span>
+                            <span className="tabular-nums shrink-0">{t.n}/{m.planned}</span>
                           </div>
                           {t.eligible && t.mean !== null ? (
                             <div className="mt-1">
