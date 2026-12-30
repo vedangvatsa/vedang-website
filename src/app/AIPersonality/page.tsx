@@ -42,7 +42,7 @@ const datasetSchema = {
     {
       '@type': 'DataDownload',
       encodingFormat: 'application/pdf',
-      contentUrl: 'https://veda.ng/research/personality/paper.pdf',
+      contentUrl: 'https://veda.ng/AIPersonality.pdf',
       name: 'Research Paper (PDF)',
     },
     {
@@ -72,7 +72,7 @@ export default function AiPersonalityPage() {
           <AuthorByline
             socials
             links={[
-              { label: 'Research Paper (PDF)', href: '/research/personality/paper.pdf' },
+              { label: 'Research Paper (PDF)', href: '/AIPersonality.pdf' },
               { label: 'Data Supplement', href: '/research/personality/supplement.html' },
             ]}
           />

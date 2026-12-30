@@ -1440,7 +1440,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
             </p>
             <div className="flex flex-wrap gap-3 font-medium">
               <a
-                href={data.paperUrl}
+                href="/AIPersonality.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-foreground underline underline-offset-4 hover:text-primary"
