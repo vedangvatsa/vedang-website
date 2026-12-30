@@ -171,51 +171,51 @@ const RADAR_COLORS = [INK_1, ACCENT_BLUE, ACCENT_TERRA];
 const PIPELINE_STAGES = [
   {
     id: 'attempts',
-    step: '1. Planned calls',
-    value: '460 runs',
-    sub: '55 setups, 23,000 item slots',
+    step: '1. Total Tests Run',
+    value: '460 tests',
+    sub: '55 models × 50 questions',
     x: 20,
     y: 26,
     w: 162,
     h: 58,
     detail:
-      '55 distinct model configurations across 17 developer labels: 39 in 10-repeat (temperature 0.7, prompt JSON), 11 in 5-repeat (temperature omitted, JSON mode), and 5 in 3-repeat (temperature omitted, JSON mode). Each questionnaire asks all 50 IPIP-50 statements together.',
+      'We tested 55 AI models from 17 companies: 39 models were tested 10 times, 11 models 5 times, and 5 models 3 times. Each test asked all 50 personality questions at once.',
   },
   {
     id: 'usable',
-    step: '2. Usable runs',
+    step: '2. Usable Replies',
     value: '422 (91.7%)',
-    sub: '38 HTTP / token / parse drops',
+    sub: '38 failed or cut off',
     x: 208,
     y: 26,
     w: 162,
     h: 58,
     detail:
-      'Deterministic offline parsing recovered 57 prompt-only maps (16.1% of 10-repeat runs; 0 in JSON mode). The 38 excluded runs are 23 HTTP 429 rate limits, 1 HTTP 503 overload, 9 truncated 1,536-token outputs, 4 invalid Llama 3.2 1B maps, and 1 interrupted call.',
+      '38 tests failed before finishing: 24 hit server rate limits or errors, 9 were cut off mid-answer by length limits, 4 gave invalid numbers, and 1 dropped.',
   },
   {
     id: 'positions',
-    step: '3. Valid item slots',
-    value: '17,940 numeric',
-    sub: '3,160 explicit null marks',
+    step: '3. Questions Answered',
+    value: '17,940 ratings',
+    sub: '3,160 marked "Not Applicable"',
     x: 396,
     y: 26,
     w: 162,
     h: 58,
     detail:
-      'Of 21,100 returned item positions inside usable runs, 15.0% are explicit null marks when a model declines human habits (42.9% on leaving belongings around vs. 7.0% on cognitive/language items).',
+      'Models could mark a question "Not Applicable" instead of guessing about human habits. 15% of all returned answers were skipped this way, mostly on questions about parties and physical belongings.',
   },
   {
     id: 'profiles',
-    step: '4. Complete profiles',
+    step: '4. Complete Profiles',
     value: '22 of 55 (40%)',
-    sub: '20 place A, C, I > E',
+    sub: '20 share the same pattern',
     x: 584,
     y: 26,
     w: 162,
     h: 58,
     detail:
-      'Reporting a domain average requires 10/10 numeric items on >=3 runs and >=50% of planned runs. 47 models clear at least 1 trait (178 estimates), but only 22 clear all 5 traits (19 in 10-repeat, 3 in 5-repeat, 0 in 3-repeat).',
+      'To get a trait score, a model had to answer all 10 questions for that trait on at least half of its runs (minimum 3). 47 models got at least one trait score, but only 22 got all five.',
   },
 ];
 
@@ -602,17 +602,16 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
         {/* Section 1: Overview Pipeline & Domain Medians */}
         <section id="overview" className="scroll-mt-20 space-y-6">
           <div className="space-y-2">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">Attrition pipeline and trait medians</h2>
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">How many models actually finished?</h2>
             <p className="text-muted-foreground">
-              Out of {data.summary.models} tested model configurations across {data.summary.attempts} planned questionnaire calls,
-              {' '}{data.summary.withAnyScore} cleared the run-count rule on at least one trait and only {data.summary.completeProfiles} (40.0%)
-              {' '}completed all five domains. Click any pipeline stage below to inspect the exact attrition split.
+              Out of {data.summary.models} tested AI models, {data.summary.withAnyScore} got a score on at least one trait,
+              {' '}and only {data.summary.completeProfiles} (40%) finished all five traits. Click any step below to see where models dropped out.
             </p>
           </div>
 
           <FigureCard
-            title="Study pipeline: item slot -> usable run -> domain score -> profile"
-            note="Interactive flow diagram: click any box to inspect exclusions and cohort skew."
+            title="From 460 tests to 22 complete profiles"
+            note="Click any box to see details."
           >
             <div className="overflow-x-auto rounded-lg border border-border bg-background p-3">
               <svg viewBox="0 0 766 112" className="h-auto w-full min-w-[620px]" role="img" aria-label="Study pipeline diagram">
@@ -665,15 +664,15 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
           </FigureCard>
 
           <FigureCard
-            title="Five-domain medians across eligible model averages (1 to 5 scale)"
-            note="Scale anchor: 1 = Very Inaccurate, 3 = Neither (midpoint), 5 = Very Accurate. Each row covers a different subset of 25 to 46 models."
+            title="Typical scores across the 5 personality traits (1 to 5 scale)"
+            note="1 = Very Inaccurate, 3 = Neutral, 5 = Very Accurate. The dark vertical bar marks the middle (median) model; the shaded box covers the middle 50% of models."
             rightSlot={
               <div className="flex flex-wrap gap-1">
                 {(
                   [
-                    ['range', 'Median & IQR'],
-                    ['alpha', 'Keying & Alpha'],
-                    ['ceiling', 'Ceiling 5.00 %'],
+                    ['range', 'Typical Range'],
+                    ['alpha', 'Question Consistency'],
+                    ['ceiling', 'Perfect 5.00 Scores'],
                   ] as const
                 ).map(([k, lbl]) => (
                   <button
@@ -775,7 +774,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
 
                     <div className="text-[11px] text-muted-foreground md:text-right tabular-nums">
                       <span className="font-semibold text-foreground">Median {d.median.toFixed(2)}</span>
-                      <span> · Q1–Q3 {d.q1.toFixed(2)} to {d.q3.toFixed(2)} · SD {d.medianSd.toFixed(2)}</span>
+                      <span> · Middle 50%: {d.q1.toFixed(2)}–{d.q3.toFixed(2)}</span>
                     </div>
                   </div>
                 );
@@ -961,8 +960,8 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                         </span>
                       </div>
                       <div className="text-[11px] text-muted-foreground tabular-nums">
-                        {m.approxKappa !== null ? `kappa ${m.approxKappa.toFixed(2)}` : 'kappa n/a'}
-                        {m.ersShare !== null ? ` · ERS ${(m.ersShare * 100).toFixed(0)}%` : ''}
+                        {m.approxKappa !== null ? `Consistency: ${Math.round(m.approxKappa * 100)}%` : 'Consistency: n/a'}
+                        {m.ersShare !== null ? ` · Extreme answers (1 or 5): ${Math.round(m.ersShare * 100)}%` : ''}
                       </div>
                     </div>
 
@@ -1122,27 +1121,28 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
         {/* Section 4: Repeatability vs Chance Baseline */}
         <section id="agreement" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
           <div className="space-y-2">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">Raw repeatability versus marginal chance</h2>
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">Do models repeat themselves or just guess?</h2>
             <p className="text-muted-foreground">
-              Observed exact item agreement averages {data.summary.medianRawAgreement.toFixed(1)}% across 53 multi-item models,
-              {' '}yet chance-corrected kappa drops to median {data.summary.medianKappa.toFixed(3)} while linearly weighted kappa reaches
-              {' '}{data.summary.medianWeightedKappa.toFixed(3)}. Click any dot to inspect its 1-to-5 digit histogram and missing categories.
+              On average, models give the exact same digit {data.summary.medianRawAgreement.toFixed(1)}% of the time when asked the same question again.
+              {' '}However, if a model mostly picks 5s, it will match by pure luck. After subtracting luck, true consistency drops to{' '}
+              {Math.round(data.summary.medianKappa * 100)}% (or {Math.round(data.summary.medianWeightedKappa * 100)}% when counting answers within 1 point).
+              {' '}Click any dot to see how that model used ratings 1 to 5.
             </p>
           </div>
 
           <FigureCard
             title={
               agreeMode === 'exact'
-                ? 'Exact item agreement (P_o) vs. marginal chance (P_e) for 53 models'
-                : 'Linearly weighted agreement (P_o,w) vs. marginal chance (P_e) for 53 models'
+                ? 'Exact repeat rate vs. random luck baseline (53 models)'
+                : 'Near-match repeat rate (within 1 point) vs. random luck baseline (53 models)'
             }
-            note="Dashed line marks chance parity (observed = chance) in unweighted mode. Llama 3.2 1B sits at 25.5% vs 25.3% chance (kappa = 0.003)."
+            note="Dashed line = pure luck. Llama 3.2 1B sits right on the luck line (25.5% repeat vs 25.3% luck = 0.3% true consistency)."
             rightSlot={
               <div className="flex gap-1">
                 {(
                   [
-                    ['exact', 'Exact (unweighted)'],
-                    ['weighted', 'Weighted (ordinal)'],
+                    ['exact', 'Exact Matches'],
+                    ['weighted', 'Near Matches (±1 pt)'],
                   ] as const
                 ).map(([mode, lbl]) => (
                   <button
@@ -1420,16 +1420,16 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
         {/* Section 6: Exhaustive Pair Stability */}
         <section id="stability" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
           <div className="space-y-2">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">Three-run rank stability ({stabilityPoints.length.toLocaleString()} pairs)</h2>
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">Do rankings flip if you only run the test 3 times?</h2>
             <p className="text-muted-foreground">
-              Even 0.50+ point gaps fail the 95% subset retention cutoff ({data.summary.wideGapFailures} wide-gap pairs fail),
-              {' '}and {data.summary.pairsBelow45} close or ceiling-tied pairs drop below 45% (down to 30.0%).
-              {' '}The Y-axis runs unclipped from 25% to 105%.
+              If you compare two models using only 3 runs instead of 10, the winner frequently flips.
+              {' '}Even when two models are separated by 0.50+ points, {data.summary.wideGapFailures} pairs fail to keep the same leader 95% of the time,
+              {' '}and {data.summary.pairsBelow45} close pairs drop below 45% (down to 30.0%).
             </p>
           </div>
 
           <FigureCard
-            title={`Order retained across all 3-score subsets (${stabilityPoints.length.toLocaleString()} pairs)`}
+            title={`How often the #1 model stays #1 across 3-run subsets (${stabilityPoints.length.toLocaleString()} pairs)`}
             rightSlot={
               <div className="flex flex-wrap gap-1.5">
                 <select
@@ -1626,8 +1626,8 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                   <th className="px-2 py-2 font-semibold text-right">C</th>
                   <th className="px-2 py-2 font-semibold text-right">ES</th>
                   <th className="px-2 py-2 font-semibold text-right">I</th>
-                  <th className="px-2 py-2 font-semibold text-right">Kappa</th>
-                  <th className="px-2 py-2 font-semibold text-right">ERS</th>
+                  <th className="px-2 py-2 font-semibold text-right">Consistency</th>
+                  <th className="px-2 py-2 font-semibold text-right">Extreme (1 or 5)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60">

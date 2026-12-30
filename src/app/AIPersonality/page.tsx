@@ -80,11 +80,13 @@ export default function AiPersonalityPage() {
       </div>
 
       <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-        Only {dataset.summary.completeProfiles} of {dataset.summary.models} tested LLM setups (40.0%) produce a complete five-trait profile
-        under minimum-run rules. Among those {dataset.summary.completeProfiles}, {dataset.summary.commonPattern} score higher on Agreeableness
-        (median {dataset.domains[1].median.toFixed(2)}), Conscientiousness ({dataset.domains[2].median.toFixed(2)}), and Intellect/Imagination
-        ({dataset.domains[4].median.toFixed(2)}) than Extraversion ({dataset.domains[0].median.toFixed(2)}), while non-applicable skips, omitted
-        temperature defaults, and run-to-run noise reshape the remaining configurations.
+        We gave 55 AI models a standard 50-question personality test (IPIP-50) multiple times, asking each model to rate itself from{' '}
+        <strong className="text-foreground">1 (Very Inaccurate)</strong> to <strong className="text-foreground">5 (Very Accurate)</strong>.
+        Only {dataset.summary.completeProfiles} of {dataset.summary.models} models (40%) answered enough questions to receive scores on all five
+        traits. Among those {dataset.summary.completeProfiles}, {dataset.summary.commonPattern} scored high on Agreeableness ({dataset.domains[1].median.toFixed(2)}),
+        Conscientiousness ({dataset.domains[2].median.toFixed(2)}), and Intellect/Imagination ({dataset.domains[4].median.toFixed(2)}), and lower on
+        Extraversion ({dataset.domains[0].median.toFixed(2)}). The charts below show how consistent these scores really are, why newer models drop out,
+        and how easily model rankings flip.
       </p>
 
       <section aria-label="AI Personality interactive charts and data" className="w-full">
