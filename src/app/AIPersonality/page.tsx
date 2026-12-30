@@ -7,26 +7,26 @@ import { AiPersonalityHub, type AiPersonalityDataset } from '@/components/ai-per
 import dataset from '@/data/ai-personality.json';
 
 export const metadata: Metadata = generateMetadata({
-  title: `AI Personality Profiles: ${dataset.summary.models} LLM Configurations on IPIP-50 | veda.ng`,
-  description: `Interactive charts and empirical audit of ${dataset.summary.models} LLM configurations on the 50-item IPIP Big Five inventory: complete profiles, chance agreement, item skips, and 1,899 pairwise rank stability checks.`,
+  title: `AI Personality Profiles: ${dataset.summary.models} Tested AI Models | veda.ng`,
+  description: `Compare Big Five personality scores across ${dataset.summary.models} tested AI models on the 50-question IPIP-50 test, explore individual model profiles, and see why 33 models did not receive all five scores.`,
   url: '/AIPersonality',
   ogImage: '/AIPersonality/opengraph-image',
-  ogImageAlt: `AI Personality Profiles across ${dataset.summary.models} LLM configurations on veda.ng`,
+  ogImageAlt: `AI Personality Profiles across ${dataset.summary.models} tested AI models on veda.ng`,
   keywords: [
     'AI personality',
     'LLM personality profiles',
     'IPIP-50',
-    'Big Five LLMs',
-    'chance-corrected agreement',
-    'psychometrics',
+    'Big Five AI models',
+    'compare LLM personalities',
+    'AI psychometrics',
   ],
 });
 
 const datasetSchema = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: 'A Comparison of LLM Personality Profiles (IPIP-50 Panel Audit)',
-  description: `Repeated 50-item IPIP Big Five self-ratings across ${dataset.summary.models} LLM configurations (${dataset.summary.attempts} planned attempts, ${dataset.summary.usable} usable responses).`,
+  name: 'AI Personality Profiles: 55 Tested AI Models (IPIP-50)',
+  description: `Big Five personality test results across ${dataset.summary.models} AI models on the 50-question IPIP-50 inventory.`,
   url: 'https://veda.ng/AIPersonality',
   datePublished: '2026-10-17',
   dateModified: '2026-12-31',
