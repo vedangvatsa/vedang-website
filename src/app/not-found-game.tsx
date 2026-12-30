@@ -191,7 +191,7 @@ export function NotFoundGame() {
 
     // Overlays
     if (g.over) {
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
       ctx.fillRect(0, 0, w, h);
 
       ctx.textAlign = 'center';
@@ -207,7 +207,7 @@ export function NotFoundGame() {
       ctx.font = '13px system-ui, sans-serif';
       ctx.fillText('Press Space or tap to restart', w / 2, h / 2 + 36);
     } else if (!g.running) {
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.94)';
       ctx.fillRect(0, 0, w, h);
 
       ctx.textAlign = 'center';

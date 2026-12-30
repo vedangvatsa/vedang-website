@@ -7,7 +7,6 @@ const recoveryLinks = [
   { href: '/llms.txt', label: 'llms.txt index' },
   { href: '/sitemap.xml', label: 'Sitemap' },
   { href: '/essays', label: 'Essays' },
-  { href: '/glossary', label: 'Glossary' },
   { href: '/contact', label: 'Contact' },
 ];
 
