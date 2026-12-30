@@ -434,7 +434,6 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
   // 7. Full 55-model explorer
   const [tableQuery, setTableQuery] = useState('');
   const [tableDev, setTableDev] = useState('All');
-  const [tableCohort, setTableCohort] = useState<'All' | '10-repeat' | '5-repeat' | '3-repeat'>('All');
   const [tableCompleteness, setTableCompleteness] = useState<'All' | 'complete' | 'partial' | 'none'>('All');
   const [tableSort, setTableSort] = useState<'name' | 'eligible' | 'kappa' | 'ers' | 'E' | 'C' | 'ES'>('name');
 
@@ -447,7 +446,6 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
     const q = tableQuery.trim().toLowerCase();
     const list = data.models.filter((m) => {
       if (tableDev !== 'All' && m.developer !== tableDev) return false;
-      if (tableCohort !== 'All' && m.setting !== tableCohort) return false;
       if (tableCompleteness === 'complete' && m.eligibleTraits !== 5) return false;
       if (tableCompleteness === 'partial' && (m.eligibleTraits === 0 || m.eligibleTraits === 5)) return false;
       if (tableCompleteness === 'none' && m.eligibleTraits !== 0) return false;
@@ -469,7 +467,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
       return a.name.localeCompare(b.name);
     });
     return list;
-  }, [data.models, tableQuery, tableDev, tableCohort, tableCompleteness, tableSort]);
+  }, [data.models, tableQuery, tableDev, tableCompleteness, tableSort]);
 
   function exportCsv() {
     const headers = [
@@ -1381,17 +1379,6 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                   {d}
                 </option>
               ))}
-            </select>
-            <select
-              aria-label="Filter by repeat cohort"
-              value={tableCohort}
-              onChange={(e) => setTableCohort(e.target.value as typeof tableCohort)}
-              className="h-8 rounded-md border border-border bg-background px-2 text-xs text-foreground"
-            >
-              <option value="All">All cohorts</option>
-              <option value="10-repeat">10-repeat (39)</option>
-              <option value="5-repeat">5-repeat (11)</option>
-              <option value="3-repeat">3-repeat (5)</option>
             </select>
             <select
               aria-label="Filter by completeness"
