@@ -985,7 +985,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
               <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 5-Factor Radar (1 to 5)
               </p>
-              <svg viewBox="0 0 300 285" className="mx-auto h-auto w-full max-w-[290px]" role="img" aria-label="Five-factor radar overlay">
+              <svg viewBox="-55 0 410 285" className="mx-auto h-auto w-full max-w-[340px]" role="img" aria-label="Five-factor radar overlay">
                 {(() => {
                   const cx = 150;
                   const cy = 148;
@@ -1028,7 +1028,7 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                               fill={INK_1}
                               textAnchor="middle"
                             >
-                              {data.domains[i].abbr}
+                              {data.domains[i].name === 'Intellect/Imagination' ? 'Intellect' : data.domains[i].name}
                             </text>
                           </g>
                         );
@@ -1071,9 +1071,6 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                   );
                 })()}
               </svg>
-              <p className="mt-1 text-center text-[11px] text-muted-foreground">
-                Dashed ring = neutral (3.00). E: Extraversion · A: Agreeableness · C: Conscientiousness · ES: Emotional Stability · I: Intellect/Imagination.
-              </p>
             </div>
 
             {/* Side-by-side detail cards */}
