@@ -1059,9 +1059,9 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                       dataKey="yIdx"
                       domain={[0.5, 3.5]}
                       ticks={[1, 2, 3]}
-                      tickFormatter={(v) => (v === 1 ? '10-rep' : v === 2 ? '5-rep' : '3-rep')}
+                      tickFormatter={(v) => (v === 1 ? '10 runs' : v === 2 ? '5 runs' : '3 runs')}
                       tick={{ fontSize: 11, fill: INK_1 }}
-                      width={56}
+                      width={62}
                     />
                     <ReferenceLine x={3} stroke={INK_4} strokeDasharray="4 3" />
                     <Tooltip
