@@ -1342,11 +1342,11 @@ export function AiPersonalityHub({ data }: { data: AiPersonalityDataset }) {
                   aria-label="Select model for completion bounds"
                   value={boundsModelId}
                   onChange={(e) => setBoundsModelId(e.target.value)}
-                  className="h-7 rounded-md border border-border bg-background px-2 text-[11px] text-foreground"
+                  className="h-8 appearance-none rounded-md border border-border bg-background px-2.5 pr-6 text-xs text-foreground"
                 >
                   {data.models.map((m) => (
                     <option key={m.id} value={m.id}>
-                      {m.name} ({m.setting})
+                      {m.name} ({m.planned} runs)
                     </option>
                   ))}
                 </select>
