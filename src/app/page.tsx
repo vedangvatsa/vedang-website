@@ -31,6 +31,7 @@ const courses = [
 const tools = [
   { title: 'LinkedIn Translator', url: '/lit' },
   { title: 'Swarm Prediction', url: '/swarm-prediction' },
+  { title: 'AI Personality', url: '/AIPersonality' },
   { title: 'Agentic Readiness Scanner', url: '/scan' },
   { title: 'Web3 & AI Glossary', url: '/glossary' },
   { title: 'NoSlop', url: '/noslop' },

@@ -88,6 +88,7 @@ export function homeResources(): { title: string; url: string }[] {
     { title: 'Learn AI Automation', url: '/automation' },
     { title: 'LinkedIn Translator', url: '/lit' },
     { title: 'Swarm Prediction', url: '/swarm-prediction' },
+    { title: 'AI Personality', url: '/AIPersonality' },
     { title: 'Agentic Readiness Scanner', url: '/scan' },
     { title: 'AI Reports Library', url: '/ailib' },
     { title: 'Web3 Reports Library', url: '/web3lib' },
