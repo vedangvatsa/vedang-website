@@ -25,7 +25,7 @@
         "usGdp": null,
         "euroGdp": null,
         "usInflation": null,
-        "fedRate": "Hold Q1-Q3 2027; 75bps cuts from Q4 2027",
+        "fedRate": "Hold Q1-Q3 2027; 25bp cut Dec 2027",
         "us10y": null,
         "sp500": null,
         "gold": null,
@@ -40,7 +40,7 @@
       },
       "keyCalls": [
         "Expect 2Y Schatz yield to drop ~60bps to ~2.4% by end-2027 and Bund 10s30s to steepen to ~70bp (from ~35bp) as ECB pauses after a March 2027 hike and begins easing in Q4 2027.",
-        "Expect US Treasury 2s10s curve steepening as Fed holds through Q1-Q3 2027 before initiating a 75bps rate-cut cycle in Q4 2027 (to 3.5% by Q2 2028), while FY2027 US deficit (~USD 2.2tn) keeps long-end term premia high.",
+        "Expect US Treasury 2s10s curve steepening as Fed holds through Q1-Q3 2027 before a 25bp cut in Dec 2027 (moving toward 3.5% in 2028), while FY2027 US deficit (~USD 2.2tn) keeps long-end term premia high.",
         "Favor Spain (10-15Y SPGBs; net issuance +2% in 2027) and the Netherlands (2Y DSLs and ultra-long DSL-Bund tightening) over France (10Y OAT-Bund ~150bp for 9M27, 125bp year-end), Belgium (~100bp OLO-Bund in 1H27), and Italy (net BTP supply +18%).",
         "Expect EUR IRS 10s30s steepening (~EUR 110mn DV01 repositioning) and 30Y swap-spread widening from the 1 January Dutch pension move."
       ],
@@ -72,7 +72,7 @@
         "macro": "Constructive",
         "equities": "Not Stated",
         "bonds": "Not Stated",
-        "ai": "Bullish",
+        "ai": "Selective",
         "gold": "Not Stated",
         "em": "Overweight"
       },
@@ -564,7 +564,7 @@
         "usGdp": "2.1%",
         "euroGdp": "1.3%",
         "usInflation": "2.8%",
-        "fedRate": null,
+        "fedRate": "4.50% to 4.75% (Jan & Mar hikes; Dec 10)",
         "us10y": null,
         "sp500": null,
         "gold": null,
@@ -659,8 +659,8 @@
       "sourceType": "Full Web",
       "headlineThesis": "Berenberg expects healthy cooling and no fireworks for equity markets in 2027 as AI boosts fade and interest rates stay higher, while favoring gold after prior pullbacks.",
       "stance": {
-        "macro": "Neutral",
-        "equities": "Neutral",
+        "macro": "Constructive",
+        "equities": "Overweight",
         "bonds": "Neutral",
         "ai": "Cautious",
         "gold": "Bullish",
@@ -925,7 +925,7 @@
       },
       "forecasts": {
         "globalGdp": null,
-        "usGdp": "2.8% to 2.9%",
+        "usGdp": "2.8%",
         "euroGdp": null,
         "usInflation": "~3.0% core",
         "fedRate": null,
@@ -1235,7 +1235,7 @@
       "headlineThesis": "Capital Group expects earnings growth to spread beyond the US into international and emerging markets in 2027 as tax and regulatory incentives pull capital back home.",
       "stance": {
         "macro": "Constructive",
-        "equities": "Overweight",
+        "equities": "Neutral",
         "bonds": "Selective",
         "ai": "Selective",
         "gold": "Not Stated",
@@ -1338,7 +1338,7 @@
       "shortUrl": "",
       "url": "https://economics.cibccm.com/cds?id=5747e466-ca26-463c-9c62-6f7aaf35be66&flag=E",
       "sourceType": "Full Web",
-      "headlineThesis": "CIBC Economics projects 1.8% US GDP and 2.0% Canada GDP in 2027 alongside a US Fed funds rate cut from 4.625% to 4.375% by end-Q4 2027 (Bank of Canada holding at 2.75%, USD/CAD ending 2027 at 1.36).",
+      "headlineThesis": "CIBC Economics projects 1.9% US GDP and 1.6% Canada GDP in 2027 alongside a US Fed funds rate cut from 4.625% to 4.375% by end-Q4 2027 (Bank of Canada holding at 2.75%, USD/CAD ending 2027 at 1.36).",
       "stance": {
         "macro": "Constructive",
         "equities": "Not Stated",
@@ -1349,7 +1349,7 @@
       },
       "forecasts": {
         "globalGdp": null,
-        "usGdp": "1.8%",
+        "usGdp": "1.9%",
         "euroGdp": null,
         "usInflation": "2.4% CPI avg",
         "fedRate": "4.375% (end-2027)",
@@ -1366,7 +1366,7 @@
         "epsGrowth": null
       },
       "keyCalls": [
-        "US real GDP slows to 1.8% and Canada real GDP grows 2.0% in 2027 as slack caps inflation.",
+        "US real GDP slows to 1.9% and Canada real GDP grows 1.6% in 2027 (1.8% and 2.0% in 2028) as slack caps inflation.",
         "US Fed funds midpoint holds at 4.625% through Q3 2027 before easing to 4.375% by year-end (Dec 2026 update).",
         "Bank of Canada overnight rate holds at 2.75% through 2027 with USD/CAD reaching 1.36 by Dec 2027."
       ],
@@ -1529,7 +1529,7 @@
         "US GDP holds steady at 2.0% in 2027 (2.1% in 2026) with unemployment near 4% through end-2027",
         "Oil prices assumed near $95/bbl with tight European LNG/gas markets dragging domestic demand",
         "UK GDP slows to 1.1% in 2027; inflation peaks near 3.4% to 4.0% before cooling toward 2% late in 2027, enabling late-year BoE cuts",
-        "France GDP edges up from 0.6% (2026) to 0.8% (2027) as CPI averages 1.5% in 2027 (down from 1.8% in 2026)"
+        "France GDP edges up from 0.6% (2026) to 0.7% (2027, Oct table; 0.8% in June scenario) as CPI averages 1.5% in 2027"
       ],
       "topRisks": [
         "Strait of Hormuz disruption keeping oil near $95/bbl+ and European gas tight",
@@ -1564,7 +1564,7 @@
       },
       "forecasts": {
         "globalGdp": null,
-        "usGdp": "1.8% to 2.6%",
+        "usGdp": "2.6% (up from 1.8%)",
         "euroGdp": "1.4%",
         "usInflation": "2.5% headline / 2.9% core",
         "fedRate": "4.50% to 4.75%",
@@ -1576,13 +1576,13 @@
         "chinaGdp": null,
         "indiaGdp": null,
         "japanGdp": null,
-        "ecbRate": "2.75% to 3.00% (Mar hike)",
+        "ecbRate": "3.00% (Dec & Mar hikes)",
         "fx": null,
         "epsGrowth": null
       },
       "keyCalls": [
         "Euro area 2027 GDP revised up to 1.4% (from 1.2%) on manufacturing recovery, AI spillovers, and German fiscal spending",
-        "Euro area headline inflation projected at 2.5% in 2027 (down from ~3.0% in 2026); ECB seen hiking 25bp in March 2027",
+        "Euro area headline inflation projected at 2.5% in 2027 (down from ~3.0% in 2026); ECB seen hiking to 3.00% by March 2027",
         "US headline CPI cools to 2.5% (from 3.5% in 2026), but sticky wage-driven core CPI holds near 2.9%",
         "Fed funds held restrictive at 4.50% to 4.75% through much of 2027, pushing rate cuts out toward late 2028"
       ],
@@ -1657,9 +1657,9 @@
       "notableQuote": "Core Strength: Macro resilience in a world of disruptions."
     },
     {
-      "name": "Deutsche Bank",
+      "name": "Deutsche Bank Private Bank",
       "slug": "deutsche-bank",
-      "category": "Bank / Research",
+      "category": "Private Bank",
       "region": "Europe",
       "reportTitle": "PERSPECTIVES 2027: Annual Outlook: Steady portfolios in challenging times",
       "shortUrl": "https://shorturl.fm/XfiM5",
@@ -2030,7 +2030,7 @@
       "stance": {
         "macro": "Constructive",
         "equities": "Selective",
-        "bonds": "Overweight",
+        "bonds": "Neutral",
         "ai": "Selective",
         "gold": "Not Stated",
         "em": "Overweight"
@@ -2356,7 +2356,7 @@
         "sp500": null,
         "gold": null,
         "oil": "$80 to $85/bbl (Brent)",
-        "aiCapex": "2.5% of US GDP lift",
+        "aiCapex": "2.5% of US GDP",
         "chinaGdp": "4.5%",
         "indiaGdp": null,
         "japanGdp": "~1.0%",
@@ -2735,8 +2735,8 @@
         "usInflation": null,
         "fedRate": "Pause (AM) / 4.5% to 4.75% (GR)",
         "us10y": null,
-        "sp500": "8,200 (JPM GR)",
-        "gold": "$6,300/oz (long-term 2027+ bull)",
+        "sp500": "7,700 (JPM GR Dec 2026)",
+        "gold": "$4,500/oz (Q4 2027)",
         "oil": "~$75/bbl (YE27)",
         "aiCapex": "$1.1T (hyperscalers)",
         "chinaGdp": null,
@@ -2751,7 +2751,7 @@
         "US GDP moderates to ~2% as fiscal support fade, with an extended Fed pause likely throughout 2027.",
         "Cloud capex hits $1.1T in 2027 ($5.5T cumulative 2026-2030, $4.1T debt-funded); favor cash-generative firms and power chokepoints over leveraged compute borrowers.",
         "Deploy high-quality bonds over cash to lock in yields, complemented by infrastructure, disciplined private credit, hedge funds, and gold.",
-        "J.P. Morgan Global Research pairs 2.7% global GDP with an 8,200 S&P 500 target (+16% EPS), while flagging a long-term $6,300/oz gold bull case and oil easing toward $75/bbl by year-end."
+        "J.P. Morgan Global Research pairs 2.7% global GDP with a revised 7,700 end-2027 S&P 500 target (cut Dec 15 from 8,200; +16% EPS), ~$4,500/oz Q4 2027 gold, and oil easing toward $75/bbl by year-end."
       ],
       "topRisks": [
         "Sustained energy price surge (Strait of Hormuz disruption) sparking stagflation.",
@@ -2792,7 +2792,7 @@
         "usInflation": null,
         "fedRate": null,
         "us10y": null,
-        "sp500": "8,600 (WM upside)",
+        "sp500": "8,600 (base target; 9,000+ upside)",
         "gold": null,
         "oil": null,
         "aiCapex": null,
@@ -3447,7 +3447,7 @@
         "usGdp": "2.3%",
         "euroGdp": null,
         "usInflation": "2.5% CPI (2.7% Core CPI)",
-        "fedRate": "4.38% (end-2027)",
+        "fedRate": "4.38% (Nov 6 baseline; BofA later shifted to 4.50%-4.75%)",
         "us10y": null,
         "sp500": null,
         "gold": null,
@@ -3611,7 +3611,7 @@
         "usGdp": null,
         "euroGdp": null,
         "usInflation": null,
-        "fedRate": null,
+        "fedRate": "4.75% to 5.00% (Jan, Mar, Apr hikes; Dec 10)",
         "us10y": null,
         "sp500": 8700,
         "gold": null,
@@ -3629,7 +3629,7 @@
         "Maintains forecast for $1.7 trillion in total AI hyperscaler and related capex in 2027 ($1.8 trillion in 2028), favoring quality companies with strong balance sheets and cash generation.",
         "Neutral on core fixed income, U.S. Treasuries, and corporate credit; favors investment-grade over below-IG debt, U.S. loans over high yield, and UK and German government bonds.",
         "Underweight commodities overall and cash, but names gold its top commodity pick (backed by ETF and central-bank demand) while projecting oil to ease toward $75/bbl by Q4 2027.",
-        "Expects modest U.S. dollar gains while the euro underperforms ahead of France's April/May 2027 presidential election."
+        "Expects modest U.S. dollar gains while the euro underperforms ahead of France's April 2027 presidential election."
       ],
       "topRisks": [
         "Developed-market central banks raising interest rates further than expected if strong growth and sticky inflation persist (rate cuts not seen until 2028).",
@@ -4034,7 +4034,7 @@
       "stance": {
         "macro": "Constructive",
         "equities": "Overweight",
-        "bonds": "Overweight",
+        "bonds": "Neutral",
         "ai": "Bullish",
         "gold": "Not Stated",
         "em": "Not Stated"
@@ -4182,7 +4182,7 @@
       "shortUrl": "",
       "url": "https://www.oxfordeconomics.com/resource/2027-economic-outlook-resilience-to-continue-but-the-risks-are-building/",
       "sourceType": "Full Web",
-      "headlineThesis": "Oxford Economics forecasts global GDP rising from ~2.7% in 2026 to 3.0% in 2027, hinging on AI capex durability, gradual disinflation, and high bond yields.",
+      "headlineThesis": "Oxford Economics forecasts global GDP in the 2.8% to 3.0% range in 2027, hinging on AI capex durability, gradual disinflation, and high bond yields.",
       "stance": {
         "macro": "Constructive",
         "equities": "Not Stated",
@@ -4210,7 +4210,7 @@
         "epsGrowth": null
       },
       "keyCalls": [
-        "Global real GDP grows 3.0% in 2027 (up from ~2.7% in 2026).",
+        "Global real GDP grows in the 2.8% to 3.0% range in 2027.",
         "Central banks stay cautious even as inflation grinds lower.",
         "Bond yields remain high on AI and sovereign capital demand."
       ],
@@ -4615,7 +4615,7 @@
       "stance": {
         "macro": "Constructive",
         "equities": "Selective",
-        "bonds": "Overweight",
+        "bonds": "Cautious",
         "ai": "Selective",
         "gold": "Not Stated",
         "em": "Not Stated"
@@ -4835,7 +4835,7 @@
         "usGdp": null,
         "euroGdp": null,
         "usInflation": null,
-        "fedRate": "Up to 5.00% risk",
+        "fedRate": "4.25% to 4.50%",
         "us10y": null,
         "sp500": 8500,
         "gold": null,
@@ -5137,11 +5137,11 @@
       "shortUrl": "https://shorturl.fm/aqI4b",
       "url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/house-view/daily/2026/latest-20112026/",
       "sourceType": "Summary Research",
-      "headlineThesis": "Global growth reaches 3.5% in 2027 (with US at 2.3%), supporting an S&P 500 base-case target of 8,200 (+15% earnings growth) and $5,000/oz gold. Yet stretched US valuations and $1.4T in AI capex prompt a neutral US equity call in favor of Eurozone, industrials, and healthcare.",
+      "headlineThesis": "Global growth reaches 3.5% in 2027 (with US at 2.3%) and gold targets $5,000/oz, while UBS Global Wealth Management trimmed its end-2027 S&P 500 target to 7,700 on Dec 17 (down from 8,200) on AI spend uncertainty and a hawkish Fed.",
       "stance": {
         "macro": "Constructive",
         "equities": "Neutral",
-        "bonds": "Neutral",
+        "bonds": "Overweight",
         "ai": "Selective",
         "gold": "Bullish",
         "em": "Not Stated"
@@ -5153,7 +5153,7 @@
         "usInflation": null,
         "fedRate": "4.50% (range 4.00% to 5.25%)",
         "us10y": "4.75%",
-        "sp500": 8200,
+        "sp500": 7700,
         "gold": "$5,000/oz",
         "oil": null,
         "aiCapex": "$1.4T",
@@ -5166,7 +5166,7 @@
       },
       "keyCalls": [
         "Global real GDP rises 3.5% in 2027 (US +2.3%, Eurozone +1.2%, China +4.6%, India +7.0%, Japan +0.9%).",
-        "S&P 500 base-case target of 8,200 by December 2027 backed by 15% S&P 500 earnings growth.",
+        "S&P 500 end-2027 target trimmed to 7,700 on Dec 17 (down from 8,200) on AI spend uncertainty and a hawkish Fed.",
         "Fed policy rate seen at 4.50% base case (4.00% upside, 5.25% downside) with 10Y US Treasury at 4.75%.",
         "Gold forecast at $5,000/oz; global AI investment climbs from $1.0T (2026) to $1.4T (2027)."
       ],
@@ -5193,7 +5193,7 @@
       "shortUrl": "",
       "url": "https://policy.desa.un.org/themes/macroeconomic-analysis/world-economic-situation-and-prospects-2026?language_content_entity=en",
       "sourceType": "Official Projection",
-      "headlineThesis": "UN DESA projects 2.8% global GDP growth in 2027, more conservative than the IMF (3.4%) and OECD (3.3%), citing energy price strain and geopolitical friction.",
+      "headlineThesis": "In its September 2026 update, UN DESA projects 2.9% global GDP growth in 2027 (up from 2.6% in 2026), still more conservative than the IMF (3.4%) and OECD (3.3%).",
       "stance": {
         "macro": "Cautious",
         "equities": "Not Stated",
@@ -5203,7 +5203,7 @@
         "em": "Neutral"
       },
       "forecasts": {
-        "globalGdp": "2.8%",
+        "globalGdp": "2.9% (Sep 2026)",
         "usGdp": null,
         "euroGdp": null,
         "usInflation": null,
@@ -5248,7 +5248,7 @@
       "stance": {
         "macro": "Constructive",
         "equities": "Selective",
-        "bonds": "Overweight",
+        "bonds": "Neutral",
         "ai": "Selective",
         "gold": "Not Stated",
         "em": "Not Stated"
@@ -5812,7 +5812,7 @@
     }
   ],
   "xPredictions": {
-    "sourceNote": "98 verified 2027 predictions and memos across 90 investors, founders, and analysts.",
+    "sourceNote": "121 sourced 2027 predictions and memos across 113 investors, founders, and analysts.",
     "totalPredictionsIndexed": 121,
     "totalPeopleIndexed": 113,
     "themeBreakdown": [
@@ -5864,7 +5864,7 @@
     ],
     "consensus": [
       {
-        "title": "Security worsens and becomes the top AI budget line",
+        "title": "Security AI token spend & cyber defense rise sharply",
         "summary": "Check Point, Fortinet, Deloitte, and venture investors expect machine-speed cyberattacks on agent permissions and cloud identities, with security spending outpacing coding-agent spend by late 2027.",
         "voices": [
           "Elad Gil",
@@ -5915,19 +5915,18 @@
       },
       {
         "title": "Physical power, transformers & grid waits gate scaling",
-        "summary": "Data-center and hardware buildouts hit physical limits: 5 to 7 year gas-turbine waits (RBC), 160-week power-transformer lead times (HCLTech), and 2027 nuclear SMR licensing catalysts (HANetf).",
+        "summary": "Data-center and hardware buildouts hit physical limits: 5 to 7 year gas-turbine waits (RBC), 2nm/ASIC/HBM4 packaging bottlenecks (HCLTech), and 2027 nuclear SMR licensing catalysts (HANetf).",
         "voices": [
           "RBC Capital Markets",
           "HCLTech",
-          "HANetf",
-          "Andreessen Horowitz"
+          "HANetf"
         ]
       }
     ],
     "splits": [
       {
         "topic": "AI in Medicine & Pharma",
-        "bullSide": "Gene Munster expects AI to cure a disease; Andrew Pignanelli expects an Anthropic cancer treatment in Phase 1 trials; IQVIA sees proactive agentic trial management.",
+        "bullSide": "Gene Munster expects AI to cure a disease; IQVIA sees proactive agentic trial management.",
         "cautiousSide": "BiopharmaTrend argues pharma keeps upfront cash tied to clinical proof; Dan Robinson expects biology to stay jagged with limited 2027 therapeutic impact."
       },
       {
@@ -5938,17 +5937,17 @@
       {
         "topic": "Jobs & Early-Career Hiring",
         "bullSide": "Talia Goldberg expects back-office automation alongside stronger demand for front-office human workers.",
-        "cautiousSide": "Stanford HAI (James Landay) cites lower hiring for 22- to 25-year-olds in AI-exposed jobs; Dan Robinson expects superhuman white-collar models by Q3."
+        "cautiousSide": "Stanford Digital Economy Lab (Nov 2026) cites nearly 4% YoY employment decline for 22- to 25-year-olds in the most AI-exposed ADP job groups (noting correlation, not causation); Dan Robinson expects superhuman white-collar models by Q3."
       },
       {
         "topic": "Crypto & Tokenized Markets",
-        "bullSide": "21Shares projects a new Bitcoin ATH in 2027 and tokenized RWAs tripling from $5T to $15T alongside 15 G20 rulebooks.",
+        "bullSide": "21Shares projects a new Bitcoin ATH in 2027 and tokenized RWAs rising from $6.3T (detailed section; ~$5T in exec summary) to $15T alongside 15 G20 rulebooks.",
         "cautiousSide": "CoinShares expects Bitcoin stuck between $60,000 and $90,000 until inflation cools for Fed cuts; Bitwise flags quantum and AI math as key tail risks."
       },
       {
         "topic": "Quantum & Lab Governance",
-        "bullSide": "IonQ targets 10,000 physical qubits and QuEra pushes QEC 2027 ahead of 2028 Libra; Dan Robinson sees regulatory reviews without takeovers.",
-        "cautiousSide": "Fujitsu (Dr. Ellen Devereux) and Quantum.Tech caution fault tolerance remains multi-year, making PQC migration the urgent 2027 enterprise priority."
+        "bullSide": "IonQ targets 10,000 physical qubits and QuEra sets 2027 QEC development milestones ahead of its planned 2028 fault-tolerant Libra system; Dan Robinson sees regulatory reviews without takeovers.",
+        "cautiousSide": "Quantum.Tech and the Quantum Insider expert survey caution fault tolerance remains multi-year, while Fujitsu (Dr. Ellen Devereux) highlights 'harvest now, decrypt later' risk."
       }
     ],
     "predictions": [
@@ -5980,7 +5979,7 @@
         "sourceUrl": "https://genemunster.com/deepwaters-2027-predictions/",
         "theme": "Markets, public companies, and crypto",
         "date": "Dec 23, 2026",
-        "text": "Nvidia is the #1 stock pick among the 'Mag 9' in H1 2027 with calendar 2027 revenue growth exceeding 75%, beating 55% to 65% whisper numbers."
+        "text": "Nvidia is the #1 stock pick among the 'Mag 9' in H1 2027 with calendar 2027 revenue growth exceeding 75%, beating 60% whisper numbers."
       },
       {
         "author": "Deepwater Asset Management (Gene Munster)",
@@ -6144,13 +6143,13 @@
       },
       {
         "author": "Michael Truell",
-        "affiliation": "CEO, Cursor (Anysphere)",
+        "affiliation": "Co-founder, Cursor (acquired by SpaceX Aug 2026)",
         "sourceKind": "Individual",
         "sourceTitle": "Year of the AI Employee",
         "sourceUrl": "https://x.com/mntruell",
         "theme": "Agents and the future of work",
         "date": "Dec 22, 2026",
-        "text": "2027 is 'the year of the AI employee': coding agents graduate from snippets to end-to-end engineering workflows under human direction."
+        "text": "Predicts '2027 will be the year of the AI employee' in his Dec 22 post."
       },
       {
         "author": "Guillermo Rauch",
@@ -6213,14 +6212,14 @@
         "text": "AI infrastructure demand alters traditional liquidity cycles, keeping capital demand high alongside the intelligence explosion and normal personal agents."
       },
       {
-        "author": "Epoch AI (Lisan al Gaib)",
-        "affiliation": "Independent AI research org",
-        "sourceKind": "Institution",
+        "author": "Lisan al Gaib",
+        "affiliation": "Independent AI commentator (tracking Epoch AECI)",
+        "sourceKind": "Individual",
         "sourceTitle": "Frontier Capability Tracking",
         "sourceUrl": "https://x.com/scaling01",
         "theme": "AI models and labs",
         "date": "Dec 2026",
-        "text": "Anthropic is likely to surpass 200 AECI before the end of April 2027 with its next frontier release."
+        "text": "Expects Anthropic to surpass 200 AECI before the end of April 2027 with its next frontier release."
       },
       {
         "author": "David Shapiro",
@@ -6260,7 +6259,7 @@
         "sourceUrl": "https://www.insightpartners.com/ideas/predictions-2027/",
         "theme": "Agents and the future of work",
         "date": "2026-12-14",
-        "text": "Sees engineering move from hand-written code to supervising autonomous agents and multi-agent workflows inside finance, IT, and procurement."
+        "text": "Expects engineering to shift toward supervised workflows in finance, IT, and procurement, while noting fully autonomous agents will not be working on their own in 2027."
       },
       {
         "author": "Sapphire Ventures",
@@ -6550,7 +6549,7 @@
         "sourceUrl": "https://www.coinbase.com/en-in/institutional/research-insights/research/market-intelligence/2027-crypto-market-outlook",
         "theme": "Markets, public companies, and crypto",
         "date": "Late 2026",
-        "text": "Sees tokenized money-market collateral, steady stablecoin growth, and token holder yield (buybacks and fee sharing) overtaking spot hype, with potential Fed relief in H2 2027."
+        "text": "Sees tokenized money-market collateral and token holder yield (buybacks and fee sharing) overtaking spot hype, while noting stablecoin supply fell ~7% toward $280B ahead of potential Fed relief in H2 2027."
       },
       {
         "author": "Chris Betz",
@@ -7018,7 +7017,7 @@
         "sourceKind": "Institution",
         "date": "2026-12-16",
         "theme": "Science, bio, robotics, and hardware",
-        "text": "Applies closed-loop AI engineering to interceptors, transformers, motors, satellites, and reactors in 2027 to drive down hardware unit costs and boost production volume.",
+        "text": "Calls for SpaceX-style engineering discipline ('Cost down everything') to mass-produce interceptors, satellites, reactors, and industrial hardware at lower unit costs.",
         "sourceTitle": "Big Ideas 2027: Part 1",
         "sourceUrl": "https://a16z.com/newsletter/big-ideas-2027-part-1/"
       },
@@ -7106,7 +7105,7 @@
         "author": "Deloitte TMT (Susanne Hupfer et al.)",
         "affiliation": "Deloitte Insights",
         "sourceKind": "Institution",
-        "date": "2026-12-10",
+        "date": "2026-12-03",
         "theme": "Security and cyber",
         "text": "Projects AI-enabled cybersecurity spending to grow far faster than overall IT security in 2027 as machine-speed threats and agentic attack surfaces expand.",
         "sourceTitle": "TMT Predictions 2027: AI-Enabled Cybersecurity Spending Trends",
@@ -7128,7 +7127,7 @@
         "sourceKind": "Individual",
         "date": "2026-12-10",
         "theme": "Compute, chips, and data centers",
-        "text": "Argues 2027 AI semiconductor growth hinges on engineering capacity, custom ASIC design talent, and physical power-transformer bottlenecks alongside 2nm and HBM4 packaging.",
+        "text": "Argues 2027 AI semiconductor growth hinges on engineering capacity, custom ASIC design talent, 2nm transitions, and HBM4 packaging bottlenecks.",
         "sourceTitle": "Semiconductor Industry Trends for 2027",
         "sourceUrl": "https://www.hcltech.com/trends-and-insights/semiconductor-industry-trends"
       },
@@ -7179,20 +7178,20 @@
     },
     {
       "title": "Tail Risk: Oil & Government Debt vs. Cyberattack",
-      "wallStreet": "Highlights Strait of Hormuz oil disruption ($90 to $110 a barrel at Moody's and Credit Agricole), France's April 2027 election (French-German bond yield gaps), and 5% to 8% US federal budget deficits.",
+      "wallStreet": "Highlights Strait of Hormuz oil disruption ($90 to $110 a barrel at Moody's and ~$95 at Credit Agricole), France's April 2027 election (French-German bond yield gaps), and 5% to 8% US federal budget deficits.",
       "siliconValley": "Highlights automated cyberattacks: a major bank offline over 24 hours (Andrew Pignanelli), a multi-day US utility outage (Deepwater), defensive agent swarms (a16z), and security token spending overtaking coding tokens late in 2027 (Theory Ventures).",
       "signal": "Both groups point to physical infrastructure: power grids and cyber defense."
     },
     {
       "title": "Economy & Jobs: ~2% Growth vs. Job Disruption",
-      "wallStreet": "Models 2.0% to 2.5% US GDP (J.P. Morgan AM 1.6%, CIBC 1.8%, Vanguard 3.0%), 2.7% to 3.5% global GDP, and spending concentrated among top earners (Man Group).",
+      "wallStreet": "Models 2.0% to 2.5% US GDP (J.P. Morgan AM 1.6%, CIBC 1.9%, Vanguard 3.0%), 2.7% to 3.5% global GDP, and spending concentrated among top earners (Man Group).",
       "siliconValley": "Debates fast white-collar disruption: human-level knowledge work (Mustafa Suleyman, Microsoft AI), back-office automation (Bessemer), and lower labor needs in creative work (David Shapiro).",
       "signal": "Whether 10% to 20% projected profit growth comes from higher sales or fewer workers."
     },
     {
       "title": "Physical Limits: Power, Quantum & Crypto Rails",
       "wallStreet": "Credit desks track 5 to 7 year gas-turbine waits (RBC), 50 of 51 US local ballots restricting data centers (J.P. Morgan Wealth), and high-grade debt supply pressure.",
-      "siliconValley": "21Shares projects $15T tokenized RWA trading; HANetf flags 2027 US NRC nuclear SMR decisions; HCLTech tracks 2nm/HBM4 transformer bottlenecks; IonQ and QuEra target 2027 error-correction milestones.",
+      "siliconValley": "21Shares projects $15T tokenized RWA trading; HANetf flags 2027 US NRC nuclear SMR decisions; HCLTech tracks 2nm/ASIC/HBM4 bottlenecks; IonQ and QuEra target 2027 error-correction milestones.",
       "signal": "Physical infrastructure (power transformers, nuclear licensing, robot hardware) and cryptographic readiness now pace software gains."
     }
   ],
@@ -7203,7 +7202,7 @@
       "typical": "3.0% to 3.3%",
       "inflation": "4.1% (IMF headline)",
       "policy": "Split across the US Fed, European Central Bank, Bank of England, and Bank of Japan",
-      "sources": "UBS 3.5%; IMF, EY, DWS, Deutsche Bank, Merrill Lynch 3.4%; OECD, Amundi 3.3%; Oxford, Wells Fargo, State Street 3.0%; UN, World Bank 2.8%; HSBC, J.P. Morgan Research, Pictet 2.7%"
+      "sources": "UBS 3.5%; IMF, EY, DWS, Deutsche Bank, Merrill Lynch 3.4%; OECD, Amundi 3.3%; Oxford, Wells Fargo, State Street 3.0%; UN 2.9% (Sep 2026); World Bank 2.8%; HSBC, J.P. Morgan Research, Pictet 2.7%"
     },
     {
       "region": "United States",
@@ -7223,11 +7222,11 @@
     },
     {
       "region": "United Kingdom",
-      "gdpRange": "1.1% (Credit Agricole)",
-      "typical": "~1.1%",
-      "inflation": "3.4% to 5.0% peak, easing late 2027",
-      "policy": "Bank of England (BoE): 4.00% to 4.25%; rate cuts expected late in 2027",
-      "sources": "Credit Agricole 1.1%; Capital Economics sees inflation under 2% by 2028; NatWest flags ~5% mid-2027 risk"
+      "gdpRange": "1.0% to 1.3%",
+      "typical": "~1.1% to 1.3%",
+      "inflation": "3.4% to ~4.5% peak, easing late 2027",
+      "policy": "Bank of England (BoE): 4.00% (4 MPC dissenters voted 4.25%); rate cuts expected late in 2027",
+      "sources": "BoE / consensus ~1.3%; Credit Agricole 1.1%; Capital Economics 1.0% (4.5% peak CPI, under 2% by 2028)"
     },
     {
       "region": "China",
@@ -7239,17 +7238,17 @@
     },
     {
       "region": "India",
-      "gdpRange": "6.6% to ~8.0%",
-      "typical": "7.0% to 7.1%",
+      "gdpRange": "6.6% to 7.1%",
+      "typical": "6.8% to 7.0%",
       "inflation": "~4.9% (fiscal year 2027)",
       "policy": "Tighter financial conditions and food inflation risk (Nomura); credit and public spending (ADB)",
-      "sources": "WisdomTree ~8.0%; ADB 7.1%; IMF, Amundi, Moody's, State Street, UBS 7.0%; Nomura, HSBC 6.8%; World Bank 6.6% (FY27) to 7.2% (FY28)"
+      "sources": "ADB 7.1% (FY27); IMF, Amundi, Moody's, State Street, UBS 7.0%; Nomura, HSBC 6.8%; World Bank 6.6% (FY27) to 7.2% (FY28). WisdomTree's ~8.0% refers to recent 2026 quarterly growth, not a 2027 forecast."
     },
     {
       "region": "Japan",
       "gdpRange": "0.7% to 1.5%",
       "typical": "~0.9% to 1.2%",
-      "inflation": "2.6% core CPI (Bank of Japan Oct 2026)",
+      "inflation": "2.6% FY2027 core CPI forecast (Bank of Japan Oct 2026)",
       "policy": "Bank of Japan (BoJ): raising rates toward 1.75% to 2.00%",
       "sources": "Standard Chartered 1.5% consensus; Vanguard 1.2%; Deutsche Bank, Goldman Sachs, BNP Paribas 1.0%; UBS 0.9%; Bank of Japan 0.7% (Oct 2026, FY2027)"
     }
@@ -7257,25 +7256,25 @@
   "centralBankSplit": [
     {
       "camp": "Hawks (More Hikes)",
-      "firms": "Wells Fargo, Allianz, Danske Bank, Aviva Investors, Vanguard, MUFG (Q1 hike)",
-      "call": "Wells Fargo models 3 US Fed hikes to 4.75% to 5.00% (10-year US Treasury yields 5.00% to 5.50%). Allianz sees the Fed at 4.75% by June and Bank of Japan at 2.00%. Danske expects a 0.25% ECB hike in March 2027 and the Fed held at 4.50% to 4.75%."
+      "firms": "Morgan Stanley (Dec 10), Wells Fargo, Barclays (Dec 10), Allianz, Danske Bank, Aviva Investors, Vanguard, MUFG (Q1 hike)",
+      "call": "Morgan Stanley (Dec 10) models 3 hikes (Jan, Mar, Apr) to 4.75% to 5.00%; Wells Fargo models 3 hikes to 4.75% to 5.00% (10Y UST 5.00% to 5.50%); Barclays added a Mar hike to 4.50% to 4.75%. Allianz sees 4.75% by June; Danske expects ECB at 3.00% in March and Fed at 4.50% to 4.75%."
     },
     {
       "camp": "Pause / Flat",
-      "firms": "J.P. Morgan AM, BNP Paribas, Barclays Private Bank, BlackRock, Charles Schwab",
+      "firms": "J.P. Morgan AM, BNP Paribas, BlackRock, Charles Schwab",
       "call": "One final early-2027 hike or hold, followed by a long pause as services inflation stays above 2% and 10-year Treasury yields above 5% slow demand."
     },
     {
       "camp": "Doves (Late-2027 Cuts)",
       "firms": "ABN AMRO, ING, Goldman Sachs, Citi, Standard Chartered, Moody's, Macquarie, CIBC",
-      "call": "Energy-driven inflation fades from Q2 onward: ING expects US inflation at 1.8% in Q4 with a Fed cut to 4.00%; ABN AMRO sees 0.75% of cuts starting late 2027; Goldman pencils a November cut; Standard Chartered cuts to 4.25% in Q4; CIBC sees a Q4 2027 cut to 4.375%."
+      "call": "Energy-driven inflation fades from Q2 onward: ING expects US inflation at 1.8% in Q4 with a Fed cut to 4.00%; ABN AMRO sees a 0.25% cut in Dec 2027; Goldman pencils a November cut; Standard Chartered cuts to 4.25% in Q4; CIBC sees a Q4 2027 cut to 4.375%."
     }
   ],
   "aiCreditLedger": [
     {
       "institution": "Apollo (Torsten Slok)",
       "metric": "Big-tech cash flow & bond supply",
-      "figure": "Negative free cash flow (2026 to 2027); 49% of new high-grade corporate bond supply",
+      "figure": "Negative free cash flow (2026 to 2027, FactSet consensus); 49% of YTD net investment-grade issuance (as of June 2026)",
       "note": "Token spend growth slowed to 0.2% in Sept; a 1.5-year data-center delay cuts project value by 8.9%."
     },
     {
@@ -7299,7 +7298,7 @@
     {
       "institution": "Pictet AM",
       "metric": "Total big-tech debt & commitments",
-      "figure": ">$4T (debt plus off-balance-sheet deals)",
+      "figure": ">$4T (Bank of England warning cited by Pictet: debt plus off-balance-sheet deals)",
       "note": "Warns financial excess, not technology failure, is the main risk."
     },
     {
@@ -7350,9 +7349,9 @@
       "whyItMatters": "The US government's borrowing limit hits its cash deadline while roughly 30% of US GDP worth of government debt matures within 12 months, increasing short-term Treasury bill supply (ABN AMRO, Allianz, Barclays Private Bank)."
     },
     {
-      "window": "Apr to May 2027",
+      "window": "Apr 11 & 25, 2027",
       "event": "French presidential election",
-      "whyItMatters": "Cited by 10+ institutions as Europe's biggest government-bond risk: wider borrowing-cost gaps between France and Germany (1.5% to over 3.0% in a stress scenario)."
+      "whyItMatters": "Cited by 10+ institutions as Europe's biggest government-bond risk: wider borrowing-cost gaps between France and Germany (MSCI flags a fragmentation scenario exceeding the 2011 peak)."
     },
     {
       "window": "Mid-2027",

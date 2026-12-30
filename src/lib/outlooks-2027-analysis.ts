@@ -354,21 +354,21 @@ export function computeNumericStats(): NumericStatRow[] {
     statsFor(
       'S&P 500 year-end 2027',
       'index',
-      [7600, 7800, 7900, 8200, 8200, 8200, 8200, 8200, 8300, 8300, 8300, 8350, 8400, 8500, 8500, 8550, 8600, 8700, 8900],
+      [7600, 7700, 7700, 7800, 7900, 8200, 8200, 8200, 8300, 8300, 8300, 8350, 8400, 8500, 8500, 8550, 8600, 8700, 8900],
       (v) => Math.round(v).toLocaleString(),
       'Low: Franklin Templeton · High: Fundstrat'
     ),
     statsFor(
       'US real GDP 2027',
       '%',
-      [1.6, 1.8, 2.0, 2.0, 2.0, 2.0, 2.0, 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.2, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.4, 2.4, 2.5, 2.5, 2.5, 2.85, 3.0],
+      [1.6, 1.9, 2.0, 2.0, 2.0, 2.0, 2.0, 2.1, 2.1, 2.1, 2.1, 2.2, 2.2, 2.3, 2.3, 2.3, 2.3, 2.3, 2.3, 2.4, 2.4, 2.5, 2.5, 2.5, 2.6, 2.8, 3.0],
       (v) => `${v.toFixed(2)}%`,
       'Low: J.P. Morgan AM · High: Vanguard'
     ),
     statsFor(
       'Global real GDP 2027',
       '%',
-      [2.7, 2.7, 2.7, 2.8, 2.8, 2.8, 3.0, 3.0, 3.0, 3.0, 3.2, 3.3, 3.3, 3.4, 3.4, 3.4, 3.4, 3.4, 3.5],
+      [2.7, 2.7, 2.7, 2.8, 2.8, 2.9, 3.0, 3.0, 3.0, 3.0, 3.2, 3.3, 3.3, 3.4, 3.4, 3.4, 3.4, 3.4, 3.5],
       (v) => `${v.toFixed(2)}%`,
       'Low: HSBC, J.P. Morgan GR, Pictet · High: UBS'
     ),
@@ -382,9 +382,9 @@ export function computeNumericStats(): NumericStatRow[] {
     statsFor(
       'Gold 2027 targets',
       '$/oz',
-      [4000, 4300, 4400, 4500, 4500, 5000, 6300],
+      [4000, 4300, 4400, 4500, 4500, 4500, 5000],
       (v) => `$${Math.round(v).toLocaleString()}`,
-      'Low: State Street · High: J.P. Morgan GR (long-term)'
+      'Low: State Street · High: UBS'
     ),
     statsFor(
       'Hyperscaler / DC capex',

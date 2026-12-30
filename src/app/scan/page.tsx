@@ -638,9 +638,12 @@ export default function ScanPage() {
         <div>
           <PageHero title="AI & Web Readiness Scanner" />
           <div className="-mt-3">
-            <AuthorByline links={[
-              { label: 'Research Paper', href: 'https://doi.org/10.5281/zenodo.24121071' },
-            ]} />
+            <AuthorByline
+              socials
+              links={[
+                { label: 'Research Paper', href: 'https://doi.org/10.5281/zenodo.24121071' },
+              ]}
+            />
           </div>
         </div>
 

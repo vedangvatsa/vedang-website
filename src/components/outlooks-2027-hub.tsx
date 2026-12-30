@@ -182,13 +182,13 @@ const METRIC_SERIES: Record<
     unit: (v) => v.toLocaleString(),
     rows: [
       { firm: 'Franklin Templeton', value: 7600, label: '7,400 to 7,800' },
+      { firm: 'J.P. Morgan Research', value: 7700, label: '7,700 (Dec 2026)' },
+      { firm: 'UBS GWM', value: 7700, label: '7,700 (Dec 2026)' },
       { firm: 'Bank of America', value: 7800, label: '7,800' },
       { firm: 'Evercore ISI', value: 7900, label: '7,900' },
-      { firm: 'Deutsche Bank', value: 8200, label: '8,200' },
+      { firm: 'Deutsche Bank PB', value: 8200, label: '8,200' },
       { firm: 'Jefferies', value: 8200, label: '8,200' },
-      { firm: 'J.P. Morgan Research', value: 8200, label: '8,200' },
       { firm: 'KKR', value: 8200, label: '8,200' },
-      { firm: 'UBS', value: 8200, label: '8,200' },
       { firm: 'BMO Private', value: 8300, label: '8,300' },
       { firm: 'Citi', value: 8300, label: '8,300' },
       { firm: 'Wells Fargo', value: 8300, label: '8,200 to 8,400' },
@@ -197,7 +197,7 @@ const METRIC_SERIES: Record<
       { firm: 'Societe Generale', value: 8500, label: '8,500' },
       { firm: 'Yardeni Research', value: 8500, label: '8,500 (to 9,000)' },
       { firm: 'Oppenheimer', value: 8550, label: '8,550' },
-      { firm: 'J.P. Morgan Wealth', value: 8600, label: '8,600 (upside)' },
+      { firm: 'J.P. Morgan Wealth', value: 8600, label: '8,600 (base)' },
       { firm: 'Morgan Stanley', value: 8700, label: '8,700' },
       { firm: 'Fundstrat', value: 8900, label: '8,900' },
     ],
@@ -205,16 +205,16 @@ const METRIC_SERIES: Record<
   gold: {
     label: 'Gold',
     title: 'Gold 2027 targets ($/oz)',
-    domain: [3500, 6800],
+    domain: [3500, 5400],
     unit: (v) => `$${v.toLocaleString()}/oz`,
     rows: [
       { firm: 'State Street', value: 4000, label: '~$4,000' },
       { firm: 'Standard Chartered', value: 4300, label: '$4,300' },
       { firm: 'Wells Fargo', value: 4400, label: '$4,300 to $4,500' },
       { firm: 'Deutsche Bank', value: 4500, label: '$4,500' },
+      { firm: 'J.P. Morgan Research', value: 4500, label: '$4,500 (Q4 2027)' },
       { firm: 'Pictet AM', value: 4500, label: '~$4,500' },
       { firm: 'UBS', value: 5000, label: '$5,000' },
-      { firm: 'J.P. Morgan Research', value: 6300, label: '$6,300 (long-term)' },
     ],
   },
   aiCapex: {
@@ -241,7 +241,7 @@ const METRIC_SERIES: Record<
     unit: (v) => `${v.toFixed(1)}%`,
     rows: [
       { firm: 'J.P. Morgan AM', value: 1.6, label: '1.6%' },
-      { firm: 'CIBC Economics', value: 1.8, label: '1.8%' },
+      { firm: 'CIBC Economics', value: 1.9, label: '1.9%' },
       { firm: 'BlackRock', value: 2.0, label: '~2.0%' },
       { firm: 'BNY Mellon', value: 2.0, label: '~2.0%' },
       { firm: 'Credit Agricole', value: 2.0, label: '2.0%' },
@@ -251,7 +251,6 @@ const METRIC_SERIES: Record<
       { firm: 'Deutsche Bank', value: 2.1, label: '2.1%' },
       { firm: 'DWS', value: 2.1, label: '2.1%' },
       { firm: 'World Bank', value: 2.1, label: '2.1%' },
-      { firm: 'Danske Bank', value: 2.2, label: '1.8% to 2.6%' },
       { firm: 'Goldman Sachs', value: 2.2, label: '2.0% to 2.4%' },
       { firm: 'Wells Fargo', value: 2.2, label: '2.2%' },
       { firm: 'Aviva Investors', value: 2.3, label: '2.3%' },
@@ -265,7 +264,8 @@ const METRIC_SERIES: Record<
       { firm: 'US Fed (official)', value: 2.5, label: '2.5% (Q4/Q4)' },
       { firm: 'Franklin Templeton', value: 2.5, label: '2.5%' },
       { firm: 'UniCredit', value: 2.5, label: '2.5%' },
-      { firm: 'BNP Paribas', value: 2.85, label: '2.8% to 2.9%' },
+      { firm: 'Danske Bank', value: 2.6, label: '2.6%' },
+      { firm: 'BNP Paribas', value: 2.8, label: '2.8%' },
       { firm: 'Vanguard', value: 3.0, label: '3.0% (Q4/Q4)' },
     ],
   },
@@ -279,8 +279,8 @@ const METRIC_SERIES: Record<
       { firm: 'J.P. Morgan GR', value: 2.7, label: '2.7%' },
       { firm: 'Pictet AM', value: 2.7, label: '2.7%' },
       { firm: 'Goldman Sachs', value: 2.8, label: '2.8%' },
-      { firm: 'UN DESA', value: 2.8, label: '2.8%' },
       { firm: 'World Bank', value: 2.8, label: '2.8%' },
+      { firm: 'UN DESA', value: 2.9, label: '2.9% (Sep 2026)' },
       { firm: 'Allianz', value: 3.0, label: '~3.0%' },
       { firm: 'Oxford Economics', value: 3.0, label: '3.0%' },
       { firm: 'State Street', value: 3.0, label: '3.0%' },
@@ -348,7 +348,7 @@ const TRANSMISSION_NODES = [
     label: 'Oil & Hormuz',
     sub: '$70 to $110 a barrel',
     x: 9, y: 12, w: 172, h: 56,
-    summary: "Oil passing through the Strait of Hormuz dropped from 21 million to 5 million barrels a day (Apollo). Moody's and Credit Agricole assume $90 to $110 a barrel early in 2027; ING, J.P. Morgan, and Standard Chartered model easing toward $70 to $77 later.",
+    summary: "Oil passing through the Strait of Hormuz dropped from 21 million to 5 million barrels a day (Apollo). Moody's models $90 to $110 a barrel early in 2027 and Credit Agricole assumes ~$95; ING, J.P. Morgan, and Standard Chartered model easing toward $70 to $77 later.",
     firms: ['Apollo', "Moody's", 'Credit Agricole', 'ING', 'Standard Chartered', 'RBC Capital Markets'],
   },
   {
@@ -364,7 +364,7 @@ const TRANSMISSION_NODES = [
     label: 'Central Banks',
     sub: '4.00% to 5.00% Fed',
     x: 389, y: 12, w: 172, h: 56,
-    summary: 'Widest split across rate forecasts: Wells Fargo models 3 US Fed hikes to 4.75% to 5.00%; ABN AMRO models 0.75% of cuts starting late in 2027.',
+    summary: 'Widest split across rate forecasts: Wells Fargo models 3 US Fed hikes to 4.75% to 5.00%; ABN AMRO models a 0.25% cut in December 2027.',
     firms: ['Wells Fargo', 'Allianz', 'ABN AMRO', 'ING', 'Goldman Sachs', 'Standard Chartered'],
   },
   {
@@ -380,7 +380,7 @@ const TRANSMISSION_NODES = [
     label: 'AI Spending & Debt',
     sub: '$1.1T to $1.7T',
     x: 65, y: 122, w: 186, h: 58,
-    summary: 'Debt rises from 25% to 40% of AI capex (Standard Chartered); AI issuers hit 49% of new high-grade bonds (Apollo). RBC flags 5 to 7 year gas-turbine waits; HCLTech, HANetf, and mPower track ASIC, nuclear SMR, and orbital power limits.',
+    summary: 'Debt rises from 25% to 40% of AI capex (Standard Chartered); AI issuers hit 49% of YTD net investment-grade issuance as of June 2026 (Apollo). RBC flags 5 to 7 year gas-turbine waits; HCLTech, HANetf, and mPower track 2nm/ASIC/HBM4, nuclear SMR, and orbital power limits.',
     firms: ['Apollo', 'Standard Chartered', 'Pictet AM', 'RBC Capital Markets', 'HCLTech', 'HANetf', 'mPower Tech'],
   },
   {
@@ -388,7 +388,7 @@ const TRANSMISSION_NODES = [
     label: 'Stocks, Crypto & Assets',
     sub: 'S&P 7,400 to 8,900',
     x: 287, y: 122, w: 186, h: 58,
-    summary: 'Tech drives 80% of 2027 S&P 500 profit growth (Schwab) while institutions broaden into industrials, India, and Japan. In crypto, 21Shares forecasts tokenized RWAs rising from $5T to $15T, while CoinShares sees BTC range-bound until Fed cuts.',
+    summary: 'Tech drives 80% of 2027 S&P 500 profit growth (Schwab) while institutions broaden into industrials, India, and Japan. In crypto, 21Shares forecasts tokenized RWAs rising from $6.3T (~$5T in summary) to $15T, while CoinShares sees BTC range-bound until Fed cuts.',
     firms: ['Morgan Stanley', 'Standard Chartered', 'Citi', 'UBS', '21Shares', 'CoinShares', 'Bitwise'],
   },
   {
@@ -403,10 +403,10 @@ const TRANSMISSION_NODES = [
 
 const AI_FUNNEL_STAGES = [
   { step: '1. Spending', value: '$1.1T to $1.7T', sub: '2027 buildout', detail: 'Cloud and data-center spending ranges from $1.1T (J.P. Morgan AM, State Street) to $1.2T (Standard Chartered), $1.4T (Merrill Lynch, UBS), over $1.5T (Barclays Private Bank), and $1.7T (Morgan Stanley, Pictet).' },
-  { step: '2. Borrowing', value: '25% to 40%', sub: 'Debt-funded capex', detail: 'Standard Chartered expects debt to cover 40% of AI capital spending in 2027, up from 25% in 2026. Pictet counts over $4T in debt plus off-balance-sheet deals.' },
-  { step: '3. Bond Market', value: '49%', sub: 'Of new debt', detail: 'Apollo tracks negative big-tech free cash flow across 2026 to 2027, with AI issuers making up 49% of net new high-grade corporate bond supply. Merrill Lynch notes top data-center developer bond yields jumped from under 5% to ~7%.' },
+  { step: '2. Borrowing', value: '25% to 40%', sub: 'Debt-funded capex', detail: 'Standard Chartered expects debt to cover 40% of AI capital spending in 2027, up from 25% in 2026. Pictet cites a Bank of England warning of over $4T in debt plus off-balance-sheet deals.' },
+  { step: '3. Bond Market', value: '49%', sub: 'YTD IG share (Jun)', detail: 'Apollo highlights FactSet consensus showing negative big-tech free cash flow across 2026 to 2027, with AI issuers at 49% of YTD net investment-grade corporate bond supply (as of June 2026). Merrill Lynch notes top data-center developer bond yields jumped from under 5% to ~7%.' },
   { step: '4. Power Grid', value: '5 to 7 yrs', sub: 'Turbine wait', detail: 'RBC Capital Markets flags 5 to 7 year wait times for gas power turbines. J.P. Morgan Wealth notes 50 of 51 local US ballot votes restricted data-center builds.' },
-  { step: '5. Payback', value: '80% of spend', sub: 'From 1% of firms', detail: 'J.P. Morgan Wealth notes 80% of enterprise AI spending still comes from 1% of companies. RBC Wealth cites McKinsey surveys showing 37% report AI profit gains.' },
+  { step: '5. Concentration', value: '80% of spend', sub: 'From 1% of firms', detail: 'J.P. Morgan Wealth (citing Ramp data) notes 80% of enterprise AI spending still comes from 1% of companies. RBC Wealth cites McKinsey surveys showing 37% report AI profit gains.' },
 ];
 
 const SPLIT_VOICES: Record<string, string[]> = {
@@ -1977,12 +1977,12 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
         {/* Sources & 16-column forecast table */}
         <section id="sources" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-xl font-semibold tracking-tight text-foreground">
               {compareMode === 'all' ? `Sources (${filteredPrimary.length})` : `Forecast table (${filteredInstitutions.length})`}
             </h2>
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-1 border-b border-border text-xs">
+            <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
+              <div className="flex flex-1 items-center gap-1 border-b border-border text-xs sm:flex-initial">
                 {([
                   ['all', `All Sources (${combinedCount})`],
                   ['numbers', `Forecast Table (${numericCount})`],
@@ -2018,27 +2018,27 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
           {compareMode === 'numbers' && (
           <div className="space-y-3 border-b border-border pb-4">
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search source, risk, or keyword..."
-                  className="w-full rounded-lg border border-border bg-card py-2.5 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-1 focus:ring-zinc-400"
-                />
-              </div>
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search source, risk, or keyword..."
+                className="h-8 w-full rounded-[4px] border border-border bg-background pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:ring-1 focus:ring-zinc-400"
+              />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <select aria-label="Category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="rounded-md border border-border bg-card px-2.5 py-1.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400">
-                {categories.map((c) => <option key={c} value={c}>{c === 'All' ? 'All types' : c}</option>)}
-              </select>
-              <select aria-label="Region" value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)} className="rounded-md border border-border bg-card px-2.5 py-1.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400">
-                {regions.map((r) => <option key={r} value={r}>{r === 'All' ? 'All regions' : r}</option>)}
-              </select>
-              <div className="flex flex-wrap gap-3 pl-2">
+            <div className="flex flex-col gap-2.5 text-xs sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+                <select aria-label="Category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="h-8 w-full rounded-[4px] border border-border bg-background px-2.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400 sm:w-auto">
+                  {categories.map((c) => <option key={c} value={c}>{c === 'All' ? 'All types' : c}</option>)}
+                </select>
+                <select aria-label="Region" value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)} className="h-8 w-full rounded-[4px] border border-border bg-background px-2.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400 sm:w-auto">
+                  {regions.map((r) => <option key={r} value={r}>{r === 'All' ? 'All regions' : r}</option>)}
+                </select>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 sm:pl-2">
                 {([
                   ['any', 'All'],
                   ['gdp', 'GDP'],
@@ -2061,7 +2061,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 ))}
               </div>
 
-              <span className="ml-auto text-muted-foreground">
+              <span className="text-muted-foreground sm:ml-auto">
                 <strong className="text-foreground">{filteredInstitutions.length}</strong> shown
                 {hasFilters && (
                   <button
@@ -2144,8 +2144,8 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
           {compareMode === 'all' && (
           <div className="space-y-4 text-sm leading-relaxed text-foreground">
-            <div className="flex flex-wrap items-center gap-3 text-xs">
-              <div className="flex shrink-0 items-center gap-1 border-b border-border">
+            <div className="flex flex-col gap-2.5 text-xs sm:flex-row sm:items-center">
+              <div className="flex w-full shrink-0 items-center gap-1 border-b border-border sm:w-auto">
                 {([
                   ['All', 'All'],
                   ['Institutional', 'Institutional'],
@@ -2168,35 +2168,39 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                   </button>
                 ))}
               </div>
-              <input
-                type="search"
-                value={pQuery}
-                onChange={(e) => setPQuery(e.target.value)}
-                placeholder="Search sources..."
-                className="min-w-[180px] flex-1 rounded-[4px] border border-border bg-background px-3 py-1.5 text-foreground placeholder:text-muted-foreground outline-none focus:ring-1 focus:ring-zinc-400"
-              />
-              <select
-                value={pTheme}
-                onChange={(e) => setPTheme(e.target.value)}
-                aria-label="Filter by topic"
-                className="rounded-[4px] border border-border bg-background px-2.5 py-1.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400"
-              >
-                <option value="All">All topics</option>
-                {data.xPredictions.themeBreakdown.length > 0 && topicShares.map((t) => (
-                  <option key={t.topic} value={t.topic}>
-                    {t.topic} ({t.count})
-                  </option>
-                ))}
-              </select>
-              {hasSourceFilters && (
-                <button
-                  type="button"
-                  onClick={() => { setPQuery(''); setPKind('All'); setPTheme('All'); setVoiceFilter(null); resetCompareFilters(); }}
-                  className="shrink-0 font-medium text-foreground underline underline-offset-2 hover:text-muted-foreground"
-                >
-                  Reset
-                </button>
-              )}
+              <div className="flex flex-col gap-2 sm:flex-1 sm:flex-row sm:items-center">
+                <input
+                  type="search"
+                  value={pQuery}
+                  onChange={(e) => setPQuery(e.target.value)}
+                  placeholder="Search sources..."
+                  className="h-8 w-full rounded-[4px] border border-border bg-background px-3 text-foreground placeholder:text-muted-foreground outline-none focus:ring-1 focus:ring-zinc-400 sm:min-w-[180px] sm:flex-1"
+                />
+                <div className="flex items-center gap-2 sm:shrink-0">
+                  <select
+                    value={pTheme}
+                    onChange={(e) => setPTheme(e.target.value)}
+                    aria-label="Filter by topic"
+                    className="h-8 w-full rounded-[4px] border border-border bg-background px-2.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400 sm:w-48"
+                  >
+                    <option value="All">All topics</option>
+                    {data.xPredictions.themeBreakdown.length > 0 && topicShares.map((t) => (
+                      <option key={t.topic} value={t.topic}>
+                        {t.topic} ({t.count})
+                      </option>
+                    ))}
+                  </select>
+                  {hasSourceFilters && (
+                    <button
+                      type="button"
+                      onClick={() => { setPQuery(''); setPKind('All'); setPTheme('All'); setVoiceFilter(null); resetCompareFilters(); }}
+                      className="shrink-0 font-medium text-foreground underline underline-offset-2 hover:text-muted-foreground"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
             {voiceFilter && (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-border bg-muted/40 px-3 py-2 text-xs">
@@ -2213,25 +2217,52 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
               </div>
             )}
             {pKind === 'Institutional' && (
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <select aria-label="Category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="rounded-md border border-border bg-card px-2.5 py-1.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400">
+              <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                <select aria-label="Category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="h-8 w-full rounded-[4px] border border-border bg-background px-2.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400">
                   {categories.map((c) => <option key={c} value={c}>{c === 'All' ? 'All types' : c}</option>)}
                 </select>
-                <select aria-label="Region" value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)} className="rounded-md border border-border bg-card px-2.5 py-1.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400">
+                <select aria-label="Region" value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)} className="h-8 w-full rounded-[4px] border border-border bg-background px-2.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400">
                   {regions.map((r) => <option key={r} value={r}>{r === 'All' ? 'All regions' : r}</option>)}
                 </select>
-                <select aria-label="Macro stance" value={macroFilter} onChange={(e) => setMacroFilter(e.target.value)} className="rounded-md border border-border bg-card px-2.5 py-1.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400">
+                <select aria-label="Macro stance" value={macroFilter} onChange={(e) => setMacroFilter(e.target.value)} className="h-8 w-full rounded-[4px] border border-border bg-background px-2.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400">
                   <option value="All">All macro</option>
                   <option value="Bullish">Bullish</option>
                   <option value="Constructive">Constructive</option>
                   <option value="Neutral">Neutral</option>
                   <option value="Cautious">Cautious</option>
                 </select>
-                <select aria-label="Sort" value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="rounded-md border border-border bg-card px-2.5 py-1.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400">
+                <select aria-label="Sort" value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="h-8 w-full rounded-[4px] border border-border bg-background px-2.5 text-foreground outline-none focus:ring-1 focus:ring-zinc-400">
                   <option value="name">Sort: A to Z</option>
                   <option value="sp500">Highest S&amp;P target</option>
                   <option value="forecasts">Most numbers</option>
                 </select>
+              </div>
+            )}
+
+            {compareSlugs.length > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-border bg-muted/40 px-3 py-2 text-xs">
+                <span className="text-muted-foreground">
+                  <strong className="text-foreground">Compare ({compareSlugs.length}/4):</strong>{' '}
+                  {comparedInstitutions.map((i) => i.name).join(', ')}
+                  {compareSlugs.length === 1 && ' · Pick 1+ more'}
+                </span>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={compareSlugs.length < 2}
+                    onClick={() => setShowCompare(true)}
+                    className="rounded-[4px] bg-foreground px-2.5 py-1 font-medium text-background transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    View comparison ({compareSlugs.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCompareSlugs([])}
+                    className="font-medium text-foreground underline underline-offset-2 hover:text-muted-foreground"
+                  >
+                    Clear
+                  </button>
+                </div>
               </div>
             )}
 
@@ -2271,10 +2302,19 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                           <p className="text-[11px] text-muted-foreground">{item.sourceTitle}</p>
                         </div>
                         <div className="flex items-center gap-3 text-xs">
-                          <label className="inline-flex cursor-pointer items-center gap-1.5 text-muted-foreground hover:text-foreground">
-                            <input type="checkbox" checked={selected} onChange={() => toggleCompare(inst.slug)} className="h-3.5 w-3.5 accent-zinc-900" />
-                            Compare
-                          </label>
+                          <button
+                            type="button"
+                            onClick={() => toggleCompare(inst.slug)}
+                            aria-pressed={selected}
+                            className={cn(
+                              'rounded-[4px] border px-2 py-1 text-[11px] font-medium transition-colors',
+                              selected
+                                ? 'border-foreground bg-foreground text-background'
+                                : 'border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground'
+                            )}
+                          >
+                            {selected ? 'Comparing' : '+ Compare'}
+                          </button>
                           <a href={inst.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 font-medium text-muted-foreground hover:text-foreground hover:underline underline-offset-2">
                             Source <MoveUpRight className="h-3 w-3" />
                           </a>
@@ -2356,22 +2396,28 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
       {/* Sticky bottom bar when comparing firms */}
       {compareSlugs.length > 0 && !showCompare && (
-        <div className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-lg border border-border bg-background/95 backdrop-blur px-4 py-2 text-xs shadow-sm">
-          <span><strong className="text-foreground">{compareSlugs.length}/4</strong> selected</span>
-          <button
-            type="button"
-            onClick={() => setShowCompare(true)}
-            className="rounded-md bg-black px-3 py-1 font-medium text-white hover:bg-zinc-800 transition-colors"
-          >
-            Compare side-by-side
-          </button>
-          <button
-            type="button"
-            onClick={() => setCompareSlugs([])}
-            className="text-muted-foreground hover:text-foreground"
-          >
-            Clear
-          </button>
+        <div className="fixed bottom-4 left-1/2 z-40 flex w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 items-center justify-between gap-2 rounded-[6px] border border-foreground/20 bg-background/95 px-3 py-2 text-xs shadow-md backdrop-blur">
+          <span className="truncate text-muted-foreground">
+            <strong className="text-foreground">{compareSlugs.length}/4</strong> selected
+            {compareSlugs.length === 1 && ' · Pick 1+ more'}
+          </span>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              disabled={compareSlugs.length < 2}
+              onClick={() => setShowCompare(true)}
+              className="rounded-[4px] bg-foreground px-2.5 py-1 font-medium text-background transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              View comparison ({compareSlugs.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setCompareSlugs([])}
+              className="px-1 text-muted-foreground hover:text-foreground"
+            >
+              Clear
+            </button>
+          </div>
         </div>
       )}
 
@@ -2398,9 +2444,9 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-border">
-                    <th className="w-28 py-2 pr-3 font-semibold text-muted-foreground">Metric</th>
+                    <th className="sticky left-0 z-10 w-24 bg-background py-2 pr-3 font-semibold text-muted-foreground">Metric</th>
                     {comparedInstitutions.map((i) => (
-                      <th key={i.slug} className="min-w-[180px] px-3 py-2 font-semibold text-foreground">{i.name}</th>
+                      <th key={i.slug} className="min-w-[160px] px-3 py-2 font-semibold text-foreground">{i.name}</th>
                     ))}
                   </tr>
                 </thead>
@@ -2423,7 +2469,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     ['View', (i: InstitutionOutlook) => i.headlineThesis],
                   ].map(([label, fn]) => (
                     <tr key={label as string}>
-                      <td className="py-2 pr-3 align-top font-medium text-muted-foreground">{label as string}</td>
+                      <td className="sticky left-0 z-10 bg-background py-2 pr-3 align-top font-medium text-muted-foreground">{label as string}</td>
                       {comparedInstitutions.map((i) => (
                         <td key={i.slug} className="px-3 py-2 align-top text-foreground">{(fn as (x: InstitutionOutlook) => string)(i)}</td>
                       ))}

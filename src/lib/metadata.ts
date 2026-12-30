@@ -193,6 +193,14 @@ export const pageMetadata = {
     url: '/developers',
     keywords: ['Vedang Vatsa Developer Resources', 'Vedang Vatsa API', 'Vedang Vatsa MCP server', 'Vedang Vatsa developer docs', 'veda.ng API', 'veda.ng MCP server', 'Hashtag Web3 developer resources', 'AI research API', 'OpenAlex search API'],
   },
+  outlooks2027: {
+    title: '2027 Outlooks: 109 Institutions & 121 Memos | veda.ng',
+    description:
+      'Compare 109 institutional outlooks and 121 investor, founder, and analyst memos for 2027: US GDP, Fed rates, S&P 500, gold, AI capex, crypto & quantum.',
+    url: '/2027',
+    ogImage: '/2027/opengraph-image',
+    keywords: ['2027 outlooks', '2027 investment outlook', '2027 macro outlook', '2027 S&P 500 targets', '2027 AI agents', '2027 AI capex'],
+  },
 };
 
 export function generateMetadata(params: MetadataParams): Metadata {

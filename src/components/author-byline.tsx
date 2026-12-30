@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Linkedin, Mail } from 'lucide-react';
 import { XBrandIcon } from '@/components/x-brand-icon';
 import { cn } from '@/lib/utils';
 
@@ -31,23 +31,6 @@ export function AuthorByline({ links, socials = false, className }: AuthorByline
         >
           Vedang Vatsa
         </Link>
-        {links?.map((link) => (
-          <span key={link.label}>
-            <span className="mx-2 text-muted-foreground">|</span>
-            {link.href ? (
-              <Link
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-              >
-                {link.label}
-              </Link>
-            ) : (
-              <span className="text-muted-foreground">{link.label}</span>
-            )}
-          </span>
-        ))}
         {socials && (
           <span className="ml-2 inline-flex items-center gap-1 text-muted-foreground">
             <Link
@@ -77,6 +60,24 @@ export function AuthorByline({ links, socials = false, className }: AuthorByline
             </Link>
           </span>
         )}
+        {links?.map((link) => (
+          <span key={link.label}>
+            <span className="mx-2 text-muted-foreground">|</span>
+            {link.href ? (
+              <Link
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+              >
+                <span>{link.label}</span>
+                <ArrowUpRight className="h-3 w-3 text-muted-foreground" />
+              </Link>
+            ) : (
+              <span className="text-muted-foreground">{link.label}</span>
+            )}
+          </span>
+        ))}
       </div>
     </div>
   );

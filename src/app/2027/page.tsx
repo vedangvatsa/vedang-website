@@ -10,12 +10,13 @@ const instCount = dataset.institutions.length;
 const primaryCount = dataset.xPredictions.predictions.length;
 
 export const metadata: Metadata = generateMetadata({
-  title: `2027 Outlooks: ${instCount} Institutions, Investors, Founders, and Analysts`,
-  description: `Comparison of ${instCount} institutional, central bank, multilateral, and research 2027 outlooks alongside ${primaryCount} essays, posts, and memos from investors, founders, and analysts.`,
+  title: `2027 Outlooks: ${instCount} Institutions & ${primaryCount} Memos | veda.ng`,
+  description: `Compare ${instCount} institutional outlooks and ${primaryCount} investor, founder, and analyst memos for 2027: US GDP, Fed rates, S&P 500, gold, AI capex, crypto & quantum.`,
   url: '/2027',
   ogImage: '/2027/opengraph-image',
-  ogImageAlt: '2027 Outlooks on veda.ng',
+  ogImageAlt: `2027 Outlooks: ${instCount} institutions and ${primaryCount} investor, founder, and analyst memos on veda.ng`,
   keywords: [
+    '2027 outlooks',
     '2027 investment outlook',
     '2027 macro outlook',
     '2027 S&P 500 targets',
@@ -32,12 +33,32 @@ const datasetSchema = {
   name: `2027 Outlooks: ${instCount} Institutional Reports and ${primaryCount} Investor, Founder, and Analyst Memos`,
   description: `Structured comparison of ${instCount} institutional, central bank, multilateral, and research 2027 reports alongside ${primaryCount} essays, posts, and memos from investors, founders, and analysts.`,
   url: 'https://veda.ng/2027',
+  datePublished: '2026-12-26',
+  dateModified: '2026-12-30',
+  isAccessibleForFree: true,
+  inLanguage: 'en',
   license: {
     '@type': 'CreativeWork',
     name: 'All Rights Reserved - No reproduction or redistribution without prior written permission.',
     url: 'https://veda.ng/privacy',
   },
   creator: { '@type': 'Person', name: 'Vedang Vatsa', url: 'https://veda.ng' },
+  variableMeasured: [
+    'US Real GDP Growth 2027',
+    'Global Real GDP Growth 2027',
+    'Federal Funds Rate 2027',
+    'S&P 500 Year-End 2027 Target',
+    'Gold 2027 Target',
+    '2027 AI Capital Expenditure',
+  ],
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/pdf',
+      contentUrl: 'https://veda.ng/2027.pdf',
+      name: '2027 Outlooks Report (PDF)',
+    },
+  ],
   keywords: ['2027 outlook', 'macroeconomics', 'S&P 500', 'gold', 'AI capex', 'interest rates'],
 };
 
@@ -53,10 +74,10 @@ export default function Outlooks2027Page() {
       <div>
         <PageHero
           title="2027 Outlooks"
-          subtitle={`${instCount} institutional and research outlooks. ${primaryCount} investor, founder, and analyst memos.`}
+          subtitle={`What ${instCount} institutions and ${primaryCount} investors, founders, and analysts expect in 2027.`}
         />
         <div className="-mt-3">
-          <AuthorByline socials />
+          <AuthorByline socials links={[{ label: 'PDF Report', href: '/2027.pdf' }]} />
         </div>
       </div>
 

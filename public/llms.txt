@@ -51,6 +51,7 @@ Tip: send an HTTP Accept header of text/markdown on any page URL to get the Mark
 
 ## Guides & Resources
 
+- [2027 Outlooks](https://veda.ng/2027): Structured comparison of 109 institutional 2027 outlooks and 121 investor, founder, and analyst memos ([PDF Report](https://veda.ng/2027.pdf)).
 - [Glossary](https://veda.ng/glossary): Definitions of AI, Web3, and engineering terms.
 - [Essays](https://veda.ng/essays): Curated collection of thought pieces on technology, AI, and society.
 - [Web3 101](https://veda.ng/web3): Fundamentals of Web3, blockchain, and decentralized technologies.
