@@ -1509,7 +1509,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     <BarChart data={ngramRows} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
                       <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: INK_3 }} />
-                      <YAxis type="category" dataKey="phrase" width={235} tick={{ fontSize: 11, fill: INK_1 }} interval={0} />
+                      <YAxis type="category" dataKey="phrase" width={248} tick={{ fontSize: 11, fill: INK_1 }} interval={0} />
                       <Tooltip
                         formatter={(v: number, _n, props) => [`${v} sources (${props.payload.mentions} total mentions)`, 'Document count']}
                         contentStyle={{ fontSize: 12, borderColor: GRID_STROKE, borderRadius: 6 }}
@@ -1598,7 +1598,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     <BarChart data={topicChartRows} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
                     <XAxis type="number" domain={[0, 40]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11, fill: INK_3 }} />
-                    <YAxis type="category" dataKey="name" width={235} tick={{ fontSize: 11, fill: INK_1 }} interval={0} />
+                    <YAxis type="category" dataKey="name" width={248} tick={{ fontSize: 11, fill: INK_1 }} interval={0} />
                     <Tooltip
                       cursor={{ fill: TRACK_BG }}
                       formatter={(v: number, _n, props) => {
@@ -1679,7 +1679,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     <BarChart data={activeSector.topics} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
                     <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11, fill: INK_3 }} />
-                    <YAxis type="category" dataKey="topic" width={235} tick={{ fontSize: 11, fill: INK_1 }} interval={0} />
+                    <YAxis type="category" dataKey="topic" width={248} tick={{ fontSize: 11, fill: INK_1 }} interval={0} />
                     <Tooltip
                       cursor={{ fill: TRACK_BG }}
                       formatter={(v: number, _n, props) => {
