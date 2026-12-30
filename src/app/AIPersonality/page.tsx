@@ -66,7 +66,7 @@ export default function AiPersonalityPage() {
       <div>
         <PageHero
           title="AI Personality Profiles"
-          subtitle={`Big Five self-ratings, item skips, chance agreement, and rank stability across ${dataset.summary.models} tested LLM configurations.`}
+          subtitle={`Big Five personality scores across ${dataset.summary.models} tested AI models.`}
         />
         <div className="-mt-3">
           <AuthorByline
