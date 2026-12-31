@@ -181,9 +181,9 @@ const METRIC_SERIES: Record<
     domain: [7200, 9200],
     unit: (v) => v.toLocaleString(),
     rows: [
-      { firm: 'Franklin Templeton', value: 7600, label: '7,400 to 7,800' },
-      { firm: 'J.P. Morgan Research', value: 7700, label: '7,700 (Dec 2026)' },
-      { firm: 'UBS GWM', value: 7700, label: '7,700 (Dec 2026)' },
+      { firm: 'Franklin Templeton', value: 7600, label: '7,400-7,800' },
+      { firm: 'J.P. Morgan Research', value: 7700, label: '7,700 (Dec)' },
+      { firm: 'UBS GWM', value: 7700, label: '7,700 (Dec)' },
       { firm: 'Bank of America', value: 7800, label: '7,800' },
       { firm: 'Evercore ISI', value: 7900, label: '7,900' },
       { firm: 'Deutsche Bank PB', value: 8200, label: '8,200' },
@@ -1048,7 +1048,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
               <div className="overflow-x-auto">
                 <div className="h-[456px] w-full min-w-[540px]">
                   <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={activeSeries.rows} layout="vertical" margin={{ top: 0, right: 92, left: 6, bottom: 0 }}>
+                  <BarChart data={activeSeries.rows} layout="vertical" margin={{ top: 0, right: 108, left: 6, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
                     <XAxis type="number" domain={activeSeries.domain} tick={{ fontSize: 11, fill: INK_3 }} />
                     <YAxis type="category" dataKey="firm" width={172} tick={{ fontSize: 11, fill: INK_1 }} interval={0} />
@@ -1116,6 +1116,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                       dataKey="gdp"
                       name="US GDP"
                       domain={[1.4, 3.2]}
+                      ticks={[1.6, 2.0, 2.4, 2.8, 3.2]}
                       tickFormatter={(v) => `${v}%`}
                       tick={{ fontSize: 11, fill: INK_3 }}
                       label={{ value: '2027 US real GDP (%)', position: 'insideBottom', offset: -10, fontSize: 11, fill: INK_3 }}
@@ -1179,17 +1180,17 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                           const label = shortNames[val] ?? val;
                           const placements: Record<string, { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }> = {
                             Allianz: { dx: -5, dy: -9, anchor: 'end' },
-                            'Barclays Private Bank': { dx: 4, dy: -9, anchor: 'start' },
+                            'Barclays Private Bank': { dx: -7, dy: 3, anchor: 'end' },
                             'Wells Fargo': { dx: 0, dy: -9, anchor: 'middle' },
-                            'Federal Reserve (FOMC)': { dx: -5, dy: -9, anchor: 'end' },
-                            'Danske Bank': { dx: 6, dy: -9, anchor: 'start' },
-                            'Franklin Templeton': { dx: 0, dy: 15, anchor: 'middle' },
+                            'Federal Reserve (FOMC)': { dx: -6, dy: -10, anchor: 'end' },
+                            'Danske Bank': { dx: 7, dy: 3, anchor: 'start' },
+                            'Franklin Templeton': { dx: 0, dy: 16, anchor: 'middle' },
                             'CIBC Economics': { dx: -7, dy: 3, anchor: 'end' },
-                            'Standard Chartered': { dx: 0, dy: 15, anchor: 'middle' },
+                            'Standard Chartered': { dx: 0, dy: 16, anchor: 'middle' },
                             'Deutsche Bank Private Bank': { dx: 7, dy: 3, anchor: 'start' },
                             UBS: { dx: 6, dy: -9, anchor: 'start' },
                             'Merrill Lynch': { dx: 7, dy: 3, anchor: 'start' },
-                            ING: { dx: 0, dy: 15, anchor: 'middle' },
+                            ING: { dx: 0, dy: 17, anchor: 'middle' },
                             Vanguard: { dx: 0, dy: -9, anchor: 'middle' },
                           };
                           const { dx, dy, anchor } = placements[val] ?? { dx: 0, dy: -9, anchor: 'middle' };
