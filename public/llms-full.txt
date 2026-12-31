@@ -945,15 +945,7 @@ These checks show why the answer counts, scoring rules, and repeated responses n
 
 A follow-up could fix the instructions and settings for each model, collect its questionnaire scores, and write down a prediction before running a separate task. For example, a negotiation test could record how often an assistant concedes a point under a fixed set of offers. Testing on unfamiliar cases and on later dates would show whether any link with the questionnaire score holds beyond the cases used to find it.
 
-## Paper and data
-
-- [Research paper PDF](/research/personality/paper.pdf)
-- [Supplementary methods, all fourteen tables, and the exact prompt](/research/personality/supplement.html)
-- [All reported model and trait scores](/research/personality/reported-profiles.csv)
-- [Coverage for all 55 configurations](/research/personality/coverage.csv)
-- [All 1,930 model-pair comparisons within repeat-count groups](/research/personality/pair-stability.csv)
-- [Completion bounds for all configurations and domains](/research/personality/completion-bounds.csv)
-- [Chart and profile data](/research/personality/data.json) and [source-file checksums](/research/personality/manifest.json)
+Inspect all 55 configurations, interactive trait distributions, agreement vs. chance plots, item skips, and 1,899 pairwise stability checks on the [AI Personality Profiles page](/AIPersonality).
 
 ---
 
