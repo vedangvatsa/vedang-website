@@ -92,7 +92,7 @@ export function Header() {
                   <Link href="/swarm-prediction">Swarm Prediction</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/AIPersonality">AI Personality</Link>
+                  <Link href="/AIPersonality">AI Personalities</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href="/noslop">NoSlop</Link>
@@ -168,7 +168,7 @@ export function Header() {
                   <MobileNavLink href="/glossary" onClose={closeMobile}>Glossary</MobileNavLink>
                   <MobileNavLink href="/lit" onClose={closeMobile}>LinkedIn Translator</MobileNavLink>
                   <MobileNavLink href="/swarm-prediction" onClose={closeMobile}>Swarm Prediction</MobileNavLink>
-                  <MobileNavLink href="/AIPersonality" onClose={closeMobile}>AI Personality</MobileNavLink>
+                  <MobileNavLink href="/AIPersonality" onClose={closeMobile}>AI Personalities</MobileNavLink>
                   <MobileNavLink href="/noslop" onClose={closeMobile}>NoSlop</MobileNavLink>
                   <MobileNavLink href="/blink" onClose={closeMobile}>Blink Reader</MobileNavLink>
                   <MobileNavLink href="/say" onClose={closeMobile}>Voice Reader</MobileNavLink>
