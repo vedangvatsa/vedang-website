@@ -102,7 +102,7 @@ export default function MeetingPage() {
 
       {/* Telegram chat option + Calendar embed */}
       <section className="pb-16 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-border px-4 py-3">
+        <div className="mx-2 sm:mx-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-border px-4 py-3 text-center sm:text-left">
           <span className="text-sm text-foreground">
             Prefer a quick chat instead of booking a call?
           </span>

@@ -1,4 +1,4 @@
-import { BookOpen, Instagram, Linkedin, Mail, Send, Youtube } from 'lucide-react';
+import { BookOpen, Facebook, Instagram, Linkedin, Mail, Send, Youtube } from 'lucide-react';
 import { XBrandIcon } from '@/components/x-brand-icon';
 import Link from 'next/link';
 
@@ -18,6 +18,9 @@ export function Footer() {
           </Link>
           <Link href="https://www.instagram.com/vedangvatsa" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2 hover:text-foreground transition-colors">
             <Instagram className="h-4 w-4" />
+          </Link>
+          <Link href="https://www.facebook.com/vedangvatsa" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2 hover:text-foreground transition-colors">
+            <Facebook className="h-4 w-4" />
           </Link>
           <Link href="https://scholar.google.com/citations?user=aW2dd0IAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" className="p-2 hover:text-foreground transition-colors">
             <BookOpen className="h-4 w-4" />

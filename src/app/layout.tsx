@@ -221,7 +221,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`antialiased ${inter.variable} overflow-x-hidden`}>
+    <html lang="en" className={`antialiased ${inter.variable} overflow-x-clip`}>
       <head>
         <meta name="theme-color" content="#ffffff" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
@@ -282,7 +282,7 @@ export default function RootLayout({
         <meta name="pypi:package" content="vedang-cli" />
         <meta name="npm:package" content="vedang" />
       </head>
-      <body className="font-sans overflow-x-hidden">
+      <body className="font-sans overflow-x-clip">
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:text-sm focus:font-medium">Skip to main content</a>
           <a href="/developers" className="sr-only">Veda Developer Resources & API Documentation</a>
           <a href="/docs" className="sr-only">Veda API Documentation</a>

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 
 interface AuthorBylineProps {
   /** Optional extra links or labels shown after the author name, e.g. { label: 'GitHub', href: '...' } */
-  links?: { label: string; href?: string }[];
+  links?: { label: string; href?: string; noSeparator?: boolean }[];
   /** Show X and LinkedIn icons after the name */
   socials?: boolean;
   className?: string;
@@ -60,24 +60,33 @@ export function AuthorByline({ links, socials = false, className }: AuthorByline
             </Link>
           </span>
         )}
-        {links?.map((link) => (
-          <span key={link.label} className="inline-flex items-center whitespace-nowrap">
-            <span className="mx-2 text-muted-foreground">|</span>
-            {link.href ? (
-              <Link
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-              >
-                <span>{link.label}</span>
-                <ArrowUpRight className="h-3 w-3 text-muted-foreground" />
-              </Link>
-            ) : (
-              <span className="text-muted-foreground">{link.label}</span>
-            )}
-          </span>
-        ))}
+        {links?.map((link) => {
+          const isExternalOrFile = link.href?.startsWith('http') || link.href?.endsWith('.pdf');
+          return (
+            <span
+              key={link.label}
+              className={cn(
+                'inline-flex items-center whitespace-nowrap',
+                link.noSeparator && 'ml-2'
+              )}
+            >
+              {!link.noSeparator && <span className="mx-2 text-muted-foreground">|</span>}
+              {link.href ? (
+                <Link
+                  href={link.href}
+                  target={isExternalOrFile ? '_blank' : undefined}
+                  rel={isExternalOrFile ? 'noopener noreferrer' : undefined}
+                  className="inline-flex items-center gap-0.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="h-3 w-3 text-muted-foreground" />
+                </Link>
+              ) : (
+                <span className="text-muted-foreground">{link.label}</span>
+              )}
+            </span>
+          );
+        })}
       </div>
     </div>
   );

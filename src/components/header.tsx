@@ -23,17 +23,21 @@ import { Separator } from '@/components/ui/separator';
 
 function MobileNavLink({ href, children, onClose }: { href: string; children: React.ReactNode; onClose: () => void }) {
   return (
-    <Link href={href} onClick={onClose} className="block py-3 text-sm text-foreground hover:text-primary transition-colors">
-      {children}
+    <Link
+      href={href}
+      onClick={onClose}
+      className="flex min-h-[44px] items-center rounded-md px-1 text-[13px] leading-snug text-foreground transition-colors hover:text-primary active:bg-muted/60"
+    >
+      <span className="whitespace-nowrap">{children}</span>
     </Link>
   );
 }
 
 function MobileNavSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mb-4">
-      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">{title}</p>
-      <div className="pl-1">{children}</div>
+    <div>
+      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1.5">{title}</p>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-1">{children}</div>
     </div>
   );
 }
@@ -144,24 +148,28 @@ export function Header() {
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-72 px-6 pt-6 overflow-hidden flex flex-col">
+            <SheetContent side="right" className="w-[340px] max-w-[calc(100vw-1.5rem)] px-5 pt-6 overflow-hidden flex flex-col">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <nav aria-label="Main" className="flex flex-col overflow-y-auto flex-1 pb-6">
-                <MobileNavLink href="/essays" onClose={closeMobile}>Essays</MobileNavLink>
-                <MobileNavLink href="/about" onClose={closeMobile}>Profile</MobileNavLink>
-                <MobileNavLink href="/media" onClose={closeMobile}>Media & Speaking</MobileNavLink>
-                <MobileNavLink href="/contact" onClose={closeMobile}>Book a Meeting</MobileNavLink>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+                  <MobileNavLink href="/essays" onClose={closeMobile}>Essays</MobileNavLink>
+                  <MobileNavLink href="/about" onClose={closeMobile}>Profile</MobileNavLink>
+                  <MobileNavLink href="/media" onClose={closeMobile}>Media & Speaking</MobileNavLink>
+                  <MobileNavLink href="/contact" onClose={closeMobile}>Book a Meeting</MobileNavLink>
+                </div>
 
-                <Separator className="my-4" />
+                <Separator className="my-3.5" />
 
                 <MobileNavSection title="Courses">
                   <MobileNavLink href="/automation" onClose={closeMobile}>AI Automation</MobileNavLink>
-                  <MobileNavLink href="/mcp" onClose={closeMobile}>MCP Development</MobileNavLink>
+                  <MobileNavLink href="/mcp" onClose={closeMobile}>MCP</MobileNavLink>
                   <MobileNavLink href="/agentic" onClose={closeMobile}>Agentic Web</MobileNavLink>
                   <MobileNavLink href="/vibecoding" onClose={closeMobile}>Vibe Coding</MobileNavLink>
                   <MobileNavLink href="/prompt" onClose={closeMobile}>Prompt Engineering</MobileNavLink>
-                  <MobileNavLink href="/web3" onClose={closeMobile}>Web3 Fundamentals</MobileNavLink>
+                  <MobileNavLink href="/web3" onClose={closeMobile}>Web3</MobileNavLink>
                 </MobileNavSection>
+
+                <Separator className="my-3.5" />
 
                 <MobileNavSection title="Tools">
                   <MobileNavLink href="/scan" onClose={closeMobile}>Agentic Scanner</MobileNavLink>
@@ -173,6 +181,8 @@ export function Header() {
                   <MobileNavLink href="/blink" onClose={closeMobile}>Blink Reader</MobileNavLink>
                   <MobileNavLink href="/say" onClose={closeMobile}>Voice Reader</MobileNavLink>
                 </MobileNavSection>
+
+                <Separator className="my-3.5" />
 
                 <MobileNavSection title="Libraries">
                   <MobileNavLink href="/2027" onClose={closeMobile}>2027 Outlooks</MobileNavLink>
