@@ -995,7 +995,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
               {' '}{macroCounts.caut} are cautious, and {macroCounts.bal} are neutral. None make a US recession their base case.
             </p>
             <FigureCard>
-              <div className="mb-2 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
+              <div className="mb-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px] text-muted-foreground sm:flex sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1.5">
                 <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: INK_1 }} /> Positive / Overweight</span>
                 <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: INK_2 }} /> Selective / Neutral</span>
                 <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: INK_4 }} /> Cautious / Underweight</span>
@@ -1054,7 +1054,30 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 </div>
               }
             >
-              <div className="overflow-x-auto">
+              {/* Mobile: full-width stacked bars with zero horizontal scroll */}
+              <div className="space-y-2.5 sm:hidden">
+                {activeSeries.rows.map((r, idx) => {
+                  const [dMin, dMax] = activeSeries.domain;
+                  const pct = Math.max(4, Math.min(100, ((r.value - dMin) / (dMax - dMin)) * 100));
+                  const isLast = idx === activeSeries.rows.length - 1;
+                  return (
+                    <div key={r.firm} className="space-y-1">
+                      <div className="flex items-baseline justify-between gap-2 text-xs">
+                        <span className="font-medium text-foreground">{r.firm}</span>
+                        <span className="tabular-nums text-muted-foreground">{r.label}</span>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60">
+                        <div
+                          className="h-full rounded-full"
+                          style={{ width: `${pct}%`, backgroundColor: isLast ? INK_1 : INK_2 }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {/* Desktop/Tablet: horizontal bar chart */}
+              <div className="hidden sm:block overflow-x-auto">
                 <div className="h-[456px] w-full min-w-[540px]">
                   <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={activeSeries.rows} layout="vertical" margin={{ top: 0, right: 118, left: 6, bottom: 0 }}>
@@ -1072,10 +1095,23 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 </ResponsiveContainer>
                 </div>
               </div>
-              <p className="mt-1.5 text-[11px] text-muted-foreground sm:hidden">Swipe chart horizontally to see full values →</p>
             </FigureCard>
 
-            <div className="overflow-x-auto rounded-lg border border-border">
+            {/* Mobile: regional stacked cards */}
+            <div className="divide-y divide-border rounded-lg border border-border text-xs sm:hidden">
+              {data.regionalConsensus.map((row) => (
+                <div key={row.region} className="space-y-1 p-3">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-semibold text-foreground">{row.region}</span>
+                    <span className="tabular-nums font-medium text-foreground">{row.gdpRange} GDP</span>
+                  </div>
+                  <p className="text-muted-foreground"><strong className="font-medium text-foreground">Inflation:</strong> {row.inflation}</p>
+                  <p className="text-muted-foreground"><strong className="font-medium text-foreground">Central Bank:</strong> {row.policy}</p>
+                </div>
+              ))}
+            </div>
+            {/* Desktop/Tablet: regional table */}
+            <div className="hidden sm:block overflow-x-auto rounded-lg border border-border">
               <table className="w-full min-w-[560px] text-left text-xs">
                 <thead className="border-b border-border bg-muted/40 text-[10px] uppercase tracking-wider text-muted-foreground">
                   <tr>
@@ -1099,7 +1135,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
             </div>
           </section>
 
-        <section id="rates" className="scroll-mt-20 space-y-6 border-t border-border pt-10">
+        <section id="rates" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
           <div className="space-y-2">
             <h2 className="text-xl font-semibold tracking-tight text-foreground">Fed rate and growth split</h2>
             <p className="text-muted-foreground">
@@ -1116,10 +1152,9 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 <span><strong className="text-foreground">Bottom-left:</strong> Slower growth, lower rates</span>
                 <span><strong className="text-foreground">Bottom-right:</strong> Faster growth, lower rates</span>
               </div>
-              <div className="overflow-x-auto">
-                <div className="h-[290px] w-full min-w-[500px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                  <ScatterChart margin={{ top: 18, right: 28, left: 16, bottom: 18 }}>
+              <div className="h-[290px] w-full min-w-0">
+                <ResponsiveContainer width="100%" height="100%">
+                <ScatterChart margin={{ top: 18, right: 18, left: 0, bottom: 18 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
                     <XAxis
                       type="number"
@@ -1197,7 +1232,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                             'Franklin Templeton': { dx: 0, dy: 16, anchor: 'middle' },
                             'CIBC Economics': { dx: -7, dy: 3, anchor: 'end' },
                             'Standard Chartered': { dx: 0, dy: 16, anchor: 'middle' },
-                            'Deutsche Bank Private Bank': { dx: 7, dy: 3, anchor: 'start' },
+                            'Deutsche Bank Private Bank': { dx: 0, dy: -9, anchor: 'middle' },
                             UBS: { dx: 6, dy: -9, anchor: 'start' },
                             'Merrill Lynch': { dx: 7, dy: 3, anchor: 'start' },
                             ING: { dx: 0, dy: 17, anchor: 'middle' },
@@ -1221,7 +1256,6 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     </Scatter>
                   </ScatterChart>
                 </ResponsiveContainer>
-                </div>
               </div>
               {activeScatter && (
                 <p className="mt-2.5 min-h-[40px] border-t border-border pt-2.5 text-xs leading-relaxed">
@@ -1231,7 +1265,18 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
               )}
             </FigureCard>
 
-            <div className="overflow-x-auto rounded-[4px] border border-border">
+            {/* Mobile: Fed camp stacked cards */}
+            <div className="divide-y divide-border rounded-[4px] border border-border text-xs sm:hidden">
+              {data.centralBankSplit.map((row) => (
+                <div key={row.camp} className="space-y-1 p-3">
+                  <p className="font-semibold text-foreground">{row.camp}</p>
+                  <p className="text-muted-foreground"><strong className="font-medium text-foreground">Institutions:</strong> {row.firms}</p>
+                  <p className="text-muted-foreground"><strong className="font-medium text-foreground">2027 path:</strong> {row.call}</p>
+                </div>
+              ))}
+            </div>
+            {/* Desktop/Tablet: Fed camp table */}
+            <div className="hidden sm:block overflow-x-auto rounded-[4px] border border-border">
               <table className="w-full min-w-[560px] text-left text-xs">
                 <thead className="border-b border-border bg-muted/40 text-[10px] uppercase tracking-wider text-muted-foreground">
                   <tr>
@@ -1255,12 +1300,92 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
             <FigureCard
               title="How energy, rates, and AI spending connect"
             >
-              <div className="overflow-x-auto">
+              {/* Mobile: compact 2-col interactive SVG diagram */}
+              <div className="w-full sm:hidden">
+                <svg
+                  viewBox="0 0 335 298"
+                  className="block h-auto w-full"
+                  role="img"
+                  aria-label="2027 macro, credit, and AI transmission diagram"
+                >
+                  <defs>
+                    <marker id="arr-dim-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d4d4d8" />
+                    </marker>
+                    <marker id="arr-active-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill={INK_1} />
+                    </marker>
+                  </defs>
+                  {(() => {
+                    const mPos: Record<string, { x: number; y: number; w: number; h: number }> = {
+                      oil: { x: 4, y: 6, w: 152, h: 52 },
+                      inflation: { x: 179, y: 6, w: 152, h: 52 },
+                      cb: { x: 4, y: 80, w: 152, h: 52 },
+                      yields: { x: 179, y: 80, w: 152, h: 52 },
+                      ai: { x: 4, y: 154, w: 152, h: 52 },
+                      equities: { x: 179, y: 154, w: 152, h: 52 },
+                      cyber: { x: 79, y: 228, w: 177, h: 52 },
+                    };
+                    const mEdges = [
+                      { from: 'oil', to: 'inflation', x1: 156, y1: 32, x2: 177, y2: 32, dashed: false },
+                      { from: 'oil', to: 'ai', x1: 22, y1: 58, x2: 22, y2: 152, dashed: true },
+                      { from: 'inflation', to: 'cb', x1: 215, y1: 58, x2: 120, y2: 78, dashed: false },
+                      { from: 'cb', to: 'yields', x1: 156, y1: 106, x2: 177, y2: 106, dashed: false },
+                      { from: 'cb', to: 'equities', x1: 120, y1: 132, x2: 215, y2: 152, dashed: false },
+                      { from: 'yields', to: 'ai', x1: 215, y1: 132, x2: 120, y2: 152, dashed: true },
+                      { from: 'yields', to: 'equities', x1: 255, y1: 132, x2: 255, y2: 152, dashed: true },
+                      { from: 'ai', to: 'equities', x1: 156, y1: 180, x2: 177, y2: 180, dashed: false },
+                      { from: 'equities', to: 'cyber', x1: 245, y1: 206, x2: 210, y2: 226, dashed: true },
+                      { from: 'ai', to: 'cyber', x1: 90, y1: 206, x2: 125, y2: 226, dashed: false },
+                    ] as const;
+                    return (
+                      <>
+                        {mEdges.map((edge) => {
+                          const isHot = edge.from === selectedNodeId || edge.to === selectedNodeId;
+                          return (
+                            <line
+                              key={`${edge.from}-${edge.to}`}
+                              x1={edge.x1}
+                              y1={edge.y1}
+                              x2={edge.x2}
+                              y2={edge.y2}
+                              stroke={isHot ? INK_1 : GRID_STROKE}
+                              strokeWidth={isHot ? 1.6 : 1.1}
+                              strokeDasharray={edge.dashed ? '4 3' : undefined}
+                              markerEnd={isHot ? 'url(#arr-active-m)' : 'url(#arr-dim-m)'}
+                            />
+                          );
+                        })}
+                        {TRANSMISSION_NODES.map((node) => {
+                          const p = mPos[node.id];
+                          const active = node.id === selectedNodeId;
+                          return (
+                            <g
+                              key={node.id}
+                              onClick={() => setSelectedNodeId(node.id)}
+                              className="cursor-pointer"
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedNodeId(node.id); } }}
+                            >
+                              <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="6" fill={active ? TRACK_BG : '#ffffff'} stroke={active ? INK_1 : GRID_STROKE} strokeWidth={active ? 1.5 : 1} />
+                              <text x={p.x + 10} y={p.y + 21} fontSize="11" fontWeight="600" fill={INK_1} fontFamily="system-ui, sans-serif">{node.label}</text>
+                              <text x={p.x + 10} y={p.y + 38} fontSize="9.5" fill={active ? INK_1 : INK_3} fontWeight={active ? '600' : '400'} fontFamily="system-ui, sans-serif">{node.sub}</text>
+                            </g>
+                          );
+                        })}
+                      </>
+                    );
+                  })()}
+                </svg>
+              </div>
+              {/* Desktop/Tablet: SVG transmission diagram */}
+              <div className="hidden sm:block w-full">
                 <svg
                   width="760"
                   height="208"
                   viewBox="0 0 760 208"
-                  className="block h-auto w-full min-w-[520px] sm:min-w-0"
+                  className="block h-auto w-full"
                   role="img"
                   aria-label="2027 macro, credit, and AI transmission diagram"
                 >
@@ -1342,12 +1467,84 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
             <FigureCard
               title="From AI spending to returns"
             >
-              <div className="overflow-x-auto">
+              {/* Mobile: 5-step interactive SVG flow */}
+              <div className="w-full sm:hidden">
+                <svg
+                  viewBox="0 0 335 204"
+                  className="block h-auto w-full"
+                  role="img"
+                  aria-label="Five steps from AI spending to payback"
+                >
+                  <defs>
+                    <marker id="arr-flow-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d4d4d8" />
+                    </marker>
+                    <marker id="arr-flow-active-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill={INK_1} />
+                    </marker>
+                  </defs>
+                  {(() => {
+                    const fPos = [
+                      { x: 4, y: 6, w: 152, h: 52 },
+                      { x: 179, y: 6, w: 152, h: 52 },
+                      { x: 4, y: 76, w: 152, h: 52 },
+                      { x: 179, y: 76, w: 152, h: 52 },
+                      { x: 84, y: 146, w: 167, h: 52 },
+                    ];
+                    const fEdges = [
+                      { idx: 0, x1: 156, y1: 32, x2: 177, y2: 32 },
+                      { idx: 1, x1: 215, y1: 58, x2: 120, y2: 74 },
+                      { idx: 2, x1: 156, y1: 102, x2: 177, y2: 102 },
+                      { idx: 3, x1: 235, y1: 128, x2: 195, y2: 144 },
+                    ];
+                    return (
+                      <>
+                        {fEdges.map((e) => {
+                          const isHot = e.idx === selectedFunnelIdx || e.idx + 1 === selectedFunnelIdx;
+                          return (
+                            <line
+                              key={`f-edge-${e.idx}`}
+                              x1={e.x1}
+                              y1={e.y1}
+                              x2={e.x2}
+                              y2={e.y2}
+                              stroke={isHot ? INK_1 : GRID_STROKE}
+                              strokeWidth={isHot ? 1.6 : 1.1}
+                              markerEnd={isHot ? 'url(#arr-flow-active-m)' : 'url(#arr-flow-m)'}
+                            />
+                          );
+                        })}
+                        {AI_FUNNEL_STAGES.map((st, idx) => {
+                          const p = fPos[idx];
+                          const active = idx === selectedFunnelIdx;
+                          return (
+                            <g
+                              key={st.step}
+                              onClick={() => setSelectedFunnelIdx(idx)}
+                              className="cursor-pointer"
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedFunnelIdx(idx); } }}
+                            >
+                              <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="6" fill={active ? TRACK_BG : '#ffffff'} stroke={active ? INK_1 : GRID_STROKE} strokeWidth={active ? 1.5 : 1} />
+                              <text x={p.x + 10} y={p.y + 16} fontSize="9.5" fill={INK_3} fontFamily="system-ui, sans-serif">{st.step}</text>
+                              <text x={p.x + 10} y={p.y + 32} fontSize="12.5" fontWeight="700" fill={INK_1} fontFamily="system-ui, sans-serif">{st.value}</text>
+                              <text x={p.x + 10} y={p.y + 45} fontSize="9.5" fill={INK_3} fontFamily="system-ui, sans-serif">{st.sub}</text>
+                            </g>
+                          );
+                        })}
+                      </>
+                    );
+                  })()}
+                </svg>
+              </div>
+              {/* Desktop/Tablet: 5-step SVG flow */}
+              <div className="hidden sm:block w-full">
                 <svg
                   width="760"
                   height="82"
                   viewBox="0 0 760 82"
-                  className="block h-auto w-full min-w-[520px] sm:min-w-0"
+                  className="block h-auto w-full"
                   role="img"
                   aria-label="Five steps from AI spending to payback"
                 >
@@ -1418,8 +1615,21 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 {showAiTable ? 'Hide table' : 'Show full table'}
               </button>
               {showAiTable && (
-                <div className="mt-3 overflow-x-auto rounded-lg border border-border">
-                  <table className="w-full min-w-[640px] text-left text-xs">
+                <>
+                  <div className="mt-3 divide-y divide-border rounded-lg border border-border text-xs sm:hidden">
+                    {data.aiCreditLedger.map((row) => (
+                      <div key={`${row.institution}-${row.metric}`} className="space-y-1 p-3">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="font-semibold text-foreground">{row.institution}</span>
+                          <span className="font-medium tabular-nums text-foreground">{row.figure}</span>
+                        </div>
+                        <p className="text-muted-foreground">{row.metric}</p>
+                        <p className="text-[11px] text-muted-foreground">{row.note}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-3 hidden sm:block overflow-x-auto rounded-lg border border-border">
+                <table className="w-full min-w-[640px] text-left text-xs">
                     <thead className="border-b border-border bg-muted/40 text-[10px] uppercase tracking-wider text-muted-foreground">
                       <tr>
                         <th className="px-3 py-2 font-semibold">Institution</th>
@@ -1440,6 +1650,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     </tbody>
                   </table>
                 </div>
+                </>
               )}
             </FigureCard>
           </section>
@@ -1513,7 +1724,42 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
         <section id="phrases" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
           <h2 className="text-xl font-semibold tracking-tight text-foreground">Most repeated phrases</h2>
             <FigureCard title={`Sources mentioning each phrase (out of ${combinedCount})`}>
-              <div className="overflow-x-auto">
+              {/* Mobile: full-width stacked bars with zero horizontal scroll */}
+              <div className="space-y-2.5 sm:hidden">
+                {ngramRows.length > 0 ? (
+                  (() => {
+                    const maxDocs = Math.max(...ngramRows.map((x) => x.docs), 1);
+                    return ngramRows.map((r) => {
+                      const active = selectedPhrase === r.phrase;
+                      return (
+                        <button
+                          key={r.phrase}
+                          type="button"
+                          onClick={() => setSelectedPhrase(active ? null : r.phrase)}
+                          className="block w-full space-y-1 text-left"
+                        >
+                          <div className="flex items-baseline justify-between gap-2 text-xs">
+                            <span className={cn('font-medium', active ? 'text-foreground underline underline-offset-2' : 'text-foreground')}>
+                              {r.phrase}
+                            </span>
+                            <span className="shrink-0 tabular-nums text-muted-foreground">{r.docs}</span>
+                          </div>
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60">
+                            <div
+                              className="h-full rounded-full"
+                              style={{ width: `${(r.docs / maxDocs) * 100}%`, backgroundColor: active ? INK_1 : INK_2 }}
+                            />
+                          </div>
+                        </button>
+                      );
+                    });
+                  })()
+                ) : (
+                  <p className="py-8 text-center text-xs text-muted-foreground">No repeated phrases meet the minimum threshold for this filter.</p>
+                )}
+              </div>
+              {/* Desktop/Tablet */}
+              <div className="hidden sm:block overflow-x-auto">
                 <div className="h-[315px] w-full min-w-[540px]">
                   {ngramRows.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
@@ -1603,7 +1849,35 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 </div>
               }
             >
-              <div className="overflow-x-auto">
+              {/* Mobile: full-width stacked bars with zero horizontal scroll */}
+              <div className="space-y-2.5 sm:hidden">
+                {topicChartRows.map((t) => {
+                  const active = selectedTopic === t.name;
+                  return (
+                    <button
+                      key={t.name}
+                      type="button"
+                      onClick={() => setSelectedTopic(active ? null : t.name)}
+                      className="block w-full space-y-1 text-left"
+                    >
+                      <div className="flex items-baseline justify-between gap-2 text-xs">
+                        <span className={cn('font-medium', active ? 'text-foreground underline underline-offset-2' : 'text-foreground')}>
+                          {t.name}
+                        </span>
+                        <span className="shrink-0 tabular-nums text-muted-foreground">{t.pct}%</span>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60">
+                        <div
+                          className="h-full rounded-full"
+                          style={{ width: `${Math.min(100, (t.pct / 40) * 100)}%`, backgroundColor: active ? INK_1 : INK_2 }}
+                        />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+              {/* Desktop/Tablet */}
+              <div className="hidden sm:block overflow-x-auto">
                 <div className="h-[410px] w-full min-w-[540px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={topicChartRows} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
@@ -1684,7 +1958,35 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 </div>
               }
             >
-              <div className="overflow-x-auto">
+              {/* Mobile: full-width stacked bars with zero horizontal scroll */}
+              <div className="space-y-2.5 sm:hidden">
+                {activeSector.topics.map((t) => {
+                  const active = selectedSectorTopic === t.topic;
+                  return (
+                    <button
+                      key={t.topic}
+                      type="button"
+                      onClick={() => setSelectedSectorTopic(active ? null : t.topic)}
+                      className="block w-full space-y-1 text-left"
+                    >
+                      <div className="flex items-baseline justify-between gap-2 text-xs">
+                        <span className={cn('font-medium', active ? 'text-foreground underline underline-offset-2' : 'text-foreground')}>
+                          {t.topic}
+                        </span>
+                        <span className="shrink-0 tabular-nums text-muted-foreground">{t.pct}%</span>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60">
+                        <div
+                          className="h-full rounded-full"
+                          style={{ width: `${Math.min(100, t.pct)}%`, backgroundColor: active ? INK_1 : INK_2 }}
+                        />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+              {/* Desktop/Tablet */}
+              <div className="hidden sm:block overflow-x-auto">
                 <div className="h-[296px] w-full min-w-[540px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={activeSector.topics} layout="vertical" margin={{ top: 0, right: 48, left: 6, bottom: 0 }}>
@@ -1795,12 +2097,102 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
             </p>
           </div>
               <FigureCard>
-                <div className="overflow-x-auto">
+                {/* Mobile: interactive network SVG natively laid out for 335px */}
+                <div className="w-full sm:hidden">
+                  <svg
+                    viewBox="0 0 335 256"
+                    className="block h-auto w-full"
+                    role="img"
+                    aria-label="Interactive network diagram of connected 2027 outlook themes"
+                  >
+                    {(() => {
+                      const mNodes = themeGraph.nodes.map((node, idx) => {
+                        const angle = (idx / themeGraph.nodes.length) * Math.PI * 2 - Math.PI / 2;
+                        const mx = Math.round(167.5 + 64 * Math.cos(angle));
+                        const my = Math.round(128 + 74 * Math.sin(angle));
+                        const cosA = Math.cos(angle);
+                        const sinA = Math.sin(angle);
+                        const align: 'start' | 'middle' | 'end' =
+                          Math.abs(cosA) < 0.25 ? 'middle' : cosA > 0 ? 'start' : 'end';
+                        const lx = align === 'middle' ? mx : mx + (cosA > 0 ? 10 : -10);
+                        const ly = align === 'middle' ? my + (sinA < 0 ? -13 : 17) : my + 3;
+                        const shortMap: Record<string, string> = {
+                          'Inflation (CPI / PCE)': 'Inflation',
+                          'Pricing, payback & SaaS': 'Pricing & ROI',
+                          'Pricing, payback': 'Pricing & ROI',
+                        };
+                        const baseLabel = node.label.split(' & ')[0];
+                        const shortLabel = shortMap[node.label] ?? shortMap[baseLabel] ?? baseLabel;
+                        return { ...node, mx, my, lx, ly, align, shortLabel };
+                      });
+                      const byId = new Map(mNodes.map((n) => [n.id, n]));
+                      return (
+                        <>
+                          {themeGraph.edges.map((edge) => {
+                            const a = byId.get(edge.from);
+                            const b = byId.get(edge.to);
+                            if (!a || !b) return null;
+                            const isHot = activeThemeNode && (edge.from === activeThemeNode.id || edge.to === activeThemeNode.id);
+                            const w = 0.8 + (edge.count / themeGraph.maxEdge) * 2.2;
+                            return (
+                              <line
+                                key={`m-${edge.from}-${edge.to}`}
+                                x1={a.mx}
+                                y1={a.my}
+                                x2={b.mx}
+                                y2={b.my}
+                                stroke={isHot ? INK_1 : GRID_STROKE}
+                                strokeOpacity={isHot ? 0.65 : 0.85}
+                                strokeWidth={isHot ? w : 0.8}
+                              />
+                            );
+                          })}
+                          {mNodes.map((node) => {
+                            const active = activeThemeNode?.id === node.id;
+                            const linked = connectedThemeEdges.some((e) => e.from === node.id || e.to === node.id);
+                            return (
+                              <g
+                                key={`m-${node.id}`}
+                                onClick={() => setSelectedThemeNode(node.id)}
+                                className="cursor-pointer"
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedThemeNode(node.id); } }}
+                              >
+                                <circle
+                                  cx={node.mx}
+                                  cy={node.my}
+                                  r={active ? 6.5 : linked ? 5 : 4}
+                                  fill={active ? INK_1 : linked ? INK_2 : '#ffffff'}
+                                  stroke={active ? INK_1 : linked ? INK_2 : '#a1a1aa'}
+                                  strokeWidth="1.2"
+                                />
+                                <text
+                                  x={node.lx}
+                                  y={node.ly}
+                                  textAnchor={node.align}
+                                  fontSize="9"
+                                  fontWeight={active ? '700' : linked ? '600' : '400'}
+                                  fill={active ? INK_1 : linked ? INK_1 : INK_3}
+                                  fontFamily="system-ui, sans-serif"
+                                >
+                                  {node.shortLabel} ({node.count})
+                                </text>
+                              </g>
+                            );
+                          })}
+                        </>
+                      );
+                    })()}
+                  </svg>
+                </div>
+                {/* Desktop/Tablet: SVG network diagram */}
+                <div className="hidden sm:block w-full">
                   <svg
                     width="760"
                     height="264"
                     viewBox="0 0 760 264"
-                    className="block h-auto w-full min-w-[520px] sm:min-w-0"
+                    className="block h-auto w-full"
                     role="img"
                     aria-label="Interactive network diagram of connected 2027 outlook themes"
                   >
@@ -1882,7 +2274,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
         <section id="macro-tone" className="scroll-mt-20 space-y-5 border-t border-border pt-10">
           <h2 className="text-xl font-semibold tracking-tight text-foreground">Outlook tone by region</h2>
               <FigureCard title={`${totalCount} institutional reports`}>
-                <div className="mb-2 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
+                <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: INK_1 }} /> Positive</span>
                   <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: INK_2 }} /> Neutral</span>
                   <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: INK_4 }} /> Cautious</span>

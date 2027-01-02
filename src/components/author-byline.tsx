@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Linkedin } from 'lucide-react';
 import { XBrandIcon } from '@/components/x-brand-icon';
 import { cn } from '@/lib/utils';
 
@@ -50,13 +50,6 @@ export function AuthorByline({ links, socials = false, className }: AuthorByline
               className="p-1.5 hover:text-foreground transition-colors"
             >
               <Linkedin className="h-4 w-4" />
-            </Link>
-            <Link
-              href="mailto:vatsvedang@gmail.com"
-              aria-label="Email"
-              className="p-1.5 hover:text-foreground transition-colors"
-            >
-              <Mail className="h-4 w-4" />
             </Link>
           </span>
         )}
