@@ -7,7 +7,7 @@ import { PRIVACY_INTRO, PRIVACY_SECTIONS } from '@/lib/trust-content';
 import { generateMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'Privacy Policy - veda.ng',
+  title: 'Privacy Policy - Vedang Vatsa',
   description:
     'How veda.ng handles data: no accounts, no profiles. Google Analytics 4 and Microsoft Clarity analytics plus a Cal.com booking embed, described in plain language.',
   url: '/privacy',

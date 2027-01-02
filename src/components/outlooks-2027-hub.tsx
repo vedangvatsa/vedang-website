@@ -229,7 +229,7 @@ const METRIC_SERIES: Record<
       { firm: 'Standard Chartered', value: 1.2, label: '$1.2T' },
       { firm: 'Merrill Lynch', value: 1.4, label: '>$1.4T' },
       { firm: 'UBS', value: 1.4, label: '$1.4T' },
-      { firm: 'Barclays Private', value: 1.5, label: '>$1.5T' },
+      { firm: 'Barclays Private Bank', value: 1.5, label: '>$1.5T' },
       { firm: 'Morgan Stanley', value: 1.7, label: '$1.7T' },
       { firm: 'Pictet AM', value: 1.7, label: '$1.7T' },
     ],
@@ -404,7 +404,7 @@ const TRANSMISSION_NODES = [
 const AI_FUNNEL_STAGES = [
   { step: '1. Spending', value: '$1.1T to $1.7T', sub: '2027 buildout', detail: 'Cloud and data-center spending ranges from $1.1T (J.P. Morgan AM, State Street) to $1.2T (Standard Chartered), $1.4T (Merrill Lynch, UBS), over $1.5T (Barclays Private Bank), and $1.7T (Morgan Stanley, Pictet).' },
   { step: '2. Borrowing', value: '25% to 40%', sub: 'AI capex funded by debt', detail: 'Standard Chartered expects debt to cover 40% of AI capital spending in 2027, up from 25% in 2026. Pictet cites a Bank of England warning of over $4T in debt plus off-balance-sheet deals.' },
-  { step: '3. Bond Market', value: '49%', sub: 'High-grade bond share (Jun)', detail: 'Apollo highlights FactSet consensus showing negative big-tech free cash flow across 2026 to 2027, with AI issuers at 49% of YTD net investment-grade corporate bond supply (as of June 2026). Merrill Lynch notes top data-center developer bond yields jumped from under 5% to ~7%.' },
+  { step: '3. Bond Market', value: '49%', sub: 'IG bond share (Jun)', detail: 'Apollo highlights FactSet consensus showing negative big-tech free cash flow across 2026 to 2027, with AI issuers at 49% of YTD net investment-grade corporate bond supply (as of June 2026). Merrill Lynch notes top data-center developer bond yields jumped from under 5% to ~7%.' },
   { step: '4. Power Grid', value: '5 to 7 yrs', sub: 'Gas turbine wait time', detail: 'RBC Capital Markets flags 5 to 7 year wait times for gas power turbines. J.P. Morgan Wealth notes 50 of 51 local US ballot votes restricted data-center builds.' },
   { step: '5. Concentration', value: '80% of spend', sub: 'From 1% of firms', detail: 'J.P. Morgan Wealth (citing Ramp data) notes 80% of enterprise AI spending still comes from 1% of companies. RBC Wealth cites McKinsey surveys showing 37% report AI profit gains.' },
 ];
@@ -527,6 +527,15 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
   const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(new Set());
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [showCompare, setShowCompare] = useState(false);
+
+  useEffect(() => {
+    if (!showCompare) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowCompare(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showCompare]);
 
   // Sources state
   const [pQuery, setPQuery] = useState('');
@@ -901,10 +910,10 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
 
   return (
     <div className="w-full pb-16">
-      {/* Desktop Notion flat view-tab bar */}
+      {/* Sticky section view-tab bar */}
       <nav
         aria-label="2027 Outlooks sections"
-        className="mb-10 hidden lg:flex items-center justify-between border-b border-border"
+        className="sticky top-0 z-20 mb-10 flex items-center gap-1 overflow-x-auto border-b border-border bg-background/95 pt-1 backdrop-blur-sm lg:justify-between"
       >
         {sectionItems.map(([href, label]) => {
           const active = activeSection === href;
@@ -920,7 +929,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                   : 'border-transparent font-medium text-muted-foreground hover:text-foreground'
               )}
             >
-              <span className="inline-block rounded-[4px] px-1.5 py-1 transition-colors group-hover:bg-muted/70">
+              <span className="inline-block rounded-[4px] px-2 py-1.5 transition-colors group-hover:bg-muted/70">
                 {label}
               </span>
             </a>
@@ -1048,7 +1057,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
               <div className="overflow-x-auto">
                 <div className="h-[456px] w-full min-w-[540px]">
                   <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={activeSeries.rows} layout="vertical" margin={{ top: 0, right: 108, left: 6, bottom: 0 }}>
+                  <BarChart data={activeSeries.rows} layout="vertical" margin={{ top: 0, right: 118, left: 6, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={GRID_STROKE} />
                     <XAxis type="number" domain={activeSeries.domain} tick={{ fontSize: 11, fill: INK_3 }} />
                     <YAxis type="category" dataKey="firm" width={172} tick={{ fontSize: 11, fill: INK_1 }} interval={0} />
@@ -1063,6 +1072,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                 </ResponsiveContainer>
                 </div>
               </div>
+              <p className="mt-1.5 text-[11px] text-muted-foreground sm:hidden">Swipe chart horizontally to see full values →</p>
             </FigureCard>
 
             <div className="overflow-x-auto rounded-lg border border-border">
@@ -1100,7 +1110,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
               title={`US GDP vs. year-end 2027 Fed rate (${macroQuadrantPoints.length})`}
               note="Dashed lines mark 2.2% US GDP and 4.50% Fed rate."
             >
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+              <div className="mb-2 grid grid-cols-1 gap-x-3 gap-y-1 text-[11px] text-muted-foreground sm:grid-cols-2 lg:grid-cols-4">
                 <span><strong className="text-foreground">Top-left:</strong> Slower growth, higher rates</span>
                 <span><strong className="text-foreground">Top-right:</strong> Faster growth, higher rates</span>
                 <span><strong className="text-foreground">Bottom-left:</strong> Slower growth, lower rates</span>
@@ -1250,7 +1260,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                   width="760"
                   height="208"
                   viewBox="0 0 760 208"
-                  className="block h-auto w-full min-w-[600px]"
+                  className="block h-auto w-full min-w-[520px] sm:min-w-0"
                   role="img"
                   aria-label="2027 macro, credit, and AI transmission diagram"
                 >
@@ -1337,7 +1347,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                   width="760"
                   height="82"
                   viewBox="0 0 760 82"
-                  className="block h-auto w-full min-w-[600px]"
+                  className="block h-auto w-full min-w-[520px] sm:min-w-0"
                   role="img"
                   aria-label="Five steps from AI spending to payback"
                 >
@@ -1790,7 +1800,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
                     width="760"
                     height="264"
                     viewBox="0 0 760 264"
-                    className="block h-auto w-full min-w-[600px]"
+                    className="block h-auto w-full min-w-[520px] sm:min-w-0"
                     role="img"
                     aria-label="Interactive network diagram of connected 2027 outlook themes"
                   >
@@ -2094,7 +2104,7 @@ export function Outlooks2027Hub({ data }: { data: Outlooks2027Dataset }) {
           ) : (
             <div className="space-y-2">
               <p className="text-[11px] text-muted-foreground">
-                CPI = inflation · Fed = US policy rate · ECB = European Central Bank rate · 10Y UST = 10-year US Treasury yield · EPS = earnings per share · - = not published.
+                CPI = inflation · Fed = US policy rate · ECB = European Central Bank rate · 10Y UST = 10-year US Treasury yield · EPS = earnings per share · - = not published. Scroll horizontally to view all columns →
               </p>
               <div className="overflow-x-auto rounded-lg border border-border">
               <table className="w-full min-w-[1150px] text-left text-xs">

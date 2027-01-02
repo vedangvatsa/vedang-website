@@ -7,7 +7,7 @@ import { AiPersonalityHub, type AiPersonalityDataset } from '@/components/ai-per
 import dataset from '@/data/ai-personality.json';
 
 export const metadata: Metadata = generateMetadata({
-  title: `AI Personality Profiles: ${dataset.summary.models} Tested AI Models | veda.ng`,
+  title: `AI Personality Profiles: ${dataset.summary.models} Tested AI Models`,
   description: `Compare Big Five personality scores across ${dataset.summary.models} tested AI models on the 50-question IPIP-50 test, explore individual model profiles, and see why 33 models did not receive all five scores.`,
   url: '/AIPersonality',
   ogImage: '/AIPersonality/opengraph-image',

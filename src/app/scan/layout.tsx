@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: 'https://veda.ng/scan',
   },
   openGraph: {
-    title: 'AI & Web Readiness Scanner | veda.ng',
+    title: 'AI & Web Readiness Scanner',
     description:
       'Test your website for AI search engines (SearchGPT, Perplexity, Claude), technical SEO, structured schemas, and MCP servers with an instant 0-100 score.',
     url: 'https://veda.ng/scan',

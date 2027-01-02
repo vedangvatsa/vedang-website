@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { generateMetadata } from '@/lib/metadata';
 import { AuthorByline } from '@/components/author-byline';
 import { BreadcrumbSchema } from '@/components/breadcrumb-schema';
@@ -10,11 +12,11 @@ const instCount = dataset.institutions.length;
 const primaryCount = dataset.xPredictions.predictions.length;
 
 export const metadata: Metadata = generateMetadata({
-  title: `2027 Outlooks: ${instCount} Institutions & ${primaryCount} Memos | veda.ng`,
-  description: `Compare ${instCount} institutional outlooks and ${primaryCount} investor, founder, and analyst memos for 2027: US GDP, Fed rates, S&P 500, gold, AI capex, crypto & quantum.`,
+  title: '2027 Outlooks: Economy, S&P 500, Fed Rates, AI & Tech',
+  description: `Compare ${instCount + primaryCount} 2027 forecasts from ${instCount} banks, central banks, and ${primaryCount} investors: US GDP, Fed rate, S&P 500 targets, gold, AI capex, crypto, and quantum.`,
   url: '/2027',
   ogImage: '/2027/opengraph-image',
-  ogImageAlt: `2027 Outlooks: ${instCount} institutions and ${primaryCount} investor, founder, and analyst memos on veda.ng`,
+  ogImageAlt: `2027 Outlooks: Economy, S&P 500, Fed Rates, AI & Tech across ${instCount + primaryCount} forecasts`,
   keywords: [
     '2027 outlooks',
     '2027 investment outlook',
@@ -90,6 +92,21 @@ export default function Outlooks2027Page() {
       <section aria-label="2027 Outlooks data and diagrams" className="w-full">
         <Outlooks2027Hub data={dataset as Outlooks2027Dataset} />
       </section>
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3">
+        <div className="space-y-0.5">
+          <p className="text-sm font-medium text-foreground">
+            Need help with AI strategy, Web3 architecture, or advisory?
+          </p>
+        </div>
+        <Link
+          href="/contact"
+          className="inline-flex items-center justify-center gap-1.5 rounded-md bg-black px-3.5 py-2 text-xs font-medium text-white hover:bg-zinc-800 transition-colors shrink-0"
+        >
+          <span>Connect with Vedang</span>
+          <ArrowRight className="w-3 h-3" />
+        </Link>
+      </div>
     </div>
   );
 }

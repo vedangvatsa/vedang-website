@@ -2071,11 +2071,11 @@ export function getTermBySlug(slug: string): GlossaryTerm | undefined {
 }
 
 /**
- * Title fragment for glossary pages. The root layout appends " | Vedang Vatsa" (16 chars).
+ * Title fragment for glossary pages. The root layout appends " by Vedang Vatsa" (16 chars).
  * Keep the full document title at or under 60 characters so Bing and Google do not truncate it.
  */
 export function glossaryDocumentTitle(term: string, maxLen = 60): string {
-  const brand = ' | Vedang Vatsa';
+  const brand = ' by Vedang Vatsa';
   const nameMax = maxLen - brand.length;
   if (term.length <= nameMax) return term;
 

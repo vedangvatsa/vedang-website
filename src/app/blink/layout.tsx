@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: 'https://veda.ng/blink',
   },
   openGraph: {
-    title: 'Blink: Hands-Free Tech Reader | veda.ng',
+    title: 'Blink: Hands-Free Tech Reader',
     description:
       'Every blink turns the page. Browse 500 tech facts, famous software bugs, protocols, and 287 AI & Web3 diagrams locally in your browser.',
     url: 'https://veda.ng/blink',

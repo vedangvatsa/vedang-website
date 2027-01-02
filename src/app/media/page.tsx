@@ -16,7 +16,7 @@ export const metadata: Metadata = generateMetadata({
   description: pageMetadata.media.description,
   url: pageMetadata.media.url,
   ogImage: '/media/opengraph-image',
-  ogImageAlt: 'Speaking Engagements & Media | Vedang Vatsa',
+  ogImageAlt: 'Speaking Engagements & Media by Vedang Vatsa',
 });
 
 const mediaSchema = {

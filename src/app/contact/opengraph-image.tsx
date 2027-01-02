@@ -1,7 +1,7 @@
 import { buildMinimalistProfileOgImage, ogSize } from '@/lib/og-image';
 
 export const runtime = 'nodejs';
-export const alt = 'Book a consultation with Vedang Vatsa | veda.ng';
+export const alt = 'Book a consultation with Vedang Vatsa';
 export const size = ogSize;
 export const contentType = 'image/png';
 

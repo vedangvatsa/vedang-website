@@ -4,7 +4,7 @@ import dataset from '@/data/outlooks-2027.json';
 const instCount = dataset.institutions.length;
 const memoCount = dataset.xPredictions.predictions.length;
 
-export const alt = `2027 Outlooks: ${instCount} Institutions & ${memoCount} Memos | veda.ng`;
+export const alt = `2027 Outlooks: Economy, S&P 500, Fed Rates, AI & Tech (${instCount + memoCount} forecasts)`;
 export const size = ogSize;
 export const contentType = 'image/png';
 

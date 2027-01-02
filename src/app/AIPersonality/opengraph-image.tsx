@@ -1,7 +1,7 @@
 import { generateTerminalOgImage, ogSize } from '@/lib/og-image';
 import dataset from '@/data/ai-personality.json';
 
-export const alt = `AI Personality Profiles: ${dataset.summary.models} Tested AI Models | veda.ng`;
+export const alt = `AI Personality Profiles: ${dataset.summary.models} Tested AI Models`;
 export const size = ogSize;
 export const contentType = 'image/png';
 

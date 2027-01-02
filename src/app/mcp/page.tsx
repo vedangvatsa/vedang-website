@@ -7,7 +7,7 @@ import { CourseFAQ } from '@/components/course-faq';
 import { CourseReferences } from '@/components/course-references';
 
 export const metadata: Metadata = {
-  title: { absolute: 'MCP Development - Build AI Tool Servers | Vedang Vatsa' },
+  title: { absolute: 'MCP Development - Build AI Tool Servers by Vedang Vatsa' },
   description: 'Free course on building MCP (Model Context Protocol) servers. Learn to create tools that connect AI models to databases, APIs, and any data source.',
   keywords: ['MCP', 'Model Context Protocol', 'MCP Server', 'AI Tools', 'Claude', 'Cursor', 'TypeScript', 'JSON-RPC', 'Anthropic', 'Vedang Vatsa', 'Vedang Vatsa MCP'],
   alternates: { canonical: '/mcp' },

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://veda.ng'),
   title: {
     default: 'Vedang Vatsa - Essays, Research & Profile (veda.ng)',
-    template: '%s | Vedang Vatsa',
+    template: '%s by Vedang Vatsa',
   },
   description:
     'Official personal website and research hub of Vedang Vatsa (FRSA) on veda.ng. Personal essays, research publications, profile, and free courses on AI agents and Web3.',

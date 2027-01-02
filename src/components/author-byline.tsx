@@ -24,10 +24,10 @@ export function AuthorByline({ links, socials = false, className }: AuthorByline
           className="h-10 w-10 rounded-full object-cover"
         />
       </Link>
-      <div className="flex items-center gap-0 text-sm">
+      <div className="flex flex-wrap items-center justify-center gap-y-1 text-sm">
         <Link
           href="/about"
-          className="font-medium text-foreground hover:text-primary transition-colors"
+          className="whitespace-nowrap font-medium text-foreground hover:text-primary transition-colors"
         >
           Vedang Vatsa
         </Link>
@@ -61,7 +61,7 @@ export function AuthorByline({ links, socials = false, className }: AuthorByline
           </span>
         )}
         {links?.map((link) => (
-          <span key={link.label}>
+          <span key={link.label} className="inline-flex items-center whitespace-nowrap">
             <span className="mx-2 text-muted-foreground">|</span>
             {link.href ? (
               <Link
