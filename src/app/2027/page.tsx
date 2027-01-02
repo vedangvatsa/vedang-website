@@ -78,7 +78,6 @@ export default function Outlooks2027Page() {
           title="2027 Outlooks"
           subtitle={
             <>
-              What {instCount} institutions and {primaryCount} investors, founders, and analysts expect in 2027 - read the{' '}
               <Link
                 href="/2027.pdf"
                 target="_blank"
@@ -88,6 +87,7 @@ export default function Outlooks2027Page() {
                 <span>PDF Report</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
               </Link>
+              : Forecasts from top institutions &amp; investors
             </>
           }
         />
